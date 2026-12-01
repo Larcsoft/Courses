@@ -146,3 +146,11 @@ nav.sections li.ici>a{border-radius:999px}
 .carte{border-top:5px solid var(--accent)!important}
 .carte:nth-child(3n+2){border-top-color:var(--cyan)!important}
 .carte:nth-child(3n){border-top-color:var(--jaune)!important}
+
+/* Photo d'illustration avec légende et crédit (licence libre, voir README) */
+figure.photo{margin:0;position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--ombre);background:#1B1F2E}
+figure.photo img{display:block;width:100%;height:clamp(170px,26vw,290px);object-fit:cover}
+figure.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 10px;background:linear-gradient(transparent,rgba(16,22,40,.85));color:#fff;font-weight:600;line-height:1.35}
+figure.photo .credit{display:block;margin-top:2px;font-size:.72rem;font-weight:400;opacity:.85}
+figure.photo .credit a{color:inherit}
+@media(max-width:600px){figure.photo{background:var(--surface)}figure.photo img{height:180px}figure.photo figcaption{position:static;background:#1B1F2E;padding:10px 14px;font-size:.92rem}}
