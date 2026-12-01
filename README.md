@@ -46,5 +46,6 @@ Ajuster ensuite la hauteur du bloc dans l'éditeur.
 ## Au quotidien
 
 - Modifier une page : ouvrir le fichier sur github.com, crayon ✏️, *Commit changes*. En ligne en 1 à 2 minutes.
-- Cacher une page : la déplacer dans `brouillon/`. La publier : la remettre dans le dossier du site.
+- Cacher une page : la déplacer dans `brouillon/`, ou ajouter dans son `<head>` la ligne `<meta name="publier" content="non">`. La publier : remplacer « non » par « oui » (ou la remettre dans le dossier du site).
+- Attention : si le dépôt est public, une page non publiée reste lisible sur github.com. Pour les corrections et fiches enseignant, le dépôt doit être privé.
 - Nouvelle page : copier une page existante, garder les deux lignes `commun/...` dans l'en-tête.

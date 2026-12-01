@@ -1,5 +1,6 @@
 # Publie le site sur GitHub Pages à chaque modification.
-# Tous les dossiers « brouillon » sont exclus de la publication.
+# Tous les dossiers « brouillon » sont exclus de la publication,
+# ainsi que les pages qui contiennent <meta name="publier" content="non">.
 name: Publier le site
 on:
   push:
@@ -20,20 +21,28 @@ jobs:
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Vérifier qu'aucune adresse de l'école n'est publiée
-        # Sens unique : Google Sites pointe vers GitHub, jamais l'inverse
-        run: |
-          if grep -rniE 'sites\.google\.com|docs\.google\.com|drive\.google\.com|classroom\.google\.com|arc-en-ciel\.org' \
-               --include='*.html' --include='*.css' --include='*.js' --exclude-dir=brouillon --exclude-dir=.git .; then
-            echo "::error::Une adresse de l'école apparaît ci-dessus. Retire-la, puis enregistre à nouveau."
-            exit 1
-          fi
       - name: Préparer les fichiers publics
         run: |
           mkdir _site
           rsync -a --exclude='.git*' --exclude='.github' --exclude='brouillon/' \
                 --exclude='README.md' --exclude='inventaire.csv' --exclude='/outils/' ./ _site/
           touch _site/.nojekyll
+      - name: Retirer les pages marquées « ne pas publier »
+        # Dans le <head> d'une page : <meta name="publier" content="non">  → la page n'est pas mise en ligne.
+        # Remplacer « non » par « oui » (ou supprimer la ligne) pour la publier.
+        run: |
+          grep -rliE '<meta[^>]*name="publier"[^>]*content="non"' --include='*.html' _site | while IFS= read -r f; do
+            echo "Non publiée : ${f#_site/}"
+            rm -f -- "$f"
+          done
+      - name: Vérifier qu'aucune adresse de l'école n'est publiée
+        # Sens unique : Google Sites pointe vers GitHub, jamais l'inverse
+        run: |
+          if grep -rniE 'sites\.google\.com|docs\.google\.com|drive\.google\.com|classroom\.google\.com|arc-en-ciel\.org' \
+               --include='*.html' --include='*.css' --include='*.js' _site; then
+            echo "::error::Une adresse de l'école apparaît ci-dessus. Retire-la, puis enregistre à nouveau."
+            exit 1
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
