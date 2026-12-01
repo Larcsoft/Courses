@@ -95,3 +95,29 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dans-sites{display:none!important}
 .integre .dans-sites{display:inline-flex!important}
 .integre .hors-sites{display:none!important}
+
+/* ---------- composants de fiches (activités, consignes) ---------- */
+.fiche{display:grid;gap:22px}
+.fiche .lead{font-size:1.1rem}
+.bloc-ac{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:12px}
+.bloc-ac.groupe{border-left:6px solid var(--accent)}
+.bloc-ac h2{font-size:1.4rem;display:flex;align-items:center;gap:10px}
+.bloc-ac h2 i{font-style:normal;width:2.2rem;height:2.2rem;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);font-size:1.1rem}
+.prose p{max-width:75ch}
+figure.doc{margin:0;display:grid;gap:6px}
+figure.doc figcaption{font-weight:700}
+figure.doc img{width:100%;max-width:760px;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure.doc .credit{font-size:.8rem;font-style:italic;color:var(--muted)}
+.callout{background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px}
+.callout .ct{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.callout .ct::before{content:"📖 "}
+.callout p{font-size:.98rem}
+ul.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.checks li{display:flex;gap:10px;align-items:flex-start}
+ul.checks li::before{content:"✓";flex:none;width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;background:var(--ok-soft);color:var(--ok);font-weight:700;font-size:.85rem;margin-top:.15rem}
+ol.parties{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.qcard{display:grid;grid-template-columns:2.4rem 1fr;gap:12px;align-items:start;background:var(--paper);border-radius:var(--r);padding:12px 14px}
+.qcard .qn{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--pcb);color:#fff;font-weight:800;font-family:var(--f-display)}
+ul.src{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.92rem}
+ul.src li::before{content:"🔗 "}
+ul.src a{word-break:break-all}
