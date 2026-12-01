@@ -25,24 +25,30 @@ a{color:var(--magenta)}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 
-/* ---------- bandeau ---------- */
-.board{background:var(--ink);color:var(--pcb-ink);padding-inline:16px;position:relative;overflow:hidden}
+/* ---------- bandeau « papier et formes » ---------- */
+.board{background:#FFF6E3;color:var(--ink);padding-inline:16px;position:relative;overflow:hidden;
+  --pcb-ink:var(--ink); --silk:#8A84A8; --pcb-2:#fff; --pcb:#FFF6E3}
 .board::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
-  background:linear-gradient(90deg,var(--cyan) 0 25%,var(--magenta) 25% 50%,var(--jaune) 50% 75%,#111 75%)}
+  background:linear-gradient(90deg,var(--cyan) 0 25%,var(--magenta) 25% 50%,var(--jaune) 50% 75%,var(--ink) 75%)}
 .board-in{max-width:980px;margin:0 auto;padding-block:20px 26px;display:grid;gap:14px;position:relative}
-.silk{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;color:var(--silk);text-transform:uppercase}
+/* formes décoratives : en bas à droite, derrière le texte, jamais sur le fil */
+.board::before{content:"";position:absolute;right:max(-20px,calc((100% - 1020px)/2));bottom:6px;width:250px;height:125px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 150'%3E%3Ccircle cx='70' cy='78' r='48' fill='%230E87B5'/%3E%3Cpolygon points='165,28 225,138 105,138' fill='%23C8336E' opacity='.92'/%3E%3Crect x='200' y='68' width='66' height='66' fill='%23F2B705' transform='rotate(12 233 101)'/%3E%3Cpath d='M0 146 C 60 116, 110 160, 160 134 S 260 116, 300 140' fill='none' stroke='%231D1B33' stroke-width='5'/%3E%3C/svg%3E") no-repeat right bottom/contain}
+.board-in>*:not(.calage){position:relative;z-index:1}
+.board-in>div:has(h1){padding-right:200px}
+.silk{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
 .board h1{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
-.board h1 span{color:var(--jaune)}
-/* repère de calage décoratif */
-.calage{position:absolute;right:0;top:18px;width:46px;height:46px;opacity:.55}
-@media (max-width:640px){.calage{display:none}}
+.board h1 span{color:var(--magenta)}
+.calage{display:none}
+.parcours a[aria-current="page"]{background:var(--ink);color:#fff}
+@media (max-width:640px){.board::before{display:none}.board-in>div:has(h1){padding-right:0}}
 
 /* repère « Chapitre X sur N » : reste visible même dans Google Sites */
-.progression{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.8rem;color:var(--silk)}
+.progression{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
 .progression ol{display:flex;gap:5px;list-style:none;margin:0;padding:0}
-.progression li{width:12px;height:12px;border-radius:50%;border:2px solid var(--silk)}
-.progression li.fait{background:var(--silk)}
-.progression li.ici{background:var(--jaune);border-color:var(--jaune);transform:scale(1.25)}
+.progression li{width:12px;height:12px;border-radius:50%;border:2px solid #8A84A8}
+.progression li.fait{background:#8A84A8}
+.progression li.ici{background:var(--magenta);border-color:var(--magenta);transform:scale(1.25)}
 
 /* ---------- contenu ---------- */
 .chapitre{max-width:980px;margin:0 auto;padding:28px 16px 56px;display:grid;gap:34px}
