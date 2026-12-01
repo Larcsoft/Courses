@@ -6,8 +6,8 @@
 <title>2. La typographie · Design PEI 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Caveat:wght@600&family=Creepster&family=Fredoka:wght@600&display=swap">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Caveat:wght@600&family=Creepster&family=Fredoka:wght@600&family=Atkinson+Hyperlegible&display=swap">
 <!-- Styles communs : à modifier une seule fois pour toutes les pages -->
 <link rel="stylesheet" href="../../../commun/base.css">
 <link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
@@ -18,18 +18,19 @@
 <style>
 
 .f-serif{font-family:"Playfair Display",Georgia,serif}
-.f-sans{font-family:"Atkinson Hyperlegible",Arial,sans-serif}
+.f-sans{font-family:"Roboto",Arial,sans-serif}
+.f-atk{font-family:"Atkinson Hyperlegible",sans-serif}
 .f-script{font-family:"Caveat",cursive}
 .f-peur{font-family:"Creepster",fantasy}
 .f-fete{font-family:"Fredoka",sans-serif}
-.f-mono{font-family:"JetBrains Mono",monospace}
+.f-mono{font-family:"Roboto Mono",monospace}
 .invit{display:grid;place-items:center;text-align:center;min-height:170px;border-radius:12px;padding:16px;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.1}
 .invit.a{background:#1a1a1a;color:#9b1c1c}
 .invit.b{background:#FFF3C4;color:#E07B12}
 .invit.b span{color:#0E87B5}
 .famille .ech{font-size:2.6rem;line-height:1.1;background:var(--paper);border-radius:8px;padding:10px 12px;display:block}
 .hier{background:var(--paper);border-radius:12px;padding:18px;display:grid;gap:6px;max-width:520px}
-.hier .h1{font-family:"Bricolage Grotesque";font-weight:800;font-size:2rem;line-height:1.05}
+.hier .h1{font-family:var(--f-display);font-weight:800;font-size:2rem;line-height:1.05}
 .hier .h2{font-weight:700;font-size:1.25rem;color:var(--accent-ink)}
 .hier .h3{font-size:1rem}
 .hier .h4{font-size:.75rem;color:var(--muted)}
@@ -219,7 +220,7 @@
           <p style="line-height:1.9;letter-spacing:.03em">Texte aéré : les lignes respirent, on lit facilement et l'on se sent calme.</p>
         </div>
         <p><strong>Les droits des polices</strong> : une police est une création, elle a un auteur. Pour tes projets, choisis des polices <strong>libres</strong> (par exemple sur Google Fonts) ou celles déjà installées dans Canva et Word.</p>
-        <p><strong>Une police pour mieux lire</strong> : la police de ce site, <em>Atkinson Hyperlegible</em>, a été dessinée pour les personnes qui voient mal. Compare ses lettres <span class="f-sans" style="font-size:1.3rem">I l 1</span> : elles ne se ressemblent pas, pour ne jamais être confondues.</p>
+        <p><strong>Une police pour mieux lire</strong> : la police <em class="f-atk">Atkinson Hyperlegible</em> a été dessinée pour les personnes qui voient mal. Compare ses lettres <span class="f-atk" style="font-size:1.3rem">I l 1</span> : elles ne se ressemblent pas, pour ne jamais être confondues.</p>
       </div>
     </details>
   </section>

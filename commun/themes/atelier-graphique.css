@@ -1,18 +1,21 @@
+/* Polices du thème (Material sobre) */
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Flex:opsz,wght@8..144,600;8..144,800&family=Roboto+Mono:wght@400;600&display=swap");
 /* Thème « atelier graphique » (Design PEI 1 · design graphique et infographie)
    Esprit : table d'imprimerie. Papier crème, encre bleu nuit, les 3 encres d'impression
    (cyan, orange, jaune) comme couleurs d'accent ; bleu foncé de l'école pour le bandeau, traits de coupe et repères de calage. */
 :root{
-  --paper:#F7F3EA; --surface:#FFFFFF; --ink:#1D1B33; --muted:#5C5970; --line:#DDD6C8;
+  --paper:#F4F6FA; --surface:#FFFFFF; --ink:#1B1F2E; --muted:#596079; --line:#DDE2EC;
   --cyan:#0E87B5; --cyan-soft:#E2F2F8;
   --accent:#E07B12; --accent-soft:#FDEBD6; --accent-ink:#A35405; /* orange : texte en --accent-ink pour la lisibilité */
   --jaune:#F2B705; --jaune-soft:#FDF3D3; --jaune-ink:#7A5A00;
   --ok:#1E7F46; --ok-soft:#E3F3E8; --bad:#B83A33; --bad-soft:#FBE7E5;
   /* Variables lues par commun/parcours.css (fil de navigation dans le bandeau) */
   --pcb:#204394; --pcb-2:#2E56AD; --pcb-ink:#F7F3EA; --silk:#BCD0F0; --copper:#E07B12; --copper-soft:#FDEBD6; --copper-ink:#8A4706;
-  --f-display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
-  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-  --f-mono:"JetBrains Mono", Consolas, "Courier New", monospace;
-  --r:12px;
+  --f-display:"Roboto Flex", "Roboto", system-ui, sans-serif;
+  --f-body:"Roboto", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"Roboto Mono", Consolas, "Courier New", monospace;
+  --r:16px;
+  --ombre:0 1px 2px rgba(16,24,40,.08),0 2px 8px rgba(16,24,40,.06);
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -121,3 +124,25 @@ ol.parties{margin:0;padding-left:1.3em;display:grid;gap:8px}
 ul.src{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.92rem}
 ul.src li::before{content:"🔗 "}
 ul.src a{word-break:break-all}
+
+/* ---------- style « Material sobre + étiquettes de couleur » (choix de Pat, 2026-12-01) ---------- */
+body{font-size:16.5px}
+.board::after{height:5px}
+/* cartes en léger relief, sans trait */
+.carte,.exo,.loin,nav.sections,.accroche figure,.tuile,.bloc-ac,.regles div,.consigne{border:0!important;box-shadow:var(--ombre)}
+.consigne{background:#fff;border-left:5px solid var(--cyan)!important}
+.carte svg,.famille .ech{background:var(--paper)}
+.cahier{border:0;border-left:5px solid var(--jaune);background:#FFFDF5;background-image:none;line-height:1.6;box-shadow:var(--ombre);padding-left:60px}
+.cahier h3{line-height:1.6}
+nav.unite a[aria-current]{background:var(--paper)}
+nav.sections li.ici>a{border-radius:999px}
+/* étiquettes de couleur par partie du chapitre */
+.bloc>.etiquette{display:inline-flex;align-self:start;justify-self:start;background:var(--pcb);color:#fff;border-radius:999px;padding:.2rem .9rem;font-weight:600}
+#essentiel>.etiquette{background:var(--accent)}
+#a-ecrire>.etiquette{background:#B88700}
+#exercices>.etiquette{background:var(--cyan)}
+#exercice-cahier>.etiquette{background:#2E8B57}
+/* liserés colorés en haut des cartes */
+.carte{border-top:5px solid var(--accent)!important}
+.carte:nth-child(3n+2){border-top-color:var(--cyan)!important}
+.carte:nth-child(3n){border-top-color:var(--jaune)!important}
