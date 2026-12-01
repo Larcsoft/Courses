@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La boîte à composants · Design PEI 2 · Interactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="composants"></nav>
+    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
+    <div>
+      <p class="silk">Design PEI 2 · Interactions · Copie, colle, personnalise</p>
+      <h1>La boîte à <span>composants</span></h1>
+    </div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections"></nav>
+<main class="chapitre">
+
+  <section id="mode-emploi" data-menu="Mode d'emploi" class="bloc" aria-labelledby="t-mode">
+    <p class="etiquette"><i>🧰</i> Mode d'emploi</p>
+    <h2 id="t-mode">Construis ta page comme un jeu de construction</h2>
+    <p class="lead">Chaque <strong>composant</strong> est une pièce toute prête : un morceau de <strong>HTML</strong> (ce qu'il y a) et un morceau de <strong>CSS</strong> (à quoi ça ressemble). Tu les copies dans ton squelette de page, puis tu les personnalises.</p>
+    <ol class="mode-emploi">
+      <li><b>Copie le squelette</b>Colle-le dans un nouveau fichier, par exemple <code>accueil.html</code>.</li>
+      <li><b>Choisis tes réglages</b>Couleurs, polices, arrondis : copie tes réglages et remplace le bloc <code>:root</code> du squelette.</li>
+      <li><b>Ajoute des composants</b>Le CSS dans <code>&lt;style&gt;</code>, le HTML dans <code>&lt;body&gt;</code>, sous les lignes 📋.</li>
+      <li><b>Personnalise</b>Change les textes et les images, puis les lignes marquées ✏️. Ne touche pas aux lignes 🔒.</li>
+    </ol>
+    <details class="squelette">
+      <summary>📄 Le squelette de page (à copier une fois par page)</summary>
+      <div class="dedans">
+        <pre class="code" id="code-squelette"><code>Chargement…</code></pre>
+        <div class="sq-actions"><button type="button" class="copier-squelette">📋 Copier le squelette (avec mes réglages)</button></div>
+        <p class="at-msg" aria-live="polite"></p>
+      </div>
+    </details>
+  </section>
+
+  <section id="reglages-section" data-menu="Mes réglages" class="bloc" aria-labelledby="t-reglages">
+    <p class="etiquette"><i>⚙️</i> Le panneau de réglages</p>
+    <h2 id="t-reglages">Choisis les couleurs et les polices de ton site</h2>
+    <p class="lead">Change un réglage : <strong>tous les composants de la page changent en même temps</strong>. Quand ça te plaît, copie tes réglages.</p>
+    <div id="reglages"></div>
+  </section>
+
+  <section id="toutes" data-menu="Pour toutes les pages" class="bloc" aria-labelledby="t-toutes">
+    <p class="etiquette"><i>📄</i> Pour toutes les pages</p>
+    <h2 id="t-toutes">En-tête, menu et pied de page</h2>
+    <div class="boite-groupe" data-groupe="toutes"></div>
+  </section>
+
+  <section id="passion" data-menu="Pour ta passion" class="bloc" aria-labelledby="t-passion">
+    <p class="etiquette"><i>🎨</i> Pour la page de ta passion</p>
+    <h2 id="t-passion">Montrer, expliquer, partager</h2>
+    <div class="boite-groupe" data-groupe="passion"></div>
+  </section>
+
+  <section id="anti-harcelement" data-menu="Pour la page anti-harcèlement" class="bloc" aria-labelledby="t-ah">
+    <p class="etiquette"><i>🤝</i> Pour la page anti-harcèlement</p>
+    <h2 id="t-ah">Les règles de ta communauté</h2>
+    <div class="boite-groupe" data-groupe="anti-harcelement"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="composants/liste.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+<script src="../../../commun/boite-composants.js"></script>
+</body>
+</html>

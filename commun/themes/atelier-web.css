@@ -1,0 +1,76 @@
+/* Thème « atelier web » (Design PEI 2 · créer un site web)
+   S'ajoute APRÈS atelier-graphique.css : même style « Material sobre + étiquettes de couleur »,
+   mais en PLEINE LARGEUR (responsive) au lieu d'une colonne de 1100 px.
+   Règle de lisibilité : la page s'étale, mais un paragraphe ne dépasse jamais ~75 caractères par ligne ;
+   ce sont les grilles (cartes, ateliers de code, composants) qui profitent de la largeur. */
+:root{
+  --bleu-clair:#25AAE2;            /* bleu clair de l'école */
+  --marge:clamp(16px,3vw,48px);    /* marge gauche/droite de toute la page */
+  --prose:75ch;                    /* longueur maximale d'une ligne de texte */
+  --code-fond:#1B1F2E; --code-texte:#E8ECF5;
+}
+
+/* ---------- pleine largeur ---------- */
+.board{padding-inline:var(--marge)}
+.board-in{max-width:none}
+.board::after{background:linear-gradient(90deg,var(--bleu-clair) 0 25%,var(--accent) 25% 50%,var(--jaune) 50% 75%,#fff 75%)}
+.board h1 span{color:var(--jaune)}
+.balise-deco{position:absolute;right:0;top:14px;font-family:var(--f-mono);font-weight:600;font-size:2.4rem;color:var(--silk);opacity:.5}
+@media (max-width:640px){.balise-deco{display:none}}
+
+body .avec-sections{max-width:none;padding:24px var(--marge) 56px;grid-template-columns:250px minmax(0,1fr);gap:clamp(20px,2.5vw,40px)}
+@media (min-width:1700px){body .avec-sections{grid-template-columns:280px minmax(0,1fr)}}
+@media (max-width:820px){body .avec-sections{grid-template-columns:minmax(0,1fr);gap:16px}}
+.chapitre{gap:40px}
+/* le texte reste lisible même sur un grand écran */
+.bloc > p,.bloc > ul,.bloc > ol,.lead,.consigne,.cahier,.loin,.prose{max-width:var(--prose)}
+.consigne.large,.loin.large{max-width:none}
+/* deux colonnes sur grand écran : texte à gauche, illustration à droite */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,36px);align-items:start}
+@media (max-width:1000px){.duo{grid-template-columns:1fr}}
+.cartes{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.exos-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;align-items:start}
+.integre body .avec-sections,html.integre .avec-sections{padding-top:16px}
+
+/* ---------- code dans le texte ---------- */
+code,kbd{font-family:var(--f-mono);font-size:.9em;background:#E9EDF6;border-radius:5px;padding:.05em .35em}
+pre.code{margin:0;background:var(--code-fond);color:var(--code-texte);border-radius:12px;padding:14px 16px;overflow:auto;font:14px/1.55 var(--f-mono);tab-size:2;box-shadow:var(--ombre)}
+pre.code code{background:none;padding:0;font-size:inherit;color:inherit}
+.c-bal{color:#7CC7F2}.c-att{color:#F2C46D}.c-val{color:#A6E3A1}.c-com{color:#8A93AD;font-style:italic}.c-sel{color:#F5A97F}.c-prop{color:#7CC7F2}.c-var{color:#E5A3F5}
+
+/* ---------- schéma « démontage » d'un composant ---------- */
+.demontage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.demontage > div{background:var(--surface);border-radius:var(--r);box-shadow:var(--ombre);padding:14px 16px;display:grid;gap:10px;align-content:start;border-top:5px solid var(--accent)}
+.demontage > div:nth-child(2){border-top-color:var(--bleu-clair)}
+.demontage > div:nth-child(3){border-top-color:var(--jaune)}
+.demontage h3 small{font-weight:500;color:var(--muted)}
+.demontage iframe{width:100%;height:300px;border:0;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+@media (max-width:1100px){.demontage{grid-template-columns:1fr}}
+
+/* niveaux de personnalisation */
+.niveaux{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;counter-reset:n}
+.niveaux li{counter-increment:n;background:var(--surface);border-radius:var(--r);box-shadow:var(--ombre);padding:14px 16px;display:grid;gap:6px;align-content:start}
+.niveaux li::before{content:"Niveau " counter(n);font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--pcb);justify-self:start;border-radius:999px;padding:.15rem .7rem}
+.niveaux li:nth-child(2)::before{background:var(--bleu-clair)}
+.niveaux li:nth-child(3)::before{background:var(--accent)}
+.niveaux li:nth-child(4)::before{background:#2E8B57}
+
+/* squelette de page en schéma */
+.squelette-schema{display:grid;gap:8px;font-family:var(--f-mono);font-size:.9rem}
+.squelette-schema div{border-radius:10px;padding:10px 14px}
+.squelette-schema .tete{background:#E9EDF6}
+.squelette-schema .reg{background:var(--jaune-soft);border-left:5px solid var(--jaune);margin-left:18px}
+.squelette-schema .base{background:#EEF0F4;margin-left:18px;color:var(--muted)}
+.squelette-schema .ici{background:var(--accent-soft);border:2px dashed var(--accent);margin-left:18px;font-weight:600;color:var(--accent-ink)}
+.squelette-schema .corps{background:#E9EDF6}
+
+/* tableau du journal des modifications */
+table.journal{border-collapse:collapse;width:100%;max-width:900px;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden;font-size:.95rem}
+table.journal th,table.journal td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.journal th{background:var(--pcb);color:#fff;font-weight:600}
+table.journal td.vide{height:2.4em}
+
+/* une seule colonne qui ne déborde jamais (le code long défile dans son cadre) */
+.chapitre,.bloc,.atelier,.demontage > div,.comp-info,.dedans{grid-template-columns:minmax(0,1fr)}
+.chapitre > *,.bloc > *{min-width:0}
+.bloc > ol.niveaux,.bloc > ol.mode-emploi{max-width:none}

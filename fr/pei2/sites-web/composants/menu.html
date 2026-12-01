@@ -1,0 +1,39 @@
+<!--
+Composant : Menu
+Sert à : passer d'une page à l'autre de ton site.
+Pour : toutes les pages
+Niveau : 1
+Tu peux changer : le nom des pages · l'adresse de chaque page (remplace # par l'adresse) · la page en cours (classe menu-ici) · la position (justify-content)
+Défi : ajoute une 5e page au menu, puis change la couleur de fond d'un lien survolé (règle .menu a:hover).
+Attention : dans Google Sites, garde target="_top" sur chaque lien, sinon la page s'ouvre dans le petit cadre.
+-->
+<style>
+/* ===== Menu ===== */
+.menu {
+  background: var(--couleur-principale);
+  display: flex;             /* 🔒 les liens côte à côte */
+  flex-wrap: wrap;           /* 🔒 passent à la ligne sur téléphone */
+  justify-content: center;   /* ✏️ flex-start = à gauche, center = au milieu */
+  gap: 6px;
+  padding: 10px;
+}
+.menu a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: var(--arrondi);
+}
+.menu a:hover { background: rgba(255, 255, 255, 0.2); }   /* ✏️ au survol */
+.menu a.menu-ici {                                         /* la page où l'on est */
+  background: white;
+  color: var(--couleur-principale);
+  font-weight: bold;
+}
+</style>
+
+<nav class="menu">
+  <a href="#" target="_top" class="menu-ici">Accueil</a>
+  <a href="#" target="_top">Ma passion</a>
+  <a href="#" target="_top">Nos règles</a>
+  <a href="#" target="_top">Messages bienveillants</a>
+</nav>

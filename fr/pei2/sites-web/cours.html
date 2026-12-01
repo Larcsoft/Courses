@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cours · Interactions · Design PEI 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/parcours.css">
+<link rel="stylesheet" href="../../../commun/sommaire.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>.a-venir{opacity:.5}
+.sommaire{max-width:none;padding-inline:var(--marge)}.sommaire .enonce{max-width:var(--prose)}
+.etapes{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}.enonce{background:var(--surface);border-left:5px solid var(--accent);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin-top:8px}
+.concepts-liste{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.concepts-liste li{display:grid;grid-template-columns:10.5em 1fr;gap:8px;align-items:baseline}
+.concepts-liste span{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <div>
+      <p class="silk">Design PEI 2 · Unités 3 et 4 · Interactions</p>
+      <h1>Le cours : créer un <span>site web</span></h1>
+    </div>
+  </div>
+</header>
+<main class="sommaire">
+  <div class="enonce">
+    <p><strong>Énoncé de recherche :</strong> Internet permet de renforcer les liens communautaires.</p>
+    <ul class="concepts-liste">
+      <li><span>Concept clé</span> Communauté</li>
+      <li><span>Concept connexe</span> Durabilité</li>
+      <li><span>Contexte mondial</span> Identités et relations</li>
+    </ul>
+  </div>
+  <h2>Les chapitres</h2>
+  <p>Les composants du cours sont rangés dans la <a href="boite-a-composants.html">boîte à composants</a>.</p>
+  <ol class="etapes" id="liste"></ol>
+</main>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script>
+document.getElementById("liste").innerHTML = (window.CHAPITRES||[]).map(function(c){
+  return c.pret ? '<li><a href="'+c.fichier+'"><b>'+c.titre+'</b><span>Ouvrir le chapitre</span></a></li>'
+                : '<li><a class="a-venir" aria-disabled="true"><b>'+c.titre+'</b><span>Bientôt</span></a></li>';
+}).join("");
+</script>
+</body>
+</html>

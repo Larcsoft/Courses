@@ -1,0 +1,54 @@
+<!--
+Composant : Règles de la communauté
+Sert à : afficher les règles pour bien vivre ensemble sur ton site (page anti-harcèlement).
+Pour : la page anti-harcèlement
+Niveau : 2
+Tu peux changer : le titre · les règles et leurs emojis · le nombre de règles (copie un bloc div class="regle") · la couleur du trait à gauche
+Défi : écris une 5e règle sur ce qu'on fait quand on est témoin de moqueries, puis change la couleur de la variante .regle-non.
+-->
+<style>
+/* ===== Règles ===== */
+.regles {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 16px;
+  display: grid;          /* 🔒 */
+  gap: 14px;
+}
+.regles h2 { font-family: var(--police-titres); color: var(--couleur-principale); margin: 0; }
+.regle {
+  display: flex;          /* 🔒 emoji à gauche, texte à droite */
+  gap: 16px;
+  align-items: center;
+  background: white;
+  border-left: 8px solid var(--couleur-principale);   /* ✏️ trait à gauche */
+  border-radius: var(--arrondi);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+  padding: 14px 18px;
+}
+.regle-emoji { font-size: 36px; }
+.regle h3 { margin: 0; color: var(--couleur-principale); }
+.regle p { margin: 4px 0 0; }
+.regle-non { border-left-color: #C0392B; }   /* ✏️ variante : ce qui est interdit */
+.regle-non h3 { color: #C0392B; }
+</style>
+
+<section class="regles">
+  <h2>Nos règles pour bien vivre ensemble</h2>
+  <div class="regle">
+    <div class="regle-emoji">🤝</div>
+    <div><h3>Je respecte les autres</h3><p>Je commente le dessin, jamais la personne.</p></div>
+  </div>
+  <div class="regle">
+    <div class="regle-emoji">💬</div>
+    <div><h3>Je reste bienveillant·e</h3><p>Une critique utile commence par ce qui est réussi.</p></div>
+  </div>
+  <div class="regle">
+    <div class="regle-emoji">🔒</div>
+    <div><h3>Je protège ma vie privée</h3><p>Ni nom de famille, ni adresse, ni photo de moi sur le site.</p></div>
+  </div>
+  <div class="regle regle-non">
+    <div class="regle-emoji">🚫</div>
+    <div><h3>Pas de moqueries</h3><p>Moqueries, insultes, mise à l'écart : c'est du harcèlement. J'en parle à un adulte.</p></div>
+  </div>
+</section>

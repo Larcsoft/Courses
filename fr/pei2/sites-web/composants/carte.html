@@ -1,0 +1,59 @@
+<!--
+Composant : Cartes
+Sert à : présenter des choses côte à côte (un matériel, une œuvre, une étape) avec une image, un titre et un texte.
+Pour : la page de ta passion
+Niveau : 2
+Tu peux changer : les textes · les images (src et alt) · le nombre de cartes (copie un bloc article) · la largeur minimale d'une carte (240px) · le liseré coloré
+Défi : fais une 4e carte, puis donne-lui un liseré d'une autre couleur avec une nouvelle classe .carte-speciale.
+-->
+<style>
+/* ===== Cartes ===== */
+.cartes {
+  display: grid;                                               /* 🔒 */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* ✏️ 240px = largeur minimale d'une carte */
+  gap: 20px;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+.carte {
+  background: white;
+  border-radius: var(--arrondi);
+  border-top: 6px solid var(--couleur-accent);   /* ✏️ liseré coloré */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);     /* ✏️ ombre */
+  overflow: hidden;                              /* 🔒 */
+}
+.carte img { display: block; width: 100%; height: 160px; object-fit: cover; }
+.carte-texte { padding: 14px 18px; }
+.carte h2 {
+  font-family: var(--police-titres);
+  color: var(--couleur-principale);
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+.carte p { margin: 0; }
+</style>
+
+<section class="cartes">
+  <article class="carte">
+    <img src="https://larcsoft.github.io/Courses/fr/pei2/sites-web/composants/images/crayons.svg" alt="Des crayons de couleur">
+    <div class="carte-texte">
+      <h2>Mon matériel</h2>
+      <p>Un crayon HB, une gomme et des feutres : pas besoin de plus pour commencer.</p>
+    </div>
+  </article>
+  <article class="carte">
+    <img src="https://larcsoft.github.io/Courses/fr/pei2/sites-web/composants/images/carnet.svg" alt="Un carnet de croquis ouvert">
+    <div class="carte-texte">
+      <h2>Mon carnet</h2>
+      <p>Je dessine 10 minutes par jour. Les ratés comptent aussi : ils montrent mes progrès.</p>
+    </div>
+  </article>
+  <article class="carte">
+    <img src="https://larcsoft.github.io/Courses/fr/pei2/sites-web/composants/images/palette.svg" alt="Une palette de peinture">
+    <div class="carte-texte">
+      <h2>Mes couleurs</h2>
+      <p>Trois couleurs bien choisies valent mieux que toute la boîte.</p>
+    </div>
+  </article>
+</section>

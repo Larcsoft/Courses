@@ -1,0 +1,30 @@
+/* Atelier de code (commun/atelier-code.js) : code à gauche, résultat à droite ; l'un sous l'autre sur téléphone */
+.atelier{background:var(--surface,#fff);border-radius:var(--r,14px);box-shadow:var(--ombre,0 2px 8px rgba(0,0,0,.1));padding:12px;display:grid;gap:10px}
+.at-barre{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.at-titre{margin-right:auto;font-family:var(--f-display,system-ui);font-size:1.05rem}
+.at-titre::before{content:"</> ";color:var(--accent,#E07B12);font-family:var(--f-mono,monospace)}
+.at-barre button{border:0;background:#EEF1F7;color:var(--ink,#1B1F2E);border-radius:8px;padding:.4rem .85rem;font-weight:600;font-size:.9rem}
+.at-barre button:hover{background:#E0E6F2}
+.at-zones{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px}
+.at-code,.at-rendu{display:grid;grid-template-rows:auto 1fr;gap:4px;min-width:0}
+.at-leg{font-family:var(--f-mono,monospace);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#596079)}
+.at-ed{position:relative;height:var(--h,460px);border-radius:10px;background:var(--code-fond,#1B1F2E);overflow:hidden}
+.at-ed pre,.at-ed textarea{position:absolute;inset:0;margin:0;border:0;padding:12px 14px;font:14px/1.55 var(--f-mono,Consolas,monospace);tab-size:2;white-space:pre;overflow:auto;box-sizing:border-box}
+.at-ed pre{color:var(--code-texte,#E8ECF5);pointer-events:none;overflow:hidden}
+.at-ed pre code{background:none;padding:0;font:inherit;color:inherit}
+.at-ed textarea{background:transparent;color:transparent;caret-color:#fff;resize:none;outline:none}
+.at-ed textarea::selection{background:rgba(124,199,242,.35);color:transparent}
+.at-ed:focus-within{box-shadow:0 0 0 3px var(--bleu-clair,#25AAE2)}
+.at-rendu iframe{width:100%;height:var(--h,460px);border:0;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--line,#DDE2EC)}
+.at-msg{margin:0;min-height:1.2em;font-size:.9rem;font-weight:600;color:var(--ok,#1E7F46)}
+/* couleurs du code */
+.atelier .c-bal{color:#7CC7F2}.atelier .c-att{color:#F2C46D}.atelier .c-val{color:#A6E3A1}.atelier .c-com{color:#8A93AD;font-style:italic}.atelier .c-sel{color:#F5A97F}.atelier .c-prop{color:#7CC7F2}.atelier .c-var{color:#E5A3F5}
+/* mode agrandi : tout l'écran */
+.atelier.at-grand{position:fixed;inset:0;z-index:1000;border-radius:0;grid-template-rows:auto 1fr auto;--h:calc(100vh - 110px)}
+html.at-bloque{overflow:hidden}
+@media (max-width:900px){
+  .at-zones{grid-template-columns:1fr}
+  .at-ed{height:min(var(--h,460px),360px)}
+  .at-rendu iframe{height:min(var(--h,460px),360px)}
+  .atelier.at-grand{--h:calc(50vh - 70px)}
+}

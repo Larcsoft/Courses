@@ -1,0 +1,30 @@
+<!--
+Composant : En-tête
+Sert à : afficher le titre de ton site et une phrase d'accroche, tout en haut de la page.
+Pour : toutes les pages
+Niveau : 1
+Tu peux changer : le titre et la phrase · l'emoji · la hauteur (padding) · les deux couleurs du dégradé
+Défi : ajoute sous la phrase une petite ligne « Un site de la classe de 2e année », avec une nouvelle classe .entete-petit écrite en 14px.
+-->
+<style>
+/* ===== En-tête ===== */
+.entete {
+  background: linear-gradient(135deg, var(--couleur-principale), var(--couleur-accent)); /* ✏️ dégradé */
+  color: white;          /* ✏️ couleur du texte */
+  text-align: center;    /* ✏️ left, center ou right */
+  padding: 48px 20px;    /* ✏️ hauteur de l'en-tête */
+}
+.entete-emoji { font-size: 48px; }
+.entete h1 {
+  font-family: var(--police-titres);
+  font-size: 40px;       /* ✏️ taille du titre */
+  margin: 6px 0;
+}
+.entete p { font-size: 20px; margin: 0; }
+</style>
+
+<header class="entete">
+  <div class="entete-emoji">🎨</div>
+  <h1>Le coin des dessinateurs</h1>
+  <p>Partager nos dessins, apprendre ensemble, progresser sans se juger.</p>
+</header>

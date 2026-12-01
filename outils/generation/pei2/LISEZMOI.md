@@ -1,0 +1,16 @@
+# Génération des pages du cours PEI 2 « Créer un site web » (unités 3 et 4 · Interactions)
+
+Depuis `fr/pei2/sites-web` :
+
+    python3 ../../../outils/generation/pei2/ch5.py     # → 05-composants.html
+    python3 ../../../outils/generation/pei2/boite.py   # → boite-a-composants.html
+
+- `gabarit.py` : en-tête, menus, scripts communs, bilan « Je sais… », blocs de code colorés.
+- Mise en page PLEINE LARGEUR : `commun/themes/atelier-web.css` (chargé après atelier-graphique.css).
+- Atelier de code (code à gauche, résultat à droite) : `commun/atelier-code.js` + `.css`.
+- Boîte à composants : `commun/boite-composants.js` + `.css`, liste dans `fr/pei2/sites-web/composants/liste.js`.
+- Un composant = un fichier `composants/<id>.html` : commentaire de présentation (Composant, Sert à, Pour, Niveau,
+  Tu peux changer (séparés par ·), Défi, Attention), puis `<style>`, puis le HTML. Classes préfixées par le nom du composant,
+  couleurs et polices par les réglages `var(--couleur-principale)`…, aucun JavaScript.
+- Squelette de page : `composants/squelette.html` (marques 📋 où l'atelier insère CSS et HTML).
+- Plan de l'unité : /mnt/project-files/plan/unite3-pei2-sites-web.md
