@@ -154,3 +154,9 @@ figure.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 1
 figure.photo .credit{display:block;margin-top:2px;font-size:.72rem;font-weight:400;opacity:.85}
 figure.photo .credit a{color:inherit}
 @media(max-width:600px){figure.photo{background:var(--surface)}figure.photo img{height:180px}figure.photo figcaption{position:static;background:#1B1F2E;padding:10px 14px;font-size:.92rem}}
+
+/* Arrondis réduits (demande du 2026-12-01) : menus sélectionnés et boutons, moins ronds sans être carrés */
+nav.unite ol li a,nav.unite a[aria-current]{border-radius:6px 6px 0 0}
+nav.sections ol li a,nav.sections li.ici>a{border-radius:6px}
+.parcours a{border-radius:8px!important}
+.exo .choix button,.exo .vf button,.exo .verifier,.suite a,.suite .dans-sites,.lien-btn,.interrupteurs button{border-radius:8px!important}
