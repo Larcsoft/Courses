@@ -1,0 +1,29 @@
+/* Styles des exercices interactifs (commun/exercices.js) ; utilise les couleurs du thème */
+.exo{background:var(--surface,#fff);border:1.5px solid var(--line,#ddd);border-radius:var(--r,10px);padding:16px 18px;display:grid;gap:12px}
+.exo.reussi{border-color:var(--ok,#1E7F46);box-shadow:inset 5px 0 0 var(--ok,#1E7F46)}
+.exo .q{font-weight:700;font-size:1.05rem}
+.exo .choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.exo .choix button{background:var(--paper,#fafafa);border:2px solid var(--line,#ddd);border-radius:var(--r,10px);padding:10px;display:grid;gap:6px;justify-items:center;text-align:center;font-weight:700}
+.exo .choix button svg{width:100%;max-width:180px;height:auto}
+.exo button:hover:not(:disabled){border-color:var(--cyan,#0E87B5)}
+.exo button.bon{border-color:var(--ok,#1E7F46)!important;background:var(--ok-soft,#E3F3E8)!important}
+.exo button.faux{border-color:var(--bad,#B83A33)!important;background:var(--bad-soft,#FBE7E5)!important;opacity:.7}
+.exo button:disabled{cursor:default}
+.exo ol{margin:0;padding-left:1.4em;display:grid;gap:10px}
+.exo li{padding-left:.2em}
+.exo .vf{display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle}
+.exo .vf button{border:2px solid var(--line,#ddd);background:var(--paper,#fafafa);border-radius:999px;padding:.1rem .8rem;font-weight:700}
+.exo li > .retour{display:block;margin-top:4px}
+.exo select{margin-left:8px;font:inherit;padding:.2rem .4rem;border-radius:8px;border:2px solid var(--line,#ddd);background:var(--surface,#fff)}
+.exo li.bon select{border-color:var(--ok,#1E7F46);background:var(--ok-soft,#E3F3E8)}
+.exo li.faux select{border-color:var(--bad,#B83A33);background:var(--bad-soft,#FBE7E5)}
+.exo[data-type="ordre"] ol{list-style:decimal}
+.exo[data-type="ordre"] li{display:flex;align-items:center;gap:6px;background:var(--paper,#fafafa);border:1px solid var(--line,#ddd);border-radius:8px;padding:6px 8px}
+.exo[data-type="ordre"] .texte{flex:1}
+.exo[data-type="ordre"] li button{border:1px solid var(--line,#ddd);background:var(--surface,#fff);border-radius:6px;width:2rem;height:2rem}
+.exo .verifier{justify-self:start;background:var(--ink,#222);color:var(--paper,#fff);border:0;border-radius:999px;padding:.5rem 1.2rem;font-weight:700}
+.retour{font-weight:600;min-height:1.2em}
+.retour.ok{color:var(--ok,#1E7F46)}
+.retour.ko{color:var(--bad,#B83A33)}
+.score{font-family:var(--f-mono,monospace);font-size:.85rem;display:inline-block;padding:.2rem .8rem;border-radius:999px;background:var(--jaune-soft,#FDF3D3);color:var(--jaune-ink,#7A5A00)}
+.score.complet{background:var(--ok-soft,#E3F3E8);color:var(--ok,#1E7F46)}
