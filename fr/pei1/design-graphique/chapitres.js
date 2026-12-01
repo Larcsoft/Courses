@@ -3,7 +3,7 @@
 window.CHAPITRES = [
   { fichier:"01-elements.html",      court:"Éléments",     titre:"Les éléments du design graphique", pret:true  },
   { fichier:"02-typographie.html",   court:"Typographie",  titre:"La typographie",                    pret:true },
-  { fichier:"03-couleur.html",       court:"Couleur",      titre:"La couleur",                        pret:false },
+  { fichier:"03-couleur.html",       court:"Couleur",      titre:"La couleur",                        pret:true },
   { fichier:"04-composition.html",   court:"Composition",  titre:"La composition",                    pret:false },
   { fichier:"05-images.html",        court:"Images",       titre:"Les images numériques",             pret:false },
   { fichier:"06-paint-net.html",     court:"Paint.net",    titre:"Atelier Paint.net",                 pret:false },

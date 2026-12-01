@@ -173,7 +173,7 @@
       ? '<li><a href="' + p.fichier + '"><b>' + p.titre + '</b><span class="duree">' + i[0] + '</span><span>' + i[1] + '</span><span class="go">Ouvrir →</span></a></li>'
       : '<li><span class="bientot"><b>' + p.titre + '</b><span class="duree">' + i[0] + '</span><span>' + i[1] + '</span><span>Bientôt</span></span></li>';
   });
-  h += '<li><span class="bientot" style="opacity:1;border-style:solid"><b>Évaluations</b><span class="duree">2 × 1 h</span><span>Une sommative à la fin du cours, une à la fin du projet.</span></span></li>';
+  h += '<li><span class="bientot" style="opacity:1;border-style:solid"><b>Évaluations</b><span class="duree">2 × 1 h 30</span><span>Une sommative à la fin du cours, une à la fin du projet.</span></span></li>';
   document.getElementById("etapes-u").innerHTML = h;
   var act = (window.UNITE ? UNITE.parties : []).filter(function(p){ return p.id === "activite"; })[0];
   if(act && !act.pret){ var l = document.getElementById("lien-activite"); l.classList.add("a-venir"); l.textContent = "Activité : bientôt en ligne"; l.removeAttribute("href"); }
