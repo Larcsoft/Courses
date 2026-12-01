@@ -27,8 +27,8 @@ table.contraintes td:first-child{font-weight:700;white-space:nowrap}
 .verif b{display:block}
 .gen{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px;display:grid;gap:14px}
 .gen .choix-gen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.gen label.champ{display:grid;gap:4px;font-weight:600}
-.gen select{font:inherit;padding:.45rem .6rem;border-radius:8px;border:1.5px solid #C9CFDB;background:#fff}
+.gen label.champ{display:grid;gap:4px;font-weight:600;min-width:0}
+.gen select{width:100%;max-width:100%;min-width:0;font:inherit;padding:.45rem .6rem;border-radius:8px;border:1.5px solid #C9CFDB;background:#fff}
 .gen .resultat{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:0 var(--r) var(--r) 0;padding:12px 16px;font-weight:700;font-size:1.1rem;line-height:1.4;margin:0}
 table.cdc{width:100%;border-collapse:collapse}
 table.cdc th,table.cdc td{padding:8px 10px;border:1px solid #D7DCE6;text-align:left;vertical-align:top;font-size:.95rem}
@@ -122,13 +122,33 @@ contenu = """
     </div>
 
     <h3>Mon cahier des charges</h3>
-    <p>Choisis ton défi, ton public et ton émotion : l'outil écrit ta fonction principale et prépare le tableau des contraintes. Recopie-le dans ton cahier.</p>
+    <p>Choisis ton problème, ton public et ton émotion : l'outil écrit ta fonction principale et prépare le tableau des contraintes. Recopie-le dans ton cahier.</p>
     <div class="gen" id="gen">
       <div class="choix-gen">
-        <label class="champ">Mon défi mondial
+        <label class="champ">Mon problème précis
           <select id="c-defi">
-            <option value="eau">l'eau</option><option value="plastique">les déchets plastiques</option><option value="gaspi">le gaspillage alimentaire</option>
-            <option value="bio">la biodiversité</option><option value="energie">l'énergie</option><option value="harcelement">le harcèlement</option>
+            <optgroup label="L'eau">
+              <option value="0">on gaspille beaucoup d'eau à la maison</option>
+              <option value="1">des enfants n'ont pas d'eau potable</option>
+              <option value="2">les rivières sont polluées par les déchets</option>
+            </optgroup>
+            <optgroup label="Les déchets plastiques">
+              <option value="3">on jette des bouteilles en plastique après un seul usage</option>
+              <option value="4">les déchets plastiques finissent dans la mer</option>
+            </optgroup>
+            <optgroup label="Le gaspillage alimentaire">
+              <option value="5">on jette beaucoup de nourriture à la cantine</option>
+            </optgroup>
+            <optgroup label="La biodiversité">
+              <option value="6">les abeilles disparaissent</option>
+            </optgroup>
+            <optgroup label="L'énergie">
+              <option value="7">les appareils restent en veille toute la nuit</option>
+            </optgroup>
+            <optgroup label="Le harcèlement">
+              <option value="8">des élèves subissent des moqueries répétées dans la cour</option>
+              <option value="9">des messages blessants circulent sur les téléphones</option>
+            </optgroup>
           </select></label>
         <label class="champ">Mon public
           <select id="c-public">
@@ -218,7 +238,7 @@ contenu = """
     <h2 id="t-cahier2">Mon cahier des charges et ma maquette d'entraînement</h2>
     <div class="consigne">
       <ol>
-        <li>Reprends le défi d'entraînement du chapitre 9 : « <strong>économiser l'énergie à la maison</strong> », pour <strong>les familles</strong>, émotion : <strong>l'envie d'agir</strong>.</li>
+        <li>Reprends le problème d'entraînement du chapitre 9 : « <strong>les appareils restent en veille toute la nuit à la maison</strong> », pour <strong>les familles</strong>, émotion : <strong>l'envie d'agir</strong>.</li>
         <li>Écris la <strong>fonction principale</strong> avec le modèle : « Mon infographie doit faire comprendre… à… pour… ».</li>
         <li>Recopie le tableau des contraintes (Catégorie · Ma contrainte · Comment je vérifie · Respectée ?) et écris <strong>une contrainte vérifiable</strong> par catégorie.</li>
         <li>Dessine <strong>3 petits croquis</strong> différents, puis entoure celui que tu choisis et écris <strong>2 raisons</strong>.</li>
@@ -249,11 +269,11 @@ contenu = """
 (function(){
   var d = document.getElementById("c-defi"), p = document.getElementById("c-public"), e = document.getElementById("c-emo");
   var f = document.getElementById("c-fonction"), t = document.getElementById("c-tableau");
-  var messages = {
-    eau: "que chaque goutte d'eau compte", plastique: "que nos déchets plastiques finissent dans la nature",
-    gaspi: "que l'on jette beaucoup trop de nourriture", bio: "que de nombreuses espèces sont en danger",
-    energie: "que l'on gaspille de l'énergie à la maison", harcelement: "que le harcèlement fait souffrir"
-  };
+  var pbs = ["on gaspille beaucoup d'eau à la maison", "des enfants n'ont pas d'eau potable", "les rivières sont polluées par les déchets",
+    "on jette des bouteilles en plastique après un seul usage", "les déchets plastiques finissent dans la mer", "on jette beaucoup de nourriture à la cantine",
+    "les abeilles disparaissent", "les appareils restent en veille toute la nuit", "des élèves subissent des moqueries répétées dans la cour",
+    "des messages blessants circulent sur les téléphones"];
+  function que(x){ return (/^[aeiouéèh]/i.test(x) ? "qu'" : "que ") + x; }
   var publics = {
     enfants: ["aux enfants de 8 ans", "Mots très simples, phrases de 10 mots maximum"],
     college: ["aux élèves du collège", "Mots simples, phrases de 15 mots maximum"],
@@ -267,7 +287,7 @@ contenu = """
   };
   function maj(){
     var pub = publics[p.value], emo = emotions[e.value];
-    f.textContent = "Mon infographie doit faire comprendre " + messages[d.value] + " " + pub[0] + " " + emo[0] + ".";
+    f.textContent = "Mon infographie doit faire comprendre " + pub[0] + " " + que(pbs[+d.value]) + ", " + emo[0] + ".";
     var lignes = [
       ["Public", pub[1], "je compte les mots des phrases"],
       ["Contenu obligatoire", "1 titre, 1 donnée clé, 3 pictogrammes de même style, 1 source", "je coche chaque élément"],

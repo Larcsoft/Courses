@@ -70,13 +70,13 @@ def etape(n, titre, duree, critere, produire, diapos, exemple, check, rappels, e
   </section>'''
 
 e1 = etape(1, "Rechercher", "2 h", "critère A",
-    ["<strong>Mon défi, mon public, mon émotion</strong> : je choisis un défi mondial et je note ma question de recherche (le générateur du chapitre 9 m'aide).",
+    ["<strong>Mon problème, mon public, mon émotion</strong> : dans mon défi mondial, je choisis <strong>un problème précis</strong> (quoi, qui, où) et je note ma question de recherche (le générateur du chapitre 9 m'aide).",
      "<strong>Mon plan de recherche</strong> : une question par partie de l'infographie, et <strong>2 sources fiables</strong> (nom, titre, année).",
      "<strong>L'analyse d'une infographie existante</strong>, avec la grille du chapitre 8.",
      "<strong>Mon énoncé de projet</strong> : 2 ou 3 phrases qui disent ce que je vais créer, pour qui, et pourquoi."],
-    ["Diapo « Mon défi et mon public »", "Diapo « Ma recherche » (faits, chiffres, sources)", "Diapo « Mon analyse d'un exemple »", "Diapo « Mon énoncé de projet »"],
+    ["Diapo « Mon problème et mon public »", "Diapo « Ma recherche » (faits, chiffres, sources)", "Diapo « Mon analyse d'un exemple »", "Diapo « Mon énoncé de projet »"],
     "<p>« Je vais créer une infographie verticale pour les élèves de mon collège sur <strong>l'eau</strong>. Elle montrera <strong>trois gestes simples</strong> pour économiser l'eau et donnera envie d'agir. Je la réaliserai avec Canva. »</p>",
-    ["J'ai choisi <strong>un seul défi</strong> et <strong>un seul public</strong>.", "Ma question de recherche commence par « Comment » ou « Pourquoi ».", "J'ai noté <strong>2 sources fiables</strong> avec leur année.", "J'ai rempli la grille d'analyse pour <strong>une infographie existante</strong>.", "Mon énoncé dit : <strong>quoi, pour qui, pourquoi, avec quel outil</strong>."],
+    ["J'ai transformé mon défi en <strong>un problème précis</strong>, pour <strong>un seul public</strong>.", "Mes questions cherchent les <strong>causes</strong>, les <strong>conséquences</strong>, un <strong>chiffre</strong> et des <strong>gestes</strong>.", "J'ai noté <strong>2 sources fiables</strong> avec leur année.", "J'ai rempli la grille d'analyse pour <strong>une infographie existante</strong>.", "Mon énoncé dit : <strong>quoi, pour qui, pourquoi, avec quel outil</strong>."],
     (8, 9))
 
 e2 = etape(2, "Concevoir", "2 h", "critère B",
