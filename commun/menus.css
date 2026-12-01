@@ -1,0 +1,40 @@
+/* Les deux menus communs (tous les cours)
+   MENU HORIZONTAL  nav.unite    = « Où suis-je dans l'unité ? »  → les pages de l'unité (dans le bandeau)
+                    nav.fil      = 2e ligne, seulement dans le cours → les chapitres
+   MENU VERTICAL    nav.sections = « Où suis-je dans la page ? »  → les parties de la page en cours
+   Dans Google Sites : le menu horizontal se cache (le menu de Sites le remplace), le menu vertical reste. */
+
+/* ---------- menu horizontal : pages de l'unité ---------- */
+nav.unite ol{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0 0 0;list-style:none;border-bottom:1px solid var(--pcb-2,#2E56AD)}
+nav.unite a{display:block;color:var(--pcb-ink,#fff);text-decoration:none;padding:.4rem .95rem;border-radius:10px 10px 0 0;font-family:var(--f-display);font-weight:700;opacity:.8}
+nav.unite a:hover{opacity:1;background:var(--pcb-2,#2E56AD)}
+nav.unite a[aria-current]{background:var(--paper,#fff);color:var(--ink,#111);opacity:1}
+nav.unite a.a-venir{opacity:.45;cursor:default;background:none}
+.integre nav.unite{display:none}
+
+/* ---------- menu vertical : parties de la page ---------- */
+.avec-sections{max-width:1120px;margin:0 auto;padding:24px 16px 56px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.avec-sections > main{min-width:0}
+nav.sections{position:sticky;top:12px;background:var(--surface,#fff);border:1.5px solid var(--line,#ddd);border-radius:var(--r,10px);max-height:calc(100vh - 24px);overflow:auto}
+nav.sections summary{list-style:none;cursor:pointer;padding:12px 14px;font-family:var(--f-mono,monospace);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#666)}
+nav.sections summary::-webkit-details-marker{display:none}
+nav.sections ol{list-style:none;margin:0;padding:0 10px 12px;display:grid;gap:2px;counter-reset:s}
+nav.sections li{counter-increment:s}
+nav.sections a{display:flex;gap:10px;align-items:center;padding:.4rem .5rem;border-radius:8px;color:var(--ink,#111);text-decoration:none;border-left:4px solid transparent;line-height:1.25}
+nav.sections a::before{content:counter(s);flex:none;width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;background:var(--paper,#f5f5f5);font-family:var(--f-mono,monospace);font-size:.8rem}
+nav.sections a:hover{background:var(--paper,#f5f5f5)}
+nav.sections a[aria-current]{background:var(--cyan-soft,#E2F2F8);border-left-color:var(--pcb,#204394);font-weight:700}
+nav.sections a[aria-current]::before{background:var(--pcb,#204394);color:#fff}
+nav.sections ol ol{padding:2px 0 4px 2.2rem}
+nav.sections ol ol li{counter-increment:none}
+nav.sections ol ol a{padding:.2rem .4rem;font-size:.9rem;color:var(--muted,#666);border-left-width:3px}
+nav.sections ol ol a::before{display:none}
+[data-menu]{scroll-margin-top:16px}
+/* téléphone : le menu vertical devient un bouton « Dans cette page ▾ » en haut */
+@media (max-width:820px){
+  .avec-sections{grid-template-columns:1fr;gap:16px}
+  nav.sections{position:static;max-height:none}
+  nav.sections summary::after{content:" ▾"}
+  nav.sections details[open] summary::after{content:" ▴"}
+}
+@media (max-width:640px){nav.unite a{padding:.3rem .6rem;font-size:.88rem}}

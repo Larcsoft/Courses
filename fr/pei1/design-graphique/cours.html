@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cours · Expression des émotions · Design PEI 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/parcours.css">
+<link rel="stylesheet" href="../../../commun/sommaire.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<script>try{if(self!==top)document.documentElement.classList.add("integre")}catch(e){document.documentElement.classList.add("integre")}</script>
+<style>.a-venir{opacity:.5}.enonce{background:var(--surface);border-left:5px solid var(--accent);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin-top:8px}</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <nav class="fil" aria-label="Chapitres du cours" data-chapitre="0"></nav>
+    <div>
+      <p class="silk">Design PEI 1 · Unités 3 et 4 · Expression des émotions</p>
+      <h1>Le cours : design graphique <span>&amp; infographie</span></h1>
+    </div>
+  </div>
+</header>
+<main class="sommaire">
+  <div class="enonce">
+    <p><strong>Énoncé de recherche :</strong> Pour une communication efficace, la forme est aussi importante que le message.</p>
+    <p>Concept clé : Communication · Concept connexe : Forme · Contexte mondial : Expression personnelle et culturelle</p>
+  </div>
+  <h2>Les chapitres</h2>
+  <ol class="etapes" id="liste"></ol>
+</main>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script>
+document.getElementById("liste").innerHTML = (window.CHAPITRES||[]).map(function(c){
+  return c.pret ? '<li><a href="'+c.fichier+'"><b>'+c.titre+'</b><span>Ouvrir le chapitre</span></a></li>'
+                : '<li><a class="a-venir" aria-disabled="true"><b>'+c.titre+'</b><span>Bientôt</span></a></li>';
+}).join("");
+</script>
+</body>
+</html>

@@ -10,7 +10,7 @@
   function esc(t){ var d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
 
   if(nav){
-    var h = '<ol class="parcours"><li><a class="som" href="index.html"' + (ici===0?' aria-current="page"':'') + '>Sommaire</a></li>';
+    var h = '<ol class="parcours"><li><a class="som" href="' + (window.SOMMAIRE_COURS || "index.html") + '"' + (ici===0?' aria-current="page"':'') + '>Sommaire</a></li>';
     liste.forEach(function(c, i){
       var n = i + 1, cur = n === ici ? ' aria-current="page"' : '';
       h += c.pret
@@ -27,7 +27,7 @@
   });
   document.querySelectorAll(".suite").forEach(function(s){
     var c = liste[ici];
-    if(!c){ s.innerHTML = '<span>Bravo, tu as terminé le cours !</span><a class="hors-sites" href="index.html">Retour au sommaire</a>'; return; }
+    if(!c){ s.innerHTML = '<span>Bravo, tu as terminé le cours !</span><a class="hors-sites" href="' + (window.SOMMAIRE_COURS || "index.html") + '">Retour au sommaire</a>'; return; }
     var titre = (ici + 1) + '. ' + esc(c.titre);
     s.innerHTML = '<span>La suite : <strong>' + titre + '</strong></span>'
       + (c.pret ? '<a class="hors-sites" href="' + c.fichier + '">Chapitre suivant →</a>' : '<span class="hors-sites">Bientôt disponible</span>')
