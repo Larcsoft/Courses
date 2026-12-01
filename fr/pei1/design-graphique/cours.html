@@ -11,7 +11,8 @@
 <link rel="stylesheet" href="../../../commun/parcours.css">
 <link rel="stylesheet" href="../../../commun/sommaire.css">
 <link rel="stylesheet" href="../../../commun/menus.css">
-<script>try{if(self!==top)document.documentElement.classList.add("integre")}catch(e){document.documentElement.classList.add("integre")}</script>
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
 <style>.a-venir{opacity:.5}.enonce{background:var(--surface);border-left:5px solid var(--accent);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin-top:8px}</style>
 </head>
 <body>

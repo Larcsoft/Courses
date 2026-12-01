@@ -5,7 +5,7 @@ window.CHAPITRES = [
   { fichier:"02-typographie.html",   court:"Typographie",  titre:"La typographie",                    pret:true },
   { fichier:"03-couleur.html",       court:"Couleur",      titre:"La couleur",                        pret:true },
   { fichier:"04-composition.html",   court:"Composition",  titre:"La composition",                    pret:true },
-  { fichier:"05-images.html",        court:"Images",       titre:"Les images numériques",             pret:false },
+  { fichier:"05-images.html",        court:"Images",       titre:"Les images numériques",             pret:true },
   { fichier:"06-paint-net.html",     court:"Paint.net",    titre:"Atelier Paint.net",                 pret:false },
   { fichier:"07-mise-en-page.html",  court:"Canva & Word", titre:"Atelier mise en page : Canva et Word", pret:false },
   { fichier:"08-infographie.html",   court:"Infographie",  titre:"Qu'est-ce qu'une infographie ?",    pret:false },
