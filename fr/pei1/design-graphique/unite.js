@@ -6,7 +6,7 @@ window.UNITE = {
     { id:"presentation", titre:"Présentation",          fichier:"index.html",                 pret:true  },
     { id:"activite",     titre:"Activité conceptuelle", fichier:"activite-conceptuelle.html", pret:true },
     { id:"cours",        titre:"Cours",                 fichier:"cours.html",                 pret:true  },
-    { id:"projet",       titre:"Projet",                fichier:"projet.html",                pret:false }
+    { id:"projet",       titre:"Projet",                fichier:"projet.html",                pret:true  }
   ]
 };
 /* Sommaire du cours (lien « Sommaire » du fil des chapitres) */
