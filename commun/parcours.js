@@ -5,8 +5,9 @@
 (function(){
   "use strict";
   var liste = window.CHAPITRES || [];
+  var porteur = document.querySelector("[data-chapitre]");
+  var ici = porteur ? +porteur.dataset.chapitre : 0;
   var nav = document.querySelector("nav.fil[data-chapitre]");
-  var ici = nav ? +nav.dataset.chapitre : 0;
   function esc(t){ var d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
 
   if(nav){

@@ -30,6 +30,15 @@ nav.sections ol ol li{counter-increment:none}
 nav.sections ol ol a{padding:.2rem .4rem;font-size:.9rem;color:var(--muted,#666);border-left-width:3px}
 nav.sections ol ol a::before{display:none}
 [data-menu]{scroll-margin-top:16px}
+/* mode « cours » : liste des chapitres */
+nav.sections li.som{counter-increment:none}
+nav.sections li.som a::before{content:"☰";font-family:inherit}
+nav.sections li > span{display:flex;gap:10px;align-items:center;padding:.4rem .5rem;color:var(--muted,#666);line-height:1.25}
+nav.sections li > span::before{content:counter(s);flex:none;width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;border:1px dashed var(--line,#ccc);font-family:var(--f-mono,monospace);font-size:.8rem}
+nav.sections li > span.a-venir{opacity:.55}
+nav.sections li.ici > a{background:var(--pcb,#204394);color:#fff;border-left-color:var(--accent,#E07B12)}
+nav.sections li.ici > a::before{background:var(--accent,#E07B12);color:#fff}
+.avec-sections .chapitre{padding:0;max-width:none}
 /* téléphone : le menu vertical devient un bouton « Dans cette page ▾ » en haut */
 @media (max-width:820px){
   .avec-sections{grid-template-columns:1fr;gap:16px}

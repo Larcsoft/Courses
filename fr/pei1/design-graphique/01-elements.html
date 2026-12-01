@@ -20,7 +20,6 @@
 <header class="board">
   <div class="board-in">
     <nav class="unite" data-partie="cours"></nav>
-    <nav class="fil" aria-label="Chapitres du cours" data-chapitre="1"></nav>
     <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
     <div>
       <p class="silk">Design PEI 1 · Expression des émotions · environ 1 h</p>
@@ -30,10 +29,12 @@
   </div>
 </header>
 
+<div class="avec-sections">
+<nav class="sections" data-chapitre="1"></nav>
 <main class="chapitre">
 
   <!-- 1. Accroche émotion -->
-  <section class="bloc" aria-labelledby="t-accroche">
+  <section id="commencer" data-menu="Pour commencer" class="bloc" aria-labelledby="t-accroche">
     <p class="etiquette"><i>💬</i> Pour commencer</p>
     <h2 id="t-accroche">Une ligne peut-elle être en colère ?</h2>
     <div class="accroche">
@@ -54,7 +55,7 @@
   </section>
 
   <!-- 2. L'essentiel -->
-  <section class="bloc" aria-labelledby="t-essentiel">
+  <section id="essentiel" data-menu="L'essentiel" class="bloc" aria-labelledby="t-essentiel">
     <p class="etiquette"><i>💡</i> L'essentiel</p>
     <h2 id="t-essentiel">Les 6 éléments du design graphique</h2>
     <p class="lead">Une affiche, un logo ou une infographie sont toujours construits avec les mêmes « briques ». Ce sont les <strong>éléments du design graphique</strong>.</p>
@@ -132,7 +133,7 @@
   </section>
 
   <!-- 3. À écrire dans le cahier -->
-  <section class="bloc" aria-labelledby="t-cahier">
+  <section id="a-ecrire" data-menu="À écrire" class="bloc" aria-labelledby="t-cahier">
     <p class="etiquette"><i>✏️</i> À écrire dans le cahier</p>
     <div class="cahier">
       <h3 id="t-cahier">Chapitre 1 · Les éléments du design graphique</h3>
@@ -143,7 +144,7 @@
   </section>
 
   <!-- 4. Exercices sur le site -->
-  <section class="bloc" aria-labelledby="t-exos">
+  <section id="exercices" data-menu="Exercices" class="bloc" aria-labelledby="t-exos">
     <p class="etiquette"><i>🖱️</i> Exercices sur le site</p>
     <h2 id="t-exos">À toi de jouer</h2>
     <p><span class="score"></span></p>
@@ -220,7 +221,7 @@
   </section>
 
   <!-- 5. Exercice dans le cahier -->
-  <section class="bloc" aria-labelledby="t-cahier2">
+  <section id="exercice-cahier" data-menu="Exercice cahier" class="bloc" aria-labelledby="t-cahier2">
     <p class="etiquette"><i>📓</i> Exercice dans le cahier</p>
     <h2 id="t-cahier2">Le même carré, deux émotions</h2>
     <div class="consigne">
@@ -235,7 +236,7 @@
   </section>
 
   <!-- 6. Pour aller plus loin -->
-  <section class="bloc">
+  <section id="plus-loin" data-menu="Pour aller plus loin" class="bloc">
     <details class="loin">
       <summary><span>🚀</span> Pour aller plus loin</summary>
       <div class="dedans">
@@ -247,7 +248,7 @@
   </section>
 
   <!-- 7. Bas de chapitre -->
-  <section class="bilan" aria-labelledby="t-bilan">
+  <section id="je-sais" data-menu="Je sais…" class="bilan" aria-labelledby="t-bilan">
     <h2 id="t-bilan">✅ Je sais…</h2>
     <label><input type="checkbox"> nommer les 6 éléments du design graphique ;</label>
     <label><input type="checkbox"> donner un exemple d'émotion pour chaque élément ;</label>
@@ -257,6 +258,7 @@
   </section>
 
 </main>
+</div>
 <script src="unite.js"></script>
 <script src="chapitres.js"></script>
 <script src="../../../commun/parcours.js"></script>
