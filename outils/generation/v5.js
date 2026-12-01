@@ -1,0 +1,10 @@
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:1000}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('http://localhost:8782/fr/pei1/design-graphique/05-images.html');await p.waitForTimeout(1500);
+await p.screenshot({path:__dirname+'/c5full.png',fullPage:true});
+await p.$eval('#z-niveau',e=>{e.value=8;e.dispatchEvent(new Event('input'))});await p.waitForTimeout(200);
+await (await p.$('.zoom')).screenshot({path:__dirname+'/c5zoom.png'});
+const m=await b.newPage({viewport:{width:390,height:800}});await m.goto('http://localhost:8782/fr/pei1/design-graphique/05-images.html');await m.waitForTimeout(1000);
+await (await m.$('#essentiel')).screenshot({path:__dirname+'/c5mob.png'});
+console.log('errors',errs);await b.close();})();
