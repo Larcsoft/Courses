@@ -32,8 +32,8 @@ style = """
 """
 
 CH = {1:"01-elements.html",2:"02-typographie.html",3:"03-couleur.html",4:"04-composition.html",5:"05-images.html",
-      6:"06-paint-net.html",7:"07-mise-en-page.html",8:"08-infographie.html",9:"09-methode.html"}
-NOM = {1:"Les éléments",2:"La typographie",3:"La couleur",4:"La composition",5:"Les images",6:"Paint.net",7:"Canva et Word",8:"L'infographie",9:"La méthode"}
+      6:"06-paint-net.html",7:"07-mise-en-page.html",8:"08-infographie.html",9:"09-recherche.html",10:"10-cahier-des-charges.html"}
+NOM = {1:"Les éléments",2:"La typographie",3:"La couleur",4:"La composition",5:"Les images",6:"Paint.net",7:"Canva et Word",8:"L'infographie",9:"La recherche",10:"Le cahier des charges"}
 
 def rappel(*nums):
     liens = ", ".join(f'<a class="hors-sites" href="{CH[n]}">chapitre {n}</a><span class="dans-sites">chapitre {n} · {NOM[n]}</span>' for n in nums)
@@ -71,7 +71,7 @@ def etape(n, titre, duree, critere, produire, diapos, exemple, check, rappels, e
 
 e1 = etape(1, "Rechercher", "2 h", "critère A",
     ["<strong>Mon défi, mon public, mon émotion</strong> : je choisis un défi mondial et je note ma question de recherche (le générateur du chapitre 9 m'aide).",
-     "<strong>Mon plan de recherche</strong> : mes 3 ou 4 questions, et <strong>2 sources fiables</strong> (nom, titre, année).",
+     "<strong>Mon plan de recherche</strong> : une question par partie de l'infographie, et <strong>2 sources fiables</strong> (nom, titre, année).",
      "<strong>L'analyse d'une infographie existante</strong>, avec la grille du chapitre 8.",
      "<strong>Mon énoncé de projet</strong> : 2 ou 3 phrases qui disent ce que je vais créer, pour qui, et pourquoi."],
     ["Diapo « Mon défi et mon public »", "Diapo « Ma recherche » (faits, chiffres, sources)", "Diapo « Mon analyse d'un exemple »", "Diapo « Mon énoncé de projet »"],
@@ -80,13 +80,14 @@ e1 = etape(1, "Rechercher", "2 h", "critère A",
     (8, 9))
 
 e2 = etape(2, "Concevoir", "2 h", "critère B",
-    ["<strong>Mon cahier des charges</strong> : public, message, format, 3 couleurs maximum, 2 polices maximum, contenu obligatoire, émotion.",
+    ["<strong>Mon cahier des charges</strong> : ma fonction principale en une phrase, et mes contraintes vérifiables (public, contenu obligatoire, forme graphique, format et technique, temps, émotion).",
      "<strong>Trois croquis différents</strong> de mon infographie, dessinés à la main.",
-     "<strong>Mon choix justifié</strong> : je garde un croquis et j'explique pourquoi, en citant mon cahier des charges."],
-    ["Diapo « Mon cahier des charges »", "Diapo « Mes trois croquis » (photos)", "Diapo « Mon choix et mes raisons »"],
+     "<strong>Mon choix justifié</strong> : je garde un croquis et j'explique pourquoi, en citant mon cahier des charges.",
+     "<strong>Ma maquette annotée</strong> : le croquis choisi au propre, avec couleurs, polices et tailles (la checklist du chapitre 10 m'aide)."],
+    ["Diapo « Mon cahier des charges »", "Diapo « Mes trois croquis » (photos)", "Diapo « Mon choix et mes raisons »", "Diapo « Ma maquette annotée »"],
     "<p>« Je choisis le croquis n° 2 parce que les trois gestes sont alignés à gauche (plus facile à lire pour mon public) et que le chiffre clé est en haut, très grand (hiérarchie). Il respecte mes 3 couleurs. »</p>",
-    ["Mon cahier des charges liste <strong>3 couleurs</strong> et <strong>2 polices</strong>.", "Mes trois croquis sont <strong>vraiment différents</strong> (pas la même page recopiée).", "Chaque croquis est <strong>annoté</strong> (couleurs, polices, blocs).", "Mon choix donne <strong>au moins 2 raisons</strong> liées au cahier des charges."],
-    (1, 2, 3, 4))
+    ["Mon cahier des charges liste <strong>3 couleurs</strong> et <strong>2 polices</strong>.", "Mes trois croquis sont <strong>vraiment différents</strong> (pas la même page recopiée).", "Chaque croquis est <strong>annoté</strong> (couleurs, polices, blocs).", "Mon choix donne <strong>au moins 2 raisons</strong> liées au cahier des charges.", "Chaque contrainte de mon cahier des charges se vérifie par <strong>oui ou non</strong>."],
+    (10, 3, 4))
 
 e3 = etape(3, "Réaliser", "4 h", "critère C",
     ["<strong>Mon plan de travail</strong> : les étapes dans l'ordre, et l'outil choisi (Canva en priorité, ou Word).",
@@ -105,7 +106,7 @@ e4 = etape(4, "Évaluer", "1 h 30", "critère D",
     ["Diapo « Mes tests » (réponses, sans noms)", "Diapo « Mon évaluation du cahier des charges »", "Diapo « Mes améliorations »"],
     "<p>« Deux lecteurs sur trois ont retenu le chiffre clé, mais personne n'a vu la source. Si j'avais plus de temps, je l'écrirais un peu plus gros et je changerais sa couleur. »</p>",
     ["J'ai testé avec <strong>au moins 2 vrais lecteurs</strong> de mon public.", "J'ai noté leurs réponses <strong>sans écrire leur nom</strong>.", "J'ai coché mon cahier des charges <strong>ligne par ligne</strong>.", "J'ai écrit <strong>2 améliorations</strong> précises."],
-    (4, 9))
+    (10,))
 
 e5 = etape(5, "Rendre le portfolio", "30 min", "dépôt",
     ["<strong>Mon portfolio relu</strong> : orthographe, images nettes, une diapositive par aspect.",

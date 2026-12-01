@@ -205,7 +205,7 @@ contenu = """
     var lignes = [
       ["Qu'est-ce que le problème de « " + defi + " », et quelles sont ses conséquences ?", "le titre", "encyclopédie, site d'un organisme (ONU, UNICEF…)"],
       ["Quel chiffre montre l'importance du problème de « " + defi + " » ?", "la donnée clé", "rapports d'organismes officiels"],
-      ["Quels gestes simples " + pub + " peuvent-ils faire ?", "les pictogrammes", "guides pratiques, associations"],
+      ["Quels gestes simples peuvent faire " + pub + " ?", "les pictogrammes", "guides pratiques, associations"],
       ["Que savent déjà " + pub + " sur « " + defi + " » ?", "le public et l'émotion", "petite enquête de 3 questions"],
       ["Quelles infographies existent déjà sur « " + defi + " » ?", "la forme", "recherche d'images, grille du chapitre 8"]
     ];

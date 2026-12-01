@@ -9,5 +9,6 @@ window.CHAPITRES = [
   { fichier:"06-paint-net.html",     court:"Paint.net",    titre:"Atelier Paint.net",                 pret:true },
   { fichier:"07-mise-en-page.html",  court:"Canva & Word", titre:"Atelier mise en page : Canva et Word", pret:true },
   { fichier:"08-infographie.html",   court:"Infographie",  titre:"Qu'est-ce qu'une infographie ?",    pret:true },
-  { fichier:"09-methode.html",       court:"Méthode",      titre:"De la problématique à la maquette", pret:true }
+  { fichier:"09-recherche.html",     court:"Recherche",    titre:"Le plan de recherche",              pret:true },
+  { fichier:"10-cahier-des-charges.html", court:"Cahier des charges", titre:"Le cahier des charges et la maquette", pret:true }
 ];
