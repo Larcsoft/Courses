@@ -13,7 +13,10 @@
 <link rel="stylesheet" href="../../../commun/menus.css">
 <script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
 (function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
-<style>.a-venir{opacity:.5}.enonce{background:var(--surface);border-left:5px solid var(--accent);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin-top:8px}</style>
+<style>.a-venir{opacity:.5}.enonce{background:var(--surface);border-left:5px solid var(--accent);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin-top:8px}
+.concepts-liste{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.concepts-liste li{display:grid;grid-template-columns:10.5em 1fr;gap:8px;align-items:baseline}
+.concepts-liste span{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}</style>
 </head>
 <body>
 <header class="board">
@@ -28,7 +31,11 @@
 <main class="sommaire">
   <div class="enonce">
     <p><strong>Énoncé de recherche :</strong> Pour une communication efficace, la forme est aussi importante que le message.</p>
-    <p>Concept clé : Communication · Concept connexe : Forme · Contexte mondial : Expression personnelle et culturelle</p>
+    <ul class="concepts-liste">
+      <li><span>Concept clé</span> Communication</li>
+      <li><span>Concept connexe</span> Forme</li>
+      <li><span>Contexte mondial</span> Expression personnelle et culturelle</li>
+    </ul>
   </div>
   <h2>Les chapitres</h2>
   <ol class="etapes" id="liste"></ol>
