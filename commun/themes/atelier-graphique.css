@@ -1,14 +1,14 @@
 /* Thème « atelier graphique » (Design PEI 1 · design graphique et infographie)
    Esprit : table d'imprimerie. Papier crème, encre bleu nuit, les 3 encres d'impression
-   (cyan, magenta, jaune) comme couleurs d'accent, traits de coupe et repères de calage. */
+   (cyan, orange, jaune) comme couleurs d'accent ; bleu foncé de l'école pour le bandeau, traits de coupe et repères de calage. */
 :root{
   --paper:#F7F3EA; --surface:#FFFFFF; --ink:#1D1B33; --muted:#5C5970; --line:#DDD6C8;
   --cyan:#0E87B5; --cyan-soft:#E2F2F8;
-  --magenta:#C8336E; --magenta-soft:#FBE6EE;
+  --accent:#E07B12; --accent-soft:#FDEBD6; --accent-ink:#A35405; /* orange : texte en --accent-ink pour la lisibilité */
   --jaune:#F2B705; --jaune-soft:#FDF3D3; --jaune-ink:#7A5A00;
   --ok:#1E7F46; --ok-soft:#E3F3E8; --bad:#B83A33; --bad-soft:#FBE7E5;
   /* Variables lues par commun/parcours.css (fil de navigation dans le bandeau) */
-  --pcb:#204394; --pcb-2:#2E56AD; --pcb-ink:#F7F3EA; --silk:#BCD0F0; --copper:#C8336E; --copper-soft:#FBE6EE; --copper-ink:#8E1F4C;
+  --pcb:#204394; --pcb-2:#2E56AD; --pcb-ink:#F7F3EA; --silk:#BCD0F0; --copper:#E07B12; --copper-soft:#FDEBD6; --copper-ink:#8A4706;
   --f-display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --f-mono:"JetBrains Mono", Consolas, "Courier New", monospace;
@@ -21,14 +21,14 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:
 h2{font-size:clamp(1.5rem,3.4vw,2rem);font-weight:800;letter-spacing:-.01em}
 h3{font-size:1.15rem;font-weight:700}
 p{margin:0}
-a{color:var(--magenta)}
+a{color:var(--accent-ink)}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 
 /* ---------- bandeau ---------- */
 .board{background:var(--pcb);color:var(--pcb-ink);padding-inline:16px;position:relative;overflow:hidden}
 .board::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
-  background:linear-gradient(90deg,var(--cyan) 0 25%,var(--magenta) 25% 50%,var(--jaune) 50% 75%,#111 75%)}
+  background:linear-gradient(90deg,var(--cyan) 0 25%,var(--accent) 25% 50%,var(--jaune) 50% 75%,#111 75%)}
 .board-in{max-width:980px;margin:0 auto;padding-block:20px 26px;display:grid;gap:14px;position:relative}
 .silk{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;color:var(--silk);text-transform:uppercase}
 .board h1{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
@@ -66,7 +66,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .carte h3{display:flex;align-items:center;gap:8px}
 .carte h3 b{width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-size:.9rem}
 .carte .emo{font-size:.95rem;color:var(--muted)}
-.carte .emo strong{color:var(--magenta)}
+.carte .emo strong{color:var(--accent-ink)}
 
 /* encadrés pictogrammes */
 .cahier{position:relative;background:#FFFDF6;border:2px dashed var(--jaune);border-radius:var(--r);padding:18px 20px 18px 64px;
@@ -79,7 +79,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .loin{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:0}
 .loin summary{cursor:pointer;padding:14px 18px;font-family:var(--f-display);font-weight:700;font-size:1.1rem;list-style:none;display:flex;align-items:center;gap:10px}
 .loin summary::-webkit-details-marker{display:none}
-.loin summary::after{content:"+";margin-left:auto;font-size:1.4rem;color:var(--magenta)}
+.loin summary::after{content:"+";margin-left:auto;font-size:1.4rem;color:var(--accent)}
 .loin[open] summary::after{content:"–"}
 .loin .dedans{padding:0 18px 18px;display:grid;gap:12px}
 
