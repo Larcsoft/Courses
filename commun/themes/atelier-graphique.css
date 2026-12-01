@@ -8,7 +8,7 @@
   --jaune:#F2B705; --jaune-soft:#FDF3D3; --jaune-ink:#7A5A00;
   --ok:#1E7F46; --ok-soft:#E3F3E8; --bad:#B83A33; --bad-soft:#FBE7E5;
   /* Variables lues par commun/parcours.css (fil de navigation dans le bandeau) */
-  --pcb:#1D1B33; --pcb-2:#2C2A4A; --pcb-ink:#F7F3EA; --silk:#B9B4D6; --copper:#C8336E; --copper-soft:#FBE6EE; --copper-ink:#8E1F4C;
+  --pcb:#143D6B; --pcb-2:#1E4F85; --pcb-ink:#F7F3EA; --silk:#B7CDE6; --copper:#C8336E; --copper-soft:#FBE6EE; --copper-ink:#8E1F4C;
   --f-display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --f-mono:"JetBrains Mono", Consolas, "Courier New", monospace;
@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 
 /* ---------- bandeau ---------- */
-.board{background:var(--ink);color:var(--pcb-ink);padding-inline:16px;position:relative;overflow:hidden}
+.board{background:var(--pcb);color:var(--pcb-ink);padding-inline:16px;position:relative;overflow:hidden}
 .board::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
   background:linear-gradient(90deg,var(--cyan) 0 25%,var(--magenta) 25% 50%,var(--jaune) 50% 75%,#111 75%)}
 .board-in{max-width:980px;margin:0 auto;padding-block:20px 26px;display:grid;gap:14px;position:relative}
@@ -84,11 +84,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .loin .dedans{padding:0 18px 18px;display:grid;gap:12px}
 
 /* bas de chapitre */
-.bilan{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:20px;display:grid;gap:14px}
+.bilan{background:var(--pcb);color:var(--paper);border-radius:var(--r);padding:20px;display:grid;gap:14px}
 .bilan h2{font-size:1.4rem}
 .bilan label{display:flex;gap:10px;align-items:flex-start}
 .bilan input{width:1.2rem;height:1.2rem;margin-top:.25rem;accent-color:var(--jaune)}
-.suite{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid #3B3960;padding-top:14px}
+.suite{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid #2F5F94;padding-top:14px}
 .suite a,.suite .dans-sites{display:inline-flex;gap:8px;align-items:center;background:var(--jaune);color:var(--ink);font-weight:700;text-decoration:none;border-radius:999px;padding:.45rem 1rem}
 .suite .dans-sites{background:transparent;color:var(--jaune);border:2px solid var(--jaune)}
 /* hors Google Sites : vrai lien ; dans Google Sites : renvoi vers le menu du site */
