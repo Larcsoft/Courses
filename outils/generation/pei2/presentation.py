@@ -1,11 +1,11 @@
-"""Présentation de l'unité (index.html) et activité conceptuelle (activite-conceptuelle.html), PEI 2 · Communautés virtuelles.
+"""Présentation de l'unité (index.html) et activité conceptuelle (activite-conceptuelle.html), PEI 2 · Interactions.
 Contenu repris des fiches de l'enseignant (Creation\\U3\\PEI-2 - Communautés virtuelles : présentation et fiche élève).
 Jamais la fiche enseignant ni la correction : le dépôt est public.  Depuis fr/pei2/sites-web : python3 ../../../outils/generation/pei2/presentation.py"""
 import os, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
 from gabarit import ecrire
 
-UNITE = "Communautés virtuelles"
+UNITE = "Interactions"
 ENONCE = "Internet permet de renforcer les liens communautaires."
 
 def tete(titre, style=""):
@@ -117,7 +117,7 @@ ALT_DOC1 = ("Deux écrans de messagerie. Discussion A, « Famille Lawson » : la
 
 # ---------------------------------------------------------------- présentation
 pres = tete("Présentation", STYLE_PRES) + bandeau("presentation", "Design PEI 2 · Unités 3 et 4 · Présentation de l'unité",
-    "Communautés <span>virtuelles</span>") + f'''
+    "<span>Interactions</span>") + f'''
 
 <main class="pres">
 
@@ -279,7 +279,7 @@ ETAPES_TOILE = [
  "Étape 6 — Vérifier la toile : 4 petits cercles avec leur outil, 4 traits pleins annotés, au moins 2 pointillés annotés, 2 conditions et la conclusion.",
 ]
 
-act = tete("Activité conceptuelle") + bandeau("activite", "Design PEI 2 · Communautés virtuelles · 2 × 45 min · fiche élève",
+act = tete("Activité conceptuelle") + bandeau("activite", "Design PEI 2 · Interactions · 2 × 45 min · fiche élève",
     "Activité conceptuelle : <span>les liens en ligne</span>") + f'''
 <div class="avec-sections">
 <nav class="sections"></nav>
