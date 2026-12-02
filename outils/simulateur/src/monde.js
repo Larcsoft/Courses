@@ -1,0 +1,135 @@
+// Les épreuves (version « salle de classe »). Unités : millimètres, origine en bas à gauche.
+export const TEINTES = {
+  noir: '#1a1a1a', blanc: '#ffffff', rouge: '#e53935', vert: '#43a047', bleu: '#1e6fd9', jaune: '#fdd835',
+};
+
+function alea(graine) { let s = graine >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+// Labyrinthe parfait (un seul chemin) par exploration en profondeur
+function labyrinthe(cols, lignes, graine) {
+  const r = alea(graine);
+  const vu = Array.from({ length: cols }, () => Array(lignes).fill(false));
+  // murs[x][y] = {e: mur à l'est, n: mur au nord}
+  const murs = Array.from({ length: cols }, () => Array.from({ length: lignes }, () => ({ e: true, n: true })));
+  const pile = [[0, 0]]; vu[0][0] = true;
+  while (pile.length) {
+    const [x, y] = pile[pile.length - 1];
+    const v = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [x + dx, y + dy, dx, dy])
+      .filter(([a, b]) => a >= 0 && b >= 0 && a < cols && b < lignes && !vu[a][b]);
+    if (!v.length) { pile.pop(); continue; }
+    const [a, b, dx, dy] = v[Math.floor(r() * v.length)];
+    if (dx === 1) murs[x][y].e = false; if (dx === -1) murs[a][b].e = false;
+    if (dy === 1) murs[x][y].n = false; if (dy === -1) murs[a][b].n = false;
+    vu[a][b] = true; pile.push([a, b]);
+  }
+  return murs;
+}
+
+function epreuveFromage(variante) {
+  const cols = 6, lignes = 4, T = 300; // cases de 30 cm
+  const W = cols * T, H = lignes * T;
+  const m = labyrinthe(cols, lignes, [11, 2027, 77][variante] ?? 11);
+  const segs = [[0, 0, W, 0], [0, 0, 0, H], [W, 0, W, H], [0, H, W, H]];
+  for (let x = 0; x < cols; x++) for (let y = 0; y < lignes; y++) {
+    if (m[x][y].e && x < cols - 1) segs.push([(x + 1) * T, y * T, (x + 1) * T, (y + 1) * T]);
+    if (m[x][y].n && y < lignes - 1) segs.push([x * T, (y + 1) * T, (x + 1) * T, (y + 1) * T]);
+  }
+  const but = { x: (cols - 0.5) * T, y: (lignes - 0.5) * T, r: 110 };
+  return {
+    nom: 'Robot chercheur de fromage', W, H, murs: segs, epaisseur: 18, couleurMur: '#b07a45',
+    sol(ctx) { ctx.fillStyle = '#efe6d6'; ctx.fillRect(0, 0, W, H); },
+    departs: [{ x: T / 2, y: T / 2, a: 0 }],
+    fromage: but, telecommande: false,
+    consigne: 'Le robot part seul de la case en bas à gauche et doit trouver le fromage, à l\'autre bout du labyrinthe. Pas de télécommande. Les murs font 30 cm d\'écart.',
+    verifier(etat) {
+      const r = etat.robots[0];
+      if (!etat.fini && Math.hypot(r.x - but.x, r.y - but.y) < but.r) { etat.fini = true; return `Fromage trouvé en ${etat.temps.toFixed(1)} s avec ${r.chocs} choc(s) !`; }
+      return null;
+    },
+    score: etat => `Chocs : ${etat.robots[0].chocs}`,
+  };
+}
+
+function epreuveFacteur() {
+  const W = 2000, H = 1400;
+  const maisons = [
+    { c: 'rouge', x: 0, y: H - 380, w: 380, h: 380 },
+    { c: 'bleu', x: W - 380, y: H - 380, w: 380, h: 380 },
+    { c: 'vert', x: W - 380, y: 0, w: 380, h: 380 },
+    { c: 'jaune', x: 0, y: 0, w: 380, h: 380 },
+  ];
+  const colis = [
+    { c: 'rouge', x: 880, y: 760 }, { c: 'bleu', x: 1120, y: 760 },
+    { c: 'vert', x: 1120, y: 640 }, { c: 'jaune', x: 880, y: 640 },
+  ].map(p => ({ ...p, r: 38, livre: false }));
+  return {
+    nom: 'Robot facteur', W, H, murs: [[0, 0, W, 0], [0, 0, 0, H], [W, 0, W, H], [0, H, W, H], [700, 380, 700, 520], [1300, 880, 1300, 1020]], epaisseur: 20, couleurMur: '#7b8794',
+    sol(ctx) {
+      ctx.fillStyle = '#f4f4ef'; ctx.fillRect(0, 0, W, H);
+      for (const m of maisons) { ctx.fillStyle = TEINTES[m.c]; ctx.fillRect(m.x, m.y, m.w, m.h); }
+      // dépôt central et routes noires (pour le suivi de ligne)
+      ctx.strokeStyle = '#111'; ctx.lineWidth = 22;
+      ctx.beginPath(); ctx.moveTo(380, 190); ctx.lineTo(W - 380, 190); ctx.moveTo(380, H - 190); ctx.lineTo(W - 380, H - 190);
+      ctx.moveTo(1000, 190); ctx.lineTo(1000, 560); ctx.moveTo(1000, 840); ctx.lineTo(1000, H - 190); ctx.stroke();
+      ctx.strokeStyle = '#9aa4b2'; ctx.lineWidth = 8; ctx.setLineDash([30, 20]); ctx.strokeRect(800, 560, 400, 280); ctx.setLineDash([]);
+    },
+    maisons, colis, departs: [{ x: 1000, y: 380, a: Math.PI / 2 }], telecommande: true,
+    consigne: 'Pilote le robot avec la télécommande (flèches du clavier ou boutons) et pousse chaque colis jusqu\'à la maison de sa couleur. Les touches 1 à 4 lancent tes actions préprogrammées.',
+    verifier(etat) {
+      for (const p of etat.colis) {
+        const m = maisons.find(h => h.c === p.c);
+        p.livre = p.x > m.x && p.x < m.x + m.w && p.y > m.y && p.y < m.y + m.h;
+      }
+      const n = etat.colis.filter(p => p.livre).length;
+      if (!etat.fini && n === etat.colis.length) { etat.fini = true; return `Tous les colis sont livrés en ${etat.temps.toFixed(1)} s !`; }
+      return null;
+    },
+    score: etat => `Colis livrés : ${etat.colis.filter(p => p.livre).length} / ${etat.colis.length}`,
+  };
+}
+
+function epreuveDanse(variante) {
+  const W = 1800, H = 1200, n = variante + 2;
+  const departs = Array.from({ length: n }, (_, i) => ({ x: W * (i + 1) / (n + 1), y: H / 2, a: Math.PI / 2 }));
+  return {
+    nom: 'Robot danse', W, H, murs: [[0, 0, W, 0], [0, 0, 0, H], [W, 0, W, H], [0, H, W, H]], epaisseur: 20, couleurMur: '#3b3f5c',
+    sol(ctx) {
+      ctx.fillStyle = '#26293d'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 4;
+      for (let x = 150; x < W; x += 150) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 150; y < H; y += 150) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    },
+    departs, musique: true, telecommande: false,
+    consigne: `${n} robots dansent ensemble sur la musique (100 battements par minute). Ils suivent tous le même programme : utilise « numéro de ce robot » pour leur donner des gestes différents, et « attendre le prochain temps » pour rester en rythme.`,
+    verifier: () => null,
+    score: etat => `Temps de la musique : ${Math.floor(etat.temps * 100 / 60) + 1}`,
+  };
+}
+
+function epreuvePiste() {
+  const W = 2000, H = 1300;
+  return {
+    nom: 'Entraînement : suivre une ligne', W, H, murs: [[0, 0, W, 0], [0, 0, 0, H], [W, 0, W, H], [0, H, W, H], [1550, 520, 1550, 780]], epaisseur: 20, couleurMur: '#7b8794',
+    sol(ctx) {
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = '#111'; ctx.lineWidth = 22; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(550, 250); ctx.lineTo(1450, 250);
+      ctx.arc(1450, 650, 400, -Math.PI / 2, Math.PI / 2); ctx.lineTo(1150, 1050);
+      ctx.bezierCurveTo(1000, 1050, 1000, 800, 850, 800); ctx.bezierCurveTo(700, 800, 700, 1050, 550, 1050);
+      ctx.arc(550, 650, 400, Math.PI / 2, Math.PI * 1.5, false); ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = TEINTES.vert; ctx.fillRect(1400, 210, 30, 80);
+      ctx.fillStyle = TEINTES.rouge; ctx.fillRect(330, 610, 80, 30);
+    },
+    departs: [{ x: 750, y: 250, a: 0 }], telecommande: true,
+    consigne: 'Terrain d\'entraînement : une ligne noire avec une marque verte et une marque rouge, et un obstacle à droite. Essaie le capteur de ligne, les couleurs et les ultrasons.',
+    verifier: () => null,
+    score: () => '',
+  };
+}
+
+export const EPREUVES = [
+  { id: 'fromage', titre: 'Robot chercheur de fromage', variantes: ['Labyrinthe 1', 'Labyrinthe 2', 'Labyrinthe 3'], creer: epreuveFromage },
+  { id: 'facteur', titre: 'Robot facteur', variantes: ['Quartier'], creer: epreuveFacteur },
+  { id: 'danse', titre: 'Robot danse', variantes: ['2 robots', '3 robots'], creer: epreuveDanse },
+  { id: 'piste', titre: 'Entraînement : suivre une ligne', variantes: ['Piste'], creer: epreuvePiste },
+];

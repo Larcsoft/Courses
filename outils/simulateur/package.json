@@ -1,0 +1,12 @@
+{
+  "name": "simulateur-mbot2",
+  "private": true,
+  "description": "Simulateur mBot2 (blocs façon mBlock) pour le cours de design PEI. Construit commun/simulateur-mbot2.js",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --legal-comments=eof --outfile=../../commun/simulateur-mbot2.js"
+  },
+  "devDependencies": {
+    "blockly": "11.2.1",
+    "esbuild": "0.24.0"
+  }
+}
