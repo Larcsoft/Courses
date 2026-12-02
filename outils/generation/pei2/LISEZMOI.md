@@ -13,6 +13,6 @@ Depuis `fr/pei2/sites-web` :
   Tu peux changer (séparés par ·), Défi, Attention), puis `<style>`, puis le HTML. Classes préfixées par le nom du composant,
   couleurs et polices par les réglages `var(--couleur-principale)`…, aucun JavaScript.
 - Squelette de page : `composants/squelette.html` (marques 📋 où l'atelier insère CSS et HTML).
-- Plan de l'unité : introuvable (2026-12-02), demandé à l'enseignant. Ch. 8 à 11 (boîtier, Tinkercad, recherche, cahier des charges) en attente.
+- Plan de l'unité : pas de plan écrit ; sources de l'enseignant (présentation, AC) dans Creation\U3\PEI-2 - Communautés virtuelles sur son PC. Ch. 8 (recherche, A) et 9 (cahier des charges, B) remplacent boîtier/Tinkercad, hors sujet (2026-12-02).
 - Présentation (index.html) et activité conceptuelle : `presentation.py`, contenu repris de la présentation et de la fiche élève de l'enseignant (jamais la fiche enseignant ni la correction : dépôt public).
 - Éditeur de composants (petit outil de code pour les élèves) : `fr/pei2/sites-web/editeur.html` + `commun/editeur-composants.js` + `.css` (blocs ajoutés, déplacés, enlevés ; un bloc édité à la fois ; aperçu cliquable ; travail gardé dans le navigateur, rien n'est envoyé).
