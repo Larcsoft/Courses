@@ -16,8 +16,10 @@
   app.innerHTML =
     '<div class="ed-barre">' +
       '<label class="ed-choix">📄 Je fabrique la page <select id="ed-modele" aria-label="Page à fabriquer"></select></label>' +
+      '<button type="button" data-a="ouvrir" title="Recoller une page déjà enregistrée">📂 Ouvrir ma page</button>' +
       '<button type="button" data-a="annuler" title="Annuler la dernière action">↶ Annuler</button>' +
       '<button type="button" data-a="copier" class="ed-principal">📋 Copier ma page complète</button>' +
+      '<button type="button" data-a="vscode">❓ Et après ? Passer dans VS Code</button>' +
     '</div>' +
     '<p class="at-msg ed-msg" aria-live="polite"></p>' +
     '<div class="ed-zones">' +
@@ -133,6 +135,8 @@
   app.querySelector(".ed-barre").addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b) return;
     if(b.dataset.a === "copier") A.copier(pageComplete(), msg, "Ta page complète est copiée ! Colle-la dans un fichier vide (par exemple accueil.html) ou dans Google Sites (Intégrer > Code d'intégration).");
+    if(b.dataset.a === "vscode") fenetre("vscode");
+    if(b.dataset.a === "ouvrir") fenetre("ouvrir");
     if(b.dataset.a === "annuler"){
       if(!historique.length){ msg.textContent = "Rien à annuler."; return; }
       var d = JSON.parse(historique.pop()); blocs = d.blocs; ici = d.ici; msg.textContent = "Action annulée."; tout();
@@ -146,6 +150,71 @@
   });
   A.abonner(function(){ rendre(); garder(); });
 
+  /* ---------- « Ouvrir ma page » : redécouper une page complète en blocs ---------- */
+  var CLASSES = { "entete":"en-tete", "menu":"menu", "pied":"pied", "texte-image":"texte-image", "cartes":"carte", "carte":"carte",
+                  "video":"video", "regles":"regle", "regle":"regle", "messages":"messages", "message":"messages" };
+  function idDeClasse(cls){ return CLASSES[(cls || "").trim().split(/\s+/)[0]] || null; }
+  function decouper(page){
+    var style = "", corps = "", m;
+    /* le CSS : après la ligne 📋 si elle existe, sinon tout le contenu des balises <style> */
+    var styles = page.match(/<style[^>]*>([\s\S]*?)<\/style>/gi) || [];
+    styles.forEach(function(st){ var c = st.replace(/^<style[^>]*>/i, "").replace(/<\/style>$/i, ""); var i = c.indexOf("/* 📋 COLLE LE CSS"); style += (i >= 0 ? c.slice(c.indexOf("\n", i) + 1) : c) + "\n"; });
+    /* les couleurs du panneau de réglages */
+    A.reglages.forEach(function(r){ var x = page.match(new RegExp(r.v + ":\\s*([^;]+);")); if(x) r.val = x[1].trim(); });
+    m = page.match(/<body[^>]*>([\s\S]*?)<\/body>/i); corps = m ? m[1] : page.replace(/<style[\s\S]*?<\/style>/gi, "");
+    corps = corps.replace(/<!--[\s\S]*?-->/g, "");
+    /* le CSS découpé en morceaux « ===== Nom ===== » ; chaque morceau va au bloc dont il habille la classe */
+    var morceaux = style.split(/(?=\/\* =====)/).map(function(t){ return t.trim(); }).filter(Boolean);
+    var doc = new DOMParser().parseFromString("<body>" + corps + "</body>", "text/html");
+    var nouveaux = [].slice.call(doc.body.children).map(function(el){
+      var id = idDeClasse(el.getAttribute("class")), code = el.outerHTML.replace(/ ([a-z-]+)=""/g, " $1");   /* allowfullscreen="" → allowfullscreen */
+      return id && modeles[id] ? { id:id, nom: modeles[id].info["Composant"] || id, html: code, css:"" } : { id:"perso", nom:"Mon composant", html: code, css:"" };
+    });
+    if(!nouveaux.length) return null;
+    morceaux.forEach(function(c){
+      var sel = c.replace(/\/\*[\s\S]*?\*\//g, "").match(/\.([\w-]+)/), id = sel ? idDeClasse(sel[1]) : null, cible = null;
+      nouveaux.forEach(function(b){ if(!cible && id && b.id === id) cible = b; });
+      if(!cible){ nouveaux.forEach(function(b){ if(!cible && sel && b.html.indexOf(sel[1]) >= 0) cible = b; }); }
+      (cible || nouveaux[nouveaux.length - 1]).css += (cible && cible.css ? "\n\n" : "") + c;
+    });
+    nouveaux.forEach(function(b){ b.css = b.css.trim(); });
+    return nouveaux;
+  }
+
+  /* ---------- les fenêtres « Passer dans VS Code » et « Ouvrir ma page » ---------- */
+  var dlg;
+  function fenetre(quoi){
+    if(!dlg){ dlg = document.createElement("dialog"); dlg.className = "ed-dlg"; document.body.appendChild(dlg); }
+    if(quoi === "vscode") dlg.innerHTML =
+      '<h2>Et après ? Passer dans VS Code</h2>' +
+      '<ol class="ed-etapes">' +
+        '<li><b>Copie ta page.</b> Clique sur <strong>📋 Copier ma page complète</strong>.</li>' +
+        '<li><b>Ouvre ton dossier.</b> Dans VS Code : <strong>Fichier &gt; Ouvrir le dossier</strong>, puis choisis (ou crée) ton dossier <code>mon-site</code>.</li>' +
+        '<li><b>Crée le fichier.</b> <strong>Fichier &gt; Nouveau fichier</strong>, colle avec <kbd>Ctrl</kbd> + <kbd>V</kbd>, puis enregistre avec <kbd>Ctrl</kbd> + <kbd>S</kbd> sous le nom <code>accueil.html</code>. Le nom doit finir par <code>.html</code>, sans espace ni accent.</li>' +
+        '<li><b>Regarde ta page.</b> Avec l\'extension Live Server : clic droit sur <code>accueil.html</code>, puis <strong>Open with Live Server</strong>. Sans Live Server : ouvre ton dossier dans l\'explorateur de fichiers et double-clique sur <code>accueil.html</code>.</li>' +
+        '<li><b>Continue dans VS Code.</b> Modifie, enregistre avec <kbd>Ctrl</kbd> + <kbd>S</kbd>. Avec Live Server, la page se met à jour toute seule ; sinon, recharge-la avec <kbd>F5</kbd>.</li>' +
+      '</ol>' +
+      '<p class="ed-astuce">💡 Une page = un fichier : <code>accueil.html</code>, <code>passion.html</code>, <code>regles.html</code>, <code>messages.html</code>, tous dans le même dossier. Pour revenir dans l\'éditeur, copie tout ton fichier puis clique sur <strong>📂 Ouvrir ma page</strong>.</p>' +
+      '<div class="ed-dlg-actions"><button type="button" data-f="fermer" class="ed-principal">J\'ai compris</button></div>';
+    else dlg.innerHTML =
+      '<h2>📂 Ouvrir ma page</h2>' +
+      '<p>Dans VS Code, ouvre ta page, sélectionne tout (<kbd>Ctrl</kbd> + <kbd>A</kbd>), copie (<kbd>Ctrl</kbd> + <kbd>C</kbd>) et colle ici (<kbd>Ctrl</kbd> + <kbd>V</kbd>). L\'éditeur la redécoupe en blocs.</p>' +
+      '<textarea class="ed-coller" spellcheck="false" aria-label="Colle ici le code de ta page" placeholder="Colle ici tout le code de ta page…"></textarea>' +
+      '<p class="at-msg ed-dlg-msg" aria-live="polite"></p>' +
+      '<div class="ed-dlg-actions"><button type="button" data-f="fermer">Annuler</button><button type="button" data-f="ouvrir" class="ed-principal">Ouvrir dans l\'éditeur</button></div>';
+    dlg.onclick = function(e){
+      var b = e.target.closest("[data-f]"); if(!b) return;
+      if(b.dataset.f === "fermer") return dlg.close();
+      var texte = dlg.querySelector(".ed-coller").value, nouveaux = texte.trim() ? decouper(texte) : null;
+      if(!nouveaux){ dlg.querySelector(".ed-dlg-msg").textContent = "Je ne trouve pas de page dans ce code. As-tu bien tout copié ?"; return; }
+      memoriser(); blocs = nouveaux; ici = 0; onglet = "html";
+      app.querySelectorAll(".ed-pastilles [data-i]").forEach(function(c){ c.value = A.reglages[+c.dataset.i].val; });
+      msg.textContent = "Ta page est ouverte : " + blocs.length + " blocs. (↶ Annuler pour revenir à la page d'avant)";
+      dlg.close(); tout();
+    };
+    dlg.showModal();
+  }
+
   /* ---------- démarrage ---------- */
   Promise.all([A.charger("squelette")].concat(C.composants.map(A.charger))).then(function(t){
     squelette = t[0];
@@ -154,7 +223,7 @@
     $("#ed-modele").innerHTML = C.pages.map(function(p, i){ return '<option value="' + i + '">' + esc(p.titre) + "</option>"; }).join("");
     var d = relire();
     if(d){
-      blocs = d.blocs.filter(function(b){ return b && modeles[b.id]; }); ici = Math.min(d.ici || 0, blocs.length - 1);
+      blocs = d.blocs.filter(function(b){ return b && (modeles[b.id] || b.id === "perso"); }); ici = Math.min(d.ici || 0, blocs.length - 1);
       if(d.couleurs) A.reglages.forEach(function(r, i){ if(d.couleurs[i]) r.val = d.couleurs[i]; });
       if(d.modele) $("#ed-modele").value = d.modele;
       app.querySelectorAll(".ed-pastilles [data-i]").forEach(function(c){ c.value = A.reglages[+c.dataset.i].val; });

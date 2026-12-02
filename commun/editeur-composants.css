@@ -36,3 +36,17 @@
 .ed-droite iframe{width:100%;height:calc(100vh - 250px);min-height:420px;border:0;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 @media (max-width:1250px){.ed-zones{grid-template-columns:250px minmax(0,1fr)}.ed-droite{grid-column:1/-1}}
 @media (max-width:760px){.ed-zones{grid-template-columns:1fr}.ed-code{height:340px;min-height:0}.ed-droite iframe{height:480px}.ed-barre label{margin-right:0;width:100%}}
+/* fenêtres « Passer dans VS Code » et « Ouvrir ma page » */
+.ed-dlg{width:min(720px,94vw);border:0;border-radius:16px;padding:22px 24px;box-shadow:0 10px 40px rgba(0,0,0,.3);color:var(--ink)}
+.ed-dlg::backdrop{background:rgba(16,22,40,.55)}
+.ed-dlg h2{font-size:1.4rem;margin-bottom:12px}
+.ed-etapes{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:e}
+.ed-etapes li{counter-increment:e;position:relative;padding:10px 14px 10px 52px;background:var(--paper);border-radius:10px}
+.ed-etapes li::before{content:counter(e);position:absolute;left:12px;top:10px;width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800}
+.ed-etapes b{display:block}
+.ed-astuce{margin:14px 0 0;background:var(--jaune-soft);border-radius:10px;padding:10px 14px}
+.ed-coller{width:100%;height:260px;font:13px/1.5 var(--f-mono);border:1.5px solid var(--line);border-radius:10px;padding:10px;margin-top:10px;resize:vertical}
+.ed-dlg-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.ed-dlg-actions button{border:0;border-radius:8px;padding:.55rem 1.1rem;font-weight:700;background:#E6EAF3}
+.ed-dlg-actions .ed-principal{background:var(--pcb);color:#fff}
+kbd{font-family:var(--f-mono);font-size:.85em;background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:.05em .4em}
