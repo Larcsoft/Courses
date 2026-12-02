@@ -7,6 +7,7 @@ window.UNITE = {
     { id:"activite",     titre:"Activité conceptuelle", fichier:"activite-conceptuelle.html", pret:false },
     { id:"cours",        titre:"Cours",                 fichier:"cours.html",                 pret:true  },
     { id:"composants",   titre:"Boîte à composants",    fichier:"boite-a-composants.html",    pret:true  },
+    { id:"editeur",      titre:"Éditeur",               fichier:"editeur.html",               pret:true  },
     { id:"projet",       titre:"Projet",                fichier:"projet.html",                pret:false }
   ]
 };

@@ -7,6 +7,7 @@ contenu = '''
   <section id="fabrique-ta-page" data-menu="Fabrique ta page" class="bloc" aria-labelledby="t-fab">
     <p class="etiquette"><i>🧰</i> Fabrique ta page</p>
     <h2 id="t-fab">Ta page en 3 étapes</h2>
+    <p class="lead">Ici, tu essaies une page toute prête. Pour <strong>ajouter, déplacer ou enlever des composants</strong>, ouvre <a href="editeur.html">l'éditeur de composants</a>.</p>
     <div class="etapes-fab">
       <div class="etape-fab"><b>1</b><h3>Choisis la page que tu fabriques</h3><div id="choix-page"></div></div>
       <div class="etape-fab"><b>2</b><h3>Choisis tes couleurs</h3><p class="prose">Dans le cadre jaune 🎨 : tout le site change d'un coup.</p></div>

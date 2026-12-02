@@ -14,3 +14,4 @@ Depuis `fr/pei2/sites-web` :
   couleurs et polices par les réglages `var(--couleur-principale)`…, aucun JavaScript.
 - Squelette de page : `composants/squelette.html` (marques 📋 où l'atelier insère CSS et HTML).
 - Plan de l'unité : /mnt/project-files/plan/unite3-pei2-sites-web.md
+- Éditeur de composants (petit outil de code pour les élèves) : `fr/pei2/sites-web/editeur.html` + `commun/editeur-composants.js` + `.css` (blocs ajoutés, déplacés, enlevés ; un bloc édité à la fois ; aperçu cliquable ; travail gardé dans le navigateur, rien n'est envoyé).
