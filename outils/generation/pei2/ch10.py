@@ -1,4 +1,4 @@
-"""Chapitre 8 · Le quoi faire : la recherche (critère A).  Depuis fr/pei2/sites-web : python3 ../../../outils/generation/pei2/ch8.py"""
+"""Chapitre 10 · Le quoi faire : la recherche (critère A).  Depuis fr/pei2/sites-web : python3 ../../../outils/generation/pei2/ch8.py"""
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from gabarit import page, bilan, ecrire, tableau
@@ -170,6 +170,6 @@ contenu = f'''
   ], "je ne cherche pas un thème : je cherche ce qu'il faut savoir pour que mon site rapproche et protège ses membres.")}
 '''
 
-ecrire("08-recherche.html", page("8. Le quoi faire : la recherche", "Le quoi faire : <span>la recherche</span>",
-    "environ 1 h", contenu, partie="cours", chapitre=8, css_extra=("boite-composants.css",),
+ecrire("10-recherche.html", page("10. Le quoi faire : la recherche", "Le quoi faire : <span>la recherche</span>",
+    "environ 1 h", contenu, partie="cours", chapitre=10, css_extra=("boite-composants.css",),
     style="table.plan-vide td{height:2.4em;color:var(--muted)}"))

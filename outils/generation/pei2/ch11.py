@@ -1,11 +1,11 @@
-"""Chapitre 9 · Le cahier des charges et les idées de conception (critère B).  Depuis fr/pei2/sites-web : python3 ../../../outils/generation/pei2/ch9.py"""
+"""Chapitre 11 · Le cahier des charges et les idées de conception (critère B).  Depuis fr/pei2/sites-web : python3 ../../../outils/generation/pei2/ch9.py"""
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from gabarit import page, bilan, ecrire, tableau
 
 CONTRAINTES = tableau(["Catégorie", "D'où vient-elle ?", "Exemple de contrainte (vérifiable)"], [
     ["👥 Public", "Ma recherche : qui sont mes membres", "Phrases de 15 mots maximum, mots que comprend un élève de 5e"],
-    ["🧱 Contenu obligatoire", "La mission du site (chapitre 8)", "4 pages : accueil, ma passion, nos règles, messages ; au moins 4 règles et un encadré « Besoin d'aide ? »"],
+    ["🧱 Contenu obligatoire", "La mission du site (chapitre 10)", "4 pages : accueil, ma passion, nos règles, messages ; au moins 4 règles et un encadré « Besoin d'aide ? »"],
     ["🔒 Sécurité et respect", "Bien vivre ensemble en ligne (chapitre 7)", "Aucun nom de famille, aucune adresse, aucune photo de visage ; chaque image est à moi ou libre, avec son auteur cité"],
     ["🧭 Navigation", "Un site de plusieurs pages (chapitre 6)", "Le même menu sur les 4 pages ; tous les liens marchent ; la page où l'on est est signalée"],
     ["🎨 Forme graphique", "CSS, boîtes, composants (chapitres 3 à 5)", "2 couleurs + 1 fond, 1 police pour les titres, texte bien lisible sur son fond"],
@@ -165,6 +165,6 @@ STYLE = """
 .maquette .z-aide{border-color:var(--accent);background:var(--accent-soft)}
 """
 
-ecrire("09-cahier-des-charges.html", page("9. Le cahier des charges et les idées de conception",
-    "Le cahier des charges et les <span>idées</span>", "environ 1 h", contenu, partie="cours", chapitre=9,
+ecrire("11-cahier-des-charges.html", page("11. Le cahier des charges et les idées de conception",
+    "Le cahier des charges et les <span>idées</span>", "environ 1 h", contenu, partie="cours", chapitre=11,
     css_extra=("boite-composants.css",), style=STYLE))
