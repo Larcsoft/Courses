@@ -28,3 +28,12 @@ html.at-bloque{overflow:hidden}
   .at-rendu iframe{height:min(var(--h,460px),360px)}
   .atelier.at-grand{--h:calc(50vh - 70px)}
 }
+/* pastilles de couleur (mode simple et « Fabrique ta page ») */
+.pastilles{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.pastilles label{display:grid;gap:3px;font-size:.85rem;font-weight:600;color:var(--muted,#596079)}
+.pastilles input[type=color]{width:72px;height:38px;border:0;padding:0;border-radius:8px;background:none;cursor:pointer}
+.pastilles select{font:inherit;font-size:.95rem;padding:.45rem;border-radius:8px;border:1.5px solid var(--line,#DDE2EC);background:#fff;color:var(--ink,#1B1F2E)}
+.at-pastilles{background:var(--jaune-soft,#FDF3D3);border-radius:10px;padding:10px 14px}
+.at-pastilles::before{content:"🎨 Les couleurs de ton site";display:block;width:100%;font-weight:700;margin-bottom:2px}
+.at-barre .at-principal{background:var(--pcb,#204394);color:#fff}
+.at-barre .at-principal:hover{background:#2E56AD}

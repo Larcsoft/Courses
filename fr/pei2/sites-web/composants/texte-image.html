@@ -1,0 +1,30 @@
+<!--
+Composant : Texte + image
+Sert à : présenter ta passion avec une image et quelques phrases (page d'accueil).
+Tu peux changer : le titre et le texte · l'image (src = son adresse, alt = sa description) · la largeur de l'image
+Défi : ajoute un troisième paragraphe, puis rends l'image plus petite (250px).
+-->
+<style>
+/* ===== Texte + image ===== */
+.texte-image {
+  display: flex;        /* l'image et le texte côte à côte */
+  flex-wrap: wrap;      /* l'un sous l'autre sur téléphone */
+  align-items: center;
+  gap: 24px;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+.texte-image img { width: 320px; border-radius: 12px; }   /* ✏️ largeur de l'image */
+.texte-image div { flex: 1; min-width: 250px; }
+.texte-image h2 { font-family: var(--police-titres); color: var(--couleur-principale); margin-top: 0; }
+</style>
+
+<section class="texte-image">
+  <img src="https://larcsoft.github.io/Courses/fr/pei2/sites-web/composants/images/carnet.svg" alt="Un carnet de croquis ouvert">
+  <div>
+    <h2>Bienvenue !</h2>
+    <p>Ici, on partage nos dessins, nos astuces et nos progrès. Débutant ou expert, tout le monde a sa place.</p>
+    <p>Notre règle d'or : on encourage, on ne se moque jamais.</p>
+  </div>
+</section>

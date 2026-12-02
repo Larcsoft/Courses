@@ -74,3 +74,14 @@ table.journal td.vide{height:2.4em}
 .chapitre,.bloc,.atelier,.demontage > div,.comp-info,.dedans{grid-template-columns:minmax(0,1fr)}
 .chapitre > *,.bloc > *{min-width:0}
 .bloc > ol.niveaux,.bloc > ol.mode-emploi{max-width:none}
+
+/* « Où va chaque morceau ? » : deux zones de la page */
+.ou-coller{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px}
+.ou-coller div{background:var(--surface);border-radius:var(--r);box-shadow:var(--ombre);padding:14px 18px;display:grid;gap:6px;border-top:5px solid var(--bleu-clair)}
+.ou-coller div:first-child{border-top-color:var(--accent)}
+.ou-coller b{font-family:var(--f-display);font-size:1.15rem}
+@media (max-width:640px){.ou-coller{grid-template-columns:1fr}}
+.etiquettes-lien{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-family:var(--f-mono);font-size:1rem}
+.etiquettes-lien span{background:var(--code-fond);color:#fff;border-radius:8px;padding:.4rem .8rem}
+.etiquettes-lien mark{background:var(--jaune);color:var(--ink);border-radius:4px;padding:0 .2em}
+.etiquettes-lien i{font-style:normal;font-size:1.4rem;color:var(--accent)}

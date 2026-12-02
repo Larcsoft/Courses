@@ -1,17 +1,13 @@
-/* La boîte à composants : les groupes et les composants, dans l'ordre d'affichage.
-   Un composant = un fichier dans ce dossier (commentaire de présentation + <style> + HTML).
-   Passer « pret » à true quand le fichier existe ; « nom » sert seulement pour ceux qui ne sont pas prêts. */
+/* La boîte à composants.
+   - composants : tous les composants, dans l'ordre d'affichage (un fichier par composant dans ce dossier) ;
+   - pages : les 4 pages du site de l'élève, et les composants de chacune (pour « Fabrique ta page »). */
 window.COMPOSANTS = {
   dossier: "composants/",
-  groupes: [
-    { id:"toutes", titre:"Pour toutes les pages", composants:[
-      { id:"en-tete", pret:true }, { id:"menu", pret:true },
-      { id:"pied", nom:"Pied de page", pret:false }, { id:"bouton", nom:"Bouton", pret:false } ]},
-    { id:"passion", titre:"Pour la page de ta passion", composants:[
-      { id:"carte", pret:true },
-      { id:"galerie", nom:"Galerie d'images", pret:false }, { id:"citation", nom:"Citation ou témoignage", pret:false }, { id:"etapes", nom:"Étapes d'un tutoriel", pret:false } ]},
-    { id:"anti-harcelement", titre:"Pour la page anti-harcèlement", composants:[
-      { id:"regle", pret:true },
-      { id:"que-faire", nom:"« Que faire si… » (sans JavaScript)", pret:false }, { id:"aide", nom:"Encadré « Besoin d'aide ? »", pret:false }, { id:"messages", nom:"Mur de messages bienveillants", pret:false } ]}
+  composants: ["en-tete", "menu", "pied", "texte-image", "carte", "regle", "messages"],
+  pages: [
+    { titre:"🏠 Accueil",            composants:["en-tete", "menu", "texte-image", "pied"] },
+    { titre:"🎨 Ma passion",         composants:["en-tete", "menu", "carte", "pied"] },
+    { titre:"🤝 Nos règles",         composants:["en-tete", "menu", "regle", "pied"] },
+    { titre:"💛 Messages",           composants:["en-tete", "menu", "messages", "pied"] }
   ]
 };

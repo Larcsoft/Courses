@@ -1,0 +1,32 @@
+<!--
+Composant : Mur de messages
+Sert à : afficher des messages bienveillants (les mêmes que dans la boîte à messages de la classe).
+Tu peux changer : le titre et la phrase · les messages · le nombre de messages (copie une ligne p class="message") · la couleur des messages
+Défi : écris 3 messages à toi, puis donne à l'un d'eux la classe « message autre ».
+-->
+<style>
+/* ===== Mur de messages ===== */
+.messages { max-width: 1100px; margin: 30px auto; padding: 0 16px; text-align: center; }
+.messages h2 { font-family: var(--police-titres); color: var(--couleur-principale); }
+.message {
+  display: inline-block;
+  vertical-align: top;
+  width: 230px;                          /* ✏️ largeur d'un message */
+  background: var(--couleur-accent);     /* la couleur d'accent choisie en haut */
+  color: white;
+  font-size: 18px;
+  padding: 16px 20px;
+  margin: 8px;
+  border-radius: 16px;
+}
+.message.autre { background: var(--couleur-principale); }   /* ✏️ une 2e couleur */
+</style>
+
+<section class="messages">
+  <h2>Nos messages bienveillants 💛</h2>
+  <p>Ces messages s'affichent aussi, au hasard, dans la boîte à messages de la classe.</p>
+  <p class="message">Ton dessin d'aujourd'hui est meilleur que celui d'hier !</p>
+  <p class="message autre">Chaque erreur t'apprend quelque chose.</p>
+  <p class="message">Merci de partager ton travail avec nous.</p>
+  <p class="message autre">Tu as le droit de recommencer.</p>
+</section>

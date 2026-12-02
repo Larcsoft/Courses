@@ -1,39 +1,30 @@
 <!--
 Composant : Menu
 Sert à : passer d'une page à l'autre de ton site.
-Pour : toutes les pages
-Niveau : 1
-Tu peux changer : le nom des pages · l'adresse de chaque page (remplace # par l'adresse) · la page en cours (classe menu-ici) · la position (justify-content)
-Défi : ajoute une 5e page au menu, puis change la couleur de fond d'un lien survolé (règle .menu a:hover).
-Attention : dans Google Sites, garde target="_top" sur chaque lien, sinon la page s'ouvre dans le petit cadre.
+Tu peux changer : le nom des pages · l'adresse de chaque page (remplace # par l'adresse) · la page où l'on est (class="ici")
+Défi : déplace class="ici" sur « Ma passion », comme si tu étais sur cette page.
+Attention : garde target="_top" sur chaque lien : sans lui, dans Google Sites, la page s'ouvre dans un petit cadre.
 -->
 <style>
 /* ===== Menu ===== */
 .menu {
-  background: var(--couleur-principale);
-  display: flex;             /* 🔒 les liens côte à côte */
-  flex-wrap: wrap;           /* 🔒 passent à la ligne sur téléphone */
-  justify-content: center;   /* ✏️ flex-start = à gauche, center = au milieu */
-  gap: 6px;
+  background: var(--couleur-accent);  /* la couleur d'accent choisie en haut */
+  text-align: center;                 /* ✏️ left = à gauche, center = au milieu */
   padding: 10px;
 }
 .menu a {
+  display: inline-block;
   color: white;
-  text-decoration: none;
+  text-decoration: none;              /* pas de soulignement */
   padding: 8px 16px;
-  border-radius: var(--arrondi);
+  border-radius: 8px;
 }
-.menu a:hover { background: rgba(255, 255, 255, 0.2); }   /* ✏️ au survol */
-.menu a.menu-ici {                                         /* la page où l'on est */
-  background: white;
-  color: var(--couleur-principale);
-  font-weight: bold;
-}
+.menu a.ici { background: white; color: var(--couleur-accent); font-weight: bold; }
 </style>
 
 <nav class="menu">
-  <a href="#" target="_top" class="menu-ici">Accueil</a>
+  <a href="#" target="_top" class="ici">Accueil</a>
   <a href="#" target="_top">Ma passion</a>
   <a href="#" target="_top">Nos règles</a>
-  <a href="#" target="_top">Messages bienveillants</a>
+  <a href="#" target="_top">Messages</a>
 </nav>
