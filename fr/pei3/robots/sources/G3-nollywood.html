@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PEI-3 · Nollywood : des films tournés en vidéo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Caveat:wght@500&family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
+<style>
+[data-theme="pei1"]{--primary:#ac5215;--on-primary:#ffffff;--primary-container:#fde4d3;--on-primary-container:#3b1c07;--secondary:#7b6946;--secondary-container:#eee8dd;--on-secondary-container:#322816;--tertiary:#477920;--tertiary-container:#e3f8d3;--on-tertiary-container:#1e3b07;--surface:#fdfbf9;--surface-low:#faf5f2;--surface-container:#f6efea;--surface-high:#f0e8e2;--on-surface:#201813;--on-surface-variant:#564b43;--outline:#796e67;--outline-variant:#d8d0ca;--radius:28px;--radius-sm:14px;--base:17px;}
+[data-theme="pei2"]{--primary:#6a2c96;--on-primary:#ffffff;--primary-container:#ebd8f8;--on-primary-container:#240f33;--secondary:#73527a;--secondary-container:#eadfec;--on-secondary-container:#2a1a2e;--tertiary:#89394d;--tertiary-container:#f3d8df;--on-tertiary-container:#330f18;--surface:#fcf9fd;--surface-low:#f7f2fa;--surface-container:#f1eaf6;--surface-high:#eae2f0;--on-surface:#1b1320;--on-surface-variant:#4e4356;--outline:#726779;--outline-variant:#d2cad8;--radius:24px;--radius-sm:12px;--base:16.5px;}
+[data-theme="pei3"]{--primary:#247b4f;--on-primary:#ffffff;--primary-container:#d8f8e8;--on-primary-container:#0f3321;--secondary:#4e746a;--secondary-container:#dfece9;--on-secondary-container:#1a2e29;--tertiary:#395489;--tertiary-container:#d8e1f3;--on-tertiary-container:#0f1b33;--surface:#f9fdfb;--surface-low:#f2faf6;--surface-container:#eaf6f0;--surface-high:#e2f0e9;--on-surface:#13201a;--on-surface-variant:#43564c;--outline:#677970;--outline-variant:#cad8d1;--radius:20px;--radius-sm:10px;--base:16px;}
+[data-theme="pei4"]{--primary:#1f5da3;--on-primary:#ffffff;--primary-container:#d5e7fb;--on-primary-container:#0b2038;--secondary:#4e587e;--secondary-container:#dee1ed;--on-secondary-container:#181d30;--tertiary:#752f92;--tertiary-container:#ecd5f6;--on-tertiary-container:#2a0b38;--surface:#f9fbfd;--surface-low:#f2f6fa;--surface-container:#eaeff6;--surface-high:#e2e9f0;--on-surface:#131920;--on-surface-variant:#434c56;--outline:#677079;--outline-variant:#cad1d8;--radius:16px;--radius-sm:8px;--base:15.5px;}
+[data-theme="pei5"]{--primary:#962c58;--on-primary:#ffffff;--primary-container:#f8d8e5;--on-primary-container:#330f1e;--secondary:#7a5259;--secondary-container:#ecdfe1;--on-secondary-container:#2e1a1d;--tertiary:#7a6933;--tertiary-container:#f3ecd8;--on-tertiary-container:#332a0f;--surface:#fdf9fb;--surface-low:#faf2f5;--surface-container:#f6eaef;--surface-high:#f0e2e8;--on-surface:#201318;--on-surface-variant:#56434b;--outline:#79676f;--outline-variant:#d8cad0;--radius:12px;--radius-sm:6px;--base:15px;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Roboto','Segoe UI',Arial,sans-serif;background:var(--surface);color:var(--on-surface);font-size:var(--base);line-height:1.6}
+.icon{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;font-size:1.4em;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;vertical-align:middle;font-feature-settings:'liga'}
+.no-icons .icon{display:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.appbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--outline-variant)}
+.appbar-in{display:flex;align-items:center;gap:16px;padding:8px clamp(16px,4vw,48px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--primary);white-space:nowrap}
+.brand .dot{width:34px;height:34px;border-radius:var(--radius-sm);background:var(--primary);color:var(--on-primary);display:grid;place-items:center}
+nav.menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;padding:4px 0}
+nav.menu::-webkit-scrollbar{display:none}
+nav.menu a{flex:none;text-decoration:none;color:var(--on-surface-variant);padding:8px 14px;border-radius:999px;font-size:.9em;font-weight:500;transition:background .2s,color .2s}
+nav.menu a:hover{background:var(--surface-container)}
+nav.menu a.active{background:var(--secondary-container);color:var(--on-secondary-container)}
+.hero{position:relative;overflow:hidden;padding:clamp(40px,7vw,88px) clamp(16px,4vw,48px) clamp(48px,7vw,96px);background:var(--primary-container);color:var(--on-primary-container)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:var(--surface);opacity:.55;pointer-events:none}
+.hero::before{width:min(46vw,520px);aspect-ratio:1;right:-8vw;top:-14vw}
+.hero::after{width:min(28vw,300px);aspect-ratio:1;right:14vw;bottom:-12vw;background:var(--tertiary-container);opacity:.9}
+.hero-in{position:relative;z-index:1;max-width:1180px;margin:0 auto}
+.hero-grid{display:grid;gap:32px;grid-template-columns:1fr;align-items:center}
+.hero-fig{position:relative;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:var(--surface);color:var(--on-surface);font-size:.85em;font-weight:500;text-decoration:none}
+.chip.tonal{background:var(--primary);color:var(--on-primary)}
+h1{font-size:clamp(2rem,5.4vw,3.6rem);line-height:1.08;font-weight:500;letter-spacing:-.01em;max-width:20ch}
+.soi{position:relative;margin-top:28px;max-width:36ch;font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.4}
+.soi::before{content:"\201C";position:absolute;left:-.55em;top:-.35em;font-size:3.4em;line-height:1;color:var(--primary);opacity:.55}
+main{padding:0 clamp(16px,4vw,48px) 72px;max-width:1240px;margin:0 auto}
+main,.hero,footer{overflow-wrap:anywhere}
+section{padding-top:clamp(40px,6vw,72px);scroll-margin-top:84px}
+section>h2{display:flex;align-items:center;gap:12px;font-size:clamp(1.4rem,3vw,2rem);font-weight:500;margin-bottom:8px}
+section>h2 .badge{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:var(--radius-sm);background:var(--secondary-container);color:var(--on-secondary-container)}
+.lead{color:var(--on-surface-variant);margin-bottom:24px;max-width:70ch}
+.prose p{margin:0 0 .85em;max-width:78ch}
+.prose strong{color:var(--primary);font-weight:500}
+.bento{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+.tile{background:var(--surface-low);border-radius:var(--radius);padding:22px 24px;grid-column:span 4;transition:box-shadow .2s,transform .2s}
+.tile:hover{box-shadow:0 6px 18px rgba(0,0,0,.10);transform:translateY(-2px)}
+.tile .k{display:flex;align-items:center;gap:8px;font-size:.78em;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--on-surface-variant);margin-bottom:8px}
+.tile .v{font-size:1.15em;line-height:1.4}
+.tile.big{grid-column:span 6;background:var(--primary);color:var(--on-primary)}
+.tile.big .k{color:color-mix(in srgb,var(--on-primary) 80%,transparent)}
+.tile.big .v{font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:500;line-height:1.15}
+.tile.wide{grid-column:span 12;background:var(--tertiary-container);color:var(--on-tertiary-container)}
+.tile.wide .k{color:var(--on-tertiary-container);opacity:.8}
+.tile.two{grid-column:span 6}
+.stepper{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.st{position:relative;padding:0 10px 0 0}
+.st::before{content:"";position:absolute;top:22px;left:44px;right:0;height:3px;background:var(--outline-variant)}
+.st:last-child::before{display:none}
+.st .n{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--primary);color:var(--on-primary);font-weight:500}
+.st:nth-child(2n) .n{background:var(--tertiary)}
+.st .d{margin-top:14px;font-size:1.5em;font-weight:500;color:var(--primary)}
+.st .t{color:var(--on-surface-variant);font-size:.92em;padding-right:8px}
+.st .s{font-size:.72em;letter-spacing:.06em;text-transform:uppercase;color:var(--on-surface-variant);opacity:.85}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.gcard{position:relative;border-radius:var(--radius);padding:24px;min-height:200px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.gcard .no{position:absolute;right:14px;top:-6px;font-size:5.4rem;font-weight:700;opacity:.14;line-height:1}
+.gcard h3{font-size:1.12em;font-weight:500;margin:6px 0 8px;position:relative}
+.gcard p{position:relative;font-size:.92em;line-height:1.5;opacity:.92}
+.gcard .tag{display:inline-flex;align-items:center;gap:6px;font-size:.75em;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.g1{background:var(--primary);color:var(--on-primary)}
+.g2{background:var(--secondary-container);color:var(--on-secondary-container)}
+.g3{background:var(--tertiary-container);color:var(--on-tertiary-container)}
+.g4{background:var(--surface-high);color:var(--on-surface)}
+.duo{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.panel{background:var(--surface-low);border-radius:var(--radius);padding:24px}
+.panel h3{display:flex;align-items:center;gap:10px;font-size:1.1em;font-weight:500;margin-bottom:14px}
+.checks{list-style:none;display:grid;gap:12px;margin:0 0 1em}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks .icon{color:var(--primary);flex:none}
+.notebook{background:#fffef7;color:#233;border-radius:var(--radius);padding:24px 24px 24px 56px;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.08);background-image:repeating-linear-gradient(transparent,transparent 33px,var(--outline-variant) 34px);background-attachment:local}
+.notebook::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:var(--tertiary);opacity:.55}
+.notebook h3{display:flex;align-items:center;gap:10px;font-size:1.1em;font-weight:500;margin:0 0 6px;color:var(--tertiary)}
+.notebook ul{list-style:none}
+.notebook li{line-height:34px;font-family:'Caveat','Segoe Script','Comic Sans MS',cursive;font-size:1.25em}
+.src{list-style:none;display:grid;gap:10px}
+.src li{display:flex;gap:12px;align-items:center;background:var(--surface-low);padding:14px 18px;border-radius:var(--radius-sm)}
+.src a{color:var(--primary);font-weight:500}
+.src .icon{color:var(--tertiary);flex:none}
+.note{background:var(--surface-container);color:var(--on-surface-variant);border-radius:var(--radius);padding:18px 22px}
+.qcard{display:flex;gap:14px;background:var(--surface-low);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px}
+.qcard .qn{flex:none;width:36px;height:36px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-weight:500}
+.qcard .qt{font-weight:500}
+.qcard .ans{margin-top:10px;padding:12px 16px;background:var(--primary-container);color:var(--on-primary-container);border-radius:var(--radius-sm);font-size:.95em}
+.qcard .ans b{font-weight:500}
+.callout{background:var(--tertiary-container);color:var(--on-tertiary-container);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.callout ol.parties{margin:6px 0 0;padding-left:1.4em}.callout ol.parties li{margin:0 0 10px}.callout ol.parties li::marker{font-weight:700}.callout ol.parties p,.callout>p{margin:4px 0 0}
+.callout .ct{display:flex;align-items:center;gap:8px;font-weight:500;margin-bottom:6px}
+.tw{overflow-x:auto;margin:6px 0 18px}
+table.t{width:100%;border-collapse:separate;border-spacing:0;border-radius:var(--radius);overflow:hidden;background:var(--surface-low);min-width:420px}
+table.t th{background:var(--secondary-container);color:var(--on-secondary-container);text-align:left;padding:12px 16px;font-weight:500}
+table.t td{padding:12px 16px;border-top:1px solid var(--outline-variant)}
+figure.media{margin:0}
+figure.media img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);background:var(--surface-container)}
+figure.media figcaption{font-size:.78em;color:var(--on-surface-variant);padding-top:8px}
+.hero figure.media figcaption{color:var(--on-primary-container)}
+footer{padding:28px clamp(16px,4vw,48px);color:var(--on-surface-variant);font-size:.85em;border-top:1px solid var(--outline-variant);text-align:center}
+.chips.tags .chip{background:var(--secondary-container);color:var(--on-secondary-container)}
+.stepper.four{grid-template-columns:repeat(4,1fr)}
+.tile.quote{grid-column:span 12;background:var(--primary-container);color:var(--on-primary-container)}
+.tile.quote .k{color:var(--on-primary-container);opacity:.8}
+.tile.quote .v{font-size:clamp(1.3rem,3vw,2rem);line-height:1.3;font-weight:500}
+.panel p{color:var(--on-surface-variant)}
+@media(min-width:900px){.hero.has-fig .hero-grid{grid-template-columns:1.3fr 1fr}}
+@media(max-width:860px){.bento{grid-template-columns:repeat(6,1fr)}.tile,.tile.two{grid-column:span 3}.tile.big,.tile.wide{grid-column:span 6}.stepper{grid-template-columns:1fr;gap:14px}.st::before{display:none}.st{display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:center}.st .d{margin:0}}
+@media(max-width:860px){.stepper.four{grid-template-columns:1fr}}
+@media(max-width:560px){.tile,.tile.two{grid-column:span 6}.appbar-in{gap:8px}.brand span.t{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.appbar{display:none}.hero{padding:24px}.hero::before,.hero::after{display:none}.tile,.gcard,.qcard,.panel,.notebook,.callout{box-shadow:none;break-inside:avoid}}
+</style></head>
+<body data-theme="pei3">
+<header class="appbar"><div class="appbar-in"><div class="brand"><span class="dot"><span class="icon" aria-hidden="true">school</span></span><span class="t">Design · PEI-3</span></div><nav class="menu" aria-label="Menu de la page"><a href="#s1">Avant : la pellicule, trop chère</a><a href="#s2">L&#x27;innovation : la caméra vidéo et la cassette</a><a href="#s3">Le résultat</a><a href="#sources">Sources</a></nav></div></header>
+<div class="hero"><div class="hero-in"><div><div class="chips"><span class="chip">PEI-3</span><span class="chip">Design</span><span class="chip">Innovation scientifique et technique</span><span class="chip">Page source</span></div><h1>Cinéma et innovation</h1><p class="soi">Nollywood : des films tournés en vidéo</p></div></div></div>
+<main>
+<section id="intro"><h2><span class="badge"><span class="icon" aria-hidden="true">menu_book</span></span>Nollywood : des films tournés en vidéo</h2><div class="prose"><p>Cette page a été préparée pour l&#x27;activité. Les numéros renvoient aux sources, en bas de la page.</p></div></section>
+<section id="s1"><h2><span class="badge"><span class="icon" aria-hidden="true">article</span></span>1. Avant : la pellicule, trop chère</h2><div class="prose"><p>Dans les années 1960, les premiers cinéastes nigérians, comme Ola Balogun et Hubert Ogunde, tournaient sur pellicule, mais le prix de la production les freinait. <a href="#ref2" class="refn">[2]</a></p><p>À la fin des années 1980, le Nigeria traverse une crise économique : tourner un film sur pellicule devient beaucoup trop cher. <a href="#ref1" class="refn">[1]</a></p></div></section>
+<section id="s2"><h2><span class="badge"><span class="icon" aria-hidden="true">article</span></span>2. L&#x27;innovation : la caméra vidéo et la cassette</h2><div class="prose"><p>Des producteurs choisissent alors une solution bon marché : filmer avec une caméra vidéo et vendre le film en cassette. <a href="#ref1" class="refn">[1]</a> <a href="#ref2" class="refn">[2]</a></p><p>En 1992, « Living in Bondage », produit par Kenneth Nnebue, sort directement en cassette et devient le premier grand succès. <a href="#ref1" class="refn">[1]</a> <a href="#ref2" class="refn">[2]</a></p><p>Les films sont tournés dans les rues et dans les maisons, presque jamais en studio. <a href="#ref2" class="refn">[2]</a></p><p>Le réalisateur Chico Ejiro a tourné plus de 80 films en cinq ans et dit pouvoir en finir un en trois jours. <a href="#ref2" class="refn">[2]</a></p><p>Aujourd&#x27;hui, on filme avec de petites caméras numériques, on fait le montage sur un ordinateur ordinaire, et le film se vend environ 2 dollars en DVD ou en VCD. <a href="#ref1" class="refn">[1]</a> <a href="#ref2" class="refn">[2]</a></p></div></section>
+<section id="s3"><h2><span class="badge"><span class="icon" aria-hidden="true">article</span></span>3. Le résultat</h2><div class="prose"><p>Le Nigeria produit plus de 2 000 films par an : c&#x27;est la deuxième industrie du cinéma au monde par le nombre de films, après l&#x27;Inde. <a href="#ref1" class="refn">[1]</a></p><p>Les films nigérians sont regardés dans toute l&#x27;Afrique, du Kenya au Togo. <a href="#ref1" class="refn">[1]</a></p><p>Mais on leur reproche souvent une qualité faible : films faits trop vite, mauvais éclairage, mauvais son, montage d&#x27;amateur. <a href="#ref1" class="refn">[1]</a></p><p>Depuis peu, les réalisateurs du « New Nollywood » prennent plus de temps et d&#x27;argent pour faire des films de meilleure qualité. <a href="#ref1" class="refn">[1]</a></p></div></section>
+<section id="sources"><h2><span class="badge"><span class="icon" aria-hidden="true">fact_check</span></span>Sources de cette page</h2><ul class="src"><li id="ref1"><span class="icon" aria-hidden="true">link</span><span><strong>[1]</strong> The Conversation (Lizelle Bisschoff, université de Glasgow), From Nollywood to New Nollywood: the story of Nigeria&#x27;s runaway success (en anglais). <a href="https://theconversation.com/from-nollywood-to-new-nollywood-the-story-of-nigerias-runaway-success-47959" target="_blank" rel="noopener noreferrer">https://theconversation.com/from-nollywood-to-new-nollywood-the-story-of-nigerias-runaway-success-47959</a>. Consultée le 2026-11-23.</span></li><li id="ref2"><span class="icon" aria-hidden="true">link</span><span><strong>[2]</strong> Modern Ghana, A Short History of Nollywood (en anglais). <a href="https://www.modernghana.com/movie/2472/3/a-short-history-of-nollywood.html" target="_blank" rel="noopener noreferrer">https://www.modernghana.com/movie/2472/3/a-short-history-of-nollywood.html</a>. Consultée le 2026-11-23.</span></li></ul><div class="prose"><p>Page préparée pour l'activité le 2026-11-23, d'après les sources ci-dessus. Les encadrés « Observe » sont des observations à faire en classe.</p></div></section>
+</main>
+<footer>Curriculum de l'École Internationale Arc-en-ciel · Design MYP · Design system ProfIA v2.1 — thème « Vert équité »</footer>
+<script>(function(){
+function iconsOk(){var s=document.createElement('span');s.className='icon';s.textContent='home';s.style.cssText='position:absolute;visibility:hidden';document.body.appendChild(s);var ok=s.getBoundingClientRect().width<34;s.remove();if(!ok)document.documentElement.classList.add('no-icons')}
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(iconsOk)}else{addEventListener('load',iconsOk)}
+var bar=document.querySelector('.appbar'),links=[].slice.call(document.querySelectorAll('nav.menu a'));
+function mark(id){links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+id)})}
+function go(id){var t=document.getElementById(id);if(!t)return;var top=t.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)-((bar?bar.offsetHeight:0)+8);try{window.scrollTo({top:top,behavior:'smooth'})}catch(e){window.scrollTo(0,top)}mark(id)}
+links.forEach(function(l){l.addEventListener('click',function(e){var h=l.getAttribute('href')||'';if(h.charAt(0)==='#'){e.preventDefault();go(h.slice(1))}})});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mark(e.target.id)})},{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('section[id]').forEach(function(x){io.observe(x)})}
+})();</script>
+</body></html>
