@@ -215,5 +215,6 @@ async function image(t) {
 }
 
 choisirEpreuve(EPREUVES[0].id, 0);
+window.simulateurMbot2 = { ws, get sim() { return sim; } }; // pour les tests
 new ResizeObserver(() => Blockly.svgResize(ws)).observe($('sim-blocs'));
 requestAnimationFrame(image);

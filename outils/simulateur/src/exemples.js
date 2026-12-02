@@ -28,10 +28,13 @@ export const EXEMPLES = {
   ])),
   facteur: espace(
     pile(30, 30, b('ev_demarrage'), [b('le_afficher', null, { T: T('Facteur prêt !') }), b('le_led', { C: 'vert' })]),
-    pile(30, 200, b('ev_bouton', { B: '1' }), [b('mv_avancer_cm', { D: '1' }, { CM: N(30) })]),
-    pile(30, 300, b('ev_bouton', { B: '2' }), [b('mv_tourner_deg', { D: 'G' }, { A: N(90) })]),
-    pile(30, 400, b('ev_bouton', { B: '3' }), [b('mv_tourner_deg', { D: 'D' }, { A: N(90) })]),
-    pile(30, 500, b('ev_bouton', { B: '4' }), [b('mv_avancer_cm', { D: '-1' }, { CM: N(15) })]),
+    pile(30, 190, b('ev_bouton', { B: '1' }), [
+      b('in_fermer'),
+      { type: 'le_afficher', inputs: { T: { shadow: { type: 'text', fields: { TEXT: '' } }, block: b('in_couleur_porte') } } },
+    ]),
+    pile(30, 330, b('ev_bouton', { B: '2' }), [b('in_ouvrir'), b('mv_avancer_cm', { D: '-1' }, { CM: N(15) })]),
+    pile(30, 450, b('ev_bouton', { B: '3' }), [b('mv_tourner_deg', { D: 'G' }, { A: N(90) })]),
+    pile(30, 550, b('ev_bouton', { B: '4' }), [b('mv_tourner_deg', { D: 'D' }, { A: N(90) })]),
   ),
   danse: espace(pile(30, 30, b('ev_demarrage'), [
     b('le_afficher', null, { T: T('On danse !') }),

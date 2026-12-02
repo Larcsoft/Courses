@@ -8,6 +8,7 @@ export const ROBOT = {
   avantUS: 82,      // position du capteur à ultrasons
   avantLigne: 72,   // position du capteur quadruple RGB
   sondes: { L2: 36, L1: 12, R1: -12, R2: -36 },
+  pince: 128,       // centre du colis tenu par la pince
 };
 const PAS = 0.005;
 const BATTEMENT = 0.6; // 100 battements par minute
@@ -55,9 +56,9 @@ export class Simulation {
     this.attentes = []; this.ticks = [];
     this.robots = this.def.departs.map((d, i) => ({
       numero: i + 1, x: d.x, y: d.y, a: d.a, vg: 0, vd: 0, chocs: 0, bloque: false,
-      led: null, ecran: '', joules: 0, trace: [[d.x, d.y]], odo: 0, rot: 0, t0: 0, arret: false,
+      led: null, ecran: '', joules: 0, porte: null, pinceFermee: false, trace: [[d.x, d.y]], odo: 0, rot: 0, t0: 0, arret: false,
     }));
-    this.colis = (this.def.colis || []).map(p => ({ ...p }));
+    this.colis = this.def.placerColis ? this.def.placerColis() : (this.def.colis || []).map(p => ({ ...p }));
     this.dernierBattement = 0;
   }
 
@@ -94,7 +95,7 @@ export class Simulation {
     for (const da of [-0.14, 0, 0.14]) {
       const ux = Math.cos(r.a + da), uy = Math.sin(r.a + da);
       for (const [x1, y1, x2, y2] of this.def.murs) best = Math.min(best, rayonSegment(ox, oy, ux, uy, x1, y1, x2, y2) - ep);
-      for (const p of this.colis) best = Math.min(best, rayonCercle(ox, oy, ux, uy, p.x, p.y, p.r));
+      for (const p of this.colis) if (!p.porte) best = Math.min(best, rayonCercle(ox, oy, ux, uy, p.x, p.y, p.r));
       for (const o of this.robots) if (o !== r) best = Math.min(best, rayonCercle(ox, oy, ux, uy, o.x, o.y, ROBOT.rayon * 0.8));
     }
     if (!isFinite(best) || best > 3000) return 300;
@@ -111,7 +112,7 @@ export class Simulation {
   colisLibre(p, x, y) {
     const ep = this.def.epaisseur / 2;
     for (const [x1, y1, x2, y2] of this.def.murs) if (distSeg(x, y, x1, y1, x2, y2) < p.r + ep) return false;
-    for (const q of this.colis) if (q !== p && Math.hypot(q.x - x, q.y - y) < p.r + q.r) return false;
+    for (const q of this.colis) if (q !== p && !q.porte && Math.hypot(q.x - x, q.y - y) < p.r + q.r) return false;
     return true;
   }
   energie(r, dt) {
@@ -120,26 +121,38 @@ export class Simulation {
     r.joules += p * dt;
   }
   batterie(r) { return Math.max(0, Math.round(1000 - r.joules / ENERGIE.batterie * 1000) / 10); }
+  // Pince imprimée en 3D (instrument) : le colis porté est tenu devant le robot
+  posPince(r, x = r.x, y = r.y, a = r.a) { return [x + Math.cos(a) * ROBOT.pince, y + Math.sin(a) * ROBOT.pince]; }
+  colisDevant(r) {
+    const [px, py] = this.posPince(r);
+    let best = null, bd = 75;
+    for (const p of this.colis) if (!p.porte) { const d = Math.hypot(p.x - px, p.y - py); if (d < bd) { bd = d; best = p; } }
+    return best;
+  }
   deplacer(r, dt) {
     const v = (r.vg + r.vd) / 2, w = (r.vd - r.vg) / ROBOT.voie;
     r.odo += v * dt; r.rot += w * dt;
     if (!v && !w) return;
     const na = r.a + w * dt, nx = r.x + v * Math.cos(r.a + w * dt / 2) * dt, ny = r.y + v * Math.sin(r.a + w * dt / 2) * dt;
+    const porte = r.porte;
+    const porteLibre = (x, y, a) => { if (!porte) return true; const [qx, qy] = this.posPince(r, x, y, a); return this.colisLibre(porte, qx, qy); };
     // pousser les colis
     const sauve = this.colis.map(p => [p.x, p.y]); let ok = true;
     for (const p of this.colis) {
+      if (p === porte) continue;
       const dx = p.x - nx, dy = p.y - ny, d = Math.hypot(dx, dy), min = ROBOT.rayon * 0.9 + p.r;
       if (d < min) {
         const k = (min - d) / (d || 1), qx = p.x + dx * k, qy = p.y + dy * k;
         if (this.colisLibre(p, qx, qy)) { p.x = qx; p.y = qy; } else { ok = false; }
       }
     }
-    if (ok && this.libre(r, nx, ny)) { r.x = nx; r.y = ny; r.a = na; r.bloque = false; }
+    if (ok && this.libre(r, nx, ny) && porteLibre(nx, ny, na)) { r.x = nx; r.y = ny; r.a = na; r.bloque = false; }
     else {
       this.colis.forEach((p, i) => { [p.x, p.y] = sauve[i]; });
-      if (this.libre(r, r.x, r.y)) r.a = na; // les roues patinent, le robot peut encore pivoter
+      if (this.libre(r, r.x, r.y) && porteLibre(r.x, r.y, na)) r.a = na; // les roues patinent, le robot peut encore pivoter
       if (!r.bloque) { r.chocs++; r.bloque = true; }
     }
+    if (porte) [porte.x, porte.y] = this.posPince(r);
     const t = r.trace[r.trace.length - 1];
     if (Math.hypot(t[0] - r.x, t[1] - r.y) > 15) { r.trace.push([r.x, r.y]); if (r.trace.length > 4000) r.trace.shift(); }
   }
@@ -185,6 +198,14 @@ export class Simulation {
       couleurSonde: id => sim.couleurSonde(r, id),
       ecart: () => sim.ecart(r),
       batterie: () => sim.batterie(r),
+      async fermerPince() {
+        verif(); r.pinceFermee = true; await attendre(0.4);
+        const p = sim.colisDevant(r); if (p) { p.porte = true; r.porte = p; [p.x, p.y] = sim.posPince(r); }
+      },
+      async ouvrirPince() { verif(); r.pinceFermee = false; if (r.porte) { r.porte.porte = false; r.porte = null; } await attendre(0.4); },
+      couleurColis: () => (sim.colisDevant(r) || {}).c || 'aucun',
+      couleurPorte: () => (r.porte || {}).c || 'aucun',
+      porte: () => !!r.porte,
       energie: () => Math.round(r.joules * 10) / 10,
       minuteur: () => Math.round((sim.temps - r.t0) * 100) / 100,
       razMinuteur() { r.t0 = sim.temps; },

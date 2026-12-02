@@ -36,7 +36,7 @@ export function dessiner(canvas, sim, options) {
   c.strokeStyle = def.couleurMur; c.lineWidth = def.epaisseur; c.lineCap = 'square';
   c.beginPath(); for (const [x1, y1, x2, y2] of def.murs) { c.moveTo(x1, y1); c.lineTo(x2, y2); } c.stroke();
   // colis
-  for (const p of sim.colis) {
+  for (const p of [...sim.colis].sort((a, b) => (a.porte ? 1 : 0) - (b.porte ? 1 : 0))) {
     c.fillStyle = '#c8a47a'; c.strokeStyle = '#7a5a36'; c.lineWidth = 5;
     rr(c, p.x - p.r, p.y - p.r, 2 * p.r, 2 * p.r, 6); c.fill(); c.stroke();
     c.fillStyle = TEINTES[p.c]; c.fillRect(p.x - p.r * 0.6, p.y - 10, p.r * 1.2, 20);
@@ -77,6 +77,12 @@ function robot(c, sim, r, options) {
   // capteur à ultrasons (deux « yeux »)
   c.fillStyle = '#16a3c9'; rr(c, 62, -30, 20, 60, 5); c.fill();
   c.fillStyle = '#d8dde6'; for (const y of [-15, 15]) { c.beginPath(); c.arc(80, y, 10, 0, 7); c.fill(); }
+  // pince imprimée en 3D (facteur)
+  if (sim.def.colis) {
+    c.fillStyle = '#8d6e4a'; const ouv = r.pinceFermee ? 40 : 58;
+    c.fillRect(84, ouv, 90, 9); c.fillRect(84, -ouv - 9, 90, 9); c.fillRect(80, -ouv - 9, 10, 2 * ouv + 18);
+    c.fillStyle = '#e07b12'; c.beginPath(); c.arc(92, 0, 7, 0, 7); c.fill();
+  }
   // flèche avant
   c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.moveTo(48, 0); c.lineTo(26, 14); c.lineTo(26, -14); c.fill();
   c.restore();

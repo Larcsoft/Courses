@@ -50,7 +50,7 @@ function epreuveFromage(variante) {
   };
 }
 
-function epreuveFacteur() {
+function epreuveFacteur(variante) {
   const W = 2000, H = 1400;
   const maisons = [
     { c: 'rouge', x: 0, y: H - 380, w: 380, h: 380 },
@@ -62,6 +62,20 @@ function epreuveFacteur() {
     { c: 'rouge', x: 880, y: 760 }, { c: 'bleu', x: 1120, y: 760 },
     { c: 'vert', x: 1120, y: 640 }, { c: 'jaune', x: 880, y: 640 },
   ].map(p => ({ ...p, r: 38, livre: false }));
+  // Variante « au hasard » : les colis colorés sont placés à un endroit différent à chaque départ
+  const placerColis = () => {
+    if (variante !== 1) return colis.map(p => ({ ...p }));
+    const couleurs = ['rouge', 'bleu', 'vert', 'jaune', 'rouge', 'bleu'].sort(() => Math.random() - 0.5);
+    const res = [];
+    for (const c of couleurs) {
+      for (let essai = 0; essai < 200; essai++) {
+        const x = 480 + Math.random() * (W - 960), y = 300 + Math.random() * (H - 600);
+        if (Math.hypot(x - 1000, y - 380) < 200) continue; // pas sur le départ du robot
+        if (res.every(q => Math.hypot(q.x - x, q.y - y) > 160)) { res.push({ c, x, y, r: 38, livre: false }); break; }
+      }
+    }
+    return res;
+  };
   return {
     nom: 'Robot facteur', W, H, murs: [[0, 0, W, 0], [0, 0, 0, H], [W, 0, W, H], [0, H, W, H], [700, 380, 700, 520], [1300, 880, 1300, 1020]], epaisseur: 20, couleurMur: '#7b8794',
     sol(ctx) {
@@ -73,12 +87,12 @@ function epreuveFacteur() {
       ctx.moveTo(1000, 190); ctx.lineTo(1000, 560); ctx.moveTo(1000, 840); ctx.lineTo(1000, H - 190); ctx.stroke();
       ctx.strokeStyle = '#9aa4b2'; ctx.lineWidth = 8; ctx.setLineDash([30, 20]); ctx.strokeRect(800, 560, 400, 280); ctx.setLineDash([]);
     },
-    maisons, colis, departs: [{ x: 1000, y: 380, a: Math.PI / 2 }], telecommande: true,
-    consigne: 'Pilote le robot avec la télécommande (flèches du clavier ou boutons) et pousse chaque colis jusqu\'à la maison de sa couleur. Les touches 1 à 4 lancent tes actions préprogrammées.',
+    maisons, colis, placerColis, departs: [{ x: 1000, y: 380, a: Math.PI / 2 }], telecommande: true,
+    consigne: 'Le robot a une pince avec un capteur de couleur. Il attrape un colis, lit sa couleur et va le déposer dans la maison de la même couleur. Pilote-le avec la télécommande (flèches ou boutons) : les touches 1 à 4 lancent tes actions préprogrammées, et le robot peut aussi tout faire seul. Avec « Colis placés au hasard », les colis changent de place à chaque départ. Les touches 1 à 4 lancent tes actions préprogrammées.',
     verifier(etat) {
       for (const p of etat.colis) {
         const m = maisons.find(h => h.c === p.c);
-        p.livre = p.x > m.x && p.x < m.x + m.w && p.y > m.y && p.y < m.y + m.h;
+        p.livre = !p.porte && p.x > m.x && p.x < m.x + m.w && p.y > m.y && p.y < m.y + m.h;
       }
       const n = etat.colis.filter(p => p.livre).length;
       if (!etat.fini && n === etat.colis.length) { etat.fini = true; return `Tous les colis sont livrés en ${etat.temps.toFixed(1)} s !`; }
@@ -129,7 +143,7 @@ function epreuvePiste() {
 
 export const EPREUVES = [
   { id: 'fromage', titre: 'Robot chercheur de fromage', variantes: ['Labyrinthe 1', 'Labyrinthe 2', 'Labyrinthe 3'], creer: epreuveFromage },
-  { id: 'facteur', titre: 'Robot facteur', variantes: ['Quartier'], creer: epreuveFacteur },
+  { id: 'facteur', titre: 'Robot facteur', variantes: ['Colis au dépôt', 'Colis placés au hasard'], creer: epreuveFacteur },
   { id: 'danse', titre: 'Robot danse', variantes: ['2 robots', '3 robots'], creer: epreuveDanse },
   { id: 'piste', titre: 'Entraînement : suivre une ligne', variantes: ['Piste'], creer: epreuvePiste },
 ];

@@ -9,6 +9,7 @@ const C = {
   lumiere: '#8E5BD8',
   controle: '#F08A00',
   musique: '#D6457A',
+  instrument: '#8D6E4A',
 };
 
 const COULEURS = [['rouge', 'rouge'], ['orange', 'orange'], ['jaune', 'jaune'], ['vert', 'vert'], ['cyan', 'cyan'], ['bleu', 'bleu'], ['violet', 'violet'], ['blanc', 'blanc']];
@@ -41,6 +42,13 @@ const DEFS = [
   { type: 'cp_minuteur', message0: 'minuteur (s)', output: 'Number', colour: C.capteurs },
   { type: 'cp_raz_minuteur', message0: 'remettre le minuteur à zéro', previousStatement: null, nextStatement: null, colour: C.capteurs },
   { type: 'cp_numero', message0: 'numéro de ce robot', output: 'Number', colour: C.capteurs, tooltip: 'Épreuve de danse : 1, 2 ou 3. Les robots suivent le même programme mais peuvent faire des gestes différents.' },
+  // Instrument : pince
+  { type: 'in_fermer', message0: 'fermer la pince (attraper le colis)', previousStatement: null, nextStatement: null, colour: C.instrument },
+  { type: 'in_ouvrir', message0: 'ouvrir la pince (déposer le colis)', previousStatement: null, nextStatement: null, colour: C.instrument },
+  { type: 'in_couleur_devant', message0: 'couleur du colis devant la pince', output: 'String', colour: C.instrument, tooltip: 'rouge, bleu, vert, jaune, ou « aucun » s\'il n\'y a pas de colis.' },
+  { type: 'in_couleur_porte', message0: 'couleur du colis porté', output: 'String', colour: C.instrument },
+  { type: 'in_est', message0: 'le colis porté est %1 ?', args0: [{ type: 'field_dropdown', name: 'C', options: [['rouge', 'rouge'], ['bleu', 'bleu'], ['vert', 'vert'], ['jaune', 'jaune']] }], output: 'Boolean', colour: C.instrument },
+  { type: 'in_porte', message0: 'le robot porte un colis ?', output: 'Boolean', colour: C.instrument },
   // Lumière et écran
   { type: 'le_led', message0: 'allumer les LED en %1', args0: [{ type: 'field_dropdown', name: 'C', options: COULEURS }], previousStatement: null, nextStatement: null, colour: C.lumiere },
   { type: 'le_eteindre', message0: 'éteindre les LED', previousStatement: null, nextStatement: null, colour: C.lumiere },
@@ -82,6 +90,12 @@ export function definirBlocs() {
   G.forBlock.cp_minuteur = () => ['R.minuteur()', Order.FUNCTION_CALL];
   G.forBlock.cp_raz_minuteur = () => 'R.razMinuteur();\n';
   G.forBlock.cp_numero = () => ['R.numero', Order.MEMBER];
+  G.forBlock.in_fermer = () => 'await R.fermerPince();\n';
+  G.forBlock.in_ouvrir = () => 'await R.ouvrirPince();\n';
+  G.forBlock.in_couleur_devant = () => ['R.couleurColis()', Order.FUNCTION_CALL];
+  G.forBlock.in_couleur_porte = () => ['R.couleurPorte()', Order.FUNCTION_CALL];
+  G.forBlock.in_est = b => [`R.couleurPorte() === '${b.getFieldValue('C')}'`, Order.EQUALITY];
+  G.forBlock.in_porte = () => ['R.porte()', Order.FUNCTION_CALL];
   G.forBlock.le_led = b => `R.led('${b.getFieldValue('C')}');\n`;
   G.forBlock.le_eteindre = () => `R.led(null);\n`;
   G.forBlock.le_afficher = b => `R.afficher(${G.valueToCode(b, 'T', Order.NONE) || "''"});\n`;
@@ -120,6 +134,7 @@ export const TOOLBOX = {
     cat('Événements', C.evenements, [bloc('ev_demarrage'), bloc('ev_bouton')]),
     cat('Mouvements', C.mouvements, ['mv_avancer_temps', 'mv_reculer_temps', 'mv_tourner_temps', 'mv_avancer_cm', 'mv_tourner_deg', 'mv_avancer', 'mv_moteurs', 'mv_arreter'].map(t => bloc(t))),
     cat('Capteurs', C.capteurs, ['cp_distance', 'cp_noir', 'cp_ecart', 'cp_couleur', 'cp_batterie', 'cp_energie', 'cp_minuteur', 'cp_raz_minuteur', 'cp_numero'].map(t => bloc(t))),
+    cat('Pince (instrument)', C.instrument, ['in_fermer', 'in_ouvrir', 'in_couleur_devant', 'in_couleur_porte', 'in_est', 'in_porte'].map(t => bloc(t))),
     cat('Lumière et écran', C.lumiere, ['le_led', 'le_eteindre', 'le_afficher'].map(t => bloc(t))),
     cat('Musique', C.musique, ['mu_note', 'mu_temps', 'mu_numero_temps'].map(t => bloc(t))),
     cat('Contrôle', C.controle, [
