@@ -8,8 +8,8 @@ window.CHAPITRES = [
   { fichier:"05-composants.html",       court:"Composants",        titre:"Les composants",                                 pret:true  },
   { fichier:"06-plusieurs-pages.html",  court:"Plusieurs pages",   titre:"Un site de plusieurs pages",                     pret:true  },
   { fichier:"07-vivre-ensemble.html",   court:"Vivre ensemble",    titre:"Bien vivre ensemble en ligne",                   pret:true  },
-  { fichier:"08-boitier.html",          court:"Boîtier",           titre:"Concevoir un boîtier à partir de ce qu'il contient", pret:false },
-  { fichier:"09-tinkercad.html",         court:"Tinkercad",         titre:"Atelier Tinkercad",                              pret:false },
+  { fichier:"08-boitier.html",          court:"Boîtier",           titre:"Concevoir un boîtier à partir de ce qu'il contient", pret:true  },
+  { fichier:"09-tinkercad.html",         court:"Tinkercad",         titre:"Atelier Tinkercad",                              pret:true  },
   { fichier:"10-recherche.html",         court:"Recherche",         titre:"Le quoi faire : la recherche",                   pret:true  },
   { fichier:"11-cahier-des-charges.html", court:"Cahier des charges", titre:"Le cahier des charges et les idées de conception", pret:true  }
 ];
