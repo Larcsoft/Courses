@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projet · Interactions · Design PEI 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;counter-reset:r}
+.rail li{counter-increment:r;position:relative;padding:8px 10px 8px 44px;border-radius:10px;background:var(--paper)}
+.rail li::before{content:counter(r);position:absolute;left:8px;top:8px;width:28px;height:28px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.rail li.fini{background:#E5F4EA}.rail li.fini::before{background:#1E7F46;content:"✓"}
+.rail a{font-weight:700;color:inherit;text-decoration:none;display:block}
+.rail small{display:block;color:var(--muted)}
+.rail .prog{font-family:"Roboto Mono",monospace;font-size:.75rem}
+.etape h2 small{font-weight:500;font-size:.55em;color:var(--muted);margin-left:.4em}
+.produire,.diapos,.exemple-p,.liste-ctrl{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
+.produire h3,.diapos h3,.exemple-p h3,.liste-ctrl h3{margin:0 0 6px}
+.produire ol,.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
+.diapos{border-left:5px solid #F2B705}
+.exemple-p{background:var(--accent-soft)}
+.liste-ctrl{display:grid;gap:8px}
+.liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
+.rappel{font-size:.95rem;color:var(--muted)}
+.rappel a{font-weight:600}
+.sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
+.sommative h3{margin:0 0 4px;color:#fff}
+#intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+#intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
+#intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
+#e1>.etiquette{background:#204394}#e2>.etiquette{background:#0E87B5}#e3>.etiquette{background:#E07B12}#e4>.etiquette{background:#B88700}#e5>.etiquette{background:#2E8B57}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="projet"></nav>
+    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
+    <div>
+      <p class="silk">Design PEI 2 · Interactions · critères A, B, C et D</p>
+      <h1>Le projet : <span>mon site</span></h1>
+    </div>
+  </div>
+</header>
+<div class="avec-sections">
+<nav class="sections"></nav>
+
+<main class="chapitre projet">
+  <p class="lead"><strong>Ta mission :</strong> créer un <strong>site internet qui protège les utilisateurs du harcèlement</strong>, pour une communauté en ligne, en suivant le cycle de design de A à D.</p>
+
+  <section id="intro" data-menu="Le défi" class="bloc" aria-labelledby="t-intro">
+    <p class="etiquette"><i>🏁</i> Le défi</p>
+    <h2 id="t-intro">Un site où chacun se sent respecté et en sécurité</h2>
+    <p><strong>Énoncé de recherche :</strong> Internet permet de renforcer les liens communautaires.</p>
+    <ul class="defis">
+      <li>🏠 Accueil</li><li>🎨 Ma passion</li><li>🤝 Nos règles</li><li>💛 Messages</li>
+    </ul>
+    <p>Ton site a ces <strong>4 pages</strong>, chacune dans son fichier. Le rail ci-dessous te montre où tu en es : coche les cases de chaque checklist pour le faire avancer.</p>
+    <nav class="rail" aria-label="Les étapes du projet" id="rail"><ol>
+      <li data-e="1"><a href="#e1">Rechercher<small>A · <span class="prog"></span></small></a></li>
+      <li data-e="2"><a href="#e2">Concevoir<small>B · <span class="prog"></span></small></a></li>
+      <li data-e="3"><a href="#e3">Réaliser<small>C · <span class="prog"></span></small></a></li>
+      <li data-e="4"><a href="#e4">Évaluer<small>D · <span class="prog"></span></small></a></li>
+      <li data-e="5"><a href="#e5">Présenter<small><span class="prog"></span></small></a></li>
+    </ol></nav>
+  </section>
+
+  <section id="portfolio" data-menu="Mon portfolio" class="bloc" aria-labelledby="t-port">
+    <p class="etiquette"><i>🗂️</i> Mon portfolio</p>
+    <h2 id="t-port">Un seul document pour tout garder</h2>
+    <p>Ton <strong>portfolio</strong> est un document de présentation avec <strong>une diapositive par aspect</strong>. Tu en remplis quelques-unes à la fin de chaque étape. Ton enseignant te donne le <strong>modèle à copier</strong> et l'endroit où le déposer.</p>
+    <p>Ce site <strong>n'enregistre rien</strong> : les cases à cocher servent seulement à te guider. Ton vrai travail vit dans ton portfolio.</p>
+  </section>
+
+  <section id="e1" data-menu="1 · Rechercher" class="bloc etape" data-etape="1" aria-labelledby="t-e1">
+    <p class="etiquette"><i>🔎</i> Étape 1 · critère A</p>
+    <h2 id="t-e1">Rechercher</h2>
+    <div class="produire">
+      <h3>Ce que je dois produire</h3>
+      <ol>
+        <li><strong>Mon problème précis</strong> : je repars de mon projet 4.1 de l'activité conceptuelle (une situation où un élève est blessé ou mis à l'écart en ligne) et je vérifie : quoi, qui, où, et un site peut-il aider ?</li>
+        <li><strong>Mon plan de recherche</strong> : une question par page de mon site, avec où chercher, et au moins <strong>2 sources fiables</strong>.</li>
+        <li><strong>Ma petite enquête</strong> : 3 questions posées à quelques élèves du collège.</li>
+        <li><strong>L'analyse d'un site ou d'une application qui existe</strong> : comment protège-t-il ses utilisateurs ?</li>
+        <li><strong>Mon énoncé de projet</strong> : 2 ou 3 phrases qui disent ce que je vais créer, pour qui, et pourquoi.</li>
+      </ol>
+    </div>
+    <div class="diapos">
+      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
+      <ul>
+        <li>Diapo « Mon problème et ma communauté »</li>
+        <li>Diapo « Ma recherche » (faits, réponses de l'enquête, sources)</li>
+        <li>Diapo « Mon analyse d'un site existant »</li>
+        <li>Diapo « Mon énoncé de projet »</li>
+      </ul>
+    </div>
+    <div class="exemple-p"><h3>💡 Exemple</h3><p>« Je vais créer un site de 4 pages pour les élèves dessinateurs du collège. Ils pourront partager leurs dessins, et le site leur dira clairement les règles et quoi faire en cas de moquerie. Je le fabriquerai avec les composants, puis dans VS Code. »</p></div>
+    <div class="liste-ctrl" data-etape="1">
+      <h3>✅ Ma checklist</h3>
+      <label><input type="checkbox"> <span>Mon problème dit <strong>quoi, qui et où</strong>.</span></label>
+      <label><input type="checkbox"> <span>J'ai une question pour <strong>chaque page</strong> de mon site.</span></label>
+      <label><input type="checkbox"> <span>J'ai noté <strong>2 sources fiables</strong> et les réponses de mon enquête, <strong>sans noms</strong>.</span></label>
+      <label><input type="checkbox"> <span>J'ai analysé <strong>un site existant</strong>.</span></label>
+      <label><input type="checkbox"> <span>Mon énoncé dit : <strong>quoi, pour qui, pourquoi, avec quels outils</strong>.</span></label>
+    </div>
+    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="10-recherche.html">chapitre 10</a><span class="dans-sites">chapitre 10 · Recherche</span>, <a class="hors-sites" href="07-vivre-ensemble.html">chapitre 7</a><span class="dans-sites">chapitre 7 · Vivre ensemble</span>.</p>
+  </section>
+
+  <section id="e2" data-menu="2 · Concevoir" class="bloc etape" data-etape="2" aria-labelledby="t-e2">
+    <p class="etiquette"><i>✏️</i> Étape 2 · critère B</p>
+    <h2 id="t-e2">Concevoir</h2>
+    <div class="produire">
+      <h3>Ce que je dois produire</h3>
+      <ol>
+        <li><strong>Mon cahier des charges</strong> : ma fonction principale en une phrase, et une contrainte vérifiable par catégorie (public, contenu, sécurité et respect, navigation, forme graphique, technique, test).</li>
+        <li><strong>Le plan de mon site</strong> : les pages, leurs noms de fichiers et les liens du menu.</li>
+        <li><strong>Trois croquis différents</strong> de ma page d'accueil, dessinés à la main.</li>
+        <li><strong>Mon choix justifié</strong> : je garde un croquis et j'explique pourquoi, en citant mon cahier des charges.</li>
+        <li><strong>Ma maquette annotée</strong> : une boîte par composant, avec son nom, sa couleur et son contenu.</li>
+      </ol>
+    </div>
+    <div class="diapos">
+      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
+      <ul>
+        <li>Diapo « Mon cahier des charges »</li>
+        <li>Diapo « Le plan de mon site »</li>
+        <li>Diapo « Mes trois croquis » (photos)</li>
+        <li>Diapo « Mon choix et ma maquette »</li>
+      </ul>
+    </div>
+    <div class="exemple-p"><h3>💡 Exemple</h3><p>« Je choisis le croquis n° 3 parce que l'encadré « Besoin d'aide ? » est visible sans faire défiler (contrainte de test) et que le menu est en haut de chaque page (navigation). »</p></div>
+    <div class="liste-ctrl" data-etape="2">
+      <h3>✅ Ma checklist</h3>
+      <label><input type="checkbox"> <span>Ma fonction principale suit le modèle <strong>« Mon site doit permettre à … de … en se sentant respectée et en sécurité »</strong>.</span></label>
+      <label><input type="checkbox"> <span>Chaque contrainte se vérifie par <strong>oui ou non</strong>.</span></label>
+      <label><input type="checkbox"> <span>Mes trois croquis sont <strong>vraiment différents</strong>.</span></label>
+      <label><input type="checkbox"> <span>Mon choix donne <strong>au moins 2 raisons</strong> tirées du cahier des charges.</span></label>
+      <label><input type="checkbox"> <span>Ma maquette nomme <strong>chaque composant</strong>.</span></label>
+    </div>
+    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="11-cahier-des-charges.html">chapitre 11</a><span class="dans-sites">chapitre 11 · Cahier des charges</span>, <a class="hors-sites" href="06-plusieurs-pages.html">chapitre 6</a><span class="dans-sites">chapitre 6 · Plusieurs pages</span>, <a class="hors-sites" href="05-composants.html">chapitre 5</a><span class="dans-sites">chapitre 5 · Composants</span>.</p>
+  </section>
+
+  <section id="e3" data-menu="3 · Réaliser" class="bloc etape" data-etape="3" aria-labelledby="t-e3">
+    <p class="etiquette"><i>🛠️</i> Étape 3 · critère C</p>
+    <h2 id="t-e3">Réaliser</h2>
+    <div class="produire">
+      <h3>Ce que je dois produire</h3>
+      <ol>
+        <li><strong>Mon plan de travail</strong> : les étapes dans l'ordre, page par page.</li>
+        <li><strong>Mes pages</strong> : assemblées dans l'<a href="editeur.html">éditeur</a> avec les composants, puis enregistrées dans mon dossier <code>mon-site</code> et terminées dans VS Code.</li>
+        <li><strong>Mon site terminé</strong> : 4 pages reliées par le même menu, avec mes règles, l'encadré d'aide et mes messages bienveillants.</li>
+        <li><strong>Mon journal des modifications</strong> : à chaque fois que je m'écarte de ma maquette, j'écris quoi et pourquoi.</li>
+      </ol>
+    </div>
+    <div class="diapos">
+      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
+      <ul>
+        <li>Diapo « Mon plan de travail »</li>
+        <li>Diapo « Ma réalisation » (captures d'écran à 2 ou 3 moments)</li>
+        <li>Diapo « Mes modifications justifiées »</li>
+      </ul>
+    </div>
+    <div class="exemple-p"><h3>💡 Exemple</h3><p>« J'ai déplacé l'encadré d'aide tout en haut de la page « Nos règles » : en bas, on ne le voyait pas sur un téléphone. »</p></div>
+    <p class="rappel">📮 La boîte à messages bienveillants de la classe (chapitres 8 et 9) alimente ta page « Messages ».</p>
+    <div class="liste-ctrl" data-etape="3">
+      <h3>✅ Ma checklist</h3>
+      <label><input type="checkbox"> <span>Mon plan de travail est <strong>écrit avant</strong> de commencer.</span></label>
+      <label><input type="checkbox"> <span>Mes fichiers sont nommés <strong>sans espace ni accent</strong>, dans un seul dossier.</span></label>
+      <label><input type="checkbox"> <span>Le <strong>même menu</strong> est sur chaque page et <strong>tous les liens marchent</strong>.</span></label>
+      <label><input type="checkbox"> <span>Aucune <strong>donnée personnelle</strong>, et chaque image est à moi ou libre, avec son auteur.</span></label>
+      <label><input type="checkbox"> <span>J'ai noté au moins <strong>un changement</strong> avec sa raison.</span></label>
+    </div>
+    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="02-html.html">chapitre 2</a><span class="dans-sites">chapitre 2 · HTML</span>, <a class="hors-sites" href="03-css.html">chapitre 3</a><span class="dans-sites">chapitre 3 · CSS</span>, <a class="hors-sites" href="04-boites.html">chapitre 4</a><span class="dans-sites">chapitre 4 · Boîtes</span>, <a class="hors-sites" href="05-composants.html">chapitre 5</a><span class="dans-sites">chapitre 5 · Composants</span>, <a class="hors-sites" href="06-plusieurs-pages.html">chapitre 6</a><span class="dans-sites">chapitre 6 · Plusieurs pages</span>, <a class="hors-sites" href="07-vivre-ensemble.html">chapitre 7</a><span class="dans-sites">chapitre 7 · Vivre ensemble</span>.</p>
+  </section>
+
+  <section id="e4" data-menu="4 · Évaluer" class="bloc etape" data-etape="4" aria-labelledby="t-e4">
+    <p class="etiquette"><i>🧪</i> Étape 4 · critère D</p>
+    <h2 id="t-e4">Évaluer</h2>
+    <div class="produire">
+      <h3>Ce que je dois produire</h3>
+      <ol>
+        <li><strong>Mes tests</strong> : je fais utiliser mon site à <strong>2 ou 3 élèves</strong> de ma communauté (trouver l'aide, passer d'une page à l'autre, lire les règles) et je note ce qui se passe.</li>
+        <li><strong>Mon évaluation</strong> : je compare mon site à mon cahier des charges, ligne par ligne.</li>
+        <li><strong>L'impact</strong> : mon site aide-t-il à rapprocher les membres et à les protéger du harcèlement ? Je réponds avec les résultats de mes tests.</li>
+        <li><strong>Mes améliorations</strong> : je propose au moins 2 changements que je ferais avec plus de temps.</li>
+      </ol>
+    </div>
+    <div class="diapos">
+      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
+      <ul>
+        <li>Diapo « Mes tests » (résultats, sans noms)</li>
+        <li>Diapo « Mon évaluation du cahier des charges »</li>
+        <li>Diapo « L'impact de mon site »</li>
+        <li>Diapo « Mes améliorations »</li>
+      </ul>
+    </div>
+    <div class="exemple-p"><h3>💡 Exemple</h3><p>« Trois élèves sur trois ont trouvé l'encadré d'aide en moins de 10 secondes, mais deux n'ont pas compris le lien « Messages ». J'écrirais « Mur des messages gentils » à la place. »</p></div>
+    <div class="liste-ctrl" data-etape="4">
+      <h3>✅ Ma checklist</h3>
+      <label><input type="checkbox"> <span>J'ai testé avec <strong>au moins 2 vrais utilisateurs</strong>.</span></label>
+      <label><input type="checkbox"> <span>J'ai noté leurs résultats <strong>sans écrire leur nom</strong>.</span></label>
+      <label><input type="checkbox"> <span>J'ai vérifié mon cahier des charges <strong>ligne par ligne</strong>.</span></label>
+      <label><input type="checkbox"> <span>J'ai écrit <strong>2 améliorations</strong> précises.</span></label>
+    </div>
+    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="11-cahier-des-charges.html">chapitre 11</a><span class="dans-sites">chapitre 11 · Cahier des charges</span>.</p>
+  </section>
+
+  <section id="e5" data-menu="5 · Présenter" class="bloc etape" data-etape="5" aria-labelledby="t-e5">
+    <p class="etiquette"><i>📣</i> Étape 5 · projet communautaire</p>
+    <h2 id="t-e5">Présenter</h2>
+    <div class="produire">
+      <h3>Ce que je dois produire</h3>
+      <ol>
+        <li><strong>Mon portfolio relu</strong> : orthographe, captures nettes, une diapositive par aspect.</li>
+        <li><strong>Ma proposition au conseil des élèves</strong> : comment faire des groupes de classe en ligne un lieu qui rapproche tous les élèves, en m'appuyant sur mon site.</li>
+        <li><strong>Le dépôt</strong> de mon portfolio et de mon dossier <code>mon-site</code>, comme l'indique mon enseignant.</li>
+      </ol>
+    </div>
+    <div class="diapos">
+      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
+      <ul>
+        <li>Diapo de titre (mon site, ma communauté)</li>
+        <li>Diapo « Ma proposition au conseil des élèves »</li>
+        <li>Diapo « Mes sources »</li>
+      </ul>
+    </div>
+    <div class="sommative"><h3>🎯 Temps fort</h3><p>Présentation au ministère de l'Économie numérique. Ton enseignant te donnera la date et la façon de présenter ton travail.</p></div>
+    <div class="liste-ctrl" data-etape="5">
+      <h3>✅ Ma checklist</h3>
+      <label><input type="checkbox"> <span>J'ai relu mon portfolio <strong>à voix haute</strong>.</span></label>
+      <label><input type="checkbox"> <span>Mes <strong>sources</strong> sont listées.</span></label>
+      <label><input type="checkbox"> <span>Ma proposition s'appuie sur <strong>mon site</strong>.</span></label>
+      <label><input type="checkbox"> <span>Mon travail est bien <strong>déposé</strong> (je vérifie qu'il s'ouvre).</span></label>
+      <label><input type="checkbox"> <span>Je peux <strong>présenter</strong> mon site en 2 minutes.</span></label>
+    </div>
+    
+  </section>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+
+<script>
+/* Le rail avance avec les cases cochées (rien n'est enregistré) */
+(function(){
+  var rail = document.getElementById("rail");
+  function maj(){
+    document.querySelectorAll(".liste-ctrl").forEach(function(l){
+      var c = l.querySelectorAll("input"), n = [].filter.call(c, function(x){ return x.checked; }).length;
+      var li = rail.querySelector('li[data-e="' + l.dataset.etape + '"]');
+      li.querySelector(".prog").textContent = n + "/" + c.length;
+      li.classList.toggle("fini", n === c.length);
+    });
+  }
+  document.addEventListener("change", function(e){ if(e.target.closest(".liste-ctrl")) maj(); });
+  maj();
+})();
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@ window.UNITE = {
     { id:"cours",        titre:"Cours",                 fichier:"cours.html",                 pret:true  },
     { id:"composants",   titre:"Boîte à composants",    fichier:"boite-a-composants.html",    pret:true  },
     { id:"editeur",      titre:"Éditeur",               fichier:"editeur.html",               pret:true  },
-    { id:"projet",       titre:"Projet",                fichier:"projet.html",                pret:false }
+    { id:"projet",       titre:"Projet",                fichier:"projet.html",                pret:true  }
   ]
 };
 /* Sommaire du cours (lien « Sommaire » du menu des chapitres) */
