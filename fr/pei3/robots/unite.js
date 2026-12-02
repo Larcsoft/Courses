@@ -3,9 +3,11 @@
 window.UNITE = {
   titre: "Cinéma et héros",
   parties: [
-    { id:"cours",       titre:"Cours",       fichier:"cours.html",       pret:true  },
-    { id:"simulateur",  titre:"Simulateur",  fichier:"simulateur.html",  pret:true  },
-    { id:"projet",      titre:"Projet",      fichier:"projet.html",      pret:false }
+    { id:"presentation", titre:"Présentation",          fichier:"index.html",                 pret:true  },
+    { id:"activite",     titre:"Activité conceptuelle", fichier:"activite-conceptuelle.html", pret:true  },
+    { id:"cours",        titre:"Cours",                 fichier:"cours.html",                 pret:true  },
+    { id:"simulateur",   titre:"Simulateur",            fichier:"simulateur.html",            pret:true  },
+    { id:"projet",       titre:"Projet",                fichier:"projet.html",                pret:false }
   ]
 };
 window.SOMMAIRE_COURS = "cours.html";

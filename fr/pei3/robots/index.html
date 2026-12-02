@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Présentation · Cinéma et héros · Design PEI 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+/* Présentation de l'unité : tableau de bord en tuiles */
+.pres{max-width:1120px;margin:0 auto;padding:28px 16px 56px;display:grid;gap:18px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tuile{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;align-content:start}
+.tuile h2{font-size:1.25rem;display:flex;align-items:center;gap:10px}
+.tuile h2 i{font-style:normal;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);font-size:1rem}
+.t-enonce{grid-column:span 4;background:var(--pcb);color:var(--pcb-ink);border:0;padding:24px}
+.t-enonce .k{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--silk)}
+.t-enonce blockquote{margin:0;font-family:var(--f-display);font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:700;line-height:1.25}
+.t-enonce blockquote::before{content:"« ";color:var(--jaune)}.t-enonce blockquote::after{content:" »";color:var(--jaune)}
+.concepts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.concepts div{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px}
+.concepts div.large{grid-column:1/-1}
+.concepts b{display:block;font-size:1.1rem}
+.concepts span{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--silk)}
+.t-tache{grid-column:span 2;background:var(--accent);color:#fff;border:0}
+.t-tache h2 i{background:rgba(255,255,255,.25)}
+.t-tache p{font-size:1.1rem}
+/* parcours de l'unité */
+.t-parcours{grid-column:1/-1}
+.etapes-u{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:e}
+.etapes-u li{counter-increment:e}
+.etapes-u a,.etapes-u .bientot{height:100%;display:grid;gap:6px;align-content:start;padding:14px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--paper);color:inherit;text-decoration:none;position:relative}
+.etapes-u a:hover{border-color:var(--accent)}
+.etapes-u b{font-family:var(--f-display);font-size:1.15rem}
+.etapes-u b::before{content:counter(e) ". ";color:var(--accent-ink)}
+.etapes-u .duree{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.etapes-u .go{font-weight:700;color:var(--accent-ink)}
+.etapes-u .bientot{opacity:.6;border-style:dashed}
+.t-questions{grid-column:span 3}
+.t-questions ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:q}
+.t-questions li{counter-increment:q;display:grid;grid-template-columns:2rem 1fr;gap:10px}
+.t-questions li::before{content:counter(q);width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:var(--pcb);color:#fff;font-weight:700}
+.t-cycle{grid-column:span 3}
+.cycle{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cycle li{display:grid;grid-template-columns:2.2rem 1fr;gap:10px;align-items:start}
+.cycle li > span{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--pcb);color:#fff;font-weight:800;font-family:var(--f-display)}
+.cycle b{display:block}
+.cycle small{color:var(--muted)}
+.cycle em{display:inline-block;font-style:normal;font-size:.8rem;background:var(--accent-soft);color:var(--accent-ink);border-radius:99px;padding:0 .6rem;margin-top:2px}
+.t-contenu{grid-column:span 2}
+.t-contenu ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.t-contenu li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.t-ac{grid-column:span 4;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+.t-ac img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.groupes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.groupes span{background:var(--paper);border-radius:8px;padding:6px 10px;font-weight:700}
+.groupes span b{color:var(--accent-ink);margin-right:4px}
+.t-comm{grid-column:1/-1;border-left:6px solid var(--cyan)}
+.lien-btn{justify-self:start;display:inline-block;background:var(--pcb);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.45rem 1.1rem}
+.lien-btn.a-venir{opacity:.5;pointer-events:none}
+@media (max-width:900px){
+  .pres{grid-template-columns:1fr}
+  .pres > *{grid-column:1/-1!important}
+  .etapes-u{grid-template-columns:1fr 1fr}
+  .t-ac{grid-template-columns:1fr}
+}
+@media (max-width:480px){.etapes-u{grid-template-columns:1fr}.concepts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="presentation"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design PEI 3 · Unités 3 et 4 · Présentation de l'unité</p>
+      <h1>Cinéma et <span>héros</span></h1>
+    </div>
+  </div>
+</header>
+
+<main class="pres">
+
+  <section class="tuile t-enonce" aria-label="Énoncé de recherche et concepts">
+    <p class="k">Énoncé de recherche</p>
+    <blockquote>Les innovations influencent les méthodes de production.</blockquote>
+    <div class="concepts">
+      <div><span>Concept clé</span><b>Développement</b></div>
+      <div><span>Concept connexe</span><b>Innovation</b></div>
+      <div class="large"><span>Contexte mondial</span><b>Innovation scientifique et technique</b></div>
+    </div>
+  </section>
+
+  <section class="tuile t-tache" aria-labelledby="t-tache">
+    <h2 id="t-tache"><i>🏁</i> Tâche finale</h2>
+    <p>Notre classe organise un <strong>tournoi de robots</strong>, et rien n'est prêt : ton équipe <strong>programme</strong> un mBot2 et l'<strong>équipe d'instruments</strong>.</p>
+    <p>Évaluée sur les critères <strong>A, B, C et D</strong>, dans ton portfolio.</p>
+  </section>
+
+  <section class="tuile t-parcours" aria-labelledby="t-parcours">
+    <h2 id="t-parcours"><i>🧭</i> Le parcours de l'unité</h2>
+    <ol class="etapes-u" id="etapes-u"></ol>
+  </section>
+
+  <section class="tuile t-questions" aria-labelledby="t-questions">
+    <h2 id="t-questions"><i>💭</i> Les questions de l'activité conceptuelle</h2>
+    <ol>
+      <li><span><strong>Identifier</strong> dans ta source l'innovation et la méthode de production qu'elle a changée.</span></li>
+      <li><span><strong>Décrire</strong> ce qui a changé, avant et après : le temps, le coût, la précision, ou les personnes qui font le travail.</span></li>
+      <li><span><strong>Expliquer</strong>, avec deux arguments tirés de ta source, si cette innovation n'apporte que des avantages ou si elle a aussi des limites.</span></li>
+    </ol>
+  </section>
+
+  <section class="tuile t-cycle" aria-labelledby="t-cycle">
+    <h2 id="t-cycle"><i>🔁</i> Le cycle de design</h2>
+    <ol class="cycle">
+      <li><span>A</span><div><b>Recherche et analyse</b><small>Le défi, le robot, le public : ton plan de recherche.</small></div></li>
+      <li><span>B</span><div><b>Développement des idées</b><small>Cahier des charges, stratégie dans le simulateur, instrument dessiné et coté.</small></div></li>
+      <li><span>C</span><div><b>Création de la solution</b><small>Programmer, régler sur le robot, imprimer et fabriquer l'instrument.</small></div></li>
+      <li><span>D</span><div><b>Évaluation</b><small>Le défi intraclasse : tester le cahier des charges, comparer les méthodes.</small><br><em>Les résultats du défi servent de données</em></div></li>
+    </ol>
+  </section>
+
+  <section class="tuile t-ac" aria-labelledby="t-ac" style="grid-template-columns:1fr">
+    <div style="display:grid;gap:12px">
+      <h2 id="t-ac"><i>🔎</i> Activité conceptuelle</h2>
+      <p class="mono" style="color:var(--muted);font-size:.85rem">1 h · 4 groupes d'experts · des robots qui dansent au Nouvel An chinois</p>
+      <div class="groupes">
+        <span><b>G1</b>L'impression 3D</span><span><b>G2</b>La simulation</span>
+        <span><b>G3</b>Les robots dans les usines</span><span><b>G4</b>Les robots au cinéma</span>
+      </div>
+      <a class="lien-btn" id="lien-activite" href="activite-conceptuelle.html">Ouvrir l'activité →</a>
+    </div>
+  </section>
+
+  <section class="tuile t-contenu" aria-labelledby="t-contenu">
+    <h2 id="t-contenu"><i>📚</i> Ce que tu vas apprendre</h2>
+    <ul>
+      <li>Le mBot2, objet technique : qui fait quoi</li>
+      <li>Programmer avec mBlock, dans le simulateur puis sur le robot</li>
+      <li>Piloter à la télécommande</li>
+      <li>Le cahier des charges : besoin, interacteurs, contraintes</li>
+      <li>Concevoir un objet utile à un autre, dessin coté</li>
+      <li>Préparer ses recherches avant un défi</li>
+    </ul>
+  </section>
+
+  <section class="tuile t-comm" aria-labelledby="t-comm">
+    <h2 id="t-comm"><i>🤝</i> Projet communautaire (proposition)</h2>
+    <p>Après le tournoi, présenter les robots et le simulateur aux élèves du primaire, lors d'un atelier « Mon premier robot ».</p>
+  </section>
+
+</main>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script>
+/* Les étapes du parcours suivent la liste de unite.js (même ordre que le menu horizontal) */
+(function(){
+  var infos = {
+    activite:   ["1 h", "Découvrir, en groupes d'experts, comment les innovations changent la manière de produire."],
+    cours:      ["10 h 30", "8 cours : le robot, mBlock, la télécommande, le cahier des charges, la conception, le défi."],
+    simulateur: ["en classe et à la maison", "Programmer le mBot2 sur les terrains des épreuves, sans robot."],
+    projet:     ["10 h 30", "Préparer ton robot pour le tournoi, de A à D, jusqu'au défi intraclasse."]
+  };
+  var h = "";
+  (window.UNITE ? UNITE.parties : []).forEach(function(p){
+    if(p.id === "presentation") return;
+    var i = infos[p.id] || ["", ""];
+    h += p.pret
+      ? '<li><a href="' + p.fichier + '"><b>' + p.titre + '</b><span class="duree">' + i[0] + '</span><span>' + i[1] + '</span><span class="go">Ouvrir →</span></a></li>'
+      : '<li><span class="bientot"><b>' + p.titre + '</b><span class="duree">' + i[0] + '</span><span>' + i[1] + '</span><span>Bientôt</span></span></li>';
+  });
+  h += '<li><span class="bientot" style="opacity:1;border-style:solid"><b>Évaluations</b><span class="duree">2 × 1 h</span><span>Une formative après 3 semaines, une sommative à la fin du projet, sur papier.</span></span></li>';
+  document.getElementById("etapes-u").innerHTML = h;
+  var act = (window.UNITE ? UNITE.parties : []).filter(function(p){ return p.id === "activite"; })[0];
+  if(act && !act.pret){ var l = document.getElementById("lien-activite"); l.classList.add("a-venir"); l.textContent = "Activité : bientôt en ligne"; l.removeAttribute("href"); }
+})();
+</script>
+</body>
+</html>
