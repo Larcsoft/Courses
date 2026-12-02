@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8. Le cahier des charges · Design PEI 4 · La Ferme des animaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design PEI 4 · La Ferme des animaux · environ 2 h</p>
+      <h1>Le cahier des charges et <span>les idées</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="8"></nav>
+<main class="chapitre">
+
+
+  <section id="commencer" data-menu="Pour commencer" class="bloc" aria-labelledby="t-commencer">
+    <p class="etiquette"><i>💬</i> Pour commencer</p>
+    <h2 id="t-commencer">Une liste qu'on peut vérifier</h2>
+
+    <p class="lead">Ta tâche finale comporte un <strong>cahier des charges</strong>. C'est la liste de ce que ton jeu doit faire et respecter, écrite <strong>avant</strong> de le fabriquer. À la fin, tu reprendras chaque ligne pour dire « oui, c'est respecté » ou « non » (critère D).</p>
+  </section>
+
+  <section id="essentiel" data-menu="L'essentiel" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> L'essentiel</p>
+    <h2 id="t-essentiel">Du cahier des charges au choix</h2>
+    <ol class="mode-emploi">
+      <li><b>La fonction principale</b>Une phrase : « Mon jeu doit permettre à [public] de comprendre [message] en [jouant comment]. »</li>
+      <li><b>Les contraintes</b>Une par catégorie, toujours vérifiable par oui ou non.</li>
+      <li><b>Les idées</b>Au moins trois idées vraiment différentes, compréhensibles par quelqu'un d'autre.</li>
+      <li><b>Le choix justifié</b>Je compare les idées au cahier des charges et j'explique mon choix.</li>
+    </ol>
+  </section>
+
+  <section id="cdc" data-menu="Le cahier des charges" data-niveau="2" class="bloc" aria-labelledby="t-cdc">
+    <h3 id="t-cdc" style="font-size:1.35rem">1 · Le cahier des charges (B i)</h3>
+<table class="journal"><thead><tr><th>Catégorie</th><th>Exemple de contrainte vérifiable</th><th>D'où elle vient</th></tr></thead><tbody><tr><td>👥 Public</td><td>Aucun énoncé ne dépasse 20 mots.</td><td>user story « élève qui n'aime pas lire »</td></tr><tr><td>📖 Contenu</td><td>Au moins 12 questions sur 3 thèmes, chacune avec une source vérifiée.</td><td>chapitres 1 et 4</td></tr><tr><td>🗄️ Données</td><td>Toutes les questions viennent de ma base (aucune écrite dans le programme).</td><td>chapitres 3 et 4</td></tr><tr><td>🎮 Règles</td><td>Une partie dure moins de 5 minutes.</td><td>prototype papier, chapitre 6</td></tr><tr><td>📱 Interface</td><td>Les boutons font au moins 48 px et sont en bas de l'écran.</td><td>chapitre 7</td></tr><tr><td>💡 Message</td><td>Chaque réponse affiche ce que représente le personnage.</td><td>énoncé de projet</td></tr><tr><td>🔒 Sécurité</td><td>Le classement n'affiche que des pseudos.</td><td>base en ligne, chapitre 10</td></tr></tbody></table><p class="prose">Une contrainte <strong>vérifiable</strong> : « moins de 5 minutes » ✅. Une contrainte <strong>non vérifiable</strong> : « amusant » ❌ (mais « 4 testeurs sur 5 veulent rejouer » ✅).</p>
+  </section>
+
+  <section id="idees" data-menu="Les idées" data-niveau="2" class="bloc" aria-labelledby="t-idees">
+    <h3 id="t-idees" style="font-size:1.35rem">2 · Trois idées vraiment différentes (B ii)</h3>
+<table class="journal"><thead><tr><th>Idée</th><th>Support</th><th>Mécaniques</th><th>Interface</th></tr></thead><tbody><tr><td>A · Le mur qui change</td><td>téléphone</td><td>répondre + vies</td><td>les règles du mur s'effacent à chaque erreur</td></tr><tr><td>B · La course au moulin</td><td>plateau + cartes Access</td><td>dé + avancer + répondre</td><td>plateau imprimé, pions des animaux en 3D</td></tr><tr><td>C · Le grand écran de la ferme</td><td>ordinateur + téléphones</td><td>répondre vite + affronter</td><td>la question au tableau, les réponses sur les téléphones</td></tr></tbody></table><p class="prose">Chaque idée est présentée par un <strong>croquis annoté</strong> et une phrase. Quelqu'un d'autre doit pouvoir la comprendre sans toi.</p>
+  </section>
+
+  <section id="choix" data-menu="Le choix justifié" data-niveau="2" class="bloc" aria-labelledby="t-choix">
+    <h3 id="t-choix" style="font-size:1.35rem">3 · Choisir et justifier (B iii)</h3>
+<table class="journal"><thead><tr><th>Contrainte</th><th>Idée A</th><th>Idée B</th><th>Idée C</th></tr></thead><tbody><tr><td>Partie &lt; 5 min</td><td>✅</td><td>❌ (15 min)</td><td>✅</td></tr><tr><td>Questions venant de la base</td><td>✅</td><td>✅ (cartes)</td><td>✅</td></tr><tr><td>Réponse expliquée</td><td>✅</td><td>⚠️ au verso</td><td>✅</td></tr><tr><td>Faisable en 6 h</td><td>✅</td><td>✅</td><td>⚠️ deux appareils</td></tr></tbody></table><div class="consigne large"><p><strong>Exemple :</strong> « Je choisis l'idée A : elle respecte toutes mes contraintes. L'idée C plaisait plus aux testeurs, mais relier deux appareils risque de dépasser le temps : je la garde comme amélioration. »</p></div>
+  </section>
+
+  <section id="a-ecrire" data-menu="À écrire" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> À écrire dans le cahier</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">Le cahier des charges</h3>
+      <ul>
+        <li>Fonction principale : <strong>« Mon jeu doit permettre à … de comprendre … en … »</strong>.</li>
+        <li>Une contrainte par catégorie : <strong>public, contenu, données, règles, interface, message, sécurité</strong>.</li>
+        <li>Une contrainte se vérifie par <strong>oui ou non</strong>.</li>
+        <li>Trois idées <strong>différentes</strong>, un tableau de comparaison, un choix <strong>justifié</strong> par le cahier des charges.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercices sur le site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercices sur le site</p>
+    <h2 id="t-exos">À toi de jouer</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="vraifaux">
+        <p class="q">Contrainte vérifiable ?</p>
+        <ol>
+          <li data-reponse="faux" data-explication="Impossible à vérifier par oui ou non.">Le jeu est beau.</li>
+          <li data-reponse="vrai" data-explication="On compte : oui ou non.">Chaque partie compte 10 questions.</li>
+          <li data-reponse="vrai" data-explication="On regarde l'écran : oui ou non.">Le classement n'affiche que des pseudos.</li>
+          <li data-reponse="faux" data-explication="À préciser : « 4 joueurs sur 5 trouvent qui représente Staline après une partie ».">Les joueurs apprennent beaucoup.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="associer" data-options="Public|Données|Interface|Sécurité" data-explication="">
+        <p class="q">Quelle catégorie ?</p>
+        <ol>
+          <li data-reponse="Public">Les énoncés font moins de 20 mots</li>
+          <li data-reponse="Données">Les questions viennent de la table Question</li>
+          <li data-reponse="Interface">Les boutons sont dans la zone du pouce</li>
+          <li data-reponse="Sécurité">Aucun vrai nom n'est enregistré</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="On justifie par le cahier des charges.">
+        <p class="q">Quelle est la meilleure justification d'un choix ?</p>
+        <div class="choix"><button>Je la préfère.</button><button data-ok>Elle respecte 4 contraintes sur 4 de mon cahier des charges, contre 2 pour les autres.</button><button>C'est la plus facile.</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercice dans le cahier" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercice dans le cahier</p>
+    <h2 id="t-cahier">Mon cahier des charges et mes idées</h2>
+    <div class="consigne">
+      <ol>
+        <li>Écris ta <strong>fonction principale</strong>.</li>
+        <li>Écris <strong>7 contraintes vérifiables</strong>, une par catégorie, en reliant chacune à ta recherche (user stories, tests du prototype).</li>
+        <li>Dessine <strong>3 idées</strong> différentes, avec croquis annotés.</li>
+        <li>Fais le tableau de comparaison et rédige ton <strong>choix justifié</strong>, avec ses limites.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Pour aller plus loin" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Pour aller plus loin</p>
+    <details class="loin">
+      <summary id="t-loin">Les contraintes de l'école</summary>
+      <div class="dedans"><p>Ajoute les contraintes de fabrication : temps disponible, outils de l'école (Access, Thunkable, Python, imprimante 3D), images libres de droits. Une idée géniale mais impossible à réaliser dans le temps n'est pas un bon choix.</p></div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="Je sais…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ Je sais…</h2>
+    <label><input type="checkbox"> écrire une fonction principale et des contraintes vérifiables ;</label>
+    <label><input type="checkbox"> présenter trois idées différentes et compréhensibles ;</label>
+    <label><input type="checkbox"> choisir une idée et la justifier par le cahier des charges.</label>
+    <p><em>Retiens : le cahier des charges est écrit avant, et il sert de juge à la fin.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Présentation · La Ferme des animaux · Design PEI 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+/* PEI 4 : 3 étapes dans le parcours */
+.etapes-u{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:900px){.etapes-u{grid-template-columns:1fr 1fr!important}}
+@media (max-width:480px){.etapes-u{grid-template-columns:1fr!important}}
+/* Présentation de l'unité : tableau de bord en tuiles */
+.pres{max-width:1120px;margin:0 auto;padding:28px 16px 56px;display:grid;gap:18px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tuile{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;align-content:start}
+.tuile h2{font-size:1.25rem;display:flex;align-items:center;gap:10px}
+.tuile h2 i{font-style:normal;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);font-size:1rem}
+.t-enonce{grid-column:span 4;background:var(--pcb);color:var(--pcb-ink);border:0;padding:24px}
+.t-enonce .k{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--silk)}
+.t-enonce blockquote{margin:0;font-family:var(--f-display);font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:700;line-height:1.25}
+.t-enonce blockquote::before{content:"« ";color:var(--jaune)}.t-enonce blockquote::after{content:" »";color:var(--jaune)}
+.concepts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.concepts div{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px}
+.concepts div.large{grid-column:1/-1}
+.concepts b{display:block;font-size:1.1rem}
+.concepts span{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--silk)}
+.t-tache{grid-column:span 2;background:var(--accent);color:#fff;border:0}
+.t-tache h2 i{background:rgba(255,255,255,.25)}
+.t-tache p{font-size:1.1rem}
+/* parcours de l'unité */
+.t-parcours{grid-column:1/-1}
+.etapes-u{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:e}
+.etapes-u li{counter-increment:e}
+.etapes-u a,.etapes-u .bientot{height:100%;display:grid;gap:6px;align-content:start;padding:14px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--paper);color:inherit;text-decoration:none;position:relative}
+.etapes-u a:hover{border-color:var(--accent)}
+.etapes-u b{font-family:var(--f-display);font-size:1.15rem}
+.etapes-u b::before{content:counter(e) ". ";color:var(--accent-ink)}
+.etapes-u .duree{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.etapes-u .go{font-weight:700;color:var(--accent-ink)}
+.etapes-u .bientot{opacity:.6;border-style:dashed}
+.t-questions{grid-column:span 3}
+.t-questions ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:q}
+.t-questions li{counter-increment:q;display:grid;grid-template-columns:2rem 1fr;gap:10px}
+.t-questions li::before{content:counter(q);width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:var(--pcb);color:#fff;font-weight:700}
+.t-cycle{grid-column:span 3}
+.cycle{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cycle li{display:grid;grid-template-columns:2.2rem 1fr;gap:10px;align-items:start}
+.cycle li > span{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--pcb);color:#fff;font-weight:800;font-family:var(--f-display)}
+.cycle b{display:block}
+.cycle small{color:var(--muted)}
+.cycle em{display:inline-block;font-style:normal;font-size:.8rem;background:var(--accent-soft);color:var(--accent-ink);border-radius:99px;padding:0 .6rem;margin-top:2px}
+.t-contenu{grid-column:span 2}
+.t-contenu ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.t-contenu li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.t-ac{grid-column:span 4;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+.t-ac img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.groupes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.groupes span{background:var(--paper);border-radius:8px;padding:6px 10px;font-weight:700}
+.groupes span b{color:var(--accent-ink);margin-right:4px}
+.t-comm{grid-column:1/-1;border-left:6px solid var(--cyan)}
+.lien-btn{justify-self:start;display:inline-block;background:var(--pcb);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.45rem 1.1rem}
+.lien-btn.a-venir{opacity:.5;pointer-events:none}
+@media (max-width:900px){
+  .pres{grid-template-columns:1fr}
+  .pres > *{grid-column:1/-1!important}
+  .etapes-u{grid-template-columns:1fr 1fr}
+  .t-ac{grid-template-columns:1fr}
+}
+@media (max-width:480px){.etapes-u{grid-template-columns:1fr}.concepts{grid-template-columns:1fr}}
+</style>
+</head>
+<body><header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="presentation"></nav>
+    <span class="balise-deco" aria-hidden="true" style="position:absolute;right:16px;top:14px;font-family:var(--f-mono);font-size:2rem;color:rgba(255,255,255,.35)">▦</span>
+    <div>
+      <p class="silk">Design PEI 4 · Unité 3 · Présentation de l'unité</p>
+      <h1><span>La Ferme des animaux</span></h1>
+    </div>
+  </div>
+</header>
+
+<main class="pres">
+
+  <section class="tuile t-enonce" aria-label="Énoncé de recherche et concepts">
+    <p class="k">Énoncé de recherche</p>
+    <blockquote>Les réalisations artistiques nous font réfléchir sur nos sociétés.</blockquote>
+    <div class="concepts">
+      <div><span>Concept clé</span><b>Communauté</b></div>
+      <div><span>Concept connexe</span><b>Perspective</b></div>
+      <div class="large"><span>Contexte mondial</span><b>Orientation dans l'espace et le temps</b></div>
+    </div>
+  </section>
+
+  <section class="tuile t-tache" aria-labelledby="t-tache">
+    <h2 id="t-tache"><i>🏁</i> Tâche finale</h2>
+    <p>Un <strong>cahier des charges et un quiz</strong> en lien avec <em>La Ferme des animaux</em>.</p>
+    <p>Évaluée sur les critères <strong>A, B, C et D</strong>.</p>
+  </section>
+
+  <section class="tuile t-parcours" aria-labelledby="t-parcours">
+    <h2 id="t-parcours"><i>🧭</i> Le parcours de l'unité</h2>
+    <ol class="etapes-u" id="etapes-u"></ol>
+  </section>
+
+  <section class="tuile t-questions" aria-labelledby="t-questions">
+    <h2 id="t-questions"><i>💭</i> Les questions de l'activité conceptuelle</h2>
+    <ol>
+      <li><span><strong>Identifier</strong> la réalisation artistique présentée dans votre source (auteur, date, forme d'art) et le sujet de société dont elle parle.</span></li>
+      <li><span><strong>Décrire</strong> comment l'artiste représente ce sujet (personnages, symboles, matériaux, couleurs…).</span></li>
+      <li><span><strong>Expliquer</strong>, avec deux arguments tirés de votre source, ce que cette réalisation nous fait comprendre sur la société.</span></li>
+      <li><span><strong>Justifier</strong>, avec un exemple de votre source, pourquoi l'artiste passe par l'art (une histoire, une image, un objet) plutôt que de dire directement les choses.</span></li>
+    </ol>
+  </section>
+
+  <section class="tuile t-cycle" aria-labelledby="t-cycle">
+    <h2 id="t-cycle"><i>🔁</i> Le cycle de design</h2>
+    <ol class="cycle">
+      <li><span>A</span><div><b>Recherche et analyse</b><small>Comprendre le problème et le besoin, rechercher.</small><br><em>Débute par l'activité conceptuelle</em></div></li>
+      <li><span>B</span><div><b>Développement des idées</b><small>Cahier des charges, idées, choix justifié.</small></div></li>
+      <li><span>C</span><div><b>Création de la solution</b><small>Planifier, réaliser, ajuster.</small></div></li>
+      <li><span>D</span><div><b>Évaluation</b><small>Tester, mesurer l'impact, améliorer.</small></div></li>
+    </ol>
+  </section>
+
+  <section class="tuile t-ac" aria-labelledby="t-ac">
+    <img src="images/u3-doc1-mur-de-la-grange.png" alt="Deux murs de grange rouges. Au début : « Nos règles : 1. Aucun animal ne dormira dans un lit. 2. Aucun animal ne boira d&#x27;alcool. 3. Tous les animaux sont égaux. », avec une vache, un cheval et un mouton. Plus tard, le même mur avec des ajouts en jaune : « … dans un lit avec des draps », « … d&#x27;alcool avec excès », « … égaux mais certains sont plus égaux que d&#x27;autres », avec un cochon et un chien." width="1400" height="640">
+    <div style="display:grid;gap:12px">
+      <h2 id="t-ac"><i>🔎</i> Activité conceptuelle</h2>
+      <p class="mono" style="color:var(--muted);font-size:.85rem">2 × 45 min · 4 groupes d'experts</p>
+      <div class="groupes">
+        <span><b>G1</b>Le roman</span><span><b>G2</b>La peinture</span>
+        <span><b>G3</b>Le dessin de presse</span><span><b>G4</b>La sculpture</span>
+      </div>
+      <a class="lien-btn" id="lien-activite" href="activite-conceptuelle.html">Ouvrir l'activité →</a>
+    </div>
+  </section>
+
+  <section class="tuile t-contenu" aria-labelledby="t-contenu">
+    <h2 id="t-contenu"><i>📚</i> Contenu de l'unité</h2>
+    <ul>
+      <li>Bases de données SQLite</li>
+      <li>Python et Kivy</li>
+      <li>Produit numérique : modélisation</li>
+      <li>Produit physique : conception d'un produit</li>
+    </ul>
+  </section>
+
+  <section class="tuile t-comm" aria-labelledby="t-comm">
+    <h2 id="t-comm"><i>🤝</i> Projet communautaire</h2>
+    <p>Proposer au club lecture un quiz qui aide les élèves à comprendre une œuvre togolaise ou africaine qui fait réfléchir sur la société.</p>
+  </section>
+
+</main>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script>
+/* Les étapes du parcours suivent la liste de unite.js (même ordre que le menu horizontal) */
+(function(){
+  var infos = {
+    activite: ["2 × 45 min", "Découvrir, en groupes d'experts, comment un roman, une peinture, un dessin de presse et une sculpture font réfléchir sur la société."],
+    cours:    ["11 chapitres", "Propagande et fausses informations, bases de données (Merise, Access), règles du jeu, interfaces, algorithme, base en ligne, animaux en 3D."],
+    projet:   ["", "Concevoir ton quiz sur La Ferme des animaux en suivant le cycle de design, de A à D."]
+  };
+  var h = "";
+  (window.UNITE ? UNITE.parties : []).forEach(function(p){
+    if(p.id === "presentation") return;
+    var i = infos[p.id] || ["", ""];
+    h += p.pret
+      ? '<li><a href="' + p.fichier + '"><b>' + p.titre + '</b><span class="duree">' + i[0] + '</span><span>' + i[1] + '</span><span class="go">Ouvrir →</span></a></li>'
+      : '<li><span class="bientot"><b>' + p.titre + '</b><span class="duree">' + i[0] + '</span><span>' + i[1] + '</span><span>Bientôt</span></span></li>';
+  });
+  document.getElementById("etapes-u").innerHTML = h;
+  var act = (window.UNITE ? UNITE.parties : []).filter(function(p){ return p.id === "activite"; })[0];
+  if(act && !act.pret){ var l = document.getElementById("lien-activite"); l.classList.add("a-venir"); l.textContent = "Activité : bientôt en ligne"; l.removeAttribute("href"); }
+})();
+</script>
+</body>
+</html>

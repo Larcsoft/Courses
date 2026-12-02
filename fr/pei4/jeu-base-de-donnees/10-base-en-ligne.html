@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10. Une base en ligne · Design PEI 4 · La Ferme des animaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.reseau{margin:0;max-width:920px}.reseau svg{width:100%;height:auto;background:#fff;border-radius:12px;box-shadow:var(--ombre)}.reseau figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design PEI 4 · La Ferme des animaux · environ 2 h</p>
+      <h1>Une base en ligne pour <span>plusieurs appareils</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="10"></nav>
+<main class="chapitre">
+
+
+  <section id="commencer" data-menu="Pour commencer" class="bloc" aria-labelledby="t-commencer">
+    <p class="etiquette"><i>💬</i> Pour commencer</p>
+    <h2 id="t-commencer">Ta base Access ne sort pas de l'ordinateur</h2>
+
+    <p class="lead">Ta base Access vit dans un fichier, sur un ordinateur. Un téléphone ne peut pas l'ouvrir. Pour qu'un jeu sur téléphone utilise tes questions, ou pour que <strong>plusieurs appareils jouent ensemble</strong>, il faut une base <strong>en ligne</strong>.</p>
+    <figure class="reseau"><svg viewBox="0 0 900 260" role="img" aria-label="Access sert à concevoir. La base est copiée dans Supabase, en ligne. Le téléphone (Thunkable) et l'ordinateur (Python) lisent et écrivent dans Supabase." font-family="Roboto, sans-serif">
+<rect x="20" y="90" width="170" height="80" rx="12" fill="#fff" stroke="#A4373A" stroke-width="2.5"/><text x="105" y="125" text-anchor="middle" font-weight="700">Access</text><text x="105" y="148" text-anchor="middle" font-size="13">je conçois et je teste</text>
+<path d="M190 130 H320" stroke="#555" stroke-width="2.5" marker-end="url(#f)"/><text x="255" y="120" text-anchor="middle" font-size="13">export CSV</text>
+<rect x="320" y="70" width="230" height="120" rx="60" fill="#E5F4EA" stroke="#1E7F46" stroke-width="2.5"/><text x="435" y="120" text-anchor="middle" font-weight="700">Supabase</text><text x="435" y="143" text-anchor="middle" font-size="13">la base en ligne</text><text x="435" y="162" text-anchor="middle" font-size="13">(langage SQL)</text>
+<path d="M550 105 L690 55" stroke="#555" stroke-width="2.5" marker-end="url(#f)" marker-start="url(#f)"/><path d="M550 155 L690 205" stroke="#555" stroke-width="2.5" marker-end="url(#f)" marker-start="url(#f)"/>
+<rect x="690" y="20" width="190" height="70" rx="12" fill="#fff" stroke="#204394" stroke-width="2.5"/><text x="785" y="50" text-anchor="middle" font-weight="700">📱 Téléphone</text><text x="785" y="72" text-anchor="middle" font-size="13">Thunkable</text>
+<rect x="690" y="170" width="190" height="70" rx="12" fill="#fff" stroke="#204394" stroke-width="2.5"/><text x="785" y="200" text-anchor="middle" font-weight="700">🖥️ Ordinateur</text><text x="785" y="222" text-anchor="middle" font-size="13">Python (ou Pyto)</text>
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#555"/></marker></defs>
+</svg><figcaption>Access sert à concevoir ; Supabase sert la base en ligne à tous les appareils.</figcaption></figure>
+  </section>
+
+  <section id="essentiel" data-menu="L'essentiel" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> L'essentiel</p>
+    <h2 id="t-essentiel">Une base en ligne, comment ça marche ?</h2>
+    <ol class="mode-emploi">
+      <li><b>Un serveur garde la base</b>Supabase héberge une base de données en ligne, avec les mêmes tables que ton plan Merise.</li>
+      <li><b>On lui parle par une adresse</b>Chaque table a une adresse web : …/rest/v1/questions. C'est une API.</li>
+      <li><b>Lire = GET, écrire = POST</b>GET demande des lignes ; POST en ajoute une (un score, une réponse).</li>
+      <li><b>Une clé ouvre la porte</b>La clé publique de la classe autorise seulement ce que le professeur a permis.</li>
+    </ol>
+  </section>
+
+  <section id="copier" data-menu="1 · Copier la base" data-niveau="2" class="bloc" aria-labelledby="t-copier">
+    <h3 id="t-copier" style="font-size:1.35rem">1 · Passer d'Access à Supabase</h3>
+    <ol class="mode-emploi">
+      <li><b>Renommer les champs</b>Dans Access, sans accents ni espaces : enonce, bonne_reponse, mauvaise1, mauvaise2, theme, groupe.</li>
+      <li><b>Exporter</b>Clic droit sur la table &gt; Exporter &gt; Fichier texte, séparateur virgule, avec les noms des champs, en UTF-8.</li>
+      <li><b>Importer</b>Dans Supabase, ton professeur (ou toi, s'il t'a donné l'accès) importe le fichier CSV dans la table <code>questions</code>.</li>
+      <li><b>Vérifier</b>Les accents sont-ils corrects ? Le nombre de lignes est-il le même ?</li>
+    </ol>
+  </section>
+
+  <section id="thunkable" data-menu="2 · Dans Thunkable" data-niveau="2" class="bloc" aria-labelledby="t-thunkable">
+    <h3 id="t-thunkable" style="font-size:1.35rem">2 · Lire les questions dans Thunkable</h3>
+<table class="journal"><thead><tr><th>Étape</th><th>Dans Thunkable</th></tr></thead><tbody><tr><td>Ajouter le composant</td><td>Composant <strong>Web API</strong> (non visible), nommé <code>BaseQuiz</code>.</td></tr><tr><td>Régler l'adresse</td><td>URL : <code>https://VOTRE-PROJET.supabase.co/rest/v1/questions?select=*&amp;groupe=eq.G3</code></td></tr><tr><td>Régler les en-têtes</td><td>Headers : un objet avec <code>apikey</code> et <code>Authorization</code> = <code>Bearer</code> + la clé.</td></tr><tr><td>Appeler</td><td>« call BaseQuiz's Get » au démarrage de l'écran ; la réponse est une liste.</td></tr><tr><td>Lire une question</td><td>« get property enonce of object » sur l'élément n° (numéro de la question) de la liste.</td></tr><tr><td>Envoyer un score</td><td>« call BaseQuiz's Post » avec l'adresse …/scores et un objet pseudo, score, groupe.</td></tr></tbody></table><p class="prose">🛟 <strong>Pas de réseau ?</strong> Garde une copie de 5 questions dans une <em>Local Table</em> de Thunkable et utilise-la si l'appel échoue.</p><p class="prose">📵 <strong>Pas de téléphone ?</strong> L'aperçu web de Thunkable fonctionne sur l'ordinateur.</p>
+  </section>
+
+  <section id="python" data-menu="3 · En Python" data-niveau="2" class="bloc" aria-labelledby="t-python">
+    <h3 id="t-python" style="font-size:1.35rem">3 · Lire et écrire en Python (ordinateur ou Pyto)</h3>
+<pre class="code"><code>import requests
+
+URL = &quot;https://VOTRE-PROJET.supabase.co/rest/v1/&quot;    # donnée par le professeur
+CLE = &quot;CLE-PUBLIQUE-DE-LA-CLASSE&quot;                     # donnée par le professeur
+ENTETES = {&quot;apikey&quot;: CLE, &quot;Authorization&quot;: &quot;Bearer &quot; + CLE}
+
+# Lire les questions de mon groupe
+reponse = requests.get(URL + &quot;questions?select=*&amp;groupe=eq.G3&quot;, headers=ENTETES)
+questions = reponse.json()        # une liste de dictionnaires
+print(len(questions), &quot;questions reçues&quot;)
+print(questions[0][&quot;enonce&quot;])
+
+# Enregistrer un score (pseudo seulement)
+requests.post(URL + &quot;scores&quot;, headers=ENTETES, json={&quot;pseudo&quot;: &quot;Malabar42&quot;, &quot;score&quot;: 7, &quot;groupe&quot;: &quot;G3&quot;})</code></pre><p class="prose">Remplace la liste écrite à la main du chapitre 9 par <code>questions</code> : ton jeu Python utilise maintenant la même base que le téléphone.</p>
+  </section>
+
+  <section id="multi" data-menu="4 · Plusieurs appareils" data-niveau="2" class="bloc" aria-labelledby="t-multi">
+    <h3 id="t-multi" style="font-size:1.35rem">4 · Défi : un jeu sur plusieurs appareils</h3>
+
+    <p>Principe du <strong>quiz buzzer</strong> : l'ordinateur (l'<strong>écran maître</strong>) affiche la question en grand ; chaque joueur répond sur son téléphone (la <strong>manette</strong>). Les deux ne se parlent pas directement : ils passent par la base.</p>
+    <table class="journal"><thead><tr><th>Qui</th><th>Fait quoi</th><th>Table utilisée</th></tr></thead><tbody><tr><td>🖥️ Écran maître (Python)</td><td>écrit le numéro de la question en cours, puis lit les réponses chaque seconde et affiche le classement</td><td><code>partie</code>, <code>buzz</code></td></tr><tr><td>📱 Manette (Thunkable)</td><td>lit la question en cours chaque seconde (composant Timer) et envoie la réponse du joueur</td><td><code>partie</code>, <code>buzz</code></td></tr></tbody></table>
+    <p class="prose">📥 Le programme de départ de l'écran maître : <a href="fichiers/ecran_maitre.py" download>ecran_maitre.py</a>. Ton professeur te donne l'adresse et la clé de la classe.</p>
+  </section>
+
+  <section id="securite" data-menu="5 · Sécurité" data-niveau="2" class="bloc" aria-labelledby="t-securite">
+    <h3 id="t-securite" style="font-size:1.35rem">5 · Sécurité et données personnelles</h3>
+    <ol class="mode-emploi">
+      <li><b>Des pseudos, jamais de vrais noms</b>Ni nom, ni photo, ni âge, ni classe dans la base.</li>
+      <li><b>La clé publique n'est pas un mot de passe</b>Elle est visible dans l'application : la base n'autorise donc que lire les questions et ajouter un score ou une réponse.</li>
+      <li><b>Rien de secret</b>Ne mets dans la base que ce que tout le monde peut voir.</li>
+    </ol>
+  </section>
+
+  <section id="a-ecrire" data-menu="À écrire" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> À écrire dans le cahier</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">La base en ligne</h3>
+      <ul>
+        <li>Une base <strong>en ligne</strong> est hébergée sur un serveur ; plusieurs appareils l'utilisent en même temps.</li>
+        <li>On lui parle par une <strong>API</strong> : une adresse par table, <strong>GET</strong> pour lire, <strong>POST</strong> pour ajouter.</li>
+        <li>Access sert à <strong>concevoir</strong> ; Supabase sert la base au téléphone et à l'ordinateur.</li>
+        <li><strong>Pseudos seulement</strong>, aucune donnée personnelle ; la clé publique n'ouvre que ce qui est permis.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercices sur le site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercices sur le site</p>
+    <h2 id="t-exos">À toi de jouer</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="GET|POST" data-explication="">
+        <p class="q">GET ou POST ?</p>
+        <ol>
+          <li data-reponse="GET">Récupérer les questions du groupe G3</li>
+          <li data-reponse="POST">Enregistrer le score d'une partie</li>
+          <li data-reponse="GET">Afficher le classement</li>
+          <li data-reponse="POST">Envoyer la réponse d'un joueur</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="Il faut une base hébergée en ligne, accessible par une adresse.">
+        <p class="q">Pourquoi le téléphone ne peut-il pas lire directement la base Access ?</p>
+        <div class="choix"><button>Access est trop lent</button><button data-ok>Le fichier Access est sur un ordinateur, pas en ligne</button><button>Thunkable n'aime pas les bases de données</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">Vrai ou faux ?</p>
+        <ol>
+          <li data-reponse="faux" data-explication="Pseudos seulement : la base est en ligne.">Je peux enregistrer le vrai prénom des joueurs dans le classement.</li>
+          <li data-reponse="vrai" data-explication="C'est la base qui les relie.">L'écran maître et les manettes passent par la même base.</li>
+          <li data-reponse="vrai" data-explication="C'est le plan de secours.">Si le réseau tombe, une copie locale de quelques questions permet de jouer quand même.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercice dans le cahier" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercice dans le cahier</p>
+    <h2 id="t-cahier">Ma base en ligne</h2>
+    <div class="consigne">
+      <ol>
+        <li>Prépare l'export de ta table Question (noms de champs sans accents) et vérifie l'import avec ton professeur.</li>
+        <li>Fais afficher <strong>une question</strong> de la base en ligne dans ton jeu (Thunkable ou Python). Capture d'écran dans ton portfolio.</li>
+        <li>Enregistre <strong>un score</strong> avec un pseudo et vérifie qu'il apparaît dans la base.</li>
+        <li>Note dans ton journal ce qui n'a pas marché du premier coup et comment tu l'as réglé (critère C iii).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Pour aller plus loin" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Pour aller plus loin</p>
+    <details class="loin">
+      <summary id="t-loin">Le SQL derrière l'adresse</summary>
+      <div class="dedans"><p><code>questions?select=*&amp;groupe=eq.G3</code> veut dire, en SQL : <code>SELECT * FROM questions WHERE groupe = 'G3';</code>. C'est le même langage qu'au chapitre 4.</p></div>
+    </details>
+    <details class="loin">
+      <summary>Le temps réel</summary>
+      <div class="dedans"><p>Lire la base chaque seconde marche pour une classe. Les grands jeux en ligne utilisent un « canal temps réel » qui prévient les appareils dès qu'une ligne change.</p></div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="Je sais…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ Je sais…</h2>
+    <label><input type="checkbox"> expliquer pourquoi un jeu sur plusieurs appareils a besoin d'une base en ligne ;</label>
+    <label><input type="checkbox"> lire des questions (GET) et enregistrer un score (POST) ;</label>
+    <label><input type="checkbox"> protéger les joueurs avec des pseudos et une clé limitée.</label>
+    <p><em>Retiens : la base en ligne est le point de rendez-vous de tous les appareils.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

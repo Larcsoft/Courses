@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11. Les animaux en 3D · Design PEI 4 · La Ferme des animaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.pion{margin:0;max-width:820px}.pion svg{width:100%;height:auto;background:#fff;border-radius:12px;box-shadow:var(--ombre)}.pion figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design PEI 4 · La Ferme des animaux · environ 2 h</p>
+      <h1>Les animaux de la ferme <span>en 3D</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="11"></nav>
+<main class="chapitre">
+
+
+  <section id="commencer" data-menu="Pour commencer" class="bloc" aria-labelledby="t-commencer">
+    <p class="etiquette"><i>💬</i> Pour commencer</p>
+    <h2 id="t-commencer">Des animaux qu'on peut prendre en main</h2>
+
+    <p class="lead">Les personnages de <em>La Ferme des animaux</em> sont des animaux, et chaque espèce représente un groupe de la société. C'est une chance pour un designer : leur <strong>forme</strong> peut raconter leur <strong>rôle</strong>. Aujourd'hui, tu modélises un personnage en 3D sur <strong>Tinkercad</strong>.</p>
+    <div class="cartes">
+  <div class="carte"><h3><b>1</b> Le pion = une ligne de la base</h3><p>Chaque pion est un personnage de ta table <strong>Personnage</strong>. Sa <strong>clé</strong> (P1, P2…) est gravée sous le socle, et les cartes questions portent la même clé : le plateau devient une base de données qu'on peut toucher.</p></div>
+  <div class="carte"><h3><b>2</b> Une forme qui raconte</h3><p>Le rôle du personnage se voit dans sa forme : Napoléon plus grand que les autres, Malabar large et solide, Brille-Babil avec une bouche ouverte en porte-voix, les moutons tous <strong>identiques</strong> (copiés-collés, comme leur slogan).</p></div>
+  <div class="carte"><h3><b>3</b> Le moulin du hasard</h3><p>Le moulin est au cœur du roman. Ses ailes tournent sur un axe et s'arrêtent sur un thème : c'est le <strong>hasard</strong> du chapitre 9, en objet. Il remplace le dé.</p></div>
+  <div class="carte"><h3><b>4</b> Dans le jeu vidéo aussi</h3><p>Une capture de ton modèle Tinkercad, sur fond uni, devient l'<strong>image du personnage</strong> dans ton application : la même création sert au plateau et à l'écran.</p></div>
+</div>
+  </section>
+
+  <section id="essentiel" data-menu="L'essentiel" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> L'essentiel</p>
+    <h2 id="t-essentiel">Modéliser avec des formes simples</h2>
+    <ol class="mode-emploi">
+      <li><b>Décomposer</b>Je regarde l'animal comme un assemblage de formes : sphère, cylindre, cône, boîte.</li>
+      <li><b>Assembler</b>Je place, redimensionne et aligne chaque forme, puis je les regroupe.</li>
+      <li><b>Creuser</b>Une forme « trou » enlève de la matière : pour graver la clé sous le socle.</li>
+      <li><b>Préparer l'impression</b>Un socle plat, pas de partie dans le vide, une taille de pion, un fichier STL.</li>
+    </ol>
+  </section>
+
+  <section id="decomposer" data-menu="1 · Décomposer" data-niveau="2" class="bloc" aria-labelledby="t-decomposer">
+    <h3 id="t-decomposer" style="font-size:1.35rem">1 · Décomposer l'animal en formes</h3>
+<figure class="pion"><svg viewBox="0 0 640 300" role="img" aria-label="Un cochon fait de formes simples : une sphère allongée pour le corps, une sphère pour la tête, un cylindre pour le groin, deux cônes pour les oreilles, quatre cylindres pour les pattes, posé sur un socle cylindrique. Sous le socle, le texte P1 est gravé en creux." font-family="Roboto, sans-serif">
+<ellipse cx="200" cy="245" rx="120" ry="22" fill="#D9DEE8" stroke="#204394" stroke-width="2"/><text x="200" y="250" text-anchor="middle" font-size="13">socle : cylindre Ø 30 mm</text>
+<g fill="#F6B6C1" stroke="#8A3B4A" stroke-width="2">
+<rect x="130" y="175" width="18" height="50" rx="6"/><rect x="160" y="180" width="18" height="45" rx="6"/><rect x="225" y="180" width="18" height="45" rx="6"/><rect x="255" y="175" width="18" height="50" rx="6"/>
+<ellipse cx="200" cy="150" rx="95" ry="50"/><circle cx="305" cy="125" r="38"/><rect x="335" y="112" width="26" height="26" rx="8"/>
+<path d="M285 92 L292 62 L308 90z"/><path d="M310 90 L326 64 L330 96z"/></g>
+<circle cx="315" cy="118" r="4" fill="#222"/>
+<g font-size="13" fill="#A35405" font-weight="700"><text x="10" y="85">corps : sphère étirée</text><text x="350" y="70">oreilles : 2 cônes</text><text x="370" y="130">groin : cylindre</text><text x="290" y="215">pattes : 4 cylindres</text></g>
+<g transform="translate(470 150)"><circle r="70" fill="#D9DEE8" stroke="#204394" stroke-width="2"/><text y="12" text-anchor="middle" font-size="40" font-weight="800" fill="#204394" font-family="Roboto Mono, monospace">P1</text><text y="100" text-anchor="middle" font-size="13">dessous du socle : la clé gravée</text></g>
+</svg><figcaption>Napoléon (P1) en formes simples. Sous le socle, sa clé de la table Personnage.</figcaption></figure><table class="journal"><thead><tr><th>Personnage</th><th>Formes de base</th><th>Le détail qui raconte</th></tr></thead><tbody><tr><td>Napoléon (cochon)</td><td>sphères, cylindres, cônes</td><td>plus haut que les autres ; à la fin, debout sur deux pattes</td></tr><tr><td>Malabar (cheval)</td><td>boîtes et cylindres</td><td>large et massif : la force de travail</td></tr><tr><td>Brille-Babil (cochon)</td><td>comme Napoléon, plus petit</td><td>un groin en cône ouvert, comme un porte-voix</td></tr><tr><td>Les moutons</td><td>sphères</td><td>tous identiques : un seul modèle, copié</td></tr><tr><td>Moïse (corbeau)</td><td>cône, sphère</td><td>perché sur un petit nuage (le paradis promis)</td></tr></tbody></table>
+  </section>
+
+  <section id="tinkercad" data-menu="2 · Dans Tinkercad" data-niveau="2" class="bloc" aria-labelledby="t-tinkercad">
+    <h3 id="t-tinkercad" style="font-size:1.35rem">2 · Les étapes dans Tinkercad</h3>
+    <ol class="mode-emploi">
+      <li><b>Le socle</b>Cylindre Ø 30 mm, hauteur 3 mm : tous les pions ont le même, ils tiennent debout sur le plateau.</li>
+      <li><b>Le corps et la tête</b>Sphère étirée (40 × 25 × 25 mm), sphère pour la tête. Hauteur totale du pion : 45 mm maximum.</li>
+      <li><b>Aligner et regrouper</b>Sélectionne tout &gt; Aligner, puis Grouper (Ctrl + G).</li>
+      <li><b>Graver la clé</b>Forme Texte « P1 », miroir, en mode <strong>Trou</strong>, 1 mm de profondeur sous le socle, puis Grouper.</li>
+      <li><b>Exporter</b>Exporter &gt; .STL pour l'imprimante ; capture d'écran sur fond blanc pour le jeu vidéo.</li>
+    </ol>
+  </section>
+
+  <section id="moulin" data-menu="3 · Le moulin" data-niveau="2" class="bloc" aria-labelledby="t-moulin">
+    <h3 id="t-moulin" style="font-size:1.35rem">3 · Défi : le moulin du hasard</h3>
+
+    <p>Le moulin se fait en <strong>deux pièces</strong> : la tour (cylindre qui s'affine, avec un trou de 5 mm en haut) et les ailes (4 boîtes fines autour d'un moyeu, avec un axe de 4,6 mm). Le jeu de 0,4 mm entre l'axe et le trou permet aux ailes de <strong>tourner</strong>. Une aile peinte = un thème du quiz.</p>
+    <p class="prose">⚠️ Teste d'abord l'axe et le trou avec un petit morceau imprimé : si ça frotte, agrandis le trou de 0,2 mm.</p>
+  </section>
+
+  <section id="impression" data-menu="4 · L'impression" data-niveau="2" class="bloc" aria-labelledby="t-impression">
+    <h3 id="t-impression" style="font-size:1.35rem">4 · Préparer l'impression</h3>
+<table class="journal"><thead><tr><th>Vérification</th><th>Pourquoi</th></tr></thead><tbody><tr><td>Le socle est posé à plat sur le plan de travail</td><td>l'imprimante commence par le bas</td></tr><tr><td>Aucune partie ne flotte dans le vide</td><td>sinon il faut des supports, longs à enlever</td></tr><tr><td>Hauteur 45 mm maximum</td><td>moins de 30 minutes d'impression par pion</td></tr><tr><td>1 ou 2 pièces par groupe</td><td>l'imprimante de la classe est partagée : la file d'attente commence tôt</td></tr></tbody></table>
+  </section>
+
+  <section id="a-ecrire" data-menu="À écrire" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> À écrire dans le cahier</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">Les animaux en 3D</h3>
+      <ul>
+        <li>Je <strong>décompose</strong> un animal en formes simples, puis je les <strong>assemble</strong> et je les <strong>groupe</strong>.</li>
+        <li>La forme raconte le rôle du personnage (taille, posture, détail).</li>
+        <li>La <strong>clé</strong> gravée sous le socle relie l'objet à ma base de données.</li>
+        <li>Avant d'imprimer : socle à plat, rien dans le vide, petite taille, fichier STL.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercices sur le site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercices sur le site</p>
+    <h2 id="t-exos">À toi de jouer</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="Sphère|Cylindre|Cône|Boîte" data-explication="">
+        <p class="q">Quelle forme de base ?</p>
+        <ol>
+          <li data-reponse="Sphère">Le corps rond du mouton</li>
+          <li data-reponse="Cylindre">Une patte</li>
+          <li data-reponse="Cône">Une oreille de cochon</li>
+          <li data-reponse="Boîte">Une aile du moulin</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="La clé relie l'objet physique à la base, comme une clé étrangère relie deux tables.">
+        <p class="q">Pourquoi graver « P1 » sous le socle de Napoléon ?</p>
+        <div class="choix"><button>Pour faire joli</button><button data-ok>Pour relier le pion à sa ligne dans la table Personnage</button><button>Parce que l'imprimante l'exige</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">Vrai ou faux ?</p>
+        <ol>
+          <li data-reponse="vrai" data-explication="Et c'est même un message : ils répètent tous la même chose.">Tous les moutons peuvent venir du même modèle copié.</li>
+          <li data-reponse="faux" data-explication="Trop long à imprimer et trop grand : 45 mm maximum.">Un pion de 12 cm est un bon choix pour un plateau.</li>
+          <li data-reponse="vrai" data-explication="C'est ainsi qu'on grave la clé.">Une forme en mode « Trou » enlève de la matière.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercice dans le cahier" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercice dans le cahier</p>
+    <h2 id="t-cahier">Mon personnage en 3D</h2>
+    <div class="consigne">
+      <ol>
+        <li>Choisis un personnage de ta base et écris le <strong>détail de forme</strong> qui racontera son rôle.</li>
+        <li>Dessine-le à main levée en <strong>formes simples</strong>, avec les cotes principales.</li>
+        <li>Modélise-le dans Tinkercad, grave sa clé, et fais <strong>deux captures</strong> (vue de face, dessous du socle) pour ton portfolio.</li>
+        <li>Vérifie la liste d'impression et envoie le STL à ton professeur ; note ce que tu as changé et pourquoi (critère C iii).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Pour aller plus loin" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Pour aller plus loin</p>
+    <details class="loin">
+      <summary id="t-loin">Un support de téléphone « grange »</summary>
+      <div class="dedans"><p>Pour le jeu sur plusieurs appareils, modélise un support de téléphone en forme de grange rouge : le téléphone-manette tient debout sur la table.</p></div>
+    </details>
+    <details class="loin">
+      <summary>FreeCAD pour aller plus loin</summary>
+      <div class="dedans"><p>Pour un moulin plus précis (engrenage, cliquet qui fait « clic » à chaque thème), passe sur FreeCAD : on y travaille avec des esquisses cotées.</p></div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="Je sais…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ Je sais…</h2>
+    <label><input type="checkbox"> décomposer un animal en formes simples et le modéliser ;</label>
+    <label><input type="checkbox"> faire raconter le rôle d'un personnage par sa forme ;</label>
+    <label><input type="checkbox"> relier un objet à ma base de données par sa clé ;</label>
+    <label><input type="checkbox"> préparer un modèle pour l'impression 3D.</label>
+    <p><em>Retiens : un objet aussi peut porter des données : la clé gravée relie le pion à la base.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>
