@@ -1,7 +1,7 @@
 """Gabarit des pages du cours PEI 2 « Créer un site web » (pleine largeur).
 Usage depuis fr/pei2/sites-web :  python3 ../../../outils/generation/pei2/ch5.py 05-composants.html"""
 
-ENTETE = "Design PEI 2 · Interactions"
+ENTETE = "Design PEI 2 · Communautés virtuelles"
 
 def page(titre_onglet, titre_html, sous_titre, contenu, partie="cours", chapitre=None, css_extra=(), js_extra=(), style=""):
     css = "".join(f'\n<link rel="stylesheet" href="../../../commun/{c}">' for c in css_extra)
