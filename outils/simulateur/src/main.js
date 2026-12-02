@@ -60,7 +60,7 @@ racine.innerHTML = `
 
 const $ = id => document.getElementById(id);
 const ws = Blockly.inject($('sim-blocs'), {
-  toolbox: TOOLBOX, renderer: 'zelos', media: new URL('blockly-media/', document.currentScript?.src || location.href).href, trashcan: true, sounds: false,
+  toolbox: TOOLBOX, renderer: 'zelos', media: window.SIM_MEDIA || new URL('blockly-media/', document.currentScript?.src || location.href).href, trashcan: true, sounds: false,
   zoom: { controls: true, wheel: true, startScale: 0.75, maxScale: 1.6, minScale: 0.4 },
   grid: { spacing: 24, length: 2, colour: '#dde3ee', snap: true }, move: { scrollbars: true, drag: true, wheel: false },
 });
