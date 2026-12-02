@@ -6,7 +6,7 @@ window.CHAPITRES = [
   { fichier:"03-mblock-robot.html",      court:"Robot",             titre:"Programmer mBlock avec le robot",               pret:true },
   { fichier:"04-telecommande.html",      court:"Télécommande",      titre:"mBlock et la télécommande",                     pret:true },
   { fichier:"05-besoin-interacteurs.html", court:"Besoin",          titre:"Expression du besoin et diagramme des interacteurs", pret:true },
-  { fichier:"06-contraintes.html",       court:"Contraintes",       titre:"Le tableau des contraintes et critères",        pret:false },
+  { fichier:"06-contraintes.html",       court:"Contraintes",       titre:"Le tableau des contraintes et critères",        pret:true },
   { fichier:"07-objet-utile.html",       court:"Objet utile",       titre:"Concevoir un objet utile à un autre",           pret:false },
   { fichier:"08-defi-accepte.html",      court:"Défi accepté",      titre:"Défi accepté ! Que dois-je savoir avant d'entrer dans l'arène ?", pret:false }
 ];
