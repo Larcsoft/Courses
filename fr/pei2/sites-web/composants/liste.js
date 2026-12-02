@@ -3,7 +3,7 @@
    - pages : les 4 pages du site de l'élève, et les composants de chacune (pour « Fabrique ta page »). */
 window.COMPOSANTS = {
   dossier: "composants/",
-  composants: ["en-tete", "menu", "pied", "texte-image", "carte", "regle", "messages"],
+  composants: ["en-tete", "menu", "pied", "texte-image", "carte", "video", "regle", "messages"],
   pages: [
     { titre:"🏠 Accueil",            composants:["en-tete", "menu", "texte-image", "pied"] },
     { titre:"🎨 Ma passion",         composants:["en-tete", "menu", "carte", "pied"] },

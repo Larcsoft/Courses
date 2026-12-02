@@ -1,0 +1,26 @@
+<!--
+Composant : Lecteur vidéo
+Sert à : montrer une vidéo YouTube sur ta page (un tutoriel, une démonstration de ta passion).
+Tu peux changer : le titre et la phrase · la vidéo (remplace ID_DE_TA_VIDEO) · la largeur maximale du lecteur
+Défi : trouve une vidéo pour ta passion, vérifie-la avec ton professeur, puis mets son identifiant dans le lecteur.
+Attention : l'identifiant, ce sont les 11 caractères après « v= » dans l'adresse YouTube (exemple : youtube.com/watch?v=abcdEFGH123). La vidéo se lit sur ton site publié ; dans l'atelier, tu vois seulement sa place.
+-->
+<style>
+/* ===== Lecteur vidéo ===== */
+.video { max-width: 800px; margin: 30px auto; padding: 0 16px; }   /* ✏️ largeur maximale */
+.video h2 { font-family: var(--police-titres); color: var(--couleur-principale); }
+.video iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;     /* la forme d'un écran de télévision */
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.video p { color: gray; font-size: 15px; }
+</style>
+
+<section class="video">
+  <h2>🎬 Regarde comment je fais</h2>
+  <iframe src="https://www.youtube-nocookie.com/embed/ID_DE_TA_VIDEO" title="Vidéo : mon tutoriel" allowfullscreen></iframe>
+  <p>Vidéo choisie pour apprendre à dessiner un visage.</p>
+</section>

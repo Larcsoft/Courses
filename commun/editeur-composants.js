@@ -52,7 +52,7 @@
 
   /* ---------- un bloc = une copie d'un composant ---------- */
   function nouveauBloc(id){ var m = modeles[id]; return { id: id, nom: m.info["Composant"] || id, html: m.html, css: m.css }; }
-  function emoji(id){ return { "en-tete":"📄", "menu":"🧭", "pied":"🔚", "texte-image":"🖼️", "carte":"🃏", "regle":"🤝", "messages":"💛" }[id] || "🧩"; }
+  function emoji(id){ return { "en-tete":"📄", "menu":"🧭", "pied":"🔚", "texte-image":"🖼️", "carte":"🃏", "video":"🎬", "regle":"🤝", "messages":"💛" }[id] || "🧩"; }
 
   /* ---------- affichage ---------- */
   function listeBlocs(){

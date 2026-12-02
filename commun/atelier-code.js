@@ -92,7 +92,17 @@
     var s = document.querySelector('script[src*="atelier-code.js"]');
     return s ? s.getAttribute("src").replace(/commun\/atelier-code\.js.*$/, "") : "";
   }
-  function pourApercu(code){ return code.split(SITE).join(new URL(racine(), location.href).href); }
+  /* Dans l'aperçu, une vidéo YouTube ne peut pas se lire (cadre protégé) : on montre sa place à la place */
+  function videoApercu(m, id){
+    var vide = /^ID_DE_TA_VIDEO$/.test(id);
+    return '<div style="width:100%;aspect-ratio:16/9;border-radius:12px;background:#1B1F2E;color:#fff;display:grid;place-content:center;text-align:center;gap:6px;font:16px Arial,sans-serif;padding:16px">' +
+      '<span style="font-size:48px">▶</span><b>' + (vide ? "Ta vidéo s'affichera ici" : "Vidéo YouTube : " + esc(id)) + '</b><span style="opacity:.8">' +
+      (vide ? "Remplace ID_DE_TA_VIDEO par l'identifiant de ta vidéo." : "Elle se lira sur ton site publié.") + "</span></div>";
+  }
+  function pourApercu(code){
+    return code.split(SITE).join(new URL(racine(), location.href).href)
+      .replace(/<iframe[^>]*src="https?:\/\/(?:www\.)?youtube(?:-nocookie)?\.com\/embed\/([^"?&\/]*)[^"]*"[^>]*>\s*<\/iframe>/gi, videoApercu);
+  }
 
   /* ---------- les couleurs du site (partagées par tous les ateliers de la page) ---------- */
   var POLICES = [['Georgia, serif','Georgia (classique)'],['Verdana, sans-serif','Verdana (simple)'],['"Trebuchet MS", sans-serif','Trebuchet (moderne)'],['"Comic Sans MS", cursive','Comic Sans (ludique)'],['"Courier New", monospace','Courier (machine à écrire)']];
