@@ -74,3 +74,13 @@ def code(texte):
 def ecrire(nom, contenu):
     open(nom, "w", encoding="utf-8").write(contenu)
     print("écrit :", nom)
+
+def atelier(titre, code_depart, hauteur=360):
+    """Atelier de code (mode normal) avec un code de départ court."""
+    import html
+    return f'<div class="atelier" data-titre="{titre}" data-hauteur="{hauteur}"><textarea>{html.escape(code_depart.strip(chr(10)))}</textarea></div>'
+
+def tableau(entetes, lignes, classe="journal"):
+    th = "".join(f"<th>{e}</th>" for e in entetes)
+    tr = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in l) + "</tr>" for l in lignes)
+    return f'<table class="{classe}"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>'

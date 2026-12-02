@@ -1,10 +1,10 @@
 /* Liste des chapitres du cours : l'ordre ici = l'ordre partout (menu, progression, « la suite »).
    Passer « pret » à true quand un chapitre est publié. Nommer les pages Google Sites pareil : « 1. Comment marche un site web »… */
 window.CHAPITRES = [
-  { fichier:"01-site-web.html",         court:"Un site web",       titre:"Comment marche un site web",                     pret:false },
-  { fichier:"02-html.html",             court:"HTML",              titre:"Les balises HTML",                               pret:false },
-  { fichier:"03-css.html",              court:"CSS",               titre:"Le CSS dans la balise style",                    pret:false },
-  { fichier:"04-boites.html",           court:"Boîtes",            titre:"Les boîtes et les classes",                      pret:false },
+  { fichier:"01-site-web.html",         court:"Un site web",       titre:"Comment marche un site web",                     pret:true  },
+  { fichier:"02-html.html",             court:"HTML",              titre:"Les balises HTML",                               pret:true  },
+  { fichier:"03-css.html",              court:"CSS",               titre:"Le CSS dans la balise style",                    pret:true  },
+  { fichier:"04-boites.html",           court:"Boîtes",            titre:"Les boîtes et les classes",                      pret:true  },
   { fichier:"05-composants.html",       court:"Composants",        titre:"Les composants",                                 pret:true  },
   { fichier:"06-plusieurs-pages.html",  court:"Plusieurs pages",   titre:"Un site de plusieurs pages",                     pret:false },
   { fichier:"07-vivre-ensemble.html",   court:"Vivre ensemble",    titre:"Bien vivre ensemble en ligne",                   pret:false },
