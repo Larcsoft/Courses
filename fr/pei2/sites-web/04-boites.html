@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4. Les boîtes et les classes · Design PEI 2 · Interactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
+    <div>
+      <p class="silk">Design PEI 2 · Interactions · environ 1 h</p>
+      <h1>Les boîtes et les <span>classes</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="4"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Pour commencer" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Pour commencer</p>
+    <h2 id="t-accroche">Une page web, c'est un rangement de boîtes</h2>
+    <p class="lead">Regarde un site que tu aimes : en-tête, menu, cartes, pied de page… Chaque partie est une <strong>boîte</strong> rectangulaire. Savoir régler une boîte, c'est savoir faire une belle page.</p>
+  </section>
+
+  <section id="essentiel" data-menu="L'essentiel" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> L'essentiel</p>
+    <h2 id="t-essentiel">Chaque élément est une boîte</h2>
+    <div class="duo">
+      <div class="boite-schema" aria-label="La marge entoure la bordure, qui entoure le rembourrage, qui entoure le contenu">
+        <div class="m" data-nom="margin : l'espace autour">
+          <div class="b" data-nom="border : le cadre">
+            <div class="p" data-nom="padding : l'espace dedans">
+              <div class="c">Le contenu (le texte)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="prose" style="display:grid;gap:10px">
+        <p>Comme un tableau accroché au mur :</p>
+        <ul style="margin:0;display:grid;gap:6px">
+          <li>le <strong>contenu</strong>, c'est le dessin ;</li>
+          <li>le <strong>padding</strong>, c'est le passe-partout blanc autour du dessin ;</li>
+          <li>la <strong>border</strong>, c'est le cadre ;</li>
+          <li>la <strong>margin</strong>, c'est l'espace entre ce tableau et le suivant.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="proprietes" data-menu="Régler une boîte" data-niveau="2" class="bloc" aria-labelledby="t-prop">
+    <h3 id="t-prop" style="font-size:1.35rem">5 propriétés pour régler une boîte</h3>
+    <table class="journal"><thead><tr><th>Propriété</th><th>Ce qu'elle change</th><th>Exemple</th></tr></thead><tbody><tr><td><code>padding</code></td><td>l'espace <strong>dans</strong> la boîte, autour du texte</td><td><code>padding: 16px;</code></td></tr><tr><td><code>border</code></td><td>le cadre : épaisseur, style, couleur</td><td><code>border: 3px solid navy;</code></td></tr><tr><td><code>margin</code></td><td>l'espace <strong>autour</strong> de la boîte</td><td><code>margin: 12px;</code></td></tr><tr><td><code>border-radius</code></td><td>des coins arrondis</td><td><code>border-radius: 16px;</code></td></tr><tr><td><code>box-shadow</code></td><td>une ombre sous la boîte</td><td><code>box-shadow: 0 4px 12px #0003;</code></td></tr></tbody></table>
+  </section>
+
+  <section id="classes" data-menu="Les classes" data-niveau="2" class="bloc" aria-labelledby="t-classes">
+    <h3 id="t-classes" style="font-size:1.35rem">Les classes : habiller seulement certaines boîtes</h3>
+    <p>La règle <code>p { … }</code> change <em>tous</em> les paragraphes. Pour n'habiller que certaines boîtes, on leur colle une <strong>étiquette</strong> : une <strong>classe</strong>.</p>
+    <div class="etiquettes-lien" aria-label="class carte dans le HTML correspond à .carte dans le CSS">
+      <span>&lt;div class="<mark>carte</mark>"&gt;</span><i>⟷</i><span>.<mark>carte</mark> { … }</span>
+    </div>
+    <ul class="prose" style="display:grid;gap:6px">
+      <li><code>&lt;div&gt;</code> est une boîte vide qui sert à <strong>regrouper</strong> d'autres balises (un titre + un texte, par exemple).</li>
+      <li>Dans le HTML : <code>class="carte"</code>. Dans le CSS : <code>.carte</code> avec un <strong>point</strong> devant.</li>
+      <li>Plusieurs boîtes peuvent porter la même classe : elles auront toutes le même habit.</li>
+    </ul>
+  </section>
+
+  <section id="atelier" data-menu="Atelier : à toi" class="bloc" aria-labelledby="t-atelier">
+    <p class="etiquette"><i>⌨️</i> Atelier</p>
+    <h2 id="t-atelier">Fabrique des cartes</h2>
+    <p>Les deux boîtes <code>class="carte"</code> sont habillées par la règle <code>.carte</code>. Le dernier paragraphe, lui, n'a pas d'étiquette.</p>
+    <div class="atelier" data-titre="Mes cartes" data-hauteur="460"><textarea>&lt;h1&gt;Mes techniques de dessin&lt;/h1&gt;
+
+&lt;div class=&quot;carte&quot;&gt;
+  &lt;h2&gt;✏️ Le crayon&lt;/h2&gt;
+  &lt;p&gt;Pour les croquis rapides.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;carte&quot;&gt;
+  &lt;h2&gt;🖌️ L&#x27;aquarelle&lt;/h2&gt;
+  &lt;p&gt;Des couleurs douces et transparentes.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;p&gt;Ce paragraphe n&#x27;est pas une carte.&lt;/p&gt;
+
+&lt;style&gt;
+  body {
+    background-color: #F4F6FA;
+    font-family: Arial;
+  }
+  .carte {
+    background-color: white;
+    padding: 16px;
+    border: 3px solid #204394;
+    margin: 12px;
+  }
+  /* À toi : arrondis les coins (border-radius: 16px;),
+     ajoute une ombre (box-shadow: 0 4px 12px #0003;),
+     puis fabrique une 3e carte dans le HTML. */
+&lt;/style&gt;</textarea></div>
+    <p class="prose">🧯 La classe ne marche pas ? Vérifie le point devant <code>.carte</code> dans le CSS, et le même nom exact dans le HTML.</p>
+  </section>
+
+  <section id="vers-composants" data-menu="Vers les composants" data-niveau="2" class="bloc" aria-labelledby="t-vers">
+    <h3 id="t-vers" style="font-size:1.35rem">Bravo : tu viens de fabriquer un composant !</h3>
+    <p class="prose">Une boîte avec une classe + la règle CSS qui l'habille, c'est exactement ce qu'est un <strong>composant</strong>. Au chapitre 5, tu en trouveras 8 tout prêts (en-tête, menu, cartes…) à copier et à personnaliser.</p>
+  </section>
+
+  <section id="a-ecrire" data-menu="À écrire" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> À écrire dans le cahier</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">Les boîtes et les classes</h3>
+      <ul>
+        <li>Chaque élément est une <strong>boîte</strong> : contenu, <code>padding</code> (dedans), <code>border</code> (cadre), <code>margin</code> (autour).</li>
+        <li><code>border-radius</code> arrondit les coins, <code>box-shadow</code> ajoute une ombre.</li>
+        <li>Une <strong>classe</strong> est une étiquette : <code>class="carte"</code> dans le HTML, <code>.carte</code> dans le CSS.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercices sur le site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercices sur le site</p>
+    <h2 id="t-exos">À toi de jouer</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="padding|border|margin|border-radius">
+        <p class="q">Quelle propriété pour… ?</p>
+        <ol>
+          <li data-reponse="margin">Éloigner deux cartes l'une de l'autre</li>
+          <li data-reponse="padding">Laisser de l'air entre le texte et le bord de la carte</li>
+          <li data-reponse="border">Dessiner un cadre bleu</li>
+          <li data-reponse="border-radius">Arrondir les coins</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="ordre" data-explication="De l'extérieur vers l'intérieur : marge, cadre, rembourrage, contenu.">
+        <p class="q">Range de l'extérieur vers l'intérieur.</p>
+        <ol>
+          <li>margin</li>
+          <li>border</li>
+          <li>padding</li>
+          <li>le contenu</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="Dans le CSS, une classe commence par un point.">
+        <p class="q">Le HTML contient <code>&lt;div class="regle"&gt;</code>. Quel sélecteur CSS l'habille ?</p>
+        <div class="choix"><button>regle { … }</button><button data-ok>.regle { … }</button><button>#regle { … }</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">Vrai ou faux ?</p>
+        <ol>
+          <li data-reponse="vrai" data-explication="C'est tout l'intérêt d'une classe : un seul habit pour plusieurs boîtes.">Trois boîtes peuvent avoir la même classe.</li>
+          <li data-reponse="faux" data-explication="La div est invisible tant qu'on ne l'habille pas : elle sert à regrouper.">Une &lt;div&gt; sans CSS a toujours un cadre.</li>
+          <li data-reponse="vrai" data-explication="Un composant = du HTML avec une classe + le CSS de cette classe.">Une carte avec sa classe et son CSS, c'est un composant.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercice dans le cahier" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercice dans le cahier</p>
+    <h2 id="t-cahier">Repère les boîtes</h2>
+    <div class="consigne">
+      <ol>
+        <li>Dessine rapidement la page d'accueil d'un site que tu connais.</li>
+        <li>Entoure chaque boîte (en-tête, menu, cartes, pied de page…).</li>
+        <li>Donne un nom de classe à chaque boîte, en minuscules et sans espace (exemple : <code>menu</code>, <code>carte</code>).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Pour aller plus loin" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Pour aller plus loin</p>
+    <details class="loin">
+      <summary id="t-loin">Des espaces différents de chaque côté</summary>
+      <div class="dedans">
+        <p>Avec deux valeurs : la première pour le haut et le bas, la seconde pour la gauche et la droite.</p>
+        <pre class="code" data-colorer><code>.carte { padding: 8px 24px; }</code></pre>
+      </div>
+    </details>
+    <details class="loin">
+      <summary>Mettre les cartes côte à côte</summary>
+      <div class="dedans">
+        <p>Regroupe tes cartes dans une boîte <code>class="cartes"</code>, puis :</p>
+        <pre class="code" data-colorer><code>.cartes { display: flex; gap: 12px; }</code></pre>
+        <p>Le composant « Cartes » du chapitre 5 fait déjà cela pour toi.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="Je sais…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ Je sais…</h2>
+    <label><input type="checkbox"> régler une boîte avec padding, border et margin ;</label>
+    <label><input type="checkbox"> arrondir les coins et ajouter une ombre ;</label>
+    <label><input type="checkbox"> habiller certaines boîtes avec une classe.</label>
+    <p><em>Retiens : chaque élément est une boîte. Une classe est une étiquette : class « carte » dans le HTML = .carte dans le CSS.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="composants/liste.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>
