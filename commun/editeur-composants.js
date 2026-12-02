@@ -191,7 +191,7 @@
         '<li><b>Copie ta page.</b> Clique sur <strong>📋 Copier ma page complète</strong>.</li>' +
         '<li><b>Ouvre ton dossier.</b> Dans VS Code : <strong>Fichier &gt; Ouvrir le dossier</strong>, puis choisis (ou crée) ton dossier <code>mon-site</code>.</li>' +
         '<li><b>Crée le fichier.</b> <strong>Fichier &gt; Nouveau fichier</strong>, colle avec <kbd>Ctrl</kbd> + <kbd>V</kbd>, puis enregistre avec <kbd>Ctrl</kbd> + <kbd>S</kbd> sous le nom <code>accueil.html</code>. Le nom doit finir par <code>.html</code>, sans espace ni accent.</li>' +
-        '<li><b>Regarde ta page.</b> Avec l\'extension Live Server : clic droit sur <code>accueil.html</code>, puis <strong>Open with Live Server</strong>. Sans Live Server : ouvre ton dossier dans l\'explorateur de fichiers et double-clique sur <code>accueil.html</code>.</li>' +
+        '<li><b>Regarde ta page avec Live Server (conseillé).</b> Clic droit sur <code>accueil.html</code>, puis <strong>Open with Live Server</strong>. Pas encore installé ? Onglet <strong>Extensions</strong> (les 4 carrés), cherche « Live Server », puis <strong>Installer</strong>. <em>Sans Live Server : double-clique sur <code>accueil.html</code> dans l\'explorateur de fichiers.</em></li>' +
         '<li><b>Continue dans VS Code.</b> Modifie, enregistre avec <kbd>Ctrl</kbd> + <kbd>S</kbd>. Avec Live Server, la page se met à jour toute seule ; sinon, recharge-la avec <kbd>F5</kbd>.</li>' +
       '</ol>' +
       '<p class="ed-astuce">💡 Une page = un fichier : <code>accueil.html</code>, <code>passion.html</code>, <code>regles.html</code>, <code>messages.html</code>, tous dans le même dossier. Pour revenir dans l\'éditeur, copie tout ton fichier puis clique sur <strong>📂 Ouvrir ma page</strong>.</p>' +
