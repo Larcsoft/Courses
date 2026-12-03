@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projet · C. Création · Héritage · Design PEI 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.rail li{position:relative;padding:8px 10px 8px 46px;border-radius:10px;background:var(--paper)}
+.rail li b.n{position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.rail li[aria-current]{outline:3px solid var(--accent);background:var(--accent-soft)}
+.rail a,.rail span.dans-sites{font-weight:700;color:inherit;text-decoration:none;display:block}
+.rail small{display:block;color:var(--muted);font-weight:400}
+.objectifs{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden;font-size:.96rem}
+.objectifs th,.objectifs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.objectifs th{background:#204394;color:#fff}
+.objectifs td:first-child{font-family:"Roboto Mono",monospace;font-weight:700;white-space:nowrap}
+.pas{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
+.pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.pas h3{margin:0}
+.pas p{margin:0}
+.modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
+.modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.modele table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+.modele th,.modele td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.modele th{background:#EEF1F8}
+.modele td.v{height:1.8em}
+.piege{font-size:.95rem;background:#FFF4E0;border-left:5px solid #E07B12;border-radius:8px;padding:8px 12px}
+.ailleurs{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;border-top:6px solid #0E87B5}
+.ailleurs .contexte{background:#E6F4FA;border-radius:10px;padding:8px 12px;font-size:.95rem}
+.ailleurs h3{margin:.4rem 0 0}
+.ailleurs table{border-collapse:collapse;width:100%;font-size:.92rem}
+.ailleurs th,.ailleurs td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ailleurs th{background:#EEF1F8}
+.ailleurs summary{cursor:pointer;font-weight:700;color:#0E5F80}
+details.ailleurs{border-top:0;border-left:6px solid #0E87B5}
+details.ailleurs[open] summary{margin-bottom:6px}
+.officiel{font-size:.92rem;color:var(--muted);font-style:italic;margin:0}
+.lettre{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px 20px;border-left:6px solid #204394;display:grid;gap:8px}
+.lettre p{margin:0}
+.lettre .de{font-size:.9rem;color:var(--muted)}
+.tache{display:grid;gap:12px}
+.arret{display:grid;gap:12px;background:#EAF0FB;border-radius:var(--r);padding:16px 18px;border:2px solid #204394}
+.arret>p{margin:0}
+.tache>p{margin:0}
+.ailleurs pre{background:var(--paper);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.88rem;margin:0}
+.diapos,.liste-ctrl,.etapes-projet li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
+.diapos h3,.liste-ctrl h3{margin:0 0 6px}
+.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
+.diapos{border-left:5px solid #F2B705}
+.liste-ctrl{display:grid;gap:8px}
+.liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
+.liste-ctrl .prog{font-family:"Roboto Mono",monospace;font-size:.85rem;color:var(--muted)}
+.liste-ctrl.fini{background:#E5F4EA}
+.rappel{font-size:.95rem;color:var(--muted)}
+.rappel a{font-weight:600}
+.sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
+.sommative h3{margin:0 0 4px;color:#fff}
+.etapes-projet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.etapes-projet li{display:grid;gap:6px;border-top:6px solid #204394}
+.etapes-projet li:nth-child(2){border-top-color:#0E87B5}.etapes-projet li:nth-child(3){border-top-color:#E07B12}.etapes-projet li:nth-child(4){border-top-color:#B88700}
+.etapes-projet h3{margin:0}
+.etapes-projet ul{margin:0;padding-left:1.2rem;font-size:.95rem}
+.etapes-projet a,.etapes-projet .dans-sites{font-weight:700}
+#intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+#intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
+#intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
+.suite-projet{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.suite-projet a,.suite-projet .dans-sites{background:#204394;color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;text-decoration:none}
+.suite-projet .dans-sites{background:transparent;color:#204394;border:2px solid #204394}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="projet"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design PEI 4 · Héritage · Projet</p>
+      <h1>C. <span>Création</span></h1>
+    </div>
+  </div>
+</header>
+<div class="avec-sections">
+<nav class="sections"></nav>
+<main class="chapitre projet">
+<nav class="rail" aria-label="Les pages du projet"><ol><li><b class="n">★</b><a class="hors-sites" href="projet.html">Le projet</a><span class="dans-sites">page « Projet · Accueil »</span><small>la lettre, les étapes</small></li><li><b class="n">A</b><a class="hors-sites" href="projet-a.html">Recherche et analyse</a><span class="dans-sites">page « Projet · A »</span><small>problème, recherches, énoncé</small></li><li><b class="n">B</b><a class="hors-sites" href="projet-b.html">Développement des idées</a><span class="dans-sites">page « Projet · B »</span><small>cahier des charges, idées, choix</small></li><li aria-current="page"><b class="n">C</b><a class="hors-sites" href="projet-c.html">Création</a><span class="dans-sites">page « Projet · C »</span><small>plan, base, jeu</small></li><li><b class="n">D</b><a class="hors-sites" href="projet-d.html">Évaluation</a><span class="dans-sites">page « Projet · D »</span><small>tests, réussite, club lecture</small></li></ol></nav>
+
+  <p class="lead">Tu construis ta base, puis ton jeu, <strong>en suivant ton plan</strong>. Quand la réalité t'oblige à changer quelque chose, tu le notes : un changement expliqué compte autant qu'un jeu réussi.</p>
+
+  <section id="c-i" data-menu="C.i · Mon plan logique" class="bloc tache" aria-labelledby="t-c-i">
+    <p class="etiquette"><i>🛠️</i> C. Création</p>
+    <h2 id="t-c-i">C.i · Mon plan logique</h2>
+    <p class="officiel">Tâche C.i du cycle de design : Élaborer un plan logique qui décrit l'utilisation efficace du temps et des ressources, suffisamment détaillé pour que d'autres puissent le suivre pour créer la solution.</p>
+    <p>Deux pièces, à écrire <strong>avant</strong> de programmer :</p>
+<ol><li><strong>L'algorithme de ton jeu</strong>, en pseudo-code ou en organigramme : variables, boucle, condition, hasard (<a class="hors-sites" href="09-boucle-de-jeu.html">chapitre 9</a><span class="dans-sites">chapitre 9 · Boucle de jeu</span>).</li>
+<li><strong>Le plan de réalisation</strong> : les étapes dans l'ordre, l'outil, le temps prévu. Quelqu'un d'autre doit pouvoir le suivre.</li></ol>
+    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Étape</th><th>Outil</th><th>Temps prévu</th><th>Fait le</th><th>Temps réel</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
+    <details class="ailleurs"><summary>💡 Exemple de Séna et Komi</summary><pre>score ← 0
+répéter 10 fois
+    déchet ← un déchet au hasard dans la base
+    afficher la photo du déchet
+    attendre la poubelle touchée
+    si poubelle touchée = bonne poubelle
+        score ← score + 1
+    afficher l'explication
+afficher le score</pre></details>
+  </section>
+  <section id="c-ii" data-menu="C.ii · Je construis ma base et mon jeu" class="bloc tache" aria-labelledby="t-c-ii">
+    <p class="etiquette"><i>🛠️</i> C. Création</p>
+    <h2 id="t-c-ii">C.ii · Je construis ma base et mon jeu</h2>
+    <p class="officiel">Tâche C.ii du cycle de design : Démontrer des compétences techniques excellentes lors de la réalisation de la solution.</p>
+    <p>Travaille dans cet ordre : la base d'abord, le jeu ensuite. Un jeu sans base ne répond pas à la demande du client.</p>
+<table class="objectifs"><thead><tr><th>Pièce</th><th>Ce qui est attendu</th></tr></thead><tbody>
+<tr><td>La base</td><td>Tables, clés, relations dans Access ; au moins <strong>12 questions</strong> avec leur source, marquées vérifiées ; une requête qui choisit les questions (<a class="hors-sites" href="04-access.html">chapitre 4</a><span class="dans-sites">chapitre 4 · Access</span>).</td></tr>
+<tr><td>Le jeu</td><td>Quiz Access, application Thunkable, programme Python ou plateau avec cartes imprimées depuis Access ; les questions viennent <strong>de la base</strong> (<a class="hors-sites" href="10-base-en-ligne.html">chapitre 10</a><span class="dans-sites">chapitre 10 · Base en ligne</span>).</td></tr>
+<tr><td>La 3D (si ton jeu en a)</td><td>Un pion-personnage avec sa clé gravée, ou le moulin du hasard (<a class="hors-sites" href="11-animaux-3d.html">chapitre 11</a><span class="dans-sites">chapitre 11 · Animaux en 3D</span>).</td></tr></tbody></table>
+    
+    <p class="piege">⚠️ Les données personnelles n'ont rien à faire dans ton jeu : pseudos seulement, images libres ou à toi, avec leur auteur.</p>
+    
+  </section>
+  <section id="c-iii" data-menu="C.iii · Je suis mon plan" class="bloc tache" aria-labelledby="t-c-iii">
+    <p class="etiquette"><i>🛠️</i> C. Création</p>
+    <h2 id="t-c-iii">C.iii · Je suis mon plan</h2>
+    <p class="officiel">Tâche C.iii du cycle de design : Suivre le plan afin de créer la solution, qui fonctionne comme prévu.</p>
+    <p>À la fin de chaque séance, compare ce que tu as fait avec ton plan et note chaque <strong>écart avec ta conception</strong> : ce qui a changé et pourquoi. Ton jeu doit fonctionner <strong>du début à la fin d'une partie</strong>.</p>
+    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Date</th><th>Ce qui a changé</th><th>Pourquoi</th><th>Contrainte concernée</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
+    <details class="ailleurs"><summary>💡 Exemple de Séna et Komi</summary><p>« J'ai remplacé la saisie du nom de la poubelle par quatre boutons de couleur : les CM2 écrivaient « plastik » et le quiz disait « Raté » (contrainte public). »</p></details>
+  </section>
+
+  <section id="arret" data-menu="Point d'arrêt" class="bloc arret" aria-labelledby="t-arret">
+    <p class="etiquette"><i>🛑</i> Point d'arrêt · fin du critère C</p>
+    <h2 id="t-arret">Avant de passer à la suite</h2>
+    <p>Vérifie ton C avec ce petit test, puis ta checklist.</p>
+    <div class="exo" data-type="vraifaux"><p class="q">Bonne pratique ou pas ?</p><ol><li data-reponse="faux" data-explication="Les questions doivent venir de ta base.">J'écris mes questions directement dans le programme, c'est plus rapide.</li><li data-reponse="vrai" data-explication="C'est ce qui permet de suivre et d'ajuster le plan.">Mon plan dit combien de temps je prévois pour chaque étape.</li><li data-reponse="vrai" data-explication="Un changement justifié est une preuve de C.">J'ai changé les couleurs des boutons et j'ai noté pourquoi.</li><li data-reponse="faux" data-explication="Des pseudos seulement.">Mon classement affiche les prénoms et les noms des joueurs.</li></ol></div>
+    <div class="diapos">
+      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
+      <ul>
+        <li>Diapo « Mon plan logique » (algorithme + plan de réalisation)</li>
+        <li>Diapo « Ma base » (captures des tables, relations, requête)</li>
+        <li>Diapo « Mon jeu » (captures à 2 ou 3 moments)</li>
+        <li>Diapo « Mes changements justifiés »</li>
+      </ul>
+    </div>
+    <div class="liste-ctrl">
+      <h3>✅ Ma checklist <span class="prog"></span></h3>
+      <label><input type="checkbox"> <span>Mon plan logique est <strong>écrit avant</strong> de programmer, avec les temps prévus.</span></label>
+      <label><input type="checkbox"> <span>Ma base a au moins <strong>12 questions</strong> avec source, et les questions du jeu viennent <strong>de la base</strong>.</span></label>
+      <label><input type="checkbox"> <span>Mon jeu <strong>fonctionne</strong> du début à la fin d'une partie.</span></label>
+      <label><input type="checkbox"> <span>Aucune <strong>donnée personnelle</strong> ; images libres ou à moi.</span></label>
+      <label><input type="checkbox"> <span>J'ai noté au moins <strong>deux changements</strong> avec leur raison.</span></label>
+    </div>
+    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="04-access.html">chapitre 4</a><span class="dans-sites">chapitre 4 · Access</span>, <a class="hors-sites" href="09-boucle-de-jeu.html">chapitre 9</a><span class="dans-sites">chapitre 9 · Boucle de jeu</span>, <a class="hors-sites" href="10-base-en-ligne.html">chapitre 10</a><span class="dans-sites">chapitre 10 · Base en ligne</span>, <a class="hors-sites" href="11-animaux-3d.html">chapitre 11</a><span class="dans-sites">chapitre 11 · Animaux en 3D</span>.</p>
+  </section>
+<nav class="suite-projet" aria-label="Page suivante"><a class="hors-sites" href="projet-b.html">← Développement des idées</a><span class="dans-sites">← page « Projet · B »</span><a class="hors-sites" href="projet-d.html">Évaluation →</a><span class="dans-sites">page « Projet · D » →</span></nav>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/exercices.js"></script>
+
+<script>
+/* Les checklists comptent les cases cochées (rien n'est enregistré) */
+document.querySelectorAll(".liste-ctrl").forEach(function(l){
+  var c = l.querySelectorAll("input"), p = l.querySelector(".prog");
+  function maj(){ var n = [].filter.call(c, function(x){ return x.checked; }).length;
+    p.textContent = n + " / " + c.length; l.classList.toggle("fini", n === c.length); }
+  l.addEventListener("change", maj); maj();
+});
+</script>
+</body>
+</html>
