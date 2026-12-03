@@ -27,7 +27,7 @@
 | Page 3D de rétro-ingénierie du mBot2 (éclaté, fiche « qui fait quoi » par pièce, tableau élève) + modèle simplifié STEP/STL | dossier `retro-ingenierie/` | cotes approchées sauf CyberPi 84 × 35 × 13 mm |
 | **Simulateur mBot2** (Blockly, blocs façon mBlock) | dépôt, branche `claude/project-thread-4yiqeu` : `fr/pei3/robots/simulateur.html`, sources `outils/simulateur/` | **pas sur main** ; Pat le testera, « on finalisera après » |
 | Aperçu autonome du simulateur (un seul fichier HTML) | `simulateur-mbot2-apercu.html` | à jour |
-| Plan du cours v1 (11 séances, 22 h, critères + compétences) | `plan/unite3-pei3-robots.md` | en attente de validation |
+| Plan du cours v2 (11 séances, 22 h, critères + compétences) | `plan/unite3-pei3-robots.md` | v2 du 3 déc. après relecture de Pat, en attente de validation |
 
 ### Le simulateur en bref
 - Terrains : *Fromage* (3 labyrinthes de cases de 30 cm), *Facteur* (colis au dépôt ou placés au hasard, 4 maisons de couleur, routes noires, télécommande flèches + touches 1 à 4, pince avec capteur de couleur), *Danse* (2 ou 3 robots, même programme, 100 battements/min, bloc « numéro de ce robot »), *Piste* (suivi de ligne). BÔ robot : pas de simulateur (jugé sur le vrai robot).
@@ -42,3 +42,9 @@
 2. Finaliser le simulateur avec Pat (après ses essais), puis le publier sur main avec son accord.
 3. Si Pat donne les vrais noms qui remplacent la bête à cornes et la pieuvre, les utiliser en B.
 4. Éventuellement : vraies cotes du mBot2 mesurées en classe pour corriger le modèle 3D.
+
+## Mise à jour du 3 décembre (relecture du plan par Pat)
+
+- **Ajout d'une séance 2 « Décrypter le défi (plan de recherche) »** juste après le lancement : pour chaque épreuve, que dois-je faire exactement, quelles sont les règles. C'est le A(ii).
+- **La rétro-ingénierie devient la séance 3 « Mission MacGyver : que sait faire notre robot, et que lui manque-t-il ? »** (2 h, « super important » pour Pat) : ce que le robot sait faire, ce que je peux faire avec lui, ce qu'il faut ajouter ou améliorer. A(iii) et A(iv).
+- **Le « défi énergie » est retiré** : il n'est pas demandé dans le défi. La chaîne d'énergie reste vue en séance 3 (programme de technologie). Le compteur d'énergie du simulateur reste, sans séance dédiée.
