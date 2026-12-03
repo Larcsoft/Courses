@@ -8,9 +8,9 @@ import re
 
 STYLE = """
 .rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
-.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.rail li{position:relative;padding:8px 10px 8px 46px;border-radius:10px;background:var(--paper)}
-.rail li b.n{position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.rail li{position:relative;padding:44px 10px 8px 10px;font-size:.92rem;border-radius:10px;background:var(--paper)}
+.rail li b.n{position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
 .rail li[aria-current]{outline:3px solid var(--accent);background:var(--accent-soft)}
 .rail a,.rail span.dans-sites{font-weight:700;color:inherit;text-decoration:none;display:block}
 .rail small{display:block;color:var(--muted);font-weight:400}
@@ -60,7 +60,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 .rappel a{font-weight:600}
 .sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
 .sommative h3{margin:0 0 4px;color:#fff}
-.etapes-projet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.etapes-projet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .etapes-projet li{display:grid;gap:6px;border-top:6px solid #204394}
 .etapes-projet li:nth-child(2){border-top-color:#0E87B5}.etapes-projet li:nth-child(3){border-top-color:#E07B12}.etapes-projet li:nth-child(4){border-top-color:#B88700}
 .etapes-projet h3{margin:0}

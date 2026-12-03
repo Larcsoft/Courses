@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projet · D. Évaluation · Interactions · Design PEI 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.rail li{position:relative;padding:44px 10px 8px 10px;font-size:.92rem;border-radius:10px;background:var(--paper)}
+.rail li b.n{position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.rail li[aria-current]{outline:3px solid var(--accent);background:var(--accent-soft)}
+.rail a,.rail span.dans-sites{font-weight:700;color:inherit;text-decoration:none;display:block}
+.rail small{display:block;color:var(--muted);font-weight:400}
+.objectifs{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden;font-size:.96rem}
+.objectifs th,.objectifs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.objectifs th{background:#204394;color:#fff}
+.objectifs td:first-child{font-family:"Roboto Mono",monospace;font-weight:700;white-space:nowrap}
+.pas{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
+.pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.pas h3{margin:0}
+.pas p{margin:0}
+.modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
+.modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.modele table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+.modele th,.modele td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.modele th{background:#EEF1F8}
+.modele td.v{height:1.8em}
+.piege{font-size:.95rem;background:#FFF4E0;border-left:5px solid #E07B12;border-radius:8px;padding:8px 12px}
+.ailleurs{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;border-top:6px solid #0E87B5}
+.ailleurs .contexte{background:#E6F4FA;border-radius:10px;padding:8px 12px;font-size:.95rem}
+.ailleurs h3{margin:.4rem 0 0}
+.ailleurs table{border-collapse:collapse;width:100%;font-size:.92rem}
+.ailleurs th,.ailleurs td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ailleurs th{background:#EEF1F8}
+.ailleurs summary{cursor:pointer;font-weight:700;color:#0E5F80}
+details.ailleurs{border-top:0;border-left:6px solid #0E87B5}
+details.ailleurs[open] summary{margin-bottom:6px}
+.officiel{font-size:.92rem;color:var(--muted);font-style:italic;margin:0}
+.lettre{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px 20px;border-left:6px solid #204394;display:grid;gap:8px}
+.lettre p{margin:0}
+.lettre .de{font-size:.9rem;color:var(--muted)}
+.tache{display:grid;gap:12px}
+.arret{display:grid;gap:12px;background:#EAF0FB;border-radius:var(--r);padding:16px 18px;border:2px solid #204394}
+.arret>p{margin:0}
+.tache>p{margin:0}
+.ailleurs pre{background:var(--paper);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.88rem;margin:0}
+.diapos,.liste-ctrl,.etapes-projet li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
+.diapos h3,.liste-ctrl h3{margin:0 0 6px}
+.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
+.diapos{border-left:5px solid #F2B705}
+.liste-ctrl{display:grid;gap:8px}
+.liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
+.liste-ctrl .prog{font-family:"Roboto Mono",monospace;font-size:.85rem;color:var(--muted)}
+.liste-ctrl.fini{background:#E5F4EA}
+.rappel{font-size:.95rem;color:var(--muted)}
+.rappel a{font-weight:600}
+.sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
+.sommative h3{margin:0 0 4px;color:#fff}
+.etapes-projet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.etapes-projet li{display:grid;gap:6px;border-top:6px solid #204394}
+.etapes-projet li:nth-child(2){border-top-color:#0E87B5}.etapes-projet li:nth-child(3){border-top-color:#E07B12}.etapes-projet li:nth-child(4){border-top-color:#B88700}
+.etapes-projet h3{margin:0}
+.etapes-projet ul{margin:0;padding-left:1.2rem;font-size:.95rem}
+.etapes-projet a,.etapes-projet .dans-sites{font-weight:700}
+#intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+#intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
+#intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
+.suite-projet{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.suite-projet a,.suite-projet .dans-sites{background:#204394;color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;text-decoration:none}
+.suite-projet .dans-sites{background:transparent;color:#204394;border:2px solid #204394}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="projet"></nav>
+    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
+    <div>
+      <p class="silk">Design PEI 2 · Interactions · Projet</p>
+      <h1>D. <span>Évaluation</span></h1>
+    </div>
+  </div>
+</header>
+<div class="avec-sections">
+<nav class="sections"></nav>
+<main class="chapitre projet">
+<nav class="rail" aria-label="Les pages du projet"><ol><li><b class="n">★</b><a class="hors-sites" href="projet.html">Le projet</a><span class="dans-sites">page « Projet · Accueil »</span><small>la mission, les étapes</small></li><li><b class="n">A</b><a class="hors-sites" href="projet-a.html">Recherche et analyse</a><span class="dans-sites">page « Projet · A »</span><small>problème, recherche, énoncé</small></li><li><b class="n">B</b><a class="hors-sites" href="projet-b.html">Développement des idées</a><span class="dans-sites">page « Projet · B »</span><small>cahier des charges, croquis, maquette</small></li><li><b class="n">C</b><a class="hors-sites" href="projet-c.html">Création</a><span class="dans-sites">page « Projet · C »</span><small>mes 4 pages</small></li><li aria-current="page"><b class="n">D</b><a class="hors-sites" href="projet-d.html">Évaluation</a><span class="dans-sites">page « Projet · D »</span><small>tests, réussite, conseil des élèves</small></li></ol></nav>
+
+  <p class="lead">Tu fais utiliser ton site à de vrais élèves, tu notes les résultats, et tu juges ton site avec ces chiffres.</p>
+
+  <section id="d-i" data-menu="D.i · Mes tests" class="bloc tache" aria-labelledby="t-d-i">
+    <p class="etiquette"><i>🧪</i> D. Évaluation</p>
+    <h2 id="t-d-i">D.i · Mes tests</h2>
+    <p class="officiel">Tâche D.i du cycle de design : Décrire des méthodes de test détaillées et pertinentes, qui génèrent des données exactes, pour mesurer la réussite de la solution.</p>
+    <p>Fais utiliser ton site à <strong>2 ou 3 élèves</strong> de ta communauté. Donne-leur des missions et mesure :</p>
+<ul><li>trouver l'aide (combien de secondes ?) ;</li><li>passer d'une page à l'autre (réussi ou non ?) ;</li><li>lire les règles (combien en retiennent-ils ?).</li></ul>
+    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Mission</th><th>Élève 1</th><th>Élève 2</th><th>Élève 3</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
+    
+  </section>
+  <section id="d-ii" data-menu="D.ii · Mon site réussit-il ?" class="bloc tache" aria-labelledby="t-d-ii">
+    <p class="etiquette"><i>🧪</i> D. Évaluation</p>
+    <h2 id="t-d-ii">D.ii · Mon site réussit-il ?</h2>
+    <p class="officiel">Tâche D.ii du cycle de design : Expliquer la réussite de la solution par rapport au cahier des charges.</p>
+    <p>Reprends <strong>chaque contrainte</strong> de ton cahier des charges : oui ou non, avec la preuve.</p>
+    
+    
+    <details class="ailleurs"><summary>💡 Exemple de Kossi</summary><p>« 3 élèves sur 3 ont trouvé « À qui parler ? » en moins de 10 secondes : oui. Mais 2 sur 3 n'ont pas compris le lien « Clubs » : non. »</p></details>
+  </section>
+  <section id="d-iii" data-menu="D.iii · Mes améliorations" class="bloc tache" aria-labelledby="t-d-iii">
+    <p class="etiquette"><i>🧪</i> D. Évaluation</p>
+    <h2 id="t-d-iii">D.iii · Mes améliorations</h2>
+    <p class="officiel">Tâche D.iii du cycle de design : Décrire comment la solution pourrait être améliorée.</p>
+    <p>Propose <strong>2 changements précis</strong> que tu ferais avec plus de temps, chacun justifié par un test.</p>
+    
+    
+    <details class="ailleurs"><summary>💡 Exemple de Kossi</summary><p>« J'écrirais « Les clubs du collège » à la place de « Clubs », parce que 2 testeurs sur 3 ne l'ont pas compris. »</p></details>
+  </section>
+  <section id="d-iv" data-menu="D.iv · L'impact de mon site" class="bloc tache" aria-labelledby="t-d-iv">
+    <p class="etiquette"><i>🧪</i> D. Évaluation</p>
+    <h2 id="t-d-iv">D.iv · L'impact de mon site</h2>
+    <p class="officiel">Tâche D.iv du cycle de design : Décrire l'impact de la solution sur le client ou le public cible.</p>
+    <p>Ton site aide-t-il à <strong>rapprocher</strong> les membres et à les <strong>protéger</strong> du harcèlement ? Réponds avec les résultats de tes tests et ce qu'ont dit les testeurs.</p>
+    
+    
+    
+  </section>
+
+  <section id="conseil" data-menu="Ma proposition" class="bloc tache" aria-labelledby="t-conseil">
+    <p class="etiquette"><i>📣</i> Projet communautaire</p>
+    <h2 id="t-conseil">Ma proposition au conseil des élèves</h2>
+    <p>Propose au conseil des élèves comment faire des groupes de classe en ligne un lieu qui <strong>rapproche tous les élèves</strong>, en t'appuyant sur ton site. Tu dois pouvoir la présenter en 2 minutes.</p>
+  </section>
+  <section id="arret" data-menu="Point d'arrêt" class="bloc arret" aria-labelledby="t-arret">
+    <p class="etiquette"><i>🛑</i> Point d'arrêt · fin du critère D</p>
+    <h2 id="t-arret">Avant de passer à la suite</h2>
+    <p>Petit test, puis ta checklist. Ensuite, relis et dépose ton portfolio et ton dossier mon-site.</p>
+    <div class="exo" data-type="vraifaux"><p class="q">Bonne évaluation ou pas ?</p><ol><li data-reponse="faux" data-explication="Il faut une preuve : un test, un chiffre.">Mon site est réussi parce que je le trouve beau.</li><li data-reponse="vrai" data-explication="Un chiffre, relié à une contrainte.">2 testeurs sur 3 ont trouvé les règles en moins de 10 secondes.</li><li data-reponse="faux" data-explication="Résultats sans noms.">J'écris le nom de mes testeurs dans mon portfolio.</li><li data-reponse="vrai" data-explication="C'est ce qui les rend justifiées.">Mes améliorations viennent de mes tests.</li></ol></div>
+    <div class="diapos">
+      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
+      <ul>
+        <li>Diapo « Mes tests » (résultats, sans noms)</li>
+        <li>Diapo « Mon évaluation du cahier des charges »</li>
+        <li>Diapo « Mes améliorations »</li>
+        <li>Diapo « L'impact de mon site »</li>
+        <li>Diapo « Ma proposition au conseil des élèves »</li>
+        <li>Diapo « Mes sources »</li>
+      </ul>
+    </div>
+    <div class="liste-ctrl">
+      <h3>✅ Ma checklist <span class="prog"></span></h3>
+      <label><input type="checkbox"> <span>J'ai testé avec au moins <strong>2 vrais utilisateurs</strong>, sans noter leurs noms.</span></label>
+      <label><input type="checkbox"> <span>J'ai vérifié mon cahier des charges <strong>ligne par ligne</strong>.</span></label>
+      <label><input type="checkbox"> <span>J'ai écrit <strong>2 améliorations</strong> précises.</span></label>
+      <label><input type="checkbox"> <span>Ma proposition s'appuie sur <strong>mon site</strong>.</span></label>
+      <label><input type="checkbox"> <span>Mon portfolio et mon dossier <code>mon-site</code> sont <strong>déposés</strong>.</span></label>
+    </div>
+    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="11-cahier-des-charges.html">chapitre 11</a><span class="dans-sites">chapitre 11 · Cahier des charges</span>, <a class="hors-sites" href="07-vivre-ensemble.html">chapitre 7</a><span class="dans-sites">chapitre 7 · Vivre ensemble</span>.</p>
+  </section>
+<nav class="suite-projet" aria-label="Page suivante"><a class="hors-sites" href="projet-c.html">← Création</a><span class="dans-sites">← page « Projet · C »</span></nav>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/exercices.js"></script>
+
+<script>
+/* Les checklists comptent les cases cochées (rien n'est enregistré) */
+document.querySelectorAll(".liste-ctrl").forEach(function(l){
+  var c = l.querySelectorAll("input"), p = l.querySelector(".prog");
+  function maj(){ var n = [].filter.call(c, function(x){ return x.checked; }).length;
+    p.textContent = n + " / " + c.length; l.classList.toggle("fini", n === c.length); }
+  l.addEventListener("change", maj); maj();
+});
+</script>
+</body>
+</html>
