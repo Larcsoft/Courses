@@ -17,15 +17,15 @@ contenu = f'''
     ("Formulaires et états", "Le formulaire sert à jouer ou saisir à l'écran ; l'état sert à imprimer."),
   ]))}
 {section("tables", "1 · Les tables", "", "", "1 · Créer les tables", etapes([
-    ("Créer &gt; Création de table", "Écris le nom de chaque champ de ton plan et choisis son type : <strong>Texte court</strong> pour les identifiants (Q1, P1…) et les textes, <strong>Texte long</strong> pour les longs énoncés."),
-    ("Clé primaire", "Sélectionne le champ IDQuestion et clique sur <strong>Clé primaire</strong> (la petite clé)."),
-    ("Clé étrangère", "IDThème dans Question doit avoir <strong>exactement le même type</strong> que IDThème dans Thème."),
-    ("Table de liaison", "Concerner a deux champs, IDQuestion et IDPersonnage ; sélectionne les deux puis clique sur Clé primaire."),
+    ("Créer &gt; Création de table", "Écris le nom de chaque champ de ton plan et choisis son type : les formats de ta 4<sup>e</sup> étape Merise : <strong>NuméroAuto</strong> pour les clés primaires, <strong>Texte court</strong> (Varchar), <strong>Texte long</strong> (Text), <strong>Numérique</strong> (Integer), <strong>Oui/Non</strong> (Boolean)."),
+    ("Clé primaire", "Sélectionne le champ IdQuestion et clique sur <strong>Clé primaire</strong> (la petite clé)."),
+    ("Clé étrangère", "Ref_IdThème dans Question est de type <strong>Numérique (Entier long)</strong>, comme le NuméroAuto IdThème qu'il désigne."),
+    ("Table de liaison", "Concerner a deux champs, Ref_IdQuestion et Ref_IdPersonnage ; sélectionne les deux puis clique sur Clé primaire."),
     ("Enregistrer", "Nomme les tables comme dans ton plan : Question, Concerner."),
 ]), niveau=2)}
 {section("relations", "2 · Les relations", "", "", "2 · Relier les tables", etapes([
     ("Outils de base de données &gt; Relations", "Ajoute les 4 tables."),
-    ("Glisser une clé sur l'autre", "Fais glisser IDThème de Thème vers IDThème de Question."),
+    ("Glisser une clé sur l'autre", "Fais glisser IdThème de Thème vers Ref_IdThème de Question."),
     ("Intégrité référentielle", "Coche <strong>Appliquer l'intégrité référentielle</strong> : Access refusera une question avec un thème qui n'existe pas."),
     ("Vérifier", "Les liens affichent « 1 » et « ∞ » : c'est la traduction des cardinalités de ton MCD."),
 ]), niveau=2)}
@@ -33,11 +33,11 @@ contenu = f'''
     <p>Tu peux saisir dans la feuille de données (double-clic sur la table), ou <strong>importer</strong> ta feuille Excel du chapitre 2 : <em>Données externes &gt; Nouvelle source de données &gt; À partir d'un fichier &gt; Excel</em>, puis « Ajouter une copie des enregistrements à la table ».</p>
     <p class="prose">✅ Vérifie chaque question : la bonne réponse est-elle juste et sourcée ? Les deux mauvaises réponses sont-elles crédibles ? Une question écrite avec l'aide d'une IA doit être <strong>vérifiée</strong> dans le roman ou une source sérieuse (chapitre 1).</p>""", niveau=2)}
 {section("requete", "4 · Une requête", "", "", "4 · Poser une question à la base : la requête", f"""
-    <p><em>Créer &gt; Création de requête</em>, ajoute Question et Thème, double-clique sur les champs à afficher, puis écris un <strong>critère</strong> sous Libellé : <code>"propagande"</code>. Clique sur <strong>Exécuter</strong>.</p>
+    <p><em>Créer &gt; Création de requête</em>, ajoute Question et Thème, double-clique sur les champs à afficher, puis écris un <strong>critère</strong> sous NomThème : <code>"propagande"</code>. Clique sur <strong>Exécuter</strong>.</p>
     <p>En <em>Mode SQL</em>, Access montre la même requête écrite dans le langage des bases de données :</p>
     {pre('''SELECT Question.Énoncé, Question.BonneRéponse
-FROM Thème INNER JOIN Question ON Thème.IDThème = Question.IDThème
-WHERE Thème.Libellé = "propagande";''')}
+FROM Thème INNER JOIN Question ON Thème.IdThème = Question.Ref_IdThème
+WHERE Thème.NomThème = "propagande";''')}
     <p class="prose">💡 Ce langage, le <strong>SQL</strong>, est le même partout : Access, SQLite, ou la base en ligne du chapitre 10.</p>""", niveau=2)}
 {section("quiz", "5 · Le quiz Access", "", "", "5 · Un quiz dans Access", etapes([
     ("Créer &gt; Formulaire", "Sélectionne ta requête puis crée un formulaire : il affiche une question à la fois."),
@@ -49,7 +49,7 @@ WHERE Thème.Libellé = "propagande";''')}
     <p><em>Créer &gt; Étiquettes</em> : choisis un format (par exemple 2 × 4 par page), place l'énoncé en haut et le thème en bas. Pour le verso, crée un deuxième état avec la bonne réponse. Tu obtiens un jeu de cartes <strong>imprimé à partir de ta base</strong> : si tu corriges une question, tu réimprimes.</p>""", niveau=2)}
 {cahier("Access", [
     "<strong>Table</strong> = garde les données ; <strong>relation</strong> = relie par les clés ; <strong>requête</strong> = pose une question ; <strong>formulaire</strong> = écran ; <strong>état</strong> = impression.",
-    "Une clé étrangère a <strong>le même type</strong> que la clé primaire qu'elle désigne.",
+    "Une clé étrangère (Ref_…) est <strong>Numérique</strong> quand la clé primaire qu'elle désigne est un NuméroAuto.",
     "<strong>L'intégrité référentielle</strong> empêche de relier à quelque chose qui n'existe pas.",
     "Le <strong>SQL</strong> (SELECT … FROM … WHERE …) est le langage commun des bases de données.",
   ])}
@@ -57,9 +57,9 @@ WHERE Thème.Libellé = "propagande";''')}
     associer("Quel objet Access utiliser ?", ["Table", "Requête", "Formulaire", "État"], [
         ("Garder la liste des personnages", "Table"), ("Afficher les questions du thème « histoire »", "Requête"),
         ("Jouer au quiz à l'écran", "Formulaire"), ("Imprimer les cartes", "État")]),
-    qcm("Access refuse d'enregistrer une question avec IDThème = T9. Pourquoi ?", ["La table est pleine", "Le thème T9 n'existe pas et l'intégrité référentielle est appliquée", "Les identifiants doivent être des nombres"], 1, "C'est exactement le rôle de l'intégrité référentielle."),
+    qcm("Access refuse d'enregistrer une question avec Ref_IdThème = 9. Pourquoi ?", ["La table est pleine", "Le thème 9 n'existe pas et l'intégrité référentielle est appliquée", "Les clés doivent être écrites en majuscules"], 1, "C'est exactement le rôle de l'intégrité référentielle."),
     vraifaux("Vrai ou faux ?", [
-        ("Dans Concerner, la clé primaire est faite de deux champs.", True, "Le couple (IDQuestion, IDPersonnage) est unique."),
+        ("Dans Concerner, la clé primaire est faite de deux champs.", True, "Le couple (Ref_IdQuestion, Ref_IdPersonnage) est unique."),
         ("Le SQL ne marche que dans Access.", False, "C'est le langage commun des bases de données (SQLite, PostgreSQL…)."),
         ("Une question trouvée avec une IA peut aller directement dans la base.", False, "On vérifie toujours dans le roman ou une source sérieuse."),
     ]),
@@ -72,7 +72,7 @@ WHERE Thème.Libellé = "propagande";''')}
     "Crée le quiz ou les cartes, teste-le avec un camarade et note <strong>deux problèmes</strong> rencontrés et comment tu les as réglés (critère C).",
   ])}
 {plus_loin(
-    ("Un ordre au hasard", "<p>Dans la requête, ajoute un champ calculé <code>Hasard: Rnd([IDQuestion])</code> et trie dessus. Le hasard d'Access a ses limites : au chapitre 9, tu programmeras un vrai tirage au sort.</p>"),
+    ("Un ordre au hasard", "<p>Dans la requête, ajoute un champ calculé <code>Hasard: Rnd([IdQuestion])</code> et trie dessus. Le hasard d'Access a ses limites : au chapitre 9, tu programmeras un vrai tirage au sort.</p>"),
     ("Accepter les majuscules et les espaces", "<p>Remplace la condition par <code>Trim(LCase([txtReponse]))=Trim(LCase([BonneRéponse]))</code> : on compare en minuscules, sans espaces au début ni à la fin.</p>"),
   )}
 {bilan([

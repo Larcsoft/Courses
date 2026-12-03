@@ -62,12 +62,12 @@
 
   <section id="tables" data-menu="1 · Les tables" data-niveau="2" class="bloc" aria-labelledby="t-tables">
     <h3 id="t-tables" style="font-size:1.35rem">1 · Créer les tables</h3>
-<ol class="etapes-access"><li><b>Créer &gt; Création de table</b><span>Écris le nom de chaque champ de ton plan et choisis son type : <strong>Texte court</strong> pour les identifiants (Q1, P1…) et les textes, <strong>Texte long</strong> pour les longs énoncés.</span></li><li><b>Clé primaire</b><span>Sélectionne le champ IDQuestion et clique sur <strong>Clé primaire</strong> (la petite clé).</span></li><li><b>Clé étrangère</b><span>IDThème dans Question doit avoir <strong>exactement le même type</strong> que IDThème dans Thème.</span></li><li><b>Table de liaison</b><span>Concerner a deux champs, IDQuestion et IDPersonnage ; sélectionne les deux puis clique sur Clé primaire.</span></li><li><b>Enregistrer</b><span>Nomme les tables comme dans ton plan : Question, Concerner.</span></li></ol>
+<ol class="etapes-access"><li><b>Créer &gt; Création de table</b><span>Écris le nom de chaque champ de ton plan et choisis son type : les formats de ta 4<sup>e</sup> étape Merise : <strong>NuméroAuto</strong> pour les clés primaires, <strong>Texte court</strong> (Varchar), <strong>Texte long</strong> (Text), <strong>Numérique</strong> (Integer), <strong>Oui/Non</strong> (Boolean).</span></li><li><b>Clé primaire</b><span>Sélectionne le champ IdQuestion et clique sur <strong>Clé primaire</strong> (la petite clé).</span></li><li><b>Clé étrangère</b><span>Ref_IdThème dans Question est de type <strong>Numérique (Entier long)</strong>, comme le NuméroAuto IdThème qu'il désigne.</span></li><li><b>Table de liaison</b><span>Concerner a deux champs, Ref_IdQuestion et Ref_IdPersonnage ; sélectionne les deux puis clique sur Clé primaire.</span></li><li><b>Enregistrer</b><span>Nomme les tables comme dans ton plan : Question, Concerner.</span></li></ol>
   </section>
 
   <section id="relations" data-menu="2 · Les relations" data-niveau="2" class="bloc" aria-labelledby="t-relations">
     <h3 id="t-relations" style="font-size:1.35rem">2 · Relier les tables</h3>
-<ol class="etapes-access"><li><b>Outils de base de données &gt; Relations</b><span>Ajoute les 4 tables.</span></li><li><b>Glisser une clé sur l'autre</b><span>Fais glisser IDThème de Thème vers IDThème de Question.</span></li><li><b>Intégrité référentielle</b><span>Coche <strong>Appliquer l'intégrité référentielle</strong> : Access refusera une question avec un thème qui n'existe pas.</span></li><li><b>Vérifier</b><span>Les liens affichent « 1 » et « ∞ » : c'est la traduction des cardinalités de ton MCD.</span></li></ol>
+<ol class="etapes-access"><li><b>Outils de base de données &gt; Relations</b><span>Ajoute les 4 tables.</span></li><li><b>Glisser une clé sur l'autre</b><span>Fais glisser IdThème de Thème vers Ref_IdThème de Question.</span></li><li><b>Intégrité référentielle</b><span>Coche <strong>Appliquer l'intégrité référentielle</strong> : Access refusera une question avec un thème qui n'existe pas.</span></li><li><b>Vérifier</b><span>Les liens affichent « 1 » et « ∞ » : c'est la traduction des cardinalités de ton MCD.</span></li></ol>
   </section>
 
   <section id="saisie" data-menu="3 · Saisir et importer" data-niveau="2" class="bloc" aria-labelledby="t-saisie">
@@ -80,11 +80,11 @@
   <section id="requete" data-menu="4 · Une requête" data-niveau="2" class="bloc" aria-labelledby="t-requete">
     <h3 id="t-requete" style="font-size:1.35rem">4 · Poser une question à la base : la requête</h3>
 
-    <p><em>Créer &gt; Création de requête</em>, ajoute Question et Thème, double-clique sur les champs à afficher, puis écris un <strong>critère</strong> sous Libellé : <code>"propagande"</code>. Clique sur <strong>Exécuter</strong>.</p>
+    <p><em>Créer &gt; Création de requête</em>, ajoute Question et Thème, double-clique sur les champs à afficher, puis écris un <strong>critère</strong> sous NomThème : <code>"propagande"</code>. Clique sur <strong>Exécuter</strong>.</p>
     <p>En <em>Mode SQL</em>, Access montre la même requête écrite dans le langage des bases de données :</p>
     <pre class="code"><code>SELECT Question.Énoncé, Question.BonneRéponse
-FROM Thème INNER JOIN Question ON Thème.IDThème = Question.IDThème
-WHERE Thème.Libellé = &quot;propagande&quot;;</code></pre>
+FROM Thème INNER JOIN Question ON Thème.IdThème = Question.Ref_IdThème
+WHERE Thème.NomThème = &quot;propagande&quot;;</code></pre>
     <p class="prose">💡 Ce langage, le <strong>SQL</strong>, est le même partout : Access, SQLite, ou la base en ligne du chapitre 10.</p>
   </section>
 
@@ -105,7 +105,7 @@ WHERE Thème.Libellé = &quot;propagande&quot;;</code></pre>
       <h3 id="t-ecrire">Access</h3>
       <ul>
         <li><strong>Table</strong> = garde les données ; <strong>relation</strong> = relie par les clés ; <strong>requête</strong> = pose une question ; <strong>formulaire</strong> = écran ; <strong>état</strong> = impression.</li>
-        <li>Une clé étrangère a <strong>le même type</strong> que la clé primaire qu'elle désigne.</li>
+        <li>Une clé étrangère (Ref_…) est <strong>Numérique</strong> quand la clé primaire qu'elle désigne est un NuméroAuto.</li>
         <li><strong>L'intégrité référentielle</strong> empêche de relier à quelque chose qui n'existe pas.</li>
         <li>Le <strong>SQL</strong> (SELECT … FROM … WHERE …) est le langage commun des bases de données.</li>
       </ul>
@@ -127,13 +127,13 @@ WHERE Thème.Libellé = &quot;propagande&quot;;</code></pre>
         </ol>
       </div>
       <div class="exo" data-type="qcm" data-explication="C'est exactement le rôle de l'intégrité référentielle.">
-        <p class="q">Access refuse d'enregistrer une question avec IDThème = T9. Pourquoi ?</p>
-        <div class="choix"><button>La table est pleine</button><button data-ok>Le thème T9 n'existe pas et l'intégrité référentielle est appliquée</button><button>Les identifiants doivent être des nombres</button></div>
+        <p class="q">Access refuse d'enregistrer une question avec Ref_IdThème = 9. Pourquoi ?</p>
+        <div class="choix"><button>La table est pleine</button><button data-ok>Le thème 9 n'existe pas et l'intégrité référentielle est appliquée</button><button>Les clés doivent être écrites en majuscules</button></div>
       </div>
       <div class="exo" data-type="vraifaux">
         <p class="q">Vrai ou faux ?</p>
         <ol>
-          <li data-reponse="vrai" data-explication="Le couple (IDQuestion, IDPersonnage) est unique.">Dans Concerner, la clé primaire est faite de deux champs.</li>
+          <li data-reponse="vrai" data-explication="Le couple (Ref_IdQuestion, Ref_IdPersonnage) est unique.">Dans Concerner, la clé primaire est faite de deux champs.</li>
           <li data-reponse="faux" data-explication="C'est le langage commun des bases de données (SQLite, PostgreSQL…).">Le SQL ne marche que dans Access.</li>
           <li data-reponse="faux" data-explication="On vérifie toujours dans le roman ou une source sérieuse.">Une question trouvée avec une IA peut aller directement dans la base.</li>
         </ol>
@@ -167,7 +167,7 @@ WHERE Thème.Libellé = &quot;propagande&quot;;</code></pre>
     <p class="etiquette"><i>🚀</i> Pour aller plus loin</p>
     <details class="loin">
       <summary id="t-loin">Un ordre au hasard</summary>
-      <div class="dedans"><p>Dans la requête, ajoute un champ calculé <code>Hasard: Rnd([IDQuestion])</code> et trie dessus. Le hasard d'Access a ses limites : au chapitre 9, tu programmeras un vrai tirage au sort.</p></div>
+      <div class="dedans"><p>Dans la requête, ajoute un champ calculé <code>Hasard: Rnd([IdQuestion])</code> et trie dessus. Le hasard d'Access a ses limites : au chapitre 9, tu programmeras un vrai tirage au sort.</p></div>
     </details>
     <details class="loin">
       <summary>Accepter les majuscules et les espaces</summary>

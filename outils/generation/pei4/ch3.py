@@ -1,16 +1,18 @@
-"""Chapitre 3 · Concevoir une base de données avec Merise (simplifiée).  Depuis fr/pei4/jeu-base-de-donnees : python3 ../../../outils/generation/pei4/ch3.py"""
+"""Chapitre 3 · Concevoir une base de données : méthode Merise simplifiée (PEI-4), alignée sur le cours de l'enseignant
+(information, formats, principes, 5 étapes, glossaire), avec l'exemple de La Ferme des animaux.
+Depuis fr/pei4/jeu-base-de-donnees : python3 ../../../outils/generation/pei4/ch3.py"""
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from gabarit import *
 
-def entite(x, y, nom, props, cle, couleur="#204394"):
-    h = 34 + 22 * len(props)
-    t = f'<g><rect x="{x}" y="{y}" width="190" height="{h}" rx="10" fill="#fff" stroke="{couleur}" stroke-width="2.5"/>'
-    t += f'<rect x="{x}" y="{y}" width="190" height="30" rx="10" fill="{couleur}"/><rect x="{x}" y="{y+20}" width="190" height="10" fill="{couleur}"/>'
-    t += f'<text x="{x+95}" y="{y+21}" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">{nom}</text>'
-    for i, p in enumerate(props):
-        deco = ' text-decoration="underline" font-weight="700"' if p == cle else ''
-        t += f'<text x="{x+12}" y="{y+52+22*i}" font-size="14"{deco}>{p}</text>'
+def entite(x, y, nom, attrs, cle, couleur="#204394", w=200):
+    h = 34 + 22 * len(attrs)
+    t = f'<g><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#fff" stroke="{couleur}" stroke-width="2.5"/>'
+    t += f'<rect x="{x}" y="{y}" width="{w}" height="30" rx="10" fill="{couleur}"/><rect x="{x}" y="{y+20}" width="{w}" height="10" fill="{couleur}"/>'
+    t += f'<text x="{x+w/2}" y="{y+21}" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">{nom}</text>'
+    for i, a in enumerate(attrs):
+        deco = ' text-decoration="underline" font-weight="700"' if a == cle else (' font-style="italic" fill="#A35405"' if a.startswith("Ref_") else '')
+        t += f'<text x="{x+12}" y="{y+52+22*i}" font-size="14"{deco}>{a}</text>'
     return t + '</g>'
 
 def asso(x, y, nom):
@@ -19,72 +21,150 @@ def asso(x, y, nom):
 def card(x, y, t):
     return f'<text x="{x}" y="{y}" text-anchor="middle" font-size="14" font-weight="700" fill="#A35405">{t}</text>'
 
-MCD = f'''<figure class="schema-mcd"><svg viewBox="0 0 980 300" role="img" aria-label="Modèle conceptuel : THÈME (0,n) CONTIENT (1,1) QUESTION (1,n) CONCERNE (0,n) PERSONNAGE" font-family="Roboto, sans-serif">
-<line x1="200" y1="80" x2="238" y2="80" stroke="#555" stroke-width="2"/>
-<line x1="362" y1="80" x2="460" y2="80" stroke="#555" stroke-width="2"/>
-<polyline points="555,174 555,235 578,235" fill="none" stroke="#555" stroke-width="2"/>
-<line x1="702" y1="235" x2="770" y2="235" stroke="#555" stroke-width="2"/>
-{entite(10, 40, "THÈME", ["IDThème", "Libellé"], "IDThème", "#0E87B5")}
+MCD = f'''<figure class="schema"><svg viewBox="0 0 980 300" role="img" aria-label="MCD : THÈME (0,n) CONTIENT (1,1) QUESTION (1,n) CONCERNE (0,n) PERSONNAGE" font-family="Roboto, sans-serif">
+<line x1="200" y1="80" x2="238" y2="80" stroke="#555" stroke-width="2"/><line x1="362" y1="80" x2="460" y2="80" stroke="#555" stroke-width="2"/>
+<polyline points="555,174 555,235 578,235" fill="none" stroke="#555" stroke-width="2"/><line x1="702" y1="235" x2="770" y2="235" stroke="#555" stroke-width="2"/>
+{entite(10, 40, "THÈME", ["IdThème", "NomThème"], "IdThème", "#0E87B5", 190)}
 {asso(300, 80, "CONTIENT")}
-{entite(460, 30, "QUESTION", ["IDQuestion", "Énoncé", "BonneRéponse", "Mauvaise1", "Mauvaise2"], "IDQuestion")}
+{entite(460, 30, "QUESTION", ["IdQuestion", "Énoncé", "BonneRéponse", "Mauvaise1", "Mauvaise2"], "IdQuestion", w=190)}
 {asso(640, 235, "CONCERNE")}
-{entite(770, 160, "PERSONNAGE", ["IDPersonnage", "Nom", "Espèce", "Représente"], "IDPersonnage", "#2E8B57")}
+{entite(770, 160, "PERSONNAGE", ["IdPersonnage", "Nom", "Espèce", "Représente"], "IdPersonnage", "#2E8B57", 190)}
 {card(219, 70, "0,n")}{card(440, 70, "1,1")}{card(578, 200, "1,n")}{card(745, 225, "0,n")}
-</svg><figcaption>Le modèle conceptuel (MCD) d'un quiz sur <em>La Ferme des animaux</em>. Les identifiants sont soulignés.</figcaption></figure>'''
+</svg><figcaption>3<sup>e</sup> étape : le MCD du quiz. Les entités, leurs identifiants (soulignés) et leurs liens.</figcaption></figure>'''
+
+MLD = f'''<figure class="schema"><svg viewBox="0 0 980 260" role="img" aria-label="MLD : tables Thème, Question avec Ref_IdThème, Concerner avec Ref_IdQuestion et Ref_IdPersonnage, Personnage. Des flèches relient chaque clé étrangère à la clé primaire qu'elle désigne." font-family="Roboto, sans-serif">
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#A35405"/></marker></defs>
+{entite(10, 20, "Thème", ["IdThème", "NomThème"], "IdThème", "#0E87B5", 170)}
+{entite(250, 20, "Question", ["IdQuestion", "Énoncé", "BonneRéponse", "Mauvaise1", "Mauvaise2", "Ref_IdThème"], "IdQuestion", w=190)}
+{entite(520, 60, "Concerner", ["Ref_IdQuestion", "Ref_IdPersonnage"], "", "#E07B12", 190)}
+{entite(780, 20, "Personnage", ["IdPersonnage", "Nom", "Espèce", "Représente"], "IdPersonnage", "#2E8B57", 190)}
+<path d="M262 177 C 220 200, 200 120, 180 72" fill="none" stroke="#A35405" stroke-width="2" marker-end="url(#fl)"/>
+<path d="M532 112 C 480 112, 470 72, 440 72" fill="none" stroke="#A35405" stroke-width="2" marker-end="url(#fl)"/>
+<path d="M710 134 C 750 134, 750 72, 780 72" fill="none" stroke="#A35405" stroke-width="2" marker-end="url(#fl)"/>
+</svg><figcaption>5<sup>e</sup> étape : le MLD. Chaque flèche part d'une clé étrangère (Ref_…) et montre la clé primaire qu'elle désigne.</figcaption></figure>'''
+
+FORMATS = tableau(["Sorte d'information", "Format", "Dans Access", "Exemple dans le quiz"], [
+    ["Texte court", "<code>Varchar(n)</code> (n ≤ 255)", "Texte court", "Nom du personnage, bonne réponse"],
+    ["Texte long", "<code>Text</code>", "Texte long", "Résumé d'un chapitre, explication"],
+    ["Nombre entier", "<code>Integer</code>", "Numérique (Entier long)", "Niveau de difficulté (1, 2, 3)"],
+    ["Nombre réel", "<code>Float</code>", "Numérique (Réel double)", "Temps de réponse moyen (4,5 s)"],
+    ["Date", "<code>DateTime</code>", "Date/Heure", "Date de publication du roman (1945)"],
+    ["Oui / Non", "<code>Boolean</code> (1/0)", "Oui/Non", "Question vérifiée ?"],
+    ["Image, son, vidéo", "<code>Blob</code> (binaire)", "Pièce jointe", "Image du personnage"],
+    ["Identifiant", "Numérique auto", "NuméroAuto", "IdPersonnage (1, 2, 3…)"],
+])
+
+LISTE = tableau(["Information", "Pourquoi c'est important ?"], [
+    ["Énoncé de la question", "c'est ce que le joueur lit"],
+    ["Bonne réponse", "vérifier la réponse du joueur"],
+    ["Deux mauvaises réponses", "proposer un choix (QCM)"],
+    ["Thème (propagande, histoire, société)", "tirer des questions par thème, équilibrer le quiz"],
+    ["Nom du personnage", "relier la question au roman"],
+    ["Espèce du personnage", "afficher l'animal, le pion 3D"],
+    ["Ce que représente le personnage", "afficher l'explication après la réponse"],
+])
+
+ATTR_P = tableau(["Attribut", "Format"], [["<u><strong>IdPersonnage</strong></u>", "Numérique auto (clé primaire)"], ["Nom", "Varchar(40)"], ["Espèce", "Varchar(20)"], ["Représente", "Varchar(80)"]])
+ATTR_Q = tableau(["Attribut", "Format"], [["<u><strong>IdQuestion</strong></u>", "Numérique auto (clé primaire)"], ["Énoncé", "Varchar(150)"], ["BonneRéponse", "Varchar(60)"], ["Mauvaise1, Mauvaise2", "Varchar(60)"], ["Ref_IdThème", "Numérique (clé étrangère)"]])
+EX_P = tableau(["IdPersonnage", "Nom", "Espèce", "Représente"], [["1", "Napoléon", "cochon", "Staline"], ["2", "Boule de Neige", "cochon", "Trotski"], ["3", "Brille-Babil", "cochon", "la propagande du régime"]])
+EX_Q = tableau(["IdQuestion", "Énoncé", "BonneRéponse", "Ref_IdThème"], [["1", "Qui modifie la nuit les règles du mur ?", "Brille-Babil", "1"], ["2", "Qui est accusé de tous les malheurs ?", "Boule de Neige", "1"]])
+EX_T = tableau(["IdThème", "NomThème"], [["1", "propagande"], ["2", "histoire"], ["3", "société"]])
 
 contenu = f'''
 {section("commencer", "Pour commencer", "Pour commencer", "💬", "On dessine avant de construire", f"""
-    <p class="lead">Un architecte ne commence pas par poser des briques : il dessine un plan. Pour une base de données, c'est pareil. La méthode <strong>Merise</strong>, inventée en France dans les années 1970, sert à dessiner le plan d'une base avant de la construire.</p>
-    <p class="consigne large">Au chapitre 2, une question pouvait concerner <strong>deux personnages</strong>. Avec une seule colonne IDPersonnage, impossible. Le plan Merise va résoudre ce problème.</p>""")}
-{section("essentiel", "L'essentiel", "L'essentiel", "💡", "Merise en 4 étapes", mode_emploi([
-    ("1. Le dictionnaire des données", "La liste de toutes les informations à garder : énoncé, bonne réponse, nom du personnage…"),
-    ("2. Les entités", "On regroupe ces informations par « chose » : QUESTION, PERSONNAGE, THÈME. Chacune a un identifiant."),
-    ("3. Les associations et cardinalités", "On relie les entités par un verbe (CONCERNE) et on dit combien de fois (0, 1 ou n)."),
-    ("4. Les tables", "On traduit le dessin en tables, avec des clés primaires et des clés étrangères."),
+    <p class="lead">Un architecte ne pose pas de briques avant d'avoir dessiné un plan. Pour une base de données, c'est pareil : la méthode <strong>Merise</strong>, créée en France dans les années 1970, sert à dessiner le plan d'une base avant de la construire. Nous en utilisons une version simplifiée, en 5 étapes.</p>
+    <p class="consigne large">Au chapitre 2, tu as vu qu'un grand tableau unique crée des doublons et des erreurs. Merise donne une <strong>méthode</strong> pour les éviter à coup sûr.</p>""")}
+{section("essentiel", "L'essentiel", "L'essentiel", "💡", "Merise simplifiée en 5 étapes", mode_emploi([
+    ("1. Liste des informations", "Toutes les informations à garder, et pourquoi chacune est utile."),
+    ("2. Les entités", "On regroupe les informations par « chose » décrite : QUESTION, PERSONNAGE, THÈME."),
+    ("3. Le MCD", "Le modèle conceptuel : les entités et leurs liens, dessinés."),
+    ("4. Les attributs avec leur format", "Pour chaque entité, ses attributs et leur format (Varchar, Integer…)."),
+    ("5. Le MLD", "Le modèle logique : les tables, avec leurs clés primaires et étrangères."),
   ]))}
-{section("vocabulaire", "Le vocabulaire", "", "", "1 · Le vocabulaire de Merise", tableau(["Mot", "Ce que ça veut dire", "Exemple"], [
-    ["<strong>Entité</strong>", "une sorte de chose dont on garde des informations", "PERSONNAGE"],
-    ["<strong>Propriété</strong>", "une information sur l'entité", "Nom, Espèce"],
-    ["<strong>Identifiant</strong>", "la propriété unique qui distingue chaque élément (soulignée)", "<u>IDPersonnage</u>"],
-    ["<strong>Association</strong>", "un lien entre deux entités, nommé par un verbe", "une question CONCERNE un personnage"],
-    ["<strong>Cardinalité</strong>", "le nombre minimum et maximum de liens (0,1 ou 1,n…)", "une question concerne 1 à n personnages : <strong>1,n</strong>"],
-  ]), niveau=2)}
-{section("mcd", "Le schéma (MCD)", "", "", "2 · Le schéma du quiz (modèle conceptuel)", MCD + """
-    <p class="prose">On lit chaque cardinalité <strong>depuis l'entité</strong> : « une QUESTION est contenue dans <strong>1 et 1 seul</strong> thème (1,1) » ; « un THÈME contient <strong>0 à n</strong> questions (0,n) » ; « une QUESTION concerne <strong>1 à n</strong> personnages (1,n) » ; « un PERSONNAGE est concerné par <strong>0 à n</strong> questions (0,n) ».</p>""", niveau=2)}
-{section("tables", "Du schéma aux tables", "", "", "3 · Du schéma aux tables : deux règles", tableau(["Cas", "Règle", "Résultat"], [
-    ["Un côté <strong>1,1</strong> (THÈME — QUESTION)", "L'identifiant de l'autre entité descend dans la table du côté 1,1 : c'est une <strong>clé étrangère</strong>.", "Question(<u>IDQuestion</u>, Énoncé, BonneRéponse, Mauvaise1, Mauvaise2, #IDThème)"],
-    ["<strong>n</strong> des deux côtés (QUESTION — PERSONNAGE)", "L'association devient une <strong>table de liaison</strong> qui contient les deux identifiants.", "Concerner(<u>#IDQuestion</u>, <u>#IDPersonnage</u>)"],
+
+{section("information", "A. L'information", "", "", "A · Qu'est-ce qu'une information ?", """
+    <p>Le dictionnaire Larousse dit : « Indication, renseignement, précision que l'on donne ou que l'on obtient sur quelqu'un ou quelque chose. » Une information contient :</p>
+    <ul class="prose">
+      <li>un <strong>qualifié</strong> : la personne, l'objet ou l'événement dont on parle ;</li>
+      <li>un ou plusieurs <strong>qualifiants</strong> : les détails qu'on donne sur ce qualifié.</li>
+    </ul>
+    <div class="consigne large"><p><strong>Exemple :</strong> « Malabar est un cheval qui représente les travailleurs. » Qualifié : <strong>Malabar</strong>. Qualifiants : <strong>cheval</strong>, <strong>représente les travailleurs</strong>.</p></div>
+    <p>En informatique, le <strong>qualifié</strong> devient une <strong>entité</strong> et les <strong>qualifiants</strong> deviennent des <strong>attributs</strong>.</p>
+    <p class="prose">📁 <strong>Analogie :</strong> un classeur. Chaque onglet est une entité (Personnage, Question…). Dans chaque onglet, tu notes les attributs (Nom, Espèce…).</p>""", niveau=2)}
+{section("formats", "Les formats", "", "", "A · Les formats des informations numériques", FORMATS + """
+    <p class="prose">❓ <strong>À toi de réfléchir :</strong> pourquoi ne peut-on pas ranger une photo dans un attribut <code>Varchar</code> ?</p>""", niveau=2)}
+
+{section("bdd", "B. Base de données", "", "", "B · Qu'est-ce qu'une base de données ?", """
+    <p>Une <strong>base de données</strong> permet de <strong>stocker</strong> des informations, de les <strong>chercher</strong> rapidement, et de les <strong>modifier</strong> ou les <strong>supprimer</strong>. Elle concerne un domaine précis : ici, les connaissances sur <em>La Ferme des animaux</em>. Le logiciel qui la gère s'appelle un <strong>SGBDR</strong> (Access, MySQL, SQLite…).</p>""", niveau=2)}
+{section("principes", "Les deux principes", "", "", "B · Les deux principes de conception", mode_emploi([
+    ("Principe d'identification", "« Toute information doit avoir un identifiant unique. » C'est la clé primaire, comme ton numéro d'élève : deux personnages ne peuvent pas avoir le même IdPersonnage."),
+    ("Principe d'unicité", "« L'information ne doit pas être répétée. » On n'écrit pas « Brille-Babil, cochon, propagande » dans chaque question : on l'écrit une fois dans la table Personnage."),
   ]) + """
-    <p class="prose">Résultat : 4 tables. Thème(<u>IDThème</u>, Libellé) · Personnage(<u>IDPersonnage</u>, Nom, Espèce, Représente) · Question(<u>IDQuestion</u>, …, #IDThème) · Concerner(<u>#IDQuestion</u>, <u>#IDPersonnage</u>). Le « # » marque une clé étrangère.</p>
-    <p class="prose">✅ La question « Qui chasse Boule de Neige ? » a maintenant <strong>deux lignes</strong> dans Concerner : (Q9, P1) et (Q9, P2).</p>""", niveau=2)}
+    <div class="cartes">
+      <div class="carte"><h3>🔑 Clé primaire</h3><p>Un numéro unique pour chaque ligne. Exemple : chaque personnage a un IdPersonnage différent.</p></div>
+      <div class="carte"><h3>🔗 Clé étrangère</h3><p>Un lien vers une autre table. On la nomme <strong>Ref_</strong> + la clé qu'elle désigne : <code>Ref_IdThème = 1</code> veut dire « propagande » (voir la table Thème).</p></div>
+    </div>
+    <p class="prose">⚠️ Si tu as une table Thème, n'écris jamais « propagande » directement dans la table Question : tu violerais le principe d'unicité.</p>""", niveau=2)}
+
+{section("etape1", "1re étape · Liste", "", "", "1<sup>re</sup> étape · La liste exhaustive des informations", """
+    <p>Quelles informations veux-tu garder pour ton quiz ? Et lesquelles serviront à chercher une question ?</p>
+""" + LISTE, niveau=2)}
+{section("etape2", "2e étape · Entités", "", "", "2<sup>e</sup> étape · Identifier les entités", """
+    <p>On cherche les <strong>qualifiés</strong> de la liste. Entité principale : <strong>QUESTION</strong>. Entités secondaires : <strong>PERSONNAGE</strong> et <strong>THÈME</strong>.</p>
+    <ul class="prose"><li><strong>Thème</strong> : IdThème (clé primaire), NomThème</li><li><strong>Personnage</strong> : IdPersonnage (clé primaire), Nom, Espèce, Représente</li></ul>""", niveau=2)}
+{section("etape3", "3e étape · MCD", "", "", "3<sup>e</sup> étape · Le modèle conceptuel des données (MCD)", """
+    <p>On représente les entités et leurs liens : une <strong>QUESTION</strong> appartient à un <strong>THÈME</strong> ; une <strong>QUESTION</strong> concerne un ou plusieurs <strong>PERSONNAGES</strong>.</p>
+""" + MCD + """
+    <p class="prose">Les petits nombres sont les <strong>cardinalités</strong> : combien de fois, au minimum et au maximum, une entité participe au lien. « Une question appartient à <strong>1 et 1 seul</strong> thème (1,1) » ; « un thème contient <strong>0 à n</strong> questions (0,n) ».</p>""", niveau=2)}
+{section("etape4", "4e étape · Attributs", "", "", "4<sup>e</sup> étape · Les attributs avec leur format", f"""
+    <div class="duo"><div><h4>Table Personnage</h4>{ATTR_P}</div><div><h4>Table Question</h4>{ATTR_Q}</div></div>
+    <p><strong>Exemple concret :</strong></p>
+    <div class="duo"><div><h4>Question</h4>{EX_Q}</div><div><h4>Thème</h4>{EX_T}<h4 style="margin-top:12px">Personnage</h4>{EX_P}</div></div>
+    <p class="prose">Dans la question 1, <code>Ref_IdThème = 1</code> renvoie à la ligne 1 de la table Thème : « propagande ». Le mot n'est écrit qu'<strong>une fois</strong>.</p>""", niveau=2)}
+{section("etape5", "5e étape · MLD", "", "", "5<sup>e</sup> étape · Le modèle logique des données (MLD)", MLD + tableau(["Lien dans le MCD", "Règle", "Dans le MLD"], [
+    ["un côté <strong>1,1</strong> (QUESTION — THÈME)", "la clé de l'autre entité devient une clé étrangère dans la table du côté 1,1", "Question(…, Ref_IdThème)"],
+    ["<strong>n</strong> des deux côtés (QUESTION — PERSONNAGE)", "le lien devient une <strong>table de liaison</strong> avec les deux clés étrangères", "Concerner(Ref_IdQuestion, Ref_IdPersonnage)"],
+  ]) + '<p class="prose">✅ La question « Qui chasse Boule de Neige ? » concerne Napoléon <em>et</em> Boule de Neige : elle a deux lignes dans Concerner, (9, 1) et (9, 2).</p>', niveau=2)}
+
 {cahier("Merise simplifiée", [
-    "Merise = dessiner le <strong>plan</strong> de la base avant de la construire.",
-    "<strong>Entité</strong> (une sorte de chose), <strong>propriété</strong> (une information), <strong>identifiant</strong> (unique, souligné).",
-    "<strong>Association</strong> = un verbe entre deux entités ; <strong>cardinalités</strong> = minimum et maximum (0,1 / 1,1 / 0,n / 1,n).",
-    "Règle 1 : côté <strong>1,1</strong> → clé étrangère. Règle 2 : <strong>n des deux côtés</strong> → table de liaison.",
+    "Une information = un <strong>qualifié</strong> (→ entité) + des <strong>qualifiants</strong> (→ attributs).",
+    "Formats : <strong>Varchar, Text, Integer, Float, DateTime, Boolean, Blob</strong>.",
+    "Principe d'<strong>identification</strong> : un identifiant unique (clé primaire). Principe d'<strong>unicité</strong> : aucune information répétée.",
+    "Clé étrangère = <strong>Ref_</strong> + la clé désignée (Ref_IdThème).",
+    "5 étapes : <strong>liste des informations → entités → MCD → attributs avec format → MLD</strong>.",
   ])}
 {exercices(
-    associer("Entité, propriété ou association ?", ["Entité", "Propriété", "Association"], [
-        ("PERSONNAGE", "Entité"), ("Espèce", "Propriété"), ("CONCERNE", "Association"), ("THÈME", "Entité"), ("Énoncé", "Propriété")]),
-    qcm("Une question appartient à un seul thème. Quelle cardinalité côté QUESTION ?", ["0,n", "1,1", "1,n"], 1, "Minimum 1, maximum 1."),
-    qcm("QUESTION et PERSONNAGE ont « n » des deux côtés. Que devient l'association ?", ["Une colonne dans Personnage", "Une table de liaison", "Rien, on la supprime"], 1, "La table de liaison contient les deux identifiants."),
-    ordre("Remets la méthode Merise dans l'ordre.", ["Faire le dictionnaire des données", "Regrouper en entités avec un identifiant", "Relier par des associations et des cardinalités", "Traduire en tables avec des clés"]),
+    associer("Qualifié ou qualifiant ? « Moïse est un corbeau qui promet un paradis. »", ["Qualifié", "Qualifiant"], [
+        ("Moïse", "Qualifié"), ("corbeau", "Qualifiant"), ("promet un paradis", "Qualifiant")], "Le qualifié devient l'entité ; les qualifiants deviennent ses attributs."),
+    associer("Quel format ?", ["Varchar", "Integer", "Boolean", "Blob"], [
+        ("Le nom d'un personnage", "Varchar"), ("Le niveau de difficulté (1 à 3)", "Integer"),
+        ("Question vérifiée : oui ou non", "Boolean"), ("L'image d'un personnage", "Blob")]),
+    qcm("« Propagande » est écrit dans 30 questions. Quel principe est violé ?", ["Le principe d'identification", "Le principe d'unicité", "Aucun"], 1, "L'information est répétée : il faut une table Thème et une clé étrangère Ref_IdThème."),
+    ordre("Remets les 5 étapes dans l'ordre.", ["Liste exhaustive des informations", "Identifier les entités", "Dessiner le MCD", "Donner les attributs avec leur format", "Écrire le MLD"]),
   )}
 {ex_cahier("Le plan de MA base", [
-    "Écris le dictionnaire des données de ton quiz (au moins 10 informations).",
-    "Regroupe-les en <strong>3 ou 4 entités</strong>, avec leurs identifiants soulignés. Tu peux ajouter LIEU, ÉVÉNEMENT ou CHAPITRE.",
-    "Dessine ton MCD avec les associations et les <strong>cardinalités</strong>, en écrivant la phrase de lecture de chacune.",
-    "Traduis-le en tables avec les deux règles. Ce plan va dans ton portfolio (critère C) et sera construit dans Access au chapitre 4.",
+    "Fais la <strong>liste exhaustive</strong> des informations de ton quiz (au moins 10), avec « pourquoi c'est important ».",
+    "Repère les qualifiés : écris tes <strong>entités</strong> (3 ou 4) avec leur identifiant.",
+    "Dessine ton <strong>MCD</strong> avec les liens et leurs cardinalités.",
+    "Pour chaque entité, écris les <strong>attributs avec leur format</strong>, puis ton <strong>MLD</strong> avec les clés étrangères Ref_… Ce plan va dans ton portfolio (critère C) et sera construit dans Access au chapitre 4.",
   ])}
-{plus_loin(
-    ("Les joueurs et les scores", "<p>Pour un quiz en ligne, ajoute JOUEUR(<u>IDJoueur</u>, Pseudo) et PARTIE. Un joueur joue 0 à n parties ; une partie est jouée par 1 et 1 seul joueur. Quelle règle s'applique ? Pense à n'utiliser que des pseudos : jamais de vrais noms.</p>"),
-    ("Pourquoi « simplifiée » ?", "<p>La vraie méthode Merise a d'autres étapes (règles de gestion, modèle physique, traitements). Nous gardons l'essentiel : MCD puis tables.</p>"),
-  )}
+{section("glossaire", "Glossaire", "Glossaire", "📖", "Glossaire", tableau(["Mot", "Définition"], [
+    ["Entité", "une « chose » à décrire (Personnage, Question)"],
+    ["Attribut", "une caractéristique d'une entité (Nom, Espèce)"],
+    ["Format", "le type d'une information (Varchar, Integer, Boolean…)"],
+    ["Clé primaire", "identifiant unique d'une ligne (IdPersonnage)"],
+    ["Clé étrangère", "lien vers une autre table (Ref_IdThème → IdThème)"],
+    ["Cardinalité", "combien de fois, au minimum et au maximum, une entité participe à un lien (0,n ; 1,1)"],
+    ["Table", "la représentation d'une entité avec tous ses attributs"],
+    ["MCD / MLD", "modèle conceptuel (entités et liens) / modèle logique (tables et clés)"],
+    ["SGBDR", "logiciel de base de données relationnelle (Access, MySQL, SQLite)"],
+  ]))}
 {bilan([
-    "écrire un dictionnaire des données ;",
-    "dessiner un MCD avec entités, associations et cardinalités ;",
-    "traduire un MCD en tables avec clés primaires, clés étrangères et table de liaison."
-  ], "côté 1,1 → clé étrangère ; n des deux côtés → table de liaison.")}
+    "distinguer qualifié et qualifiants, entité et attributs ;",
+    "choisir le format de chaque attribut ;",
+    "appliquer les principes d'identification et d'unicité ;",
+    "suivre les 5 étapes de Merise simplifiée jusqu'au MLD."
+  ], "une information à un seul endroit, un identifiant unique pour chaque ligne, et des Ref_ pour relier les tables.")}
 '''
-chapitre(3, "03-merise.html", "Merise", "Concevoir une base avec <span>Merise</span>", "environ 1 h 30", contenu,
-         style=".schema-mcd{margin:0;max-width:960px}.schema-mcd svg{width:100%;height:auto;background:#fff;border-radius:12px;box-shadow:var(--ombre)}.schema-mcd figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}")
+chapitre(3, "03-merise.html", "Merise simplifiée", "Concevoir une base : <span>Merise simplifiée</span>", "environ 2 h", contenu,
+         style=".schema{margin:0;max-width:980px}.schema svg{width:100%;height:auto;background:#fff;border-radius:12px;box-shadow:var(--ombre)}.schema figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}.duo h4{margin:0 0 6px}")
