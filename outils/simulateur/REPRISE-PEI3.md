@@ -59,3 +59,11 @@
 ## 3 décembre : temps d'impression (demande de Pat)
 
 L'impression 3D se fait hors cours et n'est pas comptée dans les 22 h. Réalisation : 5 h 30 → 4 h. Temps libéré : séance 7 passe à 2 h 30 (+30 min d'essais au simulateur) et une « Répétition générale » de 1 h avant le tournoi.
+
+## 3 décembre : lecture des règlements (demande de Pat)
+
+« Ma mission, c'est quoi exactement ? » passe à 2 h (lecture des 4 règlements en équipes d'experts) et le lancement du projet à 2 h 30. Pris sur : lancement rover 30 min, séance 7 2 h, répétition générale 30 min, marge 30 min.
+
+## 3 décembre (soir) : pages du cours réécrites (feu vert de Pat sur le plan)
+
+9 cours sur la mission rover (fr/pei3/robots/01 à 09, générés par outils/generation/pei3/c01…c09) : 1 lancement, 2 règles à la loupe, 3 Mission MacGyver (mBot2 + ELEGOO, fiche ELEGOO à vérifier à l'achat), 4 simulateur (champ de roches), 5 vrai robot, 6 télécommande + signal, 7 besoin et interacteurs, 8 tableau des contraintes, 9 objet utile à un autre. Projet : vrai défi, 14 h, lien simulateur.html?defi (terrains du vrai défi). Aperçus : /mnt/project-files/pei3-defi-robotique/apercu-cours/. Rien sur main.
