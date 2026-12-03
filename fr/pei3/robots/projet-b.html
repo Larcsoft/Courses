@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projet · B. Développement des idées · Cinéma et héros · Design PEI 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.rail li{position:relative;padding:8px 10px 8px 46px;border-radius:10px;background:var(--paper)}
+.rail li b.n{position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.rail li[aria-current]{outline:3px solid var(--accent);background:var(--accent-soft)}
+.rail a,.rail span.dans-sites{font-weight:700;color:inherit;text-decoration:none;display:block}
+.rail small{display:block;color:var(--muted);font-weight:400}
+.objectifs{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden;font-size:.96rem}
+.objectifs th,.objectifs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.objectifs th{background:#204394;color:#fff}
+.objectifs td:first-child{font-family:"Roboto Mono",monospace;font-weight:700;white-space:nowrap}
+.pas{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
+.pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.pas h3{margin:0}
+.pas p{margin:0}
+.modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
+.modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.modele table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+.modele th,.modele td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.modele th{background:#EEF1F8}
+.modele td.v{height:1.8em}
+.piege{font-size:.95rem;background:#FFF4E0;border-left:5px solid #E07B12;border-radius:8px;padding:8px 12px}
+.ailleurs{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;border-top:6px solid #0E87B5}
+.ailleurs .contexte{background:#E6F4FA;border-radius:10px;padding:8px 12px;font-size:.95rem}
+.ailleurs h3{margin:.4rem 0 0}
+.ailleurs table{border-collapse:collapse;width:100%;font-size:.92rem}
+.ailleurs th,.ailleurs td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ailleurs th{background:#EEF1F8}
+.ailleurs summary{cursor:pointer;font-weight:700;color:#0E5F80}
+details.ailleurs{border-top:0;border-left:6px solid #0E87B5}
+details.ailleurs[open] summary{margin-bottom:6px}
+.officiel{font-size:.92rem;color:var(--muted);font-style:italic;margin:0}
+.lettre{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px 20px;border-left:6px solid #204394;display:grid;gap:8px}
+.lettre p{margin:0}
+.lettre .de{font-size:.9rem;color:var(--muted)}
+.tache{display:grid;gap:12px}
+.arret{display:grid;gap:12px;background:#EAF0FB;border-radius:var(--r);padding:16px 18px;border:2px solid #204394}
+.arret>p{margin:0}
+.tache>p{margin:0}
+.ailleurs pre{background:var(--paper);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.88rem;margin:0}
+.diapos,.liste-ctrl,.etapes-projet li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
+.diapos h3,.liste-ctrl h3{margin:0 0 6px}
+.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
+.diapos{border-left:5px solid #F2B705}
+.liste-ctrl{display:grid;gap:8px}
+.liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
+.liste-ctrl .prog{font-family:"Roboto Mono",monospace;font-size:.85rem;color:var(--muted)}
+.liste-ctrl.fini{background:#E5F4EA}
+.rappel{font-size:.95rem;color:var(--muted)}
+.rappel a{font-weight:600}
+.sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
+.sommative h3{margin:0 0 4px;color:#fff}
+.etapes-projet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.etapes-projet li{display:grid;gap:6px;border-top:6px solid #204394}
+.etapes-projet li:nth-child(2){border-top-color:#0E87B5}.etapes-projet li:nth-child(3){border-top-color:#E07B12}.etapes-projet li:nth-child(4){border-top-color:#B88700}
+.etapes-projet h3{margin:0}
+.etapes-projet ul{margin:0;padding-left:1.2rem;font-size:.95rem}
+.etapes-projet a,.etapes-projet .dans-sites{font-weight:700}
+#intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+#intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
+#intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
+.suite-projet{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.suite-projet a,.suite-projet .dans-sites{background:#204394;color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;text-decoration:none}
+.suite-projet .dans-sites{background:transparent;color:#204394;border:2px solid #204394}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="projet"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design PEI 3 · Cinéma et héros · Projet</p>
+      <h1>B. <span>Développement des idées</span></h1>
+    </div>
+  </div>
+</header>
+<div class="avec-sections">
+<nav class="sections"></nav>
+<main class="chapitre projet">
+<nav class="rail" aria-label="Les pages du projet"><ol><li><b class="n">★</b><a class="hors-sites" href="projet.html">Le projet</a><span class="dans-sites">page « Projet · Accueil »</span><small>la lettre, les étapes</small></li><li><b class="n">A</b><a class="hors-sites" href="projet-a.html">Recherche et analyse</a><span class="dans-sites">page « Projet · A »</span><small>1 h 30</small></li><li aria-current="page"><b class="n">B</b><a class="hors-sites" href="projet-b.html">Développement des idées</a><span class="dans-sites">page « Projet · B »</span><small>3 h</small></li><li><b class="n">C</b><a class="hors-sites" href="projet-c.html">Création</a><span class="dans-sites">page « Projet · C »</span><small>3 h</small></li><li><b class="n">D</b><a class="hors-sites" href="projet-d.html">Défi et évaluation</a><span class="dans-sites">page « Projet · D »</span><small>1 h 30 + 1 h 30</small></li></ol></nav>
+
+  <p class="lead">Tu écris ce que le robot équipé doit réussir, puis tu cherches plusieurs façons d'y arriver : dans le simulateur pour le programme, sur papier pour l'instrument.</p>
+
+  <section id="b-i" data-menu="B.i · Mon cahier des charges" class="bloc tache" aria-labelledby="t-b-i">
+    <p class="etiquette"><i>✏️</i> B. Développement des idées · 3 h</p>
+    <h2 id="t-b-i">B.i · Mon cahier des charges</h2>
+    <p class="officiel">Tâche B.i du cycle de design : Élaborer un cahier des charges (design specification) qui énonce les critères de réussite de la conception d'une solution, à partir des données recueillies.</p>
+    <p>Trois outils, dans cet ordre (<a class="hors-sites" href="05-besoin-interacteurs.html">chapitre 5</a><span class="dans-sites">chapitre 5 · Besoin et interacteurs</span>, <a class="hors-sites" href="06-contraintes.html">chapitre 6</a><span class="dans-sites">chapitre 6 · Le tableau des contraintes</span>) :</p>
+<ol><li><strong>L'expression du besoin</strong> : « Le robot équipé rend service à … en agissant sur … pour … »</li>
+<li><strong>Le diagramme des interacteurs</strong> : le robot au centre, au plus 4 éléments autour (terrain, colis ou fromage, pilote, règlement, batterie…), la fonction principale et les fonctions contraintes.</li>
+<li><strong>Le tableau des contraintes</strong> : 4 lignes, la FP et 3 contraintes, chacune avec un <strong>critère</strong> et un <strong>niveau</strong>. C'est ce tableau que tu testeras au défi intraclasse.</li></ol>
+    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Fonction</th><th>Critère</th><th>Niveau</th><th>Flexibilité (option)</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    <p class="piege">⚠️ « Rapide », « solide », « joli » ne sont pas des niveaux. Demande-toi : comment je le vérifierai pendant le défi ?</p>
+    <details class="ailleurs"><summary>💡 Exemple de l'écurie d'Edem</summary><table><thead><tr><th>Fonction</th><th>Critère</th><th>Niveau</th></tr></thead><tbody>
+<tr><td>FP : apporter un gobelet d'eau à chaque table</td><td>Gobelets livrés sans renverser</td><td>9 sur 10</td></tr>
+<tr><td>FC1 : suivre la ligne au sol</td><td>Sorties de la ligne</td><td>0 sur le parcours</td></tr>
+<tr><td>FC2 : laisser le capteur à ultrasons libre</td><td>Zone devant le capteur</td><td>oui / non (F0)</td></tr>
+<tr><td>FC3 : économiser la batterie</td><td>Batterie utilisée pour 10 tables</td><td>moins de 5 %</td></tr></tbody></table></details>
+  </section>
+  <section id="b-ii" data-menu="B.ii · Mes idées : une stratégie et un instrument" class="bloc tache" aria-labelledby="t-b-ii">
+    <p class="etiquette"><i>✏️</i> B. Développement des idées · 3 h</p>
+    <h2 id="t-b-ii">B.ii · Mes idées : une stratégie et un instrument</h2>
+    <p class="officiel">Tâche B.ii du cycle de design : Présenter une gamme d'idées de conception réalisables, qui peuvent être correctement interprétées par d'autres.</p>
+    <p>Au moins <strong>deux idées</strong>, que quelqu'un d'autre comprend sans toi :</p>
+<ul><li>une <strong>stratégie</strong> programmée et essayée dans le <a class="hors-sites" href="simulateur.html">simulateur</a><span class="dans-sites">page « Simulateur »</span> (programme enregistré en .json, capture des blocs) ;</li>
+<li>un <strong>instrument</strong> en croquis annoté, avec la méthode du <a class="hors-sites" href="07-objet-utile.html">chapitre 7</a><span class="dans-sites">chapitre 7 · Un objet utile à un autre</span> : adaptabilité (comment il se fixe), principe de fonction (comment il marche), harmonie (il va avec le robot).</li></ul>
+<p>Option très utile : une deuxième stratégie ou un deuxième instrument, pour pouvoir vraiment comparer.</p>
+    
+    
+    
+  </section>
+  <section id="b-iii" data-menu="B.iii · Mon choix et mes raisons" class="bloc tache" aria-labelledby="t-b-iii">
+    <p class="etiquette"><i>✏️</i> B. Développement des idées · 3 h</p>
+    <h2 id="t-b-iii">B.iii · Mon choix et mes raisons</h2>
+    <p class="officiel">Tâche B.iii du cycle de design : Présenter la conception choisie et exposer les raisons de sa sélection.</p>
+    <p>Compare tes idées <strong>ligne par ligne</strong> avec ton tableau des contraintes, puis choisis. Donne au moins <strong>deux raisons</strong> tirées du tableau, et des mesures du simulateur si tu en as.</p>
+    
+    
+    <details class="ailleurs"><summary>💡 Exemple de l'écurie d'Edem</summary><p>« Nous gardons l'arrêt au capteur à ultrasons plutôt que le comptage des virages : dans le simulateur, il s'arrête à la bonne table 10 fois sur 10, contre 7 sur 10 (FP). Le porte-gobelets à 2 alvéoles pèse moins que celui à 4 (FC3). »</p></details>
+  </section>
+  <section id="b-iv" data-menu="B.iv · Le dessin coté et ce qu'il faut pour fabriquer" class="bloc tache" aria-labelledby="t-b-iv">
+    <p class="etiquette"><i>✏️</i> B. Développement des idées · 3 h</p>
+    <h2 id="t-b-iv">B.iv · Le dessin coté et ce qu'il faut pour fabriquer</h2>
+    <p class="officiel">Tâche B.iv du cycle de design : Élaborer des dessins ou diagrammes de planification précis et exposer les exigences pour la création de la solution choisie.</p>
+    <p>Dessine l'instrument choisi : vues orthogonales 2D ou perspective cotée, en mm, dans FreeCAD (mise en plan) ou à la main. Puis liste les <strong>exigences</strong> pour le fabriquer : matière, temps d'impression estimé, vis ou clips, outils, accessoire fait main.</p>
+    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Ce qu'il faut</th><th>Quantité ou valeur</th><th>Où / qui</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    <p class="piege">⚠️ Laisse un peu de jeu pour l'impression 3D : une fente de 3,2 mm pour une pièce de 3 mm.</p>
+    
+  </section>
+
+  <section id="arret" data-menu="Point d'arrêt" class="bloc arret" aria-labelledby="t-arret">
+    <p class="etiquette"><i>🛑</i> Point d'arrêt · fin du critère B</p>
+    <h2 id="t-arret">Avant de passer à la suite</h2>
+    <p>Vérifie ton B avec ce petit test, puis ta checklist.</p>
+    <div class="exo" data-type="vraifaux"><p class="q">Niveau vérifiable ?</p><ol><li data-reponse="faux" data-explication="Donne une valeur : « moins de 2 min pour le parcours ».">Le robot va vite.</li><li data-reponse="vrai" data-explication="On compte pendant le passage.">Au moins 3 colis livrés sur 4.</li><li data-reponse="vrai" data-explication="Un oui/non est un niveau.">Le capteur de couleur reste visible : oui / non.</li><li data-reponse="faux" data-explication="Précise : « ne se détache pas après 3 passages ».">L'instrument est solide.</li></ol></div>
+    <div class="diapos">
+      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
+      <ul>
+        <li>Diapo « Mon cahier des charges » (besoin, interacteurs, tableau)</li>
+        <li>Diapo « Mes idées » (capture du programme, croquis)</li>
+        <li>Diapo « Mon choix et mes raisons »</li>
+        <li>Diapo « Le dessin coté et les exigences »</li>
+      </ul>
+    </div>
+    <div class="liste-ctrl">
+      <h3>✅ Ma checklist <span class="prog"></span></h3>
+      <label><input type="checkbox"> <span>Mon tableau a <strong>4 lignes</strong> avec des niveaux vérifiables.</span></label>
+      <label><input type="checkbox"> <span>Mon programme est <strong>enregistré</strong> (.json) et testé dans le simulateur.</span></label>
+      <label><input type="checkbox"> <span>Mon croquis montre comment l'instrument se fixe <strong>sans gêner les capteurs</strong>.</span></label>
+      <label><input type="checkbox"> <span>Mon choix donne au moins <strong>2 raisons</strong> liées au tableau.</span></label>
+      <label><input type="checkbox"> <span>Mon dessin est <strong>coté en mm</strong> et j'ai listé les exigences.</span></label>
+    </div>
+    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="05-besoin-interacteurs.html">chapitre 5</a><span class="dans-sites">chapitre 5 · Besoin et interacteurs</span>, <a class="hors-sites" href="06-contraintes.html">chapitre 6</a><span class="dans-sites">chapitre 6 · Le tableau des contraintes</span>, <a class="hors-sites" href="07-objet-utile.html">chapitre 7</a><span class="dans-sites">chapitre 7 · Un objet utile à un autre</span>, <a class="hors-sites" href="02-mblock-simulation.html">chapitre 2</a><span class="dans-sites">chapitre 2 · mBlock en simulation</span>.</p>
+  </section>
+<nav class="suite-projet" aria-label="Page suivante"><a class="hors-sites" href="projet-a.html">← Recherche et analyse</a><span class="dans-sites">← page « Projet · A »</span><a class="hors-sites" href="projet-c.html">Création →</a><span class="dans-sites">page « Projet · C » →</span></nav>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/exercices.js"></script>
+
+<script>
+/* Les checklists comptent les cases cochées (rien n'est enregistré) */
+document.querySelectorAll(".liste-ctrl").forEach(function(l){
+  var c = l.querySelectorAll("input"), p = l.querySelector(".prog");
+  function maj(){ var n = [].filter.call(c, function(x){ return x.checked; }).length;
+    p.textContent = n + " / " + c.length; l.classList.toggle("fini", n === c.length); }
+  l.addEventListener("change", maj); maj();
+});
+</script>
+</body>
+</html>

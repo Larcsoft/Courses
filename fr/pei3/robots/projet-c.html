@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projet · C. Création · Cinéma et héros · Design PEI 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.rail li{position:relative;padding:8px 10px 8px 46px;border-radius:10px;background:var(--paper)}
+.rail li b.n{position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.rail li[aria-current]{outline:3px solid var(--accent);background:var(--accent-soft)}
+.rail a,.rail span.dans-sites{font-weight:700;color:inherit;text-decoration:none;display:block}
+.rail small{display:block;color:var(--muted);font-weight:400}
+.objectifs{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden;font-size:.96rem}
+.objectifs th,.objectifs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.objectifs th{background:#204394;color:#fff}
+.objectifs td:first-child{font-family:"Roboto Mono",monospace;font-weight:700;white-space:nowrap}
+.pas{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
+.pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.pas h3{margin:0}
+.pas p{margin:0}
+.modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
+.modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.modele table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+.modele th,.modele td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.modele th{background:#EEF1F8}
+.modele td.v{height:1.8em}
+.piege{font-size:.95rem;background:#FFF4E0;border-left:5px solid #E07B12;border-radius:8px;padding:8px 12px}
+.ailleurs{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;border-top:6px solid #0E87B5}
+.ailleurs .contexte{background:#E6F4FA;border-radius:10px;padding:8px 12px;font-size:.95rem}
+.ailleurs h3{margin:.4rem 0 0}
+.ailleurs table{border-collapse:collapse;width:100%;font-size:.92rem}
+.ailleurs th,.ailleurs td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ailleurs th{background:#EEF1F8}
+.ailleurs summary{cursor:pointer;font-weight:700;color:#0E5F80}
+details.ailleurs{border-top:0;border-left:6px solid #0E87B5}
+details.ailleurs[open] summary{margin-bottom:6px}
+.officiel{font-size:.92rem;color:var(--muted);font-style:italic;margin:0}
+.lettre{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px 20px;border-left:6px solid #204394;display:grid;gap:8px}
+.lettre p{margin:0}
+.lettre .de{font-size:.9rem;color:var(--muted)}
+.tache{display:grid;gap:12px}
+.arret{display:grid;gap:12px;background:#EAF0FB;border-radius:var(--r);padding:16px 18px;border:2px solid #204394}
+.arret>p{margin:0}
+.tache>p{margin:0}
+.ailleurs pre{background:var(--paper);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.88rem;margin:0}
+.diapos,.liste-ctrl,.etapes-projet li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
+.diapos h3,.liste-ctrl h3{margin:0 0 6px}
+.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
+.diapos{border-left:5px solid #F2B705}
+.liste-ctrl{display:grid;gap:8px}
+.liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
+.liste-ctrl .prog{font-family:"Roboto Mono",monospace;font-size:.85rem;color:var(--muted)}
+.liste-ctrl.fini{background:#E5F4EA}
+.rappel{font-size:.95rem;color:var(--muted)}
+.rappel a{font-weight:600}
+.sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
+.sommative h3{margin:0 0 4px;color:#fff}
+.etapes-projet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.etapes-projet li{display:grid;gap:6px;border-top:6px solid #204394}
+.etapes-projet li:nth-child(2){border-top-color:#0E87B5}.etapes-projet li:nth-child(3){border-top-color:#E07B12}.etapes-projet li:nth-child(4){border-top-color:#B88700}
+.etapes-projet h3{margin:0}
+.etapes-projet ul{margin:0;padding-left:1.2rem;font-size:.95rem}
+.etapes-projet a,.etapes-projet .dans-sites{font-weight:700}
+#intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+#intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
+#intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
+.suite-projet{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.suite-projet a,.suite-projet .dans-sites{background:#204394;color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;text-decoration:none}
+.suite-projet .dans-sites{background:transparent;color:#204394;border:2px solid #204394}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="projet"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design PEI 3 · Cinéma et héros · Projet</p>
+      <h1>C. <span>Création</span></h1>
+    </div>
+  </div>
+</header>
+<div class="avec-sections">
+<nav class="sections"></nav>
+<main class="chapitre projet">
+<nav class="rail" aria-label="Les pages du projet"><ol><li><b class="n">★</b><a class="hors-sites" href="projet.html">Le projet</a><span class="dans-sites">page « Projet · Accueil »</span><small>la lettre, les étapes</small></li><li><b class="n">A</b><a class="hors-sites" href="projet-a.html">Recherche et analyse</a><span class="dans-sites">page « Projet · A »</span><small>1 h 30</small></li><li><b class="n">B</b><a class="hors-sites" href="projet-b.html">Développement des idées</a><span class="dans-sites">page « Projet · B »</span><small>3 h</small></li><li aria-current="page"><b class="n">C</b><a class="hors-sites" href="projet-c.html">Création</a><span class="dans-sites">page « Projet · C »</span><small>3 h</small></li><li><b class="n">D</b><a class="hors-sites" href="projet-d.html">Défi et évaluation</a><span class="dans-sites">page « Projet · D »</span><small>1 h 30 + 1 h 30</small></li></ol></nav>
+
+  <p class="lead">Les robots tournent entre les écuries : sans plan, on perd son tour. Tu organises, tu fabriques, tu règles, et tu notes ce qui change.</p>
+
+  <section id="c-i" data-menu="C.i · Le plan de l'écurie" class="bloc tache" aria-labelledby="t-c-i">
+    <p class="etiquette"><i>🛠️</i> C. Création · 3 h</p>
+    <h2 id="t-c-i">C.i · Le plan de l'écurie</h2>
+    <p class="officiel">Tâche C.i du cycle de design : Construire un plan logique, qui expose l'utilisation efficace du temps et des ressources, suffisant pour que des pairs puissent le suivre pour créer la solution.</p>
+    <p>Liste les tâches dans l'ordre, avec <strong>qui</strong> les fait, <strong>combien de temps</strong> et <strong>avec quoi</strong> : programme, impression, accessoire, essais, design, planning des passages sur le robot. Une autre écurie doit pouvoir le suivre.</p>
+    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Tâche</th><th>Qui</th><th>Temps prévu</th><th>Ressource (robot, imprimante, outil)</th><th>Fait ?</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
+    <details class="ailleurs"><summary>💡 Exemple de l'écurie d'Edem</summary><p>« Séance 1 : Edem lance l'impression (1 h 40) ; Afi et Kodjo règlent le suivi de ligne pendant notre tour de robot (20 min) ; Mawuena fabrique la nappe en tissu (accessoire). »</p></details>
+  </section>
+  <section id="c-ii" data-menu="C.ii · Je fabrique et je mets au point" class="bloc tache" aria-labelledby="t-c-ii">
+    <p class="etiquette"><i>🛠️</i> C. Création · 3 h</p>
+    <h2 id="t-c-ii">C.ii · Je fabrique et je mets au point</h2>
+    <p class="officiel">Tâche C.ii du cycle de design : Faire preuve d'excellentes compétences techniques lors de la création de la solution.</p>
+    <p>Deux chantiers en parallèle :</p>
+<ul><li><strong>L'instrument</strong> : imprimé en 3D (2 h au plus, sinon une version à la main), monté sans abîmer le robot, et un accessoire fait main.</li>
+<li><strong>Le programme</strong> : téléversé sur le vrai robot, puis réglé avec la méthode du <a class="hors-sites" href="03-mblock-robot.html">chapitre 3</a><span class="dans-sites">chapitre 3 · mBlock avec le robot</span> : même départ, batterie chargée, <strong>une seule valeur changée à la fois</strong>, 3 essais, un journal d'essais.</li></ul>
+    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Essai</th><th>Ce que j'ai changé</th><th>Résultat mesuré</th><th>Je garde ?</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
+    
+  </section>
+  <section id="c-iii" data-menu="C.iii · Je suis le plan" class="bloc tache" aria-labelledby="t-c-iii">
+    <p class="etiquette"><i>🛠️</i> C. Création · 3 h</p>
+    <h2 id="t-c-iii">C.iii · Je suis le plan</h2>
+    <p class="officiel">Tâche C.iii du cycle de design : Suivre le plan pour créer la solution, qui fonctionne comme prévu.</p>
+    <p>À chaque séance, coche ce qui est fait dans le plan et ajuste la suite. À la fin, le robot équipé doit être <strong>prêt pour le défi</strong> : batterie chargée, programme téléversé, instrument fixé.</p>
+    
+    
+    
+  </section>
+  <section id="c-iv" data-menu="C.iv · Mes changements expliqués" class="bloc tache" aria-labelledby="t-c-iv">
+    <p class="etiquette"><i>🛠️</i> C. Création · 3 h</p>
+    <h2 id="t-c-iv">C.iv · Mes changements expliqués</h2>
+    <p class="officiel">Tâche C.iv du cycle de design : Expliquer les changements apportés à la conception choisie et au plan pendant la création de la solution.</p>
+    <p>Compare ce que tu as fait avec ton B : chaque changement de <strong>conception</strong> ou de <strong>plan</strong>, avec sa raison (une mesure, un essai raté, un problème de temps).</p>
+    
+    
+    <details class="ailleurs"><summary>💡 Exemple de l'écurie d'Edem</summary><p>« Sur la vraie table, le robot tournait trop court : nous avons réglé l'angle de 90° à 97° (3 essais sur 3). Le porte-gobelets touchait le capteur : nous l'avons reculé de 8 mm. L'impression a pris 2 h 10 : nous avons réduit le remplissage. »</p></details>
+  </section>
+
+  <section id="arret" data-menu="Point d'arrêt" class="bloc arret" aria-labelledby="t-arret">
+    <p class="etiquette"><i>🛑</i> Point d'arrêt · fin du critère C</p>
+    <h2 id="t-arret">Avant de passer à la suite</h2>
+    <p>Vérifie ton C avec ce petit test, puis ta checklist.</p>
+    <div class="exo" data-type="vraifaux"><p class="q">Bonne méthode ou pas ?</p><ol><li data-reponse="faux" data-explication="Une seule valeur à la fois, sinon tu ne sais pas laquelle a compté.">Je change la vitesse et l'angle en même temps pour gagner du temps.</li><li data-reponse="vrai" data-explication="Un seul essai peut tromper.">Je refais chaque essai 3 fois.</li><li data-reponse="vrai" data-explication="Sinon personne ne la fait.">Chaque tâche du plan a un responsable.</li><li data-reponse="faux" data-explication="Les essais ratés expliquent tes changements.">Je ne note que les essais réussis.</li></ol></div>
+    <div class="diapos">
+      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
+      <ul>
+        <li>Diapo « Notre plan de réalisation » (tâches et noms)</li>
+        <li>Diapo « Notre instrument » (photos : imprimé et fait main)</li>
+        <li>Diapo « Mon journal d'essais »</li>
+        <li>Diapo « Mes changements expliqués »</li>
+      </ul>
+    </div>
+    <div class="liste-ctrl">
+      <h3>✅ Ma checklist <span class="prog"></span></h3>
+      <label><input type="checkbox"> <span>Chaque tâche du plan a un <strong>responsable</strong> et un temps prévu.</span></label>
+      <label><input type="checkbox"> <span>L'impression dure <strong>2 h au plus</strong>.</span></label>
+      <label><input type="checkbox"> <span>J'ai changé <strong>une seule valeur</strong> à la fois pendant les essais.</span></label>
+      <label><input type="checkbox"> <span>J'ai expliqué au moins <strong>2 changements</strong>.</span></label>
+      <label><input type="checkbox"> <span>Le robot équipé est <strong>prêt</strong> (batterie chargée, programme téléversé).</span></label>
+    </div>
+    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="03-mblock-robot.html">chapitre 3</a><span class="dans-sites">chapitre 3 · mBlock avec le robot</span>, <a class="hors-sites" href="04-telecommande.html">chapitre 4</a><span class="dans-sites">chapitre 4 · La télécommande</span>, <a class="hors-sites" href="07-objet-utile.html">chapitre 7</a><span class="dans-sites">chapitre 7 · Un objet utile à un autre</span>.</p>
+  </section>
+<nav class="suite-projet" aria-label="Page suivante"><a class="hors-sites" href="projet-b.html">← Développement des idées</a><span class="dans-sites">← page « Projet · B »</span><a class="hors-sites" href="projet-d.html">Défi et évaluation →</a><span class="dans-sites">page « Projet · D » →</span></nav>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/exercices.js"></script>
+
+<script>
+/* Les checklists comptent les cases cochées (rien n'est enregistré) */
+document.querySelectorAll(".liste-ctrl").forEach(function(l){
+  var c = l.querySelectorAll("input"), p = l.querySelector(".prog");
+  function maj(){ var n = [].filter.call(c, function(x){ return x.checked; }).length;
+    p.textContent = n + " / " + c.length; l.classList.toggle("fini", n === c.length); }
+  l.addEventListener("change", maj); maj();
+});
+</script>
+</body>
+</html>

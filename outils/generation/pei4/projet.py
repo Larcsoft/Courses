@@ -5,7 +5,7 @@ Intitulés officiels repris du projet U1&2 PEI-4 « Sensibiliser en série » ; 
 Le fil rouge (Séna et Komi, le jeu du tri) est volontairement dans un AUTRE contexte que le projet des élèves."""
 import os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from projet_criteres import Unite
+from projet_criteres import Unite, tableau, vf
 
 src = open("activite-conceptuelle.html", encoding="utf-8").read()
 integre = re.search(r"<script>/\* Dans une iframe.*?</script>", src, re.S).group(0)
@@ -60,15 +60,6 @@ MOTS = {
 
 def T(code, titre, html, modele=None, piege=None, exemple=None):
     return dict(code=code, titre=titre, officiel=OFF[code], mots=MOTS[code], html=html, modele=modele, piege=piege, exemple=exemple)
-
-def tableau(entetes, lignes=2):
-    th = "".join(f"<th>{e}</th>" for e in entetes)
-    td = "".join("<tr>" + "".join('<td class="v"></td>' for _ in entetes) + "</tr>" for _ in range(lignes))
-    return f"<table><thead><tr>{th}</tr></thead><tbody>{td}</tbody></table>"
-
-def vf(titre, items):
-    lis = "".join(f'<li data-reponse="{r}" data-explication="{e}">{t}</li>' for t, r, e in items)
-    return f'<div class="exo" data-type="vraifaux"><p class="q">{titre}</p><ol>{lis}</ol></div>'
 
 # ---------------------------------------------------------------- accueil
 accueil = dict(

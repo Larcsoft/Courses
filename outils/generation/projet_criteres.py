@@ -266,3 +266,16 @@ class Unite:
         assert not re.search(r"(sites|docs|drive|classroom)\.google\.com|arc-en-ciel", html), fichier
         open(fichier, "w", encoding="utf-8").write(html)
         print("écrit", fichier)
+
+
+def tableau(entetes, lignes=2):
+    """Tableau vide à recopier dans le portfolio."""
+    th = "".join(f"<th>{e}</th>" for e in entetes)
+    td = "".join("<tr>" + "".join('<td class="v"></td>' for _ in entetes) + "</tr>" for _ in range(lignes))
+    return f"<table><thead><tr>{th}</tr></thead><tbody>{td}</tbody></table>"
+
+
+def vf(titre, items):
+    """Petit vrai/faux du point d'arrêt (commun/exercices.js). items : (affirmation, "vrai"|"faux", explication)."""
+    lis = "".join(f'<li data-reponse="{r}" data-explication="{e}">{t}</li>' for t, r, e in items)
+    return f'<div class="exo" data-type="vraifaux"><p class="q">{titre}</p><ol>{lis}</ol></div>'
