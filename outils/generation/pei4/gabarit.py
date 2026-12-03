@@ -1,7 +1,7 @@
 """Gabarit des pages du cours PEI 4 « Héritage » : base de données et jeu (pleine largeur).
 Usage depuis fr/pei4/jeu-base-de-donnees :  python3 ../../../outils/generation/pei4/ch1.py"""
 
-ENTETE = "Design PEI 4 · La Ferme des animaux"
+ENTETE = "Design PEI 4 · Héritage"
 
 def page(titre_onglet, titre_html, sous_titre, contenu, partie="cours", chapitre=None, css_extra=(), js_extra=(), style=""):
     css = "".join(f'\n<link rel="stylesheet" href="../../../commun/{c}">' for c in css_extra)

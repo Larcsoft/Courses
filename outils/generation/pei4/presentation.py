@@ -5,7 +5,7 @@ import os, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
 from gabarit import ecrire
 
-UNITE = "La Ferme des animaux"
+UNITE = "Héritage"
 ENONCE = "Les réalisations artistiques nous font réfléchir sur nos sociétés."
 
 def tete(titre, style=""):
@@ -147,8 +147,8 @@ SECOURS = [
 ]
 
 # ---------------------------------------------------------------- présentation
-pres = tete("Présentation", STYLE_PRES) + bandeau("presentation", "Design PEI 4 · Unité 3 · Présentation de l'unité",
-    "<span>La Ferme des animaux</span>") + f"""
+pres = tete("Présentation", STYLE_PRES) + bandeau("presentation", "Design PEI 4 · Unité 3 · La Ferme des animaux · Présentation de l'unité",
+    "<span>Héritage</span>") + f"""
 
 <main class="pres">
 
@@ -206,8 +206,8 @@ pres = tete("Présentation", STYLE_PRES) + bandeau("presentation", "Design PEI 4
   <section class="tuile t-contenu" aria-labelledby="t-contenu">
     <h2 id="t-contenu"><i>📚</i> Contenu de l'unité</h2>
     <ul>
-      <li>Bases de données SQLite</li>
-      <li>Python et Kivy</li>
+      <li>Bases de données : Access (SQLite et Python en option)</li>
+      <li>Programmation : Thunkable</li>
       <li>Produit numérique : modélisation</li>
       <li>Produit physique : conception d'un produit</li>
     </ul>
@@ -292,7 +292,7 @@ ETAPES_PONT = [
  "Étape 6 — Vérifier le diagramme : 4 œuvres, au moins 4 ponts « représente » complets, le point commun et la conclusion.",
 ]
 
-act = tete("Activité conceptuelle") + bandeau("activite", "Design PEI 4 · La Ferme des animaux · 2 × 45 min · fiche élève",
+act = tete("Activité conceptuelle") + bandeau("activite", "Design PEI 4 · Héritage · 2 × 45 min · fiche élève",
     "Activité conceptuelle : <span>l'art qui fait réfléchir</span>") + f"""
 <div class="avec-sections">
 <nav class="sections"></nav>
