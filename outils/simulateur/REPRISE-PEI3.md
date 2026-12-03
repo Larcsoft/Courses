@@ -55,3 +55,7 @@
 - **Deux types de robots** pour élargir la Mission MacGyver (second robot à préciser par Pat).
 - Simulateur : ajouter les terrains rover pour la page du cours ; garder les terrains du vrai défi pour la page Projet seulement.
 - Plan complet : `plan/unite3-pei3-robots.md` (v3).
+
+## 3 décembre : temps d'impression (demande de Pat)
+
+L'impression 3D se fait hors cours et n'est pas comptée dans les 22 h. Réalisation : 5 h 30 → 4 h. Temps libéré : séance 7 passe à 2 h 30 (+30 min d'essais au simulateur) et une « Répétition générale » de 1 h avant le tournoi.
