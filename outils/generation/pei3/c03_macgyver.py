@@ -1,22 +1,7 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1. Le mBot2, objet technique · Design PEI 3</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+import sys, os; sys.path.insert(0, os.path.dirname(__file__))
+from gabarit import page, bilan
 
-<!-- Styles communs : à modifier une seule fois pour toutes les pages -->
-<link rel="stylesheet" href="../../../commun/base.css">
-<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
-<link rel="stylesheet" href="../../../commun/exercices.css">
-<link rel="stylesheet" href="../../../commun/menus.css">
-<!-- Intégrée dans Google Sites : le menu de Sites remplace le menu horizontal -->
-<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
-(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
-<style>
-
+style = """
 .fil-rouge{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px;font-weight:700;font-size:1.1rem;line-height:1.45;margin:0}
 .chaine{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:8px 0 4px}
 .chaine div{flex:1 1 140px;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 12px;border-top:5px solid var(--c,#204394)}
@@ -34,38 +19,26 @@ table.pieces td:first-child{font-weight:700}
 .questions3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .questions3 div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px}
 .questions3 b{display:block;color:#E07B12;font-size:1.05rem}
+.piege{background:#FFF4E5;border-left:5px solid #E07B12;border-radius:0 var(--r) var(--r) 0;padding:12px 16px}
+.trois{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.trois>div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px;min-width:0}
+.trois>div>b{display:block;color:#204394;font-size:1.05rem;margin-bottom:4px}
+"""
 
-</style>
-</head>
-<body>
-<header class="board">
-  <div class="board-in">
-    <nav class="unite" data-partie="cours"></nav>
-    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
-    <div>
-      <p class="silk">Design PEI 3 · Cinéma et héros · environ 1 h 30</p>
-      <h1>Le mBot2, <span>objet technique</span></h1>
-    </div>
-    <div class="progression"></div>
-  </div>
-</header>
-
-<div class="avec-sections">
-<nav class="sections" data-chapitre="1"></nav>
-<main class="chapitre">
-
+contenu = """
   <section id="commencer" data-menu="Pour commencer" class="bloc" aria-labelledby="t-accroche">
     <p class="etiquette"><i>💬</i> Pour commencer</p>
-    <h2 id="t-accroche">Un robot posé sur la table… et rien n'est prêt</h2>
-    <p class="question" style="margin:0">Notre classe organise un tournoi de robots. Le mBot2 est là, sur la table : il n'a ni programme, ni instrument, ni design. Avant de le programmer ou de l'équiper, que faut-il savoir sur lui ?</p>
+    <h2 id="t-accroche">Deux robots sur la table… et rien n'est prêt</h2>
+    <p class="question" style="margin:0">Le rover de la base, ce sera un de nos robots. Nous en avons de deux sortes : le <strong>mBot2</strong> et l'<strong>ELEGOO Smart Robot Car</strong>. Que sait faire chacun ? Que puis-je faire avec ? Et que leur manque-t-il pour la mission ?</p>
+    <p>MacGyver, le héros de série, se sort de tout avec ce qu'il a sous la main. Mais il commence toujours par <strong>bien regarder</strong> ce qu'il a.</p>
     <p>Un designer ne commence jamais par fabriquer. Il commence par <strong>comprendre l'objet</strong> : de quoi il est fait, à quoi sert chaque pièce, ce qu'on peut changer et ce qu'il ne faut surtout pas abîmer. On appelle cela la <strong>rétro-ingénierie</strong> : on « démonte » un objet existant pour comprendre comment il marche.</p>
     <p>Une seule question guide tout le cours, et tous les cours de l'unité :</p>
-    <p class="fil-rouge">Qui fait quoi, avec quoi, et sur quoi puis-je agir ?</p>
+    <p class="fil-rouge">Que sait faire le robot ? Que puis-je faire avec ? Que faut-il ajouter ou améliorer ?</p>
   </section>
 
   <section id="essentiel" data-menu="L'essentiel" class="bloc" aria-labelledby="t-essentiel">
     <p class="etiquette"><i>💡</i> L'essentiel</p>
-    <h2 id="t-essentiel">Le mBot2 est un objet technique</h2>
+    <h2 id="t-essentiel">Nos robots sont des objets techniques</h2>
     <p>Un <strong>objet technique</strong> est un objet fabriqué par l'être humain pour répondre à un <strong>besoin</strong>. Le mBot2 répond au besoin de se déplacer seul ou piloté, de percevoir son environnement et d'agir sur lui. Pour le comprendre, on le découpe en <strong>sous-ensembles</strong> : chacun remplit une <strong>fonction</strong>.</p>
 
     <h3>1 · Les trois questions de la rétro-ingénierie</h3>
@@ -100,7 +73,26 @@ table.pieces td:first-child{font-weight:700}
       </table>
     </div>
 
-    <h3>4 · Les deux chaînes du robot</h3>
+    <h3>4 · Et l'ELEGOO ? Comparer deux robots</h3>
+    <p>Les deux robots remplissent les mêmes fonctions, mais pas avec les mêmes pièces. C'est en les comparant qu'on voit ce que chacun sait faire, et ce qui lui manque.</p>
+    <!-- Fiche ELEGOO Smart Robot Car V4.0 : à vérifier sur le robot acheté (version, capteurs, logiciel par blocs). -->
+    <div class="tableau-wrap">
+      <table class="pieces">
+        <thead><tr><th>Fonction</th><th>mBot2</th><th>ELEGOO Smart Robot Car</th></tr></thead>
+        <tbody>
+          <tr><td>Traiter (décider)</td><td>CyberPi</td><td>Carte Arduino Uno</td></tr>
+          <tr><td>Voir les obstacles</td><td>Capteur à ultrasons fixe</td><td>Capteur à ultrasons sur un servomoteur : il peut tourner la tête</td></tr>
+          <tr><td>Voir le sol</td><td>Capteur quadruple RGB : la ligne et les couleurs</td><td>Trois capteurs de ligne : noir ou blanc, pas de couleurs</td></tr>
+          <tr><td>Se déplacer</td><td>2 moteurs à encodeur : ils mesurent l'angle parcouru</td><td>4 moteurs sans encodeur : 4 roues motrices</td></tr>
+          <tr><td>Être piloté</td><td>Depuis l'ordinateur, avec mBlock</td><td>Télécommande infrarouge ou application</td></tr>
+          <tr><td>Montrer, signaler</td><td>Écran couleur, 5 LED, haut-parleur</td><td>Quelques LED, pas d'écran</td></tr>
+          <tr><td>Se monter</td><td>Livré monté</td><td>Kit à monter soi-même</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="piege"><strong>Comparer, ce n'est pas classer.</strong> L'ELEGOO tourne la tête pour regarder autour de lui ; le mBot2 avance plus précisément grâce à ses encodeurs. Chaque robot a ses forces : on choisit selon la mission.</p>
+
+    <h3>5 · Les deux chaînes du robot</h3>
     <p>Dans un robot, deux chaînes travaillent ensemble. La <strong>chaîne d'information</strong> décide ; la <strong>chaîne d'énergie</strong> agit.</p>
     <p><strong>Chaîne d'information</strong> (avec quoi le robot décide)</p>
     <div class="chaine info">
@@ -117,19 +109,24 @@ table.pieces td:first-child{font-weight:700}
     </div>
     <p>Exemple : le robot s'arrête devant un mur. Le capteur à ultrasons <strong>mesure</strong> 9 cm, le CyberPi <strong>compare</strong> avec 10 cm et <strong>décide</strong> d'arrêter, le shield <strong>coupe</strong> l'énergie des moteurs, les roues <strong>s'arrêtent</strong>.</p>
 
-    <h3>5 · Sur quoi puis-je agir ?</h3>
+    <h3>6 · Sur quoi puis-je agir ? Que manque-t-il pour la mission ?</h3>
     <div class="questions3">
       <div><b>Je peux changer</b>Le programme (stratégie, vitesse, distances), les LED, l'écran, les sons ; ajouter un instrument fixé sur le châssis.</div>
       <div><b>Je dois être vigilant</b>Ne pas cacher les capteurs ni l'écran, ne pas appuyer sur le CyberPi, garder l'interrupteur et la prise USB libres.</div>
       <div><b>Je dois surveiller</b>Le poids ajouté (il ralentit le robot et vide la batterie), la charge de la batterie avant chaque essai.</div>
+    </div>
+    <div class="trois" style="margin-top:12px">
+      <div><b>À ajouter : un instrument</b>Aucun des deux robots ne sait ramasser un échantillon. Il faudra lui ajouter une <strong>pelle</strong>, et un <strong>habillage</strong>.</div>
+      <div><b>À améliorer : le programme</b>Les capteurs sont là, mais le robot ne sait pas encore éviter les roches ni envoyer un signal : c'est le <strong>programme</strong> qui le lui apprendra.</div>
     </div>
   </section>
 
   <section id="a-ecrire" data-menu="À écrire" class="bloc" aria-labelledby="t-cahier">
     <p class="etiquette"><i>✏️</i> À écrire dans le cahier</p>
     <div class="cahier">
-      <h3 id="t-cahier">Cours 1 · Le mBot2, objet technique</h3>
+      <h3 id="t-cahier">Cours 3 · Mission MacGyver</h3>
       <p>Un <strong>objet technique</strong> répond à un besoin. Pour le comprendre, je fais de la <strong>rétro-ingénierie</strong> : je l'éclate en <strong>sous-ensembles</strong> et je me demande <strong>qui fait quoi, avec quoi, et sur quoi je peux agir</strong>.</p>
+      <p>Comparer deux robots montre ce que chacun <strong>sait faire</strong> et ce qui lui <strong>manque</strong> : ce qu'il faut <strong>ajouter</strong> (un instrument) ou <strong>améliorer</strong> (le programme).</p>
       <p><strong>Chaîne d'information</strong> : acquérir (capteurs) → traiter (CyberPi) → communiquer (ordres, écran, son).</p>
       <p><strong>Chaîne d'énergie</strong> : alimenter (batterie) → distribuer (shield) → convertir (moteurs) → transmettre (roues).</p>
       <p>Je peux agir sur le <strong>programme</strong> et sur les <strong>instruments</strong>, sans cacher les capteurs ni abîmer le CyberPi.</p>
@@ -181,19 +178,21 @@ table.pieces td:first-child{font-weight:700}
         <li data-reponse="vrai" data-explication="Les moteurs doivent fournir plus d'effort : la batterie se vide plus vite et le robot ralentit.">Plus le robot est lourd, plus il dépense d'énergie.</li>
         <li data-reponse="faux" data-explication="Le capteur à ultrasons mesure seulement une distance. Les couleurs, c'est le capteur quadruple RGB.">Le capteur à ultrasons reconnaît les couleurs.</li>
         <li data-reponse="vrai" data-explication="Le programme est le premier levier : stratégie, vitesse, distances, sons et lumières.">Je peux améliorer le robot sans le démonter, en changeant son programme.</li>
+        <li data-reponse="faux" data-explication="Ses trois capteurs de ligne voient seulement le noir et le blanc. Les couleurs, c'est le capteur quadruple RGB du mBot2.">L'ELEGOO reconnaît les couleurs au sol.</li>
       </ol>
     </div>
   </section>
 
   <section id="exercice-cahier" data-menu="Exercice cahier" class="bloc" aria-labelledby="t-cahier2">
     <p class="etiquette"><i>📓</i> Exercice dans le cahier</p>
-    <h2 id="t-cahier2">Ma fiche de rétro-ingénierie</h2>
+    <h2 id="t-cahier2">Ma fiche MacGyver</h2>
     <div class="consigne">
       <ol>
         <li>Recopie le tableau : <strong>Pièce · Ce qu'elle fait · Ce que je peux faire (programme ou instrument) · Attention à…</strong></li>
-        <li>Remplis une ligne pour 5 pièces : CyberPi, capteur à ultrasons, capteur quadruple RGB, moteurs, batterie. Aide-toi du modèle 3D et du vrai robot.</li>
+        <li>Remplis une ligne pour 5 pièces du mBot2 : CyberPi, capteur à ultrasons, capteur quadruple RGB, moteurs, batterie. Aide-toi du modèle 3D et du vrai robot.</li>
+        <li>Observe l'ELEGOO : pour chaque fonction du tableau 4, écris une chose qu'il fait <strong>mieux</strong> ou <strong>moins bien</strong> que le mBot2.</li>
         <li>Dessine la <strong>chaîne d'information</strong> du robot qui suit une ligne noire (acquérir → traiter → communiquer), avec le nom des pièces.</li>
-        <li>Écris une phrase qui répond au fil rouge : « Pour le tournoi, je peux surtout agir sur … parce que … ».</li>
+        <li>Écris une phrase qui répond au fil rouge : « Pour la mission rover, il faut surtout ajouter … et améliorer … parce que … ».</li>
       </ol>
       <p><strong>Défi :</strong> mesure au pied à coulisse la largeur du robot et le diamètre d'une roue. Compare avec le modèle 3D : quelle cote est la plus fausse ?</p>
     </div>
@@ -209,22 +208,10 @@ table.pieces td:first-child{font-weight:700}
       </div>
     </details>
   </section>
+""" + bilan([
+    "expliquer ce qu'est un objet technique et la rétro-ingénierie ;",
+    "dire qui fait quoi pour chaque pièce du mBot2 ;",
+    "ranger les pièces dans la chaîne d'information ou la chaîne d'énergie ;",
+    "comparer deux robots et dire ce qu'il faut ajouter ou améliorer pour une mission."], "avant d'agir, je regarde ce que j'ai : que sait faire le robot, que puis-je faire avec, que lui manque-t-il ?")
 
-  <section id="je-sais" data-menu="Je sais…" class="bilan" aria-labelledby="t-bilan">
-    <h2 id="t-bilan">✅ Je sais…</h2>
-    <label><input type="checkbox"> expliquer ce qu'est un objet technique et la rétro-ingénierie ;</label>
-    <label><input type="checkbox"> dire qui fait quoi pour chaque pièce du mBot2 ;</label>
-    <label><input type="checkbox"> ranger les pièces dans la chaîne d'information ou la chaîne d'énergie ;</label>
-    <label><input type="checkbox"> dire sur quoi je peux agir et à quoi je dois être vigilant.</label>
-    <p><em>Retiens : avant d'agir sur un objet, je le comprends : qui fait quoi, avec quoi, et sur quoi puis-je agir ?</em></p>
-    <div class="suite"></div>
-  </section>
-</main>
-</div>
-<script src="unite.js"></script>
-<script src="chapitres.js"></script>
-<script src="../../../commun/parcours.js"></script>
-<script src="../../../commun/exercices.js"></script>
-<script src="../../../commun/menus.js"></script>
-</body>
-</html>
+open(sys.argv[1], "w").write(page(3, "Mission MacGyver", "Mission <span>MacGyver</span>", "environ 2 h", contenu, "", style))

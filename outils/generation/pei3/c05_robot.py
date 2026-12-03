@@ -6,7 +6,7 @@ contenu = """
   <section id="commencer" data-menu="Pour commencer" class="bloc" aria-labelledby="t-accroche">
     <p class="etiquette"><i>💬</i> Pour commencer</p>
     <h2 id="t-accroche">Ça marchait dans le simulateur !</h2>
-    <p class="question" style="margin:0">Ton robot sortait du labyrinthe à chaque fois dans le simulateur. Sur la vraie table, il frotte le mur au deuxième virage et tourne trop peu. Que s'est-il passé ?</p>
+    <p class="question" style="margin:0">Ton rover traversait le champ de roches à chaque fois dans le simulateur. Sur la vraie table, il frotte une roche au deuxième virage et tourne trop peu. Que s'est-il passé ?</p>
     <p>Le simulateur est un <strong>modèle</strong> : il simplifie la réalité. Le vrai sol glisse, la lumière change, la batterie s'use, les roues ne sont jamais parfaites. Passer du simulateur au robot, c'est une autre <strong>méthode de production</strong> : on <strong>règle</strong> le programme par des essais réels.</p>
     <p class="fil-rouge">Qui fait quoi ? Le vrai robot révèle ce que le simulateur cache. Sur quoi puis-je agir ? Sur les réglages, un par un.</p>
   </section>
@@ -32,7 +32,7 @@ contenu = """
           <tr><td>Il avance moins loin que prévu</td><td>Les roues glissent, le sol freine, le robot est lourd</td><td>La distance en cm, ou une vitesse plus basse</td></tr>
           <tr><td>Il tourne trop ou pas assez</td><td>Glissement des roues pendant le virage</td><td>L'angle (88° au lieu de 90°, par exemple)</td></tr>
           <tr><td>Il ne voit pas la ligne</td><td>La lumière de la salle, la hauteur du capteur</td><td>Calibrer le capteur quadruple RGB (bouton du capteur)</td></tr>
-          <tr><td>Il s'arrête trop tard devant le mur</td><td>Il va trop vite, le capteur mesure moins souvent</td><td>Une distance d'arrêt plus grande ou une vitesse plus basse</td></tr>
+          <tr><td>Il s'arrête trop tard devant une roche</td><td>Il va trop vite, le capteur mesure moins souvent</td><td>Une distance d'arrêt plus grande ou une vitesse plus basse</td></tr>
           <tr><td>Il est de plus en plus lent</td><td>La batterie se vide</td><td>Recharger, alléger l'instrument</td></tr>
         </tbody>
       </table>
@@ -66,7 +66,7 @@ contenu = """
   <section id="a-ecrire" data-menu="À écrire" class="bloc" aria-labelledby="t-cahier">
     <p class="etiquette"><i>✏️</i> À écrire dans le cahier</p>
     <div class="cahier">
-      <h3 id="t-cahier">Cours 3 · Programmer mBlock avec le robot</h3>
+      <h3 id="t-cahier">Cours 5 · Du simulateur au vrai robot</h3>
       <p>Le simulateur est un <strong>modèle</strong> qui simplifie la réalité. Sur le vrai robot, le sol, la lumière, le poids et la batterie changent le résultat.</p>
       <p>Pour <strong>mettre au point</strong> : même départ, batterie chargée ; je change <strong>une seule valeur</strong> ; je refais l'essai <strong>trois fois</strong> ; je note dans mon <strong>journal d'essais</strong>.</p>
       <p>Simulateur et vrai robot sont deux <strong>méthodes de production</strong> : je garde mes mesures pour les comparer.</p>
@@ -138,4 +138,4 @@ contenu = """
     "mettre au point en changeant une seule valeur à la fois ;",
     "tenir un journal d'essais avec des mesures."], "le simulateur me fait gagner du temps, le vrai robot me dit la vérité : je règle avec des mesures.")
 
-open(sys.argv[1], "w").write(page(3, "Programmer mBlock avec le robot", "Programmer <span>avec le robot</span>", "environ 1 h 30", contenu, "", STYLE))
+open(sys.argv[1], "w").write(page(5, "Du simulateur au vrai robot", "Du simulateur <span>au vrai robot</span>", "environ 30 min", contenu, "", STYLE))

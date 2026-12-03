@@ -7,7 +7,7 @@ contenu = """
     <p class="etiquette"><i>💬</i> Pour commencer</p>
     <h2 id="t-accroche">Cinq mBot2 pour toute la classe ?</h2>
     <p class="question" style="margin:0">Il n'y a que quelques robots pour toute la classe. Si chacun attend son tour pour essayer son idée, on n'avancera pas. Comment tester une stratégie sans avoir le robot dans les mains ?</p>
-    <p>Les ingénieurs ont la même question : avant de fabriquer une voiture ou une fusée, ils la font rouler ou voler dans un <strong>simulateur</strong>. C'est une <strong>innovation</strong> qui change la manière de produire. Toi aussi, tu vas programmer ton mBot2 dans un simulateur, avec les mêmes blocs que dans mBlock.</p>
+    <p>Les ingénieurs ont la même question : avant de fabriquer une voiture ou une fusée, ils la font rouler ou voler dans un <strong>simulateur</strong>. C'est une <strong>innovation</strong> qui change la manière de produire. Toi aussi, tu vas programmer le rover dans un simulateur, avec les mêmes blocs que dans mBlock.</p>
     <p class="fil-rouge">Qui fait quoi ? Le programme décide, le robot obéit. Sur quoi puis-je agir ? Sur chaque bloc.</p>
   </section>
 
@@ -64,7 +64,7 @@ contenu = """
   <section id="a-ecrire" data-menu="À écrire" class="bloc" aria-labelledby="t-cahier">
     <p class="etiquette"><i>✏️</i> À écrire dans le cahier</p>
     <div class="cahier">
-      <h3 id="t-cahier">Cours 2 · Programmer mBlock en simulation</h3>
+      <h3 id="t-cahier">Cours 4 · Programmer par blocs dans le simulateur</h3>
       <p>Un <strong>programme</strong> est une suite d'instructions exécutées dans l'ordre. Il commence toujours par un bloc <strong>Événement</strong>.</p>
       <p>Trois structures : la <strong>séquence</strong> (l'un après l'autre), la <strong>boucle</strong> (répéter), la <strong>condition</strong> (si… alors… sinon, selon un capteur).</p>
       <p>Un « si » qui doit surveiller sans arrêt se place <strong>dans une boucle</strong>.</p>
@@ -117,10 +117,11 @@ contenu = """
       <ol>
         <li>Terrain <strong>Entraînement : suivre une ligne</strong>. Fais faire au robot un carré, puis un triangle (quel angle ?).</li>
         <li>Même terrain : le robot avance et s'arrête à 10 cm du mur, puis allume ses LED. Dessine d'abord l'algorigramme dans ton cahier.</li>
-        <li>Terrain <strong>Robot chercheur de fromage</strong> : dessine l'algorigramme de la stratégie « je garde un mur à ma droite », puis programme-la.</li>
+        <li>Terrain <strong>Rover : la traversée du champ de roches</strong> : lance le programme de départ plusieurs fois. Les roches changent de place : pourquoi un programme « avancer de 50 cm, tourner… » ne peut pas marcher ? Dessine l'algorigramme d'une stratégie qui utilise les <strong>ultrasons</strong>, puis programme-la.</li>
+        <li>Ton rover est-il arrivé ? Ajoute « attendre jusqu'à la sonde L1 voit la couleur bleu » pour qu'il s'arrête dans la base et l'annonce sur l'écran.</li>
         <li>Note dans ton journal d'essais : ce que j'ai changé · ce que j'ai observé · ce que je garde.</li>
       </ol>
-      <p><strong>Défi :</strong> avec les sondes L1 et R1, fais suivre la ligne noire au robot. Combien de joules dépense-t-il pour un tour ?</p>
+      <p><strong>Défi :</strong> passe à 13 roches. Ton rover arrive-t-il encore à la base ? Combien de chocs ? Change une seule chose à la fois pour faire baisser ce nombre.</p>
     </div>
   </section>
 
@@ -128,8 +129,9 @@ contenu = """
     <details class="loin">
       <summary><span>🚀</span> Pour aller plus loin</summary>
       <div class="dedans">
-        <p><strong>Les variables</strong> : une variable est une boîte qui garde un nombre (un compteur de virages, un score). Essaie de compter combien de murs le robot a touchés.</p>
-        <p><strong>Les limites du simulateur</strong> : le vrai sol glisse plus ou moins, la lumière change, la batterie s'use. Un programme qui marche dans le simulateur devra être <strong>réglé</strong> sur le vrai robot : c'est le cours 3.</p>
+        <p><strong>Les variables</strong> : une variable est une boîte qui garde un nombre (un compteur de virages, un score). Essaie de compter combien de roches le rover a contournées.</p>
+        <p><strong>Suivre une ligne</strong> : sur le terrain d'entraînement, fais suivre la ligne noire au robot avec les sondes L1 et R1.</p>
+        <p><strong>Les limites du simulateur</strong> : le vrai sol glisse plus ou moins, la lumière change, la batterie s'use. Un programme qui marche dans le simulateur devra être <strong>réglé</strong> sur le vrai robot : c'est le cours 5.</p>
       </div>
     </details>
   </section>
@@ -139,4 +141,4 @@ contenu = """
     "placer un test de capteur dans une boucle ;",
     "dessiner un algorigramme avant de programmer."], "je dessine mon idée, je la programme, je la teste en changeant une seule chose à la fois.")
 
-open(sys.argv[1], "w").write(page(2, "Programmer mBlock en simulation", "Programmer <span>en simulation</span>", "environ 2 h", contenu, "", STYLE))
+open(sys.argv[1], "w").write(page(4, "Programmer dans le simulateur", "Programmer <span>dans le simulateur</span>", "environ 1 h", contenu, "", STYLE))

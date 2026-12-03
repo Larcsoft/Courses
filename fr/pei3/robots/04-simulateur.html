@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2. Programmer mBlock en simulation · Design PEI 3</title>
+<title>4. Programmer dans le simulateur · Design PEI 3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -51,22 +51,22 @@ table.t td:first-child{font-weight:700}
     <nav class="unite" data-partie="cours"></nav>
     <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
     <div>
-      <p class="silk">Design PEI 3 · Cinéma et héros · environ 2 h</p>
-      <h1>Programmer <span>en simulation</span></h1>
+      <p class="silk">Design PEI 3 · Cinéma et héros · environ 1 h</p>
+      <h1>Programmer <span>dans le simulateur</span></h1>
     </div>
     <div class="progression"></div>
   </div>
 </header>
 
 <div class="avec-sections">
-<nav class="sections" data-chapitre="2"></nav>
+<nav class="sections" data-chapitre="4"></nav>
 <main class="chapitre">
 
   <section id="commencer" data-menu="Pour commencer" class="bloc" aria-labelledby="t-accroche">
     <p class="etiquette"><i>💬</i> Pour commencer</p>
     <h2 id="t-accroche">Cinq mBot2 pour toute la classe ?</h2>
     <p class="question" style="margin:0">Il n'y a que quelques robots pour toute la classe. Si chacun attend son tour pour essayer son idée, on n'avancera pas. Comment tester une stratégie sans avoir le robot dans les mains ?</p>
-    <p>Les ingénieurs ont la même question : avant de fabriquer une voiture ou une fusée, ils la font rouler ou voler dans un <strong>simulateur</strong>. C'est une <strong>innovation</strong> qui change la manière de produire. Toi aussi, tu vas programmer ton mBot2 dans un simulateur, avec les mêmes blocs que dans mBlock.</p>
+    <p>Les ingénieurs ont la même question : avant de fabriquer une voiture ou une fusée, ils la font rouler ou voler dans un <strong>simulateur</strong>. C'est une <strong>innovation</strong> qui change la manière de produire. Toi aussi, tu vas programmer le rover dans un simulateur, avec les mêmes blocs que dans mBlock.</p>
     <p class="fil-rouge">Qui fait quoi ? Le programme décide, le robot obéit. Sur quoi puis-je agir ? Sur chaque bloc.</p>
   </section>
 
@@ -123,7 +123,7 @@ table.t td:first-child{font-weight:700}
   <section id="a-ecrire" data-menu="À écrire" class="bloc" aria-labelledby="t-cahier">
     <p class="etiquette"><i>✏️</i> À écrire dans le cahier</p>
     <div class="cahier">
-      <h3 id="t-cahier">Cours 2 · Programmer mBlock en simulation</h3>
+      <h3 id="t-cahier">Cours 4 · Programmer par blocs dans le simulateur</h3>
       <p>Un <strong>programme</strong> est une suite d'instructions exécutées dans l'ordre. Il commence toujours par un bloc <strong>Événement</strong>.</p>
       <p>Trois structures : la <strong>séquence</strong> (l'un après l'autre), la <strong>boucle</strong> (répéter), la <strong>condition</strong> (si… alors… sinon, selon un capteur).</p>
       <p>Un « si » qui doit surveiller sans arrêt se place <strong>dans une boucle</strong>.</p>
@@ -176,10 +176,11 @@ table.t td:first-child{font-weight:700}
       <ol>
         <li>Terrain <strong>Entraînement : suivre une ligne</strong>. Fais faire au robot un carré, puis un triangle (quel angle ?).</li>
         <li>Même terrain : le robot avance et s'arrête à 10 cm du mur, puis allume ses LED. Dessine d'abord l'algorigramme dans ton cahier.</li>
-        <li>Terrain <strong>Robot chercheur de fromage</strong> : dessine l'algorigramme de la stratégie « je garde un mur à ma droite », puis programme-la.</li>
+        <li>Terrain <strong>Rover : la traversée du champ de roches</strong> : lance le programme de départ plusieurs fois. Les roches changent de place : pourquoi un programme « avancer de 50 cm, tourner… » ne peut pas marcher ? Dessine l'algorigramme d'une stratégie qui utilise les <strong>ultrasons</strong>, puis programme-la.</li>
+        <li>Ton rover est-il arrivé ? Ajoute « attendre jusqu'à la sonde L1 voit la couleur bleu » pour qu'il s'arrête dans la base et l'annonce sur l'écran.</li>
         <li>Note dans ton journal d'essais : ce que j'ai changé · ce que j'ai observé · ce que je garde.</li>
       </ol>
-      <p><strong>Défi :</strong> avec les sondes L1 et R1, fais suivre la ligne noire au robot. Combien de joules dépense-t-il pour un tour ?</p>
+      <p><strong>Défi :</strong> passe à 13 roches. Ton rover arrive-t-il encore à la base ? Combien de chocs ? Change une seule chose à la fois pour faire baisser ce nombre.</p>
     </div>
   </section>
 
@@ -187,8 +188,9 @@ table.t td:first-child{font-weight:700}
     <details class="loin">
       <summary><span>🚀</span> Pour aller plus loin</summary>
       <div class="dedans">
-        <p><strong>Les variables</strong> : une variable est une boîte qui garde un nombre (un compteur de virages, un score). Essaie de compter combien de murs le robot a touchés.</p>
-        <p><strong>Les limites du simulateur</strong> : le vrai sol glisse plus ou moins, la lumière change, la batterie s'use. Un programme qui marche dans le simulateur devra être <strong>réglé</strong> sur le vrai robot : c'est le cours 3.</p>
+        <p><strong>Les variables</strong> : une variable est une boîte qui garde un nombre (un compteur de virages, un score). Essaie de compter combien de roches le rover a contournées.</p>
+        <p><strong>Suivre une ligne</strong> : sur le terrain d'entraînement, fais suivre la ligne noire au robot avec les sondes L1 et R1.</p>
+        <p><strong>Les limites du simulateur</strong> : le vrai sol glisse plus ou moins, la lumière change, la batterie s'use. Un programme qui marche dans le simulateur devra être <strong>réglé</strong> sur le vrai robot : c'est le cours 5.</p>
       </div>
     </details>
   </section>

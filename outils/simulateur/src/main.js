@@ -10,7 +10,7 @@ import { EXEMPLES } from './exemples.js';
 
 Blockly.setLocale(Fr);
 // La page du cours ne montre que la mission rover ; la page Projet (data-mode="projet") montre le vrai défi.
-const MODE = document.getElementById('simulateur')?.dataset.mode === 'projet' ? 'projet' : 'cours';
+const MODE = (document.getElementById('simulateur')?.dataset.mode === 'projet' || /[?&]defi\b/.test(location.search)) ? 'projet' : 'cours';
 const EPREUVES = TOUTES.filter(e => e[MODE]);
 definirBlocs();
 

@@ -43,8 +43,8 @@ const DEFS = [
   { type: 'cp_raz_minuteur', message0: 'remettre le minuteur à zéro', previousStatement: null, nextStatement: null, colour: C.capteurs },
   { type: 'cp_numero', message0: 'numéro de ce robot', output: 'Number', colour: C.capteurs, tooltip: 'Épreuve de danse : 1, 2 ou 3. Les robots suivent le même programme mais peuvent faire des gestes différents.' },
   // Instrument : pince
-  { type: 'in_fermer', message0: 'fermer la pince (attraper le colis)', previousStatement: null, nextStatement: null, colour: C.instrument },
-  { type: 'in_ouvrir', message0: 'ouvrir la pince (déposer le colis)', previousStatement: null, nextStatement: null, colour: C.instrument },
+  { type: 'in_fermer', message0: 'fermer la pince (attraper l\'objet)', previousStatement: null, nextStatement: null, colour: C.instrument },
+  { type: 'in_ouvrir', message0: 'ouvrir la pince (déposer l\'objet)', previousStatement: null, nextStatement: null, colour: C.instrument },
   { type: 'in_couleur_devant', message0: 'couleur du colis devant la pince', output: 'String', colour: C.instrument, tooltip: 'rouge, bleu, vert, jaune, ou « aucun » s\'il n\'y a pas de colis.' },
   { type: 'in_couleur_porte', message0: 'couleur du colis porté', output: 'String', colour: C.instrument },
   { type: 'in_est', message0: 'le colis porté est %1 ?', args0: [{ type: 'field_dropdown', name: 'C', options: [['rouge', 'rouge'], ['bleu', 'bleu'], ['vert', 'vert'], ['jaune', 'jaune']] }], output: 'Boolean', colour: C.instrument },
