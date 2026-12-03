@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4. Access · Design PEI 4 · Héritage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.etapes-access{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:a;max-width:var(--prose)}
+.etapes-access li{counter-increment:a;display:grid;grid-template-columns:2.2rem 1fr;gap:4px 12px;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px}
+.etapes-access li::before{content:counter(a);grid-row:span 2;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--pcb);color:#fff;font-weight:700}
+.etapes-access b{font-family:var(--f-mono);font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design PEI 4 · Héritage · environ 2 h</p>
+      <h1>Construire la base dans <span>Access</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="4"></nav>
+<main class="chapitre">
+
+
+  <section id="commencer" data-menu="Pour commencer" class="bloc" aria-labelledby="t-commencer">
+    <p class="etiquette"><i>💬</i> Pour commencer</p>
+    <h2 id="t-commencer">Du plan à la vraie base</h2>
+
+    <p class="lead">Au chapitre 3, tu as dessiné le plan de ta base. Aujourd'hui, tu la <strong>construis</strong> dans Microsoft Access, puis tu t'en sers deux fois : pour un <strong>quiz à l'écran</strong> et pour imprimer des <strong>cartes questions</strong> (utiles pour un jeu de plateau).</p>
+    <p class="prose">📥 Ton professeur te donne une <strong>base modèle</strong> qui contient déjà les tables Thème et Personnage. Tu ajoutes Question et Concerner, les relations, la requête et le quiz.</p>
+  </section>
+
+  <section id="essentiel" data-menu="L'essentiel" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> L'essentiel</p>
+    <h2 id="t-essentiel">Les 4 objets d'Access</h2>
+    <ol class="mode-emploi">
+      <li><b>Les tables</b>Elles gardent les données. Une table = une entité de ton plan.</li>
+      <li><b>Les relations</b>Elles relient les tables par les clés et empêchent les erreurs (intégrité référentielle).</li>
+      <li><b>Les requêtes</b>Elles posent une question à la base : « toutes les questions du thème propagande ».</li>
+      <li><b>Formulaires et états</b>Le formulaire sert à jouer ou saisir à l'écran ; l'état sert à imprimer.</li>
+    </ol>
+  </section>
+
+  <section id="tables" data-menu="1 · Les tables" data-niveau="2" class="bloc" aria-labelledby="t-tables">
+    <h3 id="t-tables" style="font-size:1.35rem">1 · Créer les tables</h3>
+<ol class="etapes-access"><li><b>Créer &gt; Création de table</b><span>Écris le nom de chaque champ de ton plan et choisis son type : les formats de ta 4<sup>e</sup> étape Merise : <strong>NuméroAuto</strong> pour les clés primaires, <strong>Texte court</strong> (Varchar), <strong>Texte long</strong> (Text), <strong>Numérique</strong> (Integer), <strong>Oui/Non</strong> (Boolean).</span></li><li><b>Clé primaire</b><span>Sélectionne le champ IdQuestion et clique sur <strong>Clé primaire</strong> (la petite clé).</span></li><li><b>Clé étrangère</b><span>Ref_IdThème dans Question est de type <strong>Numérique (Entier long)</strong>, comme le NuméroAuto IdThème qu'il désigne.</span></li><li><b>Table de liaison</b><span>Concerner a deux champs, Ref_IdQuestion et Ref_IdPersonnage ; sélectionne les deux puis clique sur Clé primaire.</span></li><li><b>Enregistrer</b><span>Nomme les tables comme dans ton plan : Question, Concerner.</span></li></ol>
+  </section>
+
+  <section id="relations" data-menu="2 · Les relations" data-niveau="2" class="bloc" aria-labelledby="t-relations">
+    <h3 id="t-relations" style="font-size:1.35rem">2 · Relier les tables</h3>
+<ol class="etapes-access"><li><b>Outils de base de données &gt; Relations</b><span>Ajoute les 4 tables.</span></li><li><b>Glisser une clé sur l'autre</b><span>Fais glisser IdThème de Thème vers Ref_IdThème de Question.</span></li><li><b>Intégrité référentielle</b><span>Coche <strong>Appliquer l'intégrité référentielle</strong> : Access refusera une question avec un thème qui n'existe pas.</span></li><li><b>Vérifier</b><span>Les liens affichent « 1 » et « ∞ » : c'est la traduction des cardinalités de ton MCD.</span></li></ol>
+  </section>
+
+  <section id="saisie" data-menu="3 · Saisir et importer" data-niveau="2" class="bloc" aria-labelledby="t-saisie">
+    <h3 id="t-saisie" style="font-size:1.35rem">3 · Remplir la base</h3>
+
+    <p>Tu peux saisir dans la feuille de données (double-clic sur la table), ou <strong>importer</strong> ta feuille Excel du chapitre 2 : <em>Données externes &gt; Nouvelle source de données &gt; À partir d'un fichier &gt; Excel</em>, puis « Ajouter une copie des enregistrements à la table ».</p>
+    <p class="prose">✅ Vérifie chaque question : la bonne réponse est-elle juste et sourcée ? Les deux mauvaises réponses sont-elles crédibles ? Une question écrite avec l'aide d'une IA doit être <strong>vérifiée</strong> dans le roman ou une source sérieuse (chapitre 1).</p>
+  </section>
+
+  <section id="requete" data-menu="4 · Une requête" data-niveau="2" class="bloc" aria-labelledby="t-requete">
+    <h3 id="t-requete" style="font-size:1.35rem">4 · Poser une question à la base : la requête</h3>
+
+    <p><em>Créer &gt; Création de requête</em>, ajoute Question et Thème, double-clique sur les champs à afficher, puis écris un <strong>critère</strong> sous NomThème : <code>"propagande"</code>. Clique sur <strong>Exécuter</strong>.</p>
+    <p>En <em>Mode SQL</em>, Access montre la même requête écrite dans le langage des bases de données :</p>
+    <pre class="code"><code>SELECT Question.Énoncé, Question.BonneRéponse
+FROM Thème INNER JOIN Question ON Thème.IdThème = Question.Ref_IdThème
+WHERE Thème.NomThème = &quot;propagande&quot;;</code></pre>
+    <p class="prose">💡 Ce langage, le <strong>SQL</strong>, est le même partout : Access, SQLite, ou la base en ligne du chapitre 10.</p>
+  </section>
+
+  <section id="quiz" data-menu="5 · Le quiz Access" data-niveau="2" class="bloc" aria-labelledby="t-quiz">
+    <h3 id="t-quiz" style="font-size:1.35rem">5 · Un quiz dans Access</h3>
+<ol class="etapes-access"><li><b>Créer &gt; Formulaire</b><span>Sélectionne ta requête puis crée un formulaire : il affiche une question à la fois.</span></li><li><b>Une zone de réponse</b><span>En mode Création, ajoute une <strong>zone de texte</strong> nommée <code>txtReponse</code> et un <strong>bouton</strong> « Vérifier ».</span></li><li><b>La macro du bouton</b><span>Propriétés du bouton &gt; Sur clic &gt; Générateur de macro. Ajoute un bloc <strong>Si</strong> : <code>[txtReponse]=[BonneRéponse]</code> → <strong>ZoneMessage</strong> « Bravo ! » ; Sinon → ZoneMessage « Raté ». Puis <strong>AtteindreEnregistrement</strong> Suivant.</span></li><li><b>Tester</b><span>Passe en mode Formulaire et joue. Note ce qui ne marche pas : majuscules, espaces, accents…</span></li></ol>
+  </section>
+
+  <section id="cartes" data-menu="6 · Les cartes" data-niveau="2" class="bloc" aria-labelledby="t-cartes">
+    <h3 id="t-cartes" style="font-size:1.35rem">6 · Imprimer des cartes questions (jeu de plateau)</h3>
+
+    <p><em>Créer &gt; Étiquettes</em> : choisis un format (par exemple 2 × 4 par page), place l'énoncé en haut et le thème en bas. Pour le verso, crée un deuxième état avec la bonne réponse. Tu obtiens un jeu de cartes <strong>imprimé à partir de ta base</strong> : si tu corriges une question, tu réimprimes.</p>
+  </section>
+
+  <section id="a-ecrire" data-menu="À écrire" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> À écrire dans le cahier</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">Access</h3>
+      <ul>
+        <li><strong>Table</strong> = garde les données ; <strong>relation</strong> = relie par les clés ; <strong>requête</strong> = pose une question ; <strong>formulaire</strong> = écran ; <strong>état</strong> = impression.</li>
+        <li>Une clé étrangère (Ref_…) est <strong>Numérique</strong> quand la clé primaire qu'elle désigne est un NuméroAuto.</li>
+        <li><strong>L'intégrité référentielle</strong> empêche de relier à quelque chose qui n'existe pas.</li>
+        <li>Le <strong>SQL</strong> (SELECT … FROM … WHERE …) est le langage commun des bases de données.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercices sur le site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercices sur le site</p>
+    <h2 id="t-exos">À toi de jouer</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="Table|Requête|Formulaire|État" data-explication="">
+        <p class="q">Quel objet Access utiliser ?</p>
+        <ol>
+          <li data-reponse="Table">Garder la liste des personnages</li>
+          <li data-reponse="Requête">Afficher les questions du thème « histoire »</li>
+          <li data-reponse="Formulaire">Jouer au quiz à l'écran</li>
+          <li data-reponse="État">Imprimer les cartes</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="C'est exactement le rôle de l'intégrité référentielle.">
+        <p class="q">Access refuse d'enregistrer une question avec Ref_IdThème = 9. Pourquoi ?</p>
+        <div class="choix"><button>La table est pleine</button><button data-ok>Le thème 9 n'existe pas et l'intégrité référentielle est appliquée</button><button>Les clés doivent être écrites en majuscules</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">Vrai ou faux ?</p>
+        <ol>
+          <li data-reponse="vrai" data-explication="Le couple (Ref_IdQuestion, Ref_IdPersonnage) est unique.">Dans Concerner, la clé primaire est faite de deux champs.</li>
+          <li data-reponse="faux" data-explication="C'est le langage commun des bases de données (SQLite, PostgreSQL…).">Le SQL ne marche que dans Access.</li>
+          <li data-reponse="faux" data-explication="On vérifie toujours dans le roman ou une source sérieuse.">Une question trouvée avec une IA peut aller directement dans la base.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="ordre" data-explication="">
+        <p class="q">Remets la construction dans l'ordre.</p>
+        <ol>
+          <li>Créer les tables et les clés primaires</li>
+          <li>Relier les tables</li>
+          <li>Saisir ou importer les données</li>
+          <li>Créer la requête puis le formulaire</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercice dans le cahier" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercice dans le cahier</p>
+    <h2 id="t-cahier">Ma base Access</h2>
+    <div class="consigne">
+      <ol>
+        <li>Construis les tables de ton plan (chapitre 3) et fais une <strong>capture des relations</strong>.</li>
+        <li>Saisis au moins <strong>12 questions</strong> vérifiées (3 thèmes, au moins 4 personnages).</li>
+        <li>Crée une requête avec un critère et colle son <strong>SQL</strong> dans ton portfolio.</li>
+        <li>Crée le quiz ou les cartes, teste-le avec un camarade et note <strong>deux problèmes</strong> rencontrés et comment tu les as réglés (critère C).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Pour aller plus loin" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Pour aller plus loin</p>
+    <details class="loin">
+      <summary id="t-loin">Un ordre au hasard</summary>
+      <div class="dedans"><p>Dans la requête, ajoute un champ calculé <code>Hasard: Rnd([IdQuestion])</code> et trie dessus. Le hasard d'Access a ses limites : au chapitre 9, tu programmeras un vrai tirage au sort.</p></div>
+    </details>
+    <details class="loin">
+      <summary>Accepter les majuscules et les espaces</summary>
+      <div class="dedans"><p>Remplace la condition par <code>Trim(LCase([txtReponse]))=Trim(LCase([BonneRéponse]))</code> : on compare en minuscules, sans espaces au début ni à la fin.</p></div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="Je sais…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ Je sais…</h2>
+    <label><input type="checkbox"> créer des tables avec des clés primaires et étrangères ;</label>
+    <label><input type="checkbox"> relier les tables avec l'intégrité référentielle ;</label>
+    <label><input type="checkbox"> écrire une requête et lire son SQL ;</label>
+    <label><input type="checkbox"> faire un quiz ou des cartes à partir de ma base.</label>
+    <p><em>Retiens : une base bien construite sert à plusieurs produits : un quiz à l'écran, des cartes imprimées, et bientôt un jeu sur téléphone.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

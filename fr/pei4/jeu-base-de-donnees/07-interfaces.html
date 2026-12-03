@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7. Interfaces · Design PEI 4 · Héritage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.ecrans{margin:0;max-width:920px}.ecrans svg{width:100%;height:auto;background:#fff;border-radius:12px;box-shadow:var(--ombre)}.ecrans figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design PEI 4 · Héritage · environ 1 h</p>
+      <h1>Interfaces : <span>ordinateur et téléphone</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="7"></nav>
+<main class="chapitre">
+
+
+  <section id="commencer" data-menu="Pour commencer" class="bloc" aria-labelledby="t-commencer">
+    <p class="etiquette"><i>💬</i> Pour commencer</p>
+    <h2 id="t-commencer">Le même quiz, deux écrans</h2>
+
+    <p class="lead">Sur ordinateur, on a une souris précise, un grand écran horizontal et un clavier. Sur téléphone, on a un pouce, un petit écran vertical, et souvent une seule main libre. L'<strong>interface</strong> (UI, pour <em>user interface</em>) doit s'adapter.</p>
+    <figure class="ecrans"><svg viewBox="0 0 900 380" role="img" aria-label="À gauche, un écran d'ordinateur large : question en haut, trois réponses côte à côte, score à droite. À droite, un téléphone vertical : question en haut, trois gros boutons empilés en bas dans la zone du pouce." font-family="Roboto, sans-serif">
+<rect x="20" y="20" width="520" height="320" rx="14" fill="#fff" stroke="#204394" stroke-width="3"/><rect x="230" y="340" width="100" height="24" fill="#204394"/>
+<rect x="40" y="40" width="480" height="34" rx="6" fill="#204394"/><text x="56" y="63" fill="#fff" font-size="15" font-weight="700">La Ferme des animaux · Quiz</text><text x="420" y="63" fill="#fff" font-size="14">Score 7 · ❤❤❤</text>
+<text x="280" y="125" text-anchor="middle" font-size="18" font-weight="700">Qui modifie les règles du mur ?</text>
+<g font-size="15"><rect x="50" y="170" width="140" height="56" rx="8" fill="#EEF3FB" stroke="#204394"/><text x="120" y="203" text-anchor="middle">Malabar</text>
+<rect x="210" y="170" width="140" height="56" rx="8" fill="#EEF3FB" stroke="#204394"/><text x="280" y="203" text-anchor="middle">Brille-Babil</text>
+<rect x="370" y="170" width="140" height="56" rx="8" fill="#EEF3FB" stroke="#204394"/><text x="440" y="203" text-anchor="middle">Moïse</text></g>
+<text x="280" y="290" text-anchor="middle" font-size="13" fill="#555">souris · survol · clavier (touches 1, 2, 3)</text>
+<rect x="640" y="20" width="200" height="350" rx="26" fill="#fff" stroke="#204394" stroke-width="3"/>
+<rect x="650" y="190" width="180" height="170" rx="10" fill="#E5F4EA"/><text x="740" y="352" text-anchor="middle" font-size="11" fill="#1E7F46">zone du pouce</text>
+<text x="740" y="60" text-anchor="middle" font-size="12">Score 7 · ❤❤❤</text>
+<text x="740" y="100" text-anchor="middle" font-size="15" font-weight="700">Qui modifie</text><text x="740" y="120" text-anchor="middle" font-size="15" font-weight="700">les règles du mur ?</text>
+<g font-size="15"><rect x="660" y="200" width="160" height="40" rx="8" fill="#204394"/><text x="740" y="226" text-anchor="middle" fill="#fff">Malabar</text>
+<rect x="660" y="248" width="160" height="40" rx="8" fill="#204394"/><text x="740" y="274" text-anchor="middle" fill="#fff">Brille-Babil</text>
+<rect x="660" y="296" width="160" height="40" rx="8" fill="#204394"/><text x="740" y="322" text-anchor="middle" fill="#fff">Moïse</text></g>
+</svg><figcaption>Le même écran de quiz, sur ordinateur et sur téléphone.</figcaption></figure>
+  </section>
+
+  <section id="essentiel" data-menu="L'essentiel" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> L'essentiel</p>
+    <h2 id="t-essentiel">5 règles d'une bonne interface</h2>
+    <ol class="mode-emploi">
+      <li><b>Une chose importante à la fois</b>La question est ce qu'on voit en premier : la plus grande, en haut.</li>
+      <li><b>Des cibles faciles à toucher</b>Sur téléphone, un bouton fait au moins 48 pixels de côté (environ 1 cm), avec de l'espace autour.</li>
+      <li><b>Lisible</b>Texte assez grand, contraste fort entre texte et fond, 2 polices au maximum.</li>
+      <li><b>Cohérente</b>Les mêmes couleurs veulent toujours dire la même chose (vert = juste).</li>
+      <li><b>Qui répond</b>Chaque action a une réponse visible : le bouton change, un son, une explication.</li>
+    </ol>
+  </section>
+
+  <section id="comparer" data-menu="Ordinateur ou téléphone" data-niveau="2" class="bloc" aria-labelledby="t-comparer">
+    <h3 id="t-comparer" style="font-size:1.35rem">1 · Ordinateur ou téléphone : ce qui change</h3>
+<table class="journal"><thead><tr><th></th><th>🖥️ Ordinateur</th><th>📱 Téléphone</th></tr></thead><tbody><tr><td>Écran</td><td>large, horizontal</td><td>petit, vertical</td></tr><tr><td>Pointer</td><td>souris précise, survol possible</td><td>doigt, pas de survol</td></tr><tr><td>Boutons</td><td>peuvent être côte à côte</td><td>empilés, en bas, dans la zone du pouce</td></tr><tr><td>Menu</td><td>visible en haut ou sur le côté</td><td>barre en bas, ou caché derrière ☰</td></tr><tr><td>Raccourcis</td><td>clavier (1, 2, 3, Entrée)</td><td>gestes (glisser, toucher)</td></tr><tr><td>Situation</td><td>assis, en classe</td><td>debout, en récréation, une main</td></tr></tbody></table>
+  </section>
+
+  <section id="ferme" data-menu="Le style de mon quiz" data-niveau="2" class="bloc" aria-labelledby="t-ferme">
+    <h3 id="t-ferme" style="font-size:1.35rem">2 · Un style qui parle du roman</h3>
+
+    <p>L'interface peut aussi <strong>raconter</strong> : les couleurs du mur de la grange (rouge, blanc), une police qui rappelle la peinture du mur pour les titres, un pictogramme d'animal pour chaque thème. Mais la <strong>lisibilité</strong> passe toujours avant la décoration.</p>
+    <p class="prose">♿ Pense aux joueurs qui voient mal les couleurs : une bonne réponse est en vert <strong>et</strong> marquée ✓.</p>
+  </section>
+
+  <section id="maquette" data-menu="Maquetter" data-niveau="2" class="bloc" aria-labelledby="t-maquette">
+    <h3 id="t-maquette" style="font-size:1.35rem">3 · Maquetter un écran</h3>
+    <ol class="mode-emploi">
+      <li><b>Lister les écrans</b>Accueil, question, réponse expliquée, fin de partie, classement.</li>
+      <li><b>Dessiner en fil de fer</b>Des rectangles gris et des mots, sans couleur : on place d'abord.</li>
+      <li><b>Annoter</b>Taille des boutons, couleurs, ce qui se passe quand on touche.</li>
+      <li><b>Vérifier sur le vrai format</b>Dessine le téléphone à taille réelle : ton pouce atteint-il les boutons ?</li>
+    </ol>
+  </section>
+
+  <section id="a-ecrire" data-menu="À écrire" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> À écrire dans le cahier</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">Interfaces</h3>
+      <ul>
+        <li>L'<strong>UI</strong> est ce que le joueur voit et touche ; elle s'adapte à l'appareil.</li>
+        <li>Ordinateur : écran large, souris, clavier. Téléphone : écran vertical, pouce, <strong>boutons en bas</strong> et d'au moins <strong>48 px</strong>.</li>
+        <li>5 règles : <strong>une chose importante à la fois, cibles faciles, lisible, cohérente, qui répond</strong>.</li>
+        <li>On maquette d'abord en <strong>fil de fer</strong>, puis on annote.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercices sur le site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercices sur le site</p>
+    <h2 id="t-exos">À toi de jouer</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="Ordinateur|Téléphone" data-explication="">
+        <p class="q">Ordinateur ou téléphone ?</p>
+        <ol>
+          <li data-reponse="Ordinateur">Un menu qui s'ouvre au survol de la souris</li>
+          <li data-reponse="Téléphone">Trois gros boutons empilés en bas de l'écran</li>
+          <li data-reponse="Ordinateur">Répondre avec les touches 1, 2, 3</li>
+          <li data-reponse="Téléphone">Glisser pour passer à la question suivante</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="Le pouce atteint facilement le bas de l'écran.">
+        <p class="q">Sur téléphone, où placer les boutons de réponse ?</p>
+        <div class="choix"><button>En haut, près du titre</button><button data-ok>En bas, dans la zone du pouce</button><button>Tout petits, pour gagner de la place</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">Vrai ou faux ?</p>
+        <ol>
+          <li data-reponse="faux" data-explication="Ajoute un signe (✓) pour les personnes qui distinguent mal les couleurs.">La couleur seule suffit pour dire qu'une réponse est juste.</li>
+          <li data-reponse="vrai" data-explication="On place d'abord, on décore ensuite.">Une maquette en fil de fer n'a pas de couleurs.</li>
+          <li data-reponse="faux" data-explication="Il n'y a pas de souris : pas de survol.">Sur téléphone, on peut compter sur le survol.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercice dans le cahier" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercice dans le cahier</p>
+    <h2 id="t-cahier">Mes écrans</h2>
+    <div class="consigne">
+      <ol>
+        <li>Liste les écrans de ton jeu (au moins 4).</li>
+        <li>Dessine en fil de fer l'écran « question » <strong>deux fois</strong> : version ordinateur et version téléphone.</li>
+        <li>Annote : taille des boutons, couleurs, ce qui se passe au toucher.</li>
+        <li>Vérifie chaque maquette avec les <strong>5 règles</strong> et corrige ce qui ne va pas.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Pour aller plus loin" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Pour aller plus loin</p>
+    <details class="loin">
+      <summary id="t-loin">Un jeu sur deux appareils</summary>
+      <div class="dedans"><p>Et si l'ordinateur affichait la question en grand pour toute la classe, pendant que chaque joueur répond sur son téléphone ? Chaque appareil a alors <strong>son</strong> interface. Le chapitre 10 montre comment les relier.</p></div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="Je sais…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ Je sais…</h2>
+    <label><input type="checkbox"> dire ce qui change entre une interface d'ordinateur et de téléphone ;</label>
+    <label><input type="checkbox"> appliquer les 5 règles d'une bonne interface ;</label>
+    <label><input type="checkbox"> maquetter un écran en fil de fer et l'annoter.</label>
+    <p><em>Retiens : une interface réussie se fait oublier : le joueur pense au roman, pas aux boutons.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

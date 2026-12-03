@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2. Les tableaux croisés · Design PEI 4 · Héritage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.croise h4{margin:0 0 6px}.croise tr.allume td{background:#FFF3D6;font-weight:600}.croise .t-quest tr:hover td{background:#EEF3FB}
+mark{background:#FFE08A;padding:0 .2em;border-radius:3px}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design PEI 4 · Héritage · environ 1 h 30</p>
+      <h1>Ranger les données : <span>les tableaux croisés</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="2"></nav>
+<main class="chapitre">
+
+
+  <section id="commencer" data-menu="Pour commencer" class="bloc" aria-labelledby="t-commencer">
+    <p class="etiquette"><i>💬</i> Pour commencer</p>
+    <h2 id="t-commencer">Un seul grand tableau, c'est simple… jusqu'à quand ?</h2>
+
+    <p class="lead">Pour ton quiz, tu vas noter des dizaines de questions sur les personnages du roman. Le plus simple semble être <strong>un seul grand tableau</strong> : une ligne par question, avec tout ce qu'on sait du personnage. Regarde ce qui arrive après quelques lignes :</p>
+    <table class="journal"><thead><tr><th>Question</th><th>Bonne réponse</th><th>Personnage</th><th>Espèce</th><th>Représente</th></tr></thead><tbody><tr><td>Qui modifie la nuit les règles du mur ?</td><td>Brille-Babil</td><td>Brille-Babil</td><td>cochon</td><td>la propagande</td></tr><tr><td>Qui parle aux animaux pour les convaincre ?</td><td>Brille-Babil</td><td><mark>Brille Babil</mark></td><td>cochon</td><td>la propagande</td></tr><tr><td>Quel chiffre lit Brille-Babil ?</td><td>…</td><td>Brille-Babil</td><td><mark>cheval</mark></td><td><mark>Staline</mark></td></tr></tbody></table>
+    <p class="consigne large">Trouve les <strong>trois erreurs</strong> surlignées. Pourquoi sont-elles apparues ? Que faudrait-il corriger si on apprenait une nouvelle information sur Brille-Babil ?</p>
+  </section>
+
+  <section id="essentiel" data-menu="L'essentiel" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> L'essentiel</p>
+    <h2 id="t-essentiel">Une information, un seul endroit</h2>
+    <ol class="mode-emploi">
+      <li><b>Un tableau par « chose »</b>Une feuille Personnages, une feuille Questions : chacune décrit une seule sorte de chose.</li>
+      <li><b>Une clé par ligne</b>Chaque ligne a un identifiant unique (P1, Q1…) qui ne change jamais : c'est la clé.</li>
+      <li><b>On relie par la clé</b>La question ne recopie pas le personnage : elle note seulement son identifiant (P3).</li>
+      <li><b>On croise</b>Une formule va chercher les informations dans l'autre tableau grâce à la clé.</li>
+    </ol>
+  </section>
+
+  <section id="deux-tableaux" data-menu="Deux tableaux reliés" data-niveau="2" class="bloc" aria-labelledby="t-deux-tableaux">
+    <h3 id="t-deux-tableaux" style="font-size:1.35rem">1 · Deux tableaux reliés par une clé</h3>
+
+    <p>Clique sur une ligne du tableau <strong>Questions</strong> : la ligne du personnage correspondant s'allume dans le tableau <strong>Personnages</strong>. C'est exactement ce que fait la formule <code>RECHERCHEX</code>.</p>
+    <div class="duo croise">
+      <div><h4>Feuille « Questions »</h4><table class="journal t-quest"><thead><tr><th>IDQuestion</th><th>Énoncé</th><th>Bonne réponse</th><th>IDPersonnage</th></tr></thead><tbody><tr><td>Q1</td><td>Qui modifie la nuit les règles du mur de la grange ?</td><td>Brille-Babil</td><td>P3</td></tr><tr><td>Q2</td><td>Quel slogan répètent les moutons ?</td><td>Quatre pattes, oui ! Deux pattes, non !</td><td>P6</td></tr><tr><td>Q3</td><td>Qui est accusé de tous les malheurs après avoir été chassé ?</td><td>Boule de Neige</td><td>P2</td></tr><tr><td>Q4</td><td>Quelle est la devise de Malabar ?</td><td>Je vais travailler plus dur</td><td>P5</td></tr><tr><td>Q5</td><td>Quel personnage historique Napoléon représente-t-il ?</td><td>Staline</td><td>P1</td></tr></tbody></table></div>
+      <div><h4>Feuille « Personnages »</h4><table class="journal t-perso"><thead><tr><th>IDPersonnage</th><th>Nom</th><th>Espèce</th><th>Représente</th></tr></thead><tbody><tr><td>P1</td><td>Napoléon</td><td>cochon</td><td>Staline</td></tr><tr><td>P2</td><td>Boule de Neige</td><td>cochon</td><td>Trotski</td></tr><tr><td>P3</td><td>Brille-Babil</td><td>cochon</td><td>la propagande du régime</td></tr><tr><td>P4</td><td>Sage l'Ancien</td><td>cochon</td><td>Karl Marx</td></tr><tr><td>P5</td><td>Malabar</td><td>cheval</td><td>les travailleurs</td></tr></tbody></table></div>
+    </div>
+    <p class="prose" id="explique-croise" aria-live="polite">👆 Choisis une question.</p>
+  </section>
+
+  <section id="formule" data-menu="La formule RECHERCHEX" data-niveau="2" class="bloc" aria-labelledby="t-formule">
+    <h3 id="t-formule" style="font-size:1.35rem">2 · La formule qui croise les tableaux</h3>
+
+    <p>Dans la feuille Questions, en colonne E, on veut afficher le nom du personnage sans le recopier :</p>
+    <pre class="code"><code>=RECHERCHEX(D2;Personnages!A:A;Personnages!B:B)</code></pre>
+    <table class="journal"><thead><tr><th>Morceau</th><th>Ce qu'il veut dire</th></tr></thead><tbody><tr><td><code>D2</code></td><td>la clé que je cherche (par exemple P3)</td></tr><tr><td><code>Personnages!A:A</code></td><td>où la chercher : la colonne des identifiants de la feuille Personnages</td></tr><tr><td><code>Personnages!B:B</code></td><td>ce que je veux récupérer : la colonne des noms</td></tr></tbody></table>
+    <p class="prose">💡 Si on corrige « Brille-Babil » une seule fois dans la feuille Personnages, <strong>toutes</strong> les questions sont à jour. Sur une version ancienne d'Excel, utilise <code>RECHERCHEV(D2;Personnages!A:D;2;FAUX)</code>.</p>
+  </section>
+
+  <section id="fichier" data-menu="Le fichier de départ" data-niveau="2" class="bloc" aria-labelledby="t-fichier">
+    <h3 id="t-fichier" style="font-size:1.35rem">3 · Le fichier de départ</h3>
+
+    <p>Télécharge le classeur <a href="fichiers/ferme-des-animaux-depart.xlsx" download>ferme-des-animaux-depart.xlsx</a>. La feuille « Tout-en-un » est volontairement mal rangée : à toi de la découper en deux feuilles reliées.</p>
+  </section>
+
+  <section id="a-ecrire" data-menu="À écrire" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> À écrire dans le cahier</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">Les tableaux croisés</h3>
+      <ul>
+        <li>Un grand tableau unique crée des <strong>doublons</strong> et des <strong>contradictions</strong>.</li>
+        <li>Règle : <strong>un tableau par sorte de chose</strong>, <strong>une information à un seul endroit</strong>.</li>
+        <li>La <strong>clé</strong> (identifiant) est unique pour chaque ligne et ne change jamais.</li>
+        <li><code>RECHERCHEX(clé ; colonne où chercher ; colonne à renvoyer)</code> croise deux tableaux.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercices sur le site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercices sur le site</p>
+    <h2 id="t-exos">À toi de jouer</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="qcm" data-explication="Pour l'ordinateur, deux textes différents = deux personnages différents.">
+        <p class="q">Pourquoi « Brille Babil » sans trait d'union pose-t-il problème ?</p>
+        <div class="choix"><button>C'est une faute d'orthographe sans importance</button><button data-ok>L'ordinateur croit que c'est un autre personnage</button><button>Excel refuse de l'écrire</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">Vrai ou faux ?</p>
+        <ol>
+          <li data-reponse="faux" data-explication="La clé est unique : c'est ce qui permet de retrouver une ligne sans hésiter.">Deux personnages peuvent avoir la même clé.</li>
+          <li data-reponse="faux" data-explication="Un nom peut être mal écrit ou changer ; on préfère un identifiant (P1, P2…).">Le nom d'un personnage peut servir de clé sans risque.</li>
+          <li data-reponse="vrai" data-explication="C'est tout l'intérêt.">Avec deux tableaux reliés, une correction se fait à un seul endroit.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="associer" data-options="Personnages|Questions" data-explication="">
+        <p class="q">Dans quelle feuille ranger chaque information ?</p>
+        <ol>
+          <li data-reponse="Personnages">L'espèce de Malabar</li>
+          <li data-reponse="Questions">La bonne réponse de Q4</li>
+          <li data-reponse="Personnages">Ce que représente Napoléon</li>
+          <li data-reponse="Questions">L'énoncé d'une question</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="On cherche à partir de la clé.">
+        <p class="q">Dans <code>=RECHERCHEX(D2;Personnages!A:A;Personnages!B:B)</code>, que contient D2 ?</p>
+        <div class="choix"><button>Le nom du personnage</button><button data-ok>La clé du personnage (P3…)</button><button>La bonne réponse</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercice dans le cahier" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercice dans le cahier</p>
+    <h2 id="t-cahier">Découper le tableau mal rangé</h2>
+    <div class="consigne">
+      <ol>
+        <li>Ouvre le fichier de départ et repère <strong>toutes</strong> les informations répétées.</li>
+        <li>Crée une feuille <strong>Personnages</strong> (une ligne par personnage, avec sa clé P1, P2…) et une feuille <strong>Questions</strong> (avec la colonne IDPersonnage).</li>
+        <li>Dans Questions, ajoute une colonne « Nom du personnage » calculée avec <code>RECHERCHEX</code>.</li>
+        <li>Corrige un nom dans Personnages et vérifie que toutes les questions changent. Note ce que tu observes.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Pour aller plus loin" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Pour aller plus loin</p>
+    <details class="loin">
+      <summary id="t-loin">Et si une question parle de deux personnages ?</summary>
+      <div class="dedans"><p>« Qui chasse Boule de Neige ? » concerne Napoléon <em>et</em> Boule de Neige. Une seule colonne IDPersonnage ne suffit plus. Garde cette question en tête : le chapitre 3 donne la solution (la table de liaison).</p></div>
+    </details>
+    <details class="loin">
+      <summary>Les tableaux croisés dynamiques</summary>
+      <div class="dedans"><p>Insertion &gt; Tableau croisé dynamique compte les questions par thème ou par personnage en quelques clics : utile pour vérifier que ton quiz est équilibré.</p></div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="Je sais…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ Je sais…</h2>
+    <label><input type="checkbox"> expliquer pourquoi un tableau unique crée des erreurs ;</label>
+    <label><input type="checkbox"> ranger des données dans deux tableaux reliés par une clé ;</label>
+    <label><input type="checkbox"> utiliser RECHERCHEX pour croiser deux tableaux.</label>
+    <p><em>Retiens : une information à un seul endroit, et des clés pour relier les tableaux.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+<script>
+(function(){
+  var q = document.querySelectorAll('.t-quest tbody tr'), p = document.querySelectorAll('.t-perso tbody tr'), out = document.getElementById('explique-croise');
+  q.forEach(function(tr){
+    tr.tabIndex = 0; tr.style.cursor = 'pointer';
+    function choisir(){
+      var cle = tr.cells[3].textContent.trim(), trouve = null;
+      q.forEach(function(x){ x.classList.toggle('allume', x === tr); });
+      p.forEach(function(x){ var ok = x.cells[0].textContent.trim() === cle; x.classList.toggle('allume', ok); if(ok) trouve = x; });
+      out.innerHTML = trouve ? 'La question <b>' + tr.cells[0].textContent + '</b> contient la clé <b>' + cle + '</b>. Dans Personnages, la clé ' + cle + ' donne <b>' + trouve.cells[1].textContent + '</b> (' + trouve.cells[2].textContent + ', représente ' + trouve.cells[3].textContent + ').'
+                         : 'La clé <b>' + cle + '</b> n\'est pas dans ce morceau du tableau Personnages.';
+    }
+    tr.addEventListener('click', choisir);
+    tr.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); choisir(); } });
+  });
+})();
+</script>
+</body>
+</html>

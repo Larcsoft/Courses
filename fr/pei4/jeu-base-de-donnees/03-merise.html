@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3. Merise simplifiée · Design PEI 4 · Héritage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.schema{margin:0;max-width:980px}.schema svg{width:100%;height:auto;background:#fff;border-radius:12px;box-shadow:var(--ombre)}.schema figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}.duo h4{margin:0 0 6px}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design PEI 4 · Héritage · environ 2 h</p>
+      <h1>Concevoir une base : <span>Merise simplifiée</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="3"></nav>
+<main class="chapitre">
+
+
+  <section id="commencer" data-menu="Pour commencer" class="bloc" aria-labelledby="t-commencer">
+    <p class="etiquette"><i>💬</i> Pour commencer</p>
+    <h2 id="t-commencer">On dessine avant de construire</h2>
+
+    <p class="lead">Un architecte ne pose pas de briques avant d'avoir dessiné un plan. Pour une base de données, c'est pareil : la méthode <strong>Merise</strong>, créée en France dans les années 1970, sert à dessiner le plan d'une base avant de la construire. Nous en utilisons une version simplifiée, en 5 étapes.</p>
+    <p class="consigne large">Au chapitre 2, tu as vu qu'un grand tableau unique crée des doublons et des erreurs. Merise donne une <strong>méthode</strong> pour les éviter à coup sûr.</p>
+  </section>
+
+  <section id="essentiel" data-menu="L'essentiel" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> L'essentiel</p>
+    <h2 id="t-essentiel">Merise simplifiée en 5 étapes</h2>
+    <ol class="mode-emploi">
+      <li><b>1. Liste des informations</b>Toutes les informations à garder, et pourquoi chacune est utile.</li>
+      <li><b>2. Les entités</b>On regroupe les informations par « chose » décrite : QUESTION, PERSONNAGE, THÈME.</li>
+      <li><b>3. Le MCD</b>Le modèle conceptuel : les entités et leurs liens, dessinés.</li>
+      <li><b>4. Les attributs avec leur format</b>Pour chaque entité, ses attributs et leur format (Varchar, Integer…).</li>
+      <li><b>5. Le MLD</b>Le modèle logique : les tables, avec leurs clés primaires et étrangères.</li>
+    </ol>
+  </section>
+
+
+  <section id="information" data-menu="A. L'information" data-niveau="2" class="bloc" aria-labelledby="t-information">
+    <h3 id="t-information" style="font-size:1.35rem">A · Qu'est-ce qu'une information ?</h3>
+
+    <p>Le dictionnaire Larousse dit : « Indication, renseignement, précision que l'on donne ou que l'on obtient sur quelqu'un ou quelque chose. » Une information contient :</p>
+    <ul class="prose">
+      <li>un <strong>qualifié</strong> : la personne, l'objet ou l'événement dont on parle ;</li>
+      <li>un ou plusieurs <strong>qualifiants</strong> : les détails qu'on donne sur ce qualifié.</li>
+    </ul>
+    <div class="consigne large"><p><strong>Exemple :</strong> « Malabar est un cheval qui représente les travailleurs. » Qualifié : <strong>Malabar</strong>. Qualifiants : <strong>cheval</strong>, <strong>représente les travailleurs</strong>.</p></div>
+    <p>En informatique, le <strong>qualifié</strong> devient une <strong>entité</strong> et les <strong>qualifiants</strong> deviennent des <strong>attributs</strong>.</p>
+    <p class="prose">📁 <strong>Analogie :</strong> un classeur. Chaque onglet est une entité (Personnage, Question…). Dans chaque onglet, tu notes les attributs (Nom, Espèce…).</p>
+  </section>
+
+  <section id="formats" data-menu="Les formats" data-niveau="2" class="bloc" aria-labelledby="t-formats">
+    <h3 id="t-formats" style="font-size:1.35rem">A · Les formats des informations numériques</h3>
+<table class="journal"><thead><tr><th>Sorte d'information</th><th>Format</th><th>Dans Access</th><th>Exemple dans le quiz</th></tr></thead><tbody><tr><td>Texte court</td><td><code>Varchar(n)</code> (n ≤ 255)</td><td>Texte court</td><td>Nom du personnage, bonne réponse</td></tr><tr><td>Texte long</td><td><code>Text</code></td><td>Texte long</td><td>Résumé d'un chapitre, explication</td></tr><tr><td>Nombre entier</td><td><code>Integer</code></td><td>Numérique (Entier long)</td><td>Niveau de difficulté (1, 2, 3)</td></tr><tr><td>Nombre réel</td><td><code>Float</code></td><td>Numérique (Réel double)</td><td>Temps de réponse moyen (4,5 s)</td></tr><tr><td>Date</td><td><code>DateTime</code></td><td>Date/Heure</td><td>Date de publication du roman (1945)</td></tr><tr><td>Oui / Non</td><td><code>Boolean</code> (1/0)</td><td>Oui/Non</td><td>Question vérifiée ?</td></tr><tr><td>Image, son, vidéo</td><td><code>Blob</code> (binaire)</td><td>Pièce jointe</td><td>Image du personnage</td></tr><tr><td>Identifiant</td><td>Numérique auto</td><td>NuméroAuto</td><td>IdPersonnage (1, 2, 3…)</td></tr></tbody></table>
+    <p class="prose">❓ <strong>À toi de réfléchir :</strong> pourquoi ne peut-on pas ranger une photo dans un attribut <code>Varchar</code> ?</p>
+  </section>
+
+
+  <section id="bdd" data-menu="B. Base de données" data-niveau="2" class="bloc" aria-labelledby="t-bdd">
+    <h3 id="t-bdd" style="font-size:1.35rem">B · Qu'est-ce qu'une base de données ?</h3>
+
+    <p>Une <strong>base de données</strong> permet de <strong>stocker</strong> des informations, de les <strong>chercher</strong> rapidement, et de les <strong>modifier</strong> ou les <strong>supprimer</strong>. Elle concerne un domaine précis : ici, les connaissances sur <em>La Ferme des animaux</em>. Le logiciel qui la gère s'appelle un <strong>SGBDR</strong> (Access, MySQL, SQLite…).</p>
+  </section>
+
+  <section id="principes" data-menu="Les deux principes" data-niveau="2" class="bloc" aria-labelledby="t-principes">
+    <h3 id="t-principes" style="font-size:1.35rem">B · Les deux principes de conception</h3>
+    <ol class="mode-emploi">
+      <li><b>Principe d'identification</b>« Toute information doit avoir un identifiant unique. » C'est la clé primaire, comme ton numéro d'élève : deux personnages ne peuvent pas avoir le même IdPersonnage.</li>
+      <li><b>Principe d'unicité</b>« L'information ne doit pas être répétée. » On n'écrit pas « Brille-Babil, cochon, propagande » dans chaque question : on l'écrit une fois dans la table Personnage.</li>
+    </ol>
+    <div class="cartes">
+      <div class="carte"><h3>🔑 Clé primaire</h3><p>Un numéro unique pour chaque ligne. Exemple : chaque personnage a un IdPersonnage différent.</p></div>
+      <div class="carte"><h3>🔗 Clé étrangère</h3><p>Un lien vers une autre table. On la nomme <strong>Ref_</strong> + la clé qu'elle désigne : <code>Ref_IdThème = 1</code> veut dire « propagande » (voir la table Thème).</p></div>
+    </div>
+    <p class="prose">⚠️ Si tu as une table Thème, n'écris jamais « propagande » directement dans la table Question : tu violerais le principe d'unicité.</p>
+  </section>
+
+
+  <section id="etape1" data-menu="1re étape · Liste" data-niveau="2" class="bloc" aria-labelledby="t-etape1">
+    <h3 id="t-etape1" style="font-size:1.35rem">1<sup>re</sup> étape · La liste exhaustive des informations</h3>
+
+    <p>Quelles informations veux-tu garder pour ton quiz ? Et lesquelles serviront à chercher une question ?</p>
+<table class="journal"><thead><tr><th>Information</th><th>Pourquoi c'est important ?</th></tr></thead><tbody><tr><td>Énoncé de la question</td><td>c'est ce que le joueur lit</td></tr><tr><td>Bonne réponse</td><td>vérifier la réponse du joueur</td></tr><tr><td>Deux mauvaises réponses</td><td>proposer un choix (QCM)</td></tr><tr><td>Thème (propagande, histoire, société)</td><td>tirer des questions par thème, équilibrer le quiz</td></tr><tr><td>Nom du personnage</td><td>relier la question au roman</td></tr><tr><td>Espèce du personnage</td><td>afficher l'animal, le pion 3D</td></tr><tr><td>Ce que représente le personnage</td><td>afficher l'explication après la réponse</td></tr></tbody></table>
+  </section>
+
+  <section id="etape2" data-menu="2e étape · Entités" data-niveau="2" class="bloc" aria-labelledby="t-etape2">
+    <h3 id="t-etape2" style="font-size:1.35rem">2<sup>e</sup> étape · Identifier les entités</h3>
+
+    <p>On cherche les <strong>qualifiés</strong> de la liste. Entité principale : <strong>QUESTION</strong>. Entités secondaires : <strong>PERSONNAGE</strong> et <strong>THÈME</strong>.</p>
+    <ul class="prose"><li><strong>Thème</strong> : IdThème (clé primaire), NomThème</li><li><strong>Personnage</strong> : IdPersonnage (clé primaire), Nom, Espèce, Représente</li></ul>
+  </section>
+
+  <section id="etape3" data-menu="3e étape · MCD" data-niveau="2" class="bloc" aria-labelledby="t-etape3">
+    <h3 id="t-etape3" style="font-size:1.35rem">3<sup>e</sup> étape · Le modèle conceptuel des données (MCD)</h3>
+
+    <p>On représente les entités et leurs liens : une <strong>QUESTION</strong> appartient à un <strong>THÈME</strong> ; une <strong>QUESTION</strong> concerne un ou plusieurs <strong>PERSONNAGES</strong>.</p>
+<figure class="schema"><svg viewBox="0 0 980 300" role="img" aria-label="MCD : THÈME (0,n) CONTIENT (1,1) QUESTION (1,n) CONCERNE (0,n) PERSONNAGE" font-family="Roboto, sans-serif">
+<line x1="200" y1="80" x2="238" y2="80" stroke="#555" stroke-width="2"/><line x1="362" y1="80" x2="460" y2="80" stroke="#555" stroke-width="2"/>
+<polyline points="555,174 555,235 578,235" fill="none" stroke="#555" stroke-width="2"/><line x1="702" y1="235" x2="770" y2="235" stroke="#555" stroke-width="2"/>
+<g><rect x="10" y="40" width="190" height="78" rx="10" fill="#fff" stroke="#0E87B5" stroke-width="2.5"/><rect x="10" y="40" width="190" height="30" rx="10" fill="#0E87B5"/><rect x="10" y="60" width="190" height="10" fill="#0E87B5"/><text x="105.0" y="61" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">THÈME</text><text x="22" y="92" font-size="14" text-decoration="underline" font-weight="700">IdThème</text><text x="22" y="114" font-size="14">NomThème</text></g>
+<g><ellipse cx="300" cy="80" rx="62" ry="26" fill="#FFF3E2" stroke="#E07B12" stroke-width="2.5"/><text x="300" y="85" text-anchor="middle" font-size="14" font-weight="700">CONTIENT</text></g>
+<g><rect x="460" y="30" width="190" height="144" rx="10" fill="#fff" stroke="#204394" stroke-width="2.5"/><rect x="460" y="30" width="190" height="30" rx="10" fill="#204394"/><rect x="460" y="50" width="190" height="10" fill="#204394"/><text x="555.0" y="51" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">QUESTION</text><text x="472" y="82" font-size="14" text-decoration="underline" font-weight="700">IdQuestion</text><text x="472" y="104" font-size="14">Énoncé</text><text x="472" y="126" font-size="14">BonneRéponse</text><text x="472" y="148" font-size="14">Mauvaise1</text><text x="472" y="170" font-size="14">Mauvaise2</text></g>
+<g><ellipse cx="640" cy="235" rx="62" ry="26" fill="#FFF3E2" stroke="#E07B12" stroke-width="2.5"/><text x="640" y="240" text-anchor="middle" font-size="14" font-weight="700">CONCERNE</text></g>
+<g><rect x="770" y="160" width="190" height="122" rx="10" fill="#fff" stroke="#2E8B57" stroke-width="2.5"/><rect x="770" y="160" width="190" height="30" rx="10" fill="#2E8B57"/><rect x="770" y="180" width="190" height="10" fill="#2E8B57"/><text x="865.0" y="181" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">PERSONNAGE</text><text x="782" y="212" font-size="14" text-decoration="underline" font-weight="700">IdPersonnage</text><text x="782" y="234" font-size="14">Nom</text><text x="782" y="256" font-size="14">Espèce</text><text x="782" y="278" font-size="14">Représente</text></g>
+<text x="219" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#A35405">0,n</text><text x="440" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#A35405">1,1</text><text x="578" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#A35405">1,n</text><text x="745" y="225" text-anchor="middle" font-size="14" font-weight="700" fill="#A35405">0,n</text>
+</svg><figcaption>3<sup>e</sup> étape : le MCD du quiz. Les entités, leurs identifiants (soulignés) et leurs liens.</figcaption></figure>
+    <p class="prose">Les petits nombres sont les <strong>cardinalités</strong> : combien de fois, au minimum et au maximum, une entité participe au lien. « Une question appartient à <strong>1 et 1 seul</strong> thème (1,1) » ; « un thème contient <strong>0 à n</strong> questions (0,n) ».</p>
+  </section>
+
+  <section id="etape4" data-menu="4e étape · Attributs" data-niveau="2" class="bloc" aria-labelledby="t-etape4">
+    <h3 id="t-etape4" style="font-size:1.35rem">4<sup>e</sup> étape · Les attributs avec leur format</h3>
+
+    <div class="duo"><div><h4>Table Personnage</h4><table class="journal"><thead><tr><th>Attribut</th><th>Format</th></tr></thead><tbody><tr><td><u><strong>IdPersonnage</strong></u></td><td>Numérique auto (clé primaire)</td></tr><tr><td>Nom</td><td>Varchar(40)</td></tr><tr><td>Espèce</td><td>Varchar(20)</td></tr><tr><td>Représente</td><td>Varchar(80)</td></tr></tbody></table></div><div><h4>Table Question</h4><table class="journal"><thead><tr><th>Attribut</th><th>Format</th></tr></thead><tbody><tr><td><u><strong>IdQuestion</strong></u></td><td>Numérique auto (clé primaire)</td></tr><tr><td>Énoncé</td><td>Varchar(150)</td></tr><tr><td>BonneRéponse</td><td>Varchar(60)</td></tr><tr><td>Mauvaise1, Mauvaise2</td><td>Varchar(60)</td></tr><tr><td>Ref_IdThème</td><td>Numérique (clé étrangère)</td></tr></tbody></table></div></div>
+    <p><strong>Exemple concret :</strong></p>
+    <div class="duo"><div><h4>Question</h4><table class="journal"><thead><tr><th>IdQuestion</th><th>Énoncé</th><th>BonneRéponse</th><th>Ref_IdThème</th></tr></thead><tbody><tr><td>1</td><td>Qui modifie la nuit les règles du mur ?</td><td>Brille-Babil</td><td>1</td></tr><tr><td>2</td><td>Qui est accusé de tous les malheurs ?</td><td>Boule de Neige</td><td>1</td></tr></tbody></table></div><div><h4>Thème</h4><table class="journal"><thead><tr><th>IdThème</th><th>NomThème</th></tr></thead><tbody><tr><td>1</td><td>propagande</td></tr><tr><td>2</td><td>histoire</td></tr><tr><td>3</td><td>société</td></tr></tbody></table><h4 style="margin-top:12px">Personnage</h4><table class="journal"><thead><tr><th>IdPersonnage</th><th>Nom</th><th>Espèce</th><th>Représente</th></tr></thead><tbody><tr><td>1</td><td>Napoléon</td><td>cochon</td><td>Staline</td></tr><tr><td>2</td><td>Boule de Neige</td><td>cochon</td><td>Trotski</td></tr><tr><td>3</td><td>Brille-Babil</td><td>cochon</td><td>la propagande du régime</td></tr></tbody></table></div></div>
+    <p class="prose">Dans la question 1, <code>Ref_IdThème = 1</code> renvoie à la ligne 1 de la table Thème : « propagande ». Le mot n'est écrit qu'<strong>une fois</strong>.</p>
+  </section>
+
+  <section id="etape5" data-menu="5e étape · MLD" data-niveau="2" class="bloc" aria-labelledby="t-etape5">
+    <h3 id="t-etape5" style="font-size:1.35rem">5<sup>e</sup> étape · Le modèle logique des données (MLD)</h3>
+<figure class="schema"><svg viewBox="0 0 980 260" role="img" aria-label="MLD : tables Thème, Question avec Ref_IdThème, Concerner avec Ref_IdQuestion et Ref_IdPersonnage, Personnage. Des flèches relient chaque clé étrangère à la clé primaire qu'elle désigne." font-family="Roboto, sans-serif">
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#A35405"/></marker></defs>
+<g><rect x="10" y="20" width="170" height="78" rx="10" fill="#fff" stroke="#0E87B5" stroke-width="2.5"/><rect x="10" y="20" width="170" height="30" rx="10" fill="#0E87B5"/><rect x="10" y="40" width="170" height="10" fill="#0E87B5"/><text x="95.0" y="41" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">Thème</text><text x="22" y="72" font-size="14" text-decoration="underline" font-weight="700">IdThème</text><text x="22" y="94" font-size="14">NomThème</text></g>
+<g><rect x="250" y="20" width="190" height="166" rx="10" fill="#fff" stroke="#204394" stroke-width="2.5"/><rect x="250" y="20" width="190" height="30" rx="10" fill="#204394"/><rect x="250" y="40" width="190" height="10" fill="#204394"/><text x="345.0" y="41" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">Question</text><text x="262" y="72" font-size="14" text-decoration="underline" font-weight="700">IdQuestion</text><text x="262" y="94" font-size="14">Énoncé</text><text x="262" y="116" font-size="14">BonneRéponse</text><text x="262" y="138" font-size="14">Mauvaise1</text><text x="262" y="160" font-size="14">Mauvaise2</text><text x="262" y="182" font-size="14" font-style="italic" fill="#A35405">Ref_IdThème</text></g>
+<g><rect x="520" y="60" width="190" height="78" rx="10" fill="#fff" stroke="#E07B12" stroke-width="2.5"/><rect x="520" y="60" width="190" height="30" rx="10" fill="#E07B12"/><rect x="520" y="80" width="190" height="10" fill="#E07B12"/><text x="615.0" y="81" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">Concerner</text><text x="532" y="112" font-size="14" font-style="italic" fill="#A35405">Ref_IdQuestion</text><text x="532" y="134" font-size="14" font-style="italic" fill="#A35405">Ref_IdPersonnage</text></g>
+<g><rect x="780" y="20" width="190" height="122" rx="10" fill="#fff" stroke="#2E8B57" stroke-width="2.5"/><rect x="780" y="20" width="190" height="30" rx="10" fill="#2E8B57"/><rect x="780" y="40" width="190" height="10" fill="#2E8B57"/><text x="875.0" y="41" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">Personnage</text><text x="792" y="72" font-size="14" text-decoration="underline" font-weight="700">IdPersonnage</text><text x="792" y="94" font-size="14">Nom</text><text x="792" y="116" font-size="14">Espèce</text><text x="792" y="138" font-size="14">Représente</text></g>
+<path d="M262 177 C 220 200, 200 120, 180 72" fill="none" stroke="#A35405" stroke-width="2" marker-end="url(#fl)"/>
+<path d="M532 112 C 480 112, 470 72, 440 72" fill="none" stroke="#A35405" stroke-width="2" marker-end="url(#fl)"/>
+<path d="M710 134 C 750 134, 750 72, 780 72" fill="none" stroke="#A35405" stroke-width="2" marker-end="url(#fl)"/>
+</svg><figcaption>5<sup>e</sup> étape : le MLD. Chaque flèche part d'une clé étrangère (Ref_…) et montre la clé primaire qu'elle désigne.</figcaption></figure><table class="journal"><thead><tr><th>Lien dans le MCD</th><th>Règle</th><th>Dans le MLD</th></tr></thead><tbody><tr><td>un côté <strong>1,1</strong> (QUESTION — THÈME)</td><td>la clé de l'autre entité devient une clé étrangère dans la table du côté 1,1</td><td>Question(…, Ref_IdThème)</td></tr><tr><td><strong>n</strong> des deux côtés (QUESTION — PERSONNAGE)</td><td>le lien devient une <strong>table de liaison</strong> avec les deux clés étrangères</td><td>Concerner(Ref_IdQuestion, Ref_IdPersonnage)</td></tr></tbody></table><p class="prose">✅ La question « Qui chasse Boule de Neige ? » concerne Napoléon <em>et</em> Boule de Neige : elle a deux lignes dans Concerner, (9, 1) et (9, 2).</p>
+  </section>
+
+
+  <section id="a-ecrire" data-menu="À écrire" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> À écrire dans le cahier</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">Merise simplifiée</h3>
+      <ul>
+        <li>Une information = un <strong>qualifié</strong> (→ entité) + des <strong>qualifiants</strong> (→ attributs).</li>
+        <li>Formats : <strong>Varchar, Text, Integer, Float, DateTime, Boolean, Blob</strong>.</li>
+        <li>Principe d'<strong>identification</strong> : un identifiant unique (clé primaire). Principe d'<strong>unicité</strong> : aucune information répétée.</li>
+        <li>Clé étrangère = <strong>Ref_</strong> + la clé désignée (Ref_IdThème).</li>
+        <li>5 étapes : <strong>liste des informations → entités → MCD → attributs avec format → MLD</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercices sur le site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercices sur le site</p>
+    <h2 id="t-exos">À toi de jouer</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="Qualifié|Qualifiant" data-explication="Le qualifié devient l'entité ; les qualifiants deviennent ses attributs.">
+        <p class="q">Qualifié ou qualifiant ? « Moïse est un corbeau qui promet un paradis. »</p>
+        <ol>
+          <li data-reponse="Qualifié">Moïse</li>
+          <li data-reponse="Qualifiant">corbeau</li>
+          <li data-reponse="Qualifiant">promet un paradis</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="associer" data-options="Varchar|Integer|Boolean|Blob" data-explication="">
+        <p class="q">Quel format ?</p>
+        <ol>
+          <li data-reponse="Varchar">Le nom d'un personnage</li>
+          <li data-reponse="Integer">Le niveau de difficulté (1 à 3)</li>
+          <li data-reponse="Boolean">Question vérifiée : oui ou non</li>
+          <li data-reponse="Blob">L'image d'un personnage</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="L'information est répétée : il faut une table Thème et une clé étrangère Ref_IdThème.">
+        <p class="q">« Propagande » est écrit dans 30 questions. Quel principe est violé ?</p>
+        <div class="choix"><button>Le principe d'identification</button><button data-ok>Le principe d'unicité</button><button>Aucun</button></div>
+      </div>
+      <div class="exo" data-type="ordre" data-explication="">
+        <p class="q">Remets les 5 étapes dans l'ordre.</p>
+        <ol>
+          <li>Liste exhaustive des informations</li>
+          <li>Identifier les entités</li>
+          <li>Dessiner le MCD</li>
+          <li>Donner les attributs avec leur format</li>
+          <li>Écrire le MLD</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercice dans le cahier" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercice dans le cahier</p>
+    <h2 id="t-cahier">Le plan de MA base</h2>
+    <div class="consigne">
+      <ol>
+        <li>Fais la <strong>liste exhaustive</strong> des informations de ton quiz (au moins 10), avec « pourquoi c'est important ».</li>
+        <li>Repère les qualifiés : écris tes <strong>entités</strong> (3 ou 4) avec leur identifiant.</li>
+        <li>Dessine ton <strong>MCD</strong> avec les liens et leurs cardinalités.</li>
+        <li>Pour chaque entité, écris les <strong>attributs avec leur format</strong>, puis ton <strong>MLD</strong> avec les clés étrangères Ref_… Ce plan va dans ton portfolio (critère C) et sera construit dans Access au chapitre 4.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="glossaire" data-menu="Glossaire" class="bloc" aria-labelledby="t-glossaire">
+    <p class="etiquette"><i>📖</i> Glossaire</p>
+    <h2 id="t-glossaire">Glossaire</h2>
+<table class="journal"><thead><tr><th>Mot</th><th>Définition</th></tr></thead><tbody><tr><td>Entité</td><td>une « chose » à décrire (Personnage, Question)</td></tr><tr><td>Attribut</td><td>une caractéristique d'une entité (Nom, Espèce)</td></tr><tr><td>Format</td><td>le type d'une information (Varchar, Integer, Boolean…)</td></tr><tr><td>Clé primaire</td><td>identifiant unique d'une ligne (IdPersonnage)</td></tr><tr><td>Clé étrangère</td><td>lien vers une autre table (Ref_IdThème → IdThème)</td></tr><tr><td>Cardinalité</td><td>combien de fois, au minimum et au maximum, une entité participe à un lien (0,n ; 1,1)</td></tr><tr><td>Table</td><td>la représentation d'une entité avec tous ses attributs</td></tr><tr><td>MCD / MLD</td><td>modèle conceptuel (entités et liens) / modèle logique (tables et clés)</td></tr><tr><td>SGBDR</td><td>logiciel de base de données relationnelle (Access, MySQL, SQLite)</td></tr></tbody></table>
+  </section>
+
+  <section id="je-sais" data-menu="Je sais…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ Je sais…</h2>
+    <label><input type="checkbox"> distinguer qualifié et qualifiants, entité et attributs ;</label>
+    <label><input type="checkbox"> choisir le format de chaque attribut ;</label>
+    <label><input type="checkbox"> appliquer les principes d'identification et d'unicité ;</label>
+    <label><input type="checkbox"> suivre les 5 étapes de Merise simplifiée jusqu'au MLD.</label>
+    <p><em>Retiens : une information à un seul endroit, un identifiant unique pour chaque ligne, et des Ref_ pour relier les tables.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

@@ -85,3 +85,32 @@ table.journal td.vide{height:2.4em}
 .etiquettes-lien span{background:var(--code-fond);color:#fff;border-radius:8px;padding:.4rem .8rem}
 .etiquettes-lien mark{background:var(--jaune);color:var(--ink);border-radius:4px;padding:0 .2em}
 .etiquettes-lien i{font-style:normal;font-size:1.4rem;color:var(--accent)}
+
+/* plan du site (arborescence) */
+.arbre{display:grid;justify-items:center;gap:26px;background:#fff;border-radius:var(--r);box-shadow:var(--ombre);padding:24px 16px;position:relative}
+.arbre span{background:var(--pcb);color:#fff;font-weight:700;border-radius:10px;padding:.5rem 1rem;white-space:nowrap}
+.arbre-branches{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;position:relative;padding-top:18px;border-top:3px solid var(--line)}
+.arbre-branches span{background:var(--accent)}
+.arbre svg,.duo figure svg{width:100%;height:auto;display:block}
+
+/* anatomie d'une balise ou d'une règle CSS : morceaux de code + leur nom dessous */
+.anatomie{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:flex-start;background:#fff;border-radius:var(--r);box-shadow:var(--ombre);padding:18px;max-width:900px}
+.anatomie > span{display:grid;justify-items:center;gap:6px}
+.anatomie code{font-size:1.15rem;padding:.35rem .55rem;background:var(--code-fond);color:#fff;border-radius:8px;border-bottom:4px solid var(--accent)}
+.anatomie > span:nth-child(2) code{border-bottom-color:var(--bleu-clair)}
+.anatomie > span:nth-child(3) code{border-bottom-color:var(--jaune)}
+.anatomie > span:nth-child(4) code{border-bottom-color:#2E8B57}
+.anatomie small{font-size:.82rem;font-weight:600;color:var(--muted);text-align:center;max-width:14ch;line-height:1.25}
+
+/* schéma de la boîte : marge > bordure > rembourrage > contenu */
+.boite-schema{font-family:var(--f-mono);font-size:.85rem;max-width:520px}
+.boite-schema div{position:relative;padding:30px 18px 18px;border-radius:10px}
+.boite-schema div::before{content:attr(data-nom);position:absolute;top:7px;left:12px;font-weight:600}
+.boite-schema .m{border:2px dashed #9AA3B8;background:#fff}
+.boite-schema .b{border:6px solid var(--pcb);background:#fff}
+.boite-schema .b::before{color:var(--pcb)}
+.boite-schema .p{background:var(--jaune-soft)}
+.boite-schema .c{background:var(--accent-soft);text-align:center;padding:14px;font-weight:700;color:var(--accent-ink)}
+.boite-schema .c::before{display:none}
+table.journal code{overflow-wrap:anywhere}
+@media (max-width:640px){table.journal{display:block;overflow-x:auto}table.journal th,table.journal td{padding:8px}}
