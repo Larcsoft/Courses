@@ -58,6 +58,7 @@ export class Simulation {
       numero: i + 1, x: d.x, y: d.y, a: d.a, vg: 0, vd: 0, chocs: 0, bloque: false,
       led: null, ecran: '', joules: 0, porte: null, pinceFermee: false, trace: [[d.x, d.y]], odo: 0, rot: 0, t0: 0, arret: false,
     }));
+    this.roches = this.def.placerRoches ? this.def.placerRoches() : (this.def.roches || []);
     this.colis = this.def.placerColis ? this.def.placerColis() : (this.def.colis || []).map(p => ({ ...p }));
     this.dernierBattement = 0;
   }
@@ -96,6 +97,7 @@ export class Simulation {
       const ux = Math.cos(r.a + da), uy = Math.sin(r.a + da);
       for (const [x1, y1, x2, y2] of this.def.murs) best = Math.min(best, rayonSegment(ox, oy, ux, uy, x1, y1, x2, y2) - ep);
       for (const p of this.colis) if (!p.porte) best = Math.min(best, rayonCercle(ox, oy, ux, uy, p.x, p.y, p.r));
+      for (const k of this.roches) best = Math.min(best, rayonCercle(ox, oy, ux, uy, k.x, k.y, k.r));
       for (const o of this.robots) if (o !== r) best = Math.min(best, rayonCercle(ox, oy, ux, uy, o.x, o.y, ROBOT.rayon * 0.8));
     }
     if (!isFinite(best) || best > 3000) return 300;
@@ -107,12 +109,14 @@ export class Simulation {
     const ep = this.def.epaisseur / 2;
     for (const [x1, y1, x2, y2] of this.def.murs) if (distSeg(x, y, x1, y1, x2, y2) < ROBOT.rayon + ep) return false;
     for (const o of this.robots) if (o !== r && Math.hypot(o.x - x, o.y - y) < 2 * ROBOT.rayon * 0.85) return false;
+    for (const k of this.roches) if (Math.hypot(k.x - x, k.y - y) < ROBOT.rayon + k.r) return false;
     return true;
   }
   colisLibre(p, x, y) {
     const ep = this.def.epaisseur / 2;
     for (const [x1, y1, x2, y2] of this.def.murs) if (distSeg(x, y, x1, y1, x2, y2) < p.r + ep) return false;
     for (const q of this.colis) if (q !== p && !q.porte && Math.hypot(q.x - x, q.y - y) < p.r + q.r) return false;
+    for (const k of this.roches || []) if (Math.hypot(k.x - x, k.y - y) < p.r + k.r) return false;
     return true;
   }
   energie(r, dt) {

@@ -3,12 +3,15 @@ import * as Blockly from 'blockly/core';
 import 'blockly/blocks';
 import * as Fr from 'blockly/msg/fr';
 import { definirBlocs, genererScripts, TOOLBOX } from './blocs.js';
-import { EPREUVES } from './monde.js';
+import { EPREUVES as TOUTES } from './monde.js';
 import { Simulation, PAS_SIMULATION } from './simulation.js';
 import { dessiner } from './rendu.js';
 import { EXEMPLES } from './exemples.js';
 
 Blockly.setLocale(Fr);
+// La page du cours ne montre que la mission rover ; la page Projet (data-mode="projet") montre le vrai défi.
+const MODE = document.getElementById('simulateur')?.dataset.mode === 'projet' ? 'projet' : 'cours';
+const EPREUVES = TOUTES.filter(e => e[MODE]);
 definirBlocs();
 
 const racine = document.getElementById('simulateur');
