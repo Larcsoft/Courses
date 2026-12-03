@@ -45,6 +45,6 @@
 
 ## Mise à jour du 3 décembre (relecture du plan par Pat)
 
-- **Ajout d'une séance 2 « Décrypter le défi (plan de recherche) »** juste après le lancement : pour chaque épreuve, que dois-je faire exactement, quelles sont les règles. C'est le A(ii).
+- **Ajout d'une séance 2 « Mon défi, c'est quoi exactement ? Les règles à la loupe »** (Pat : « plan de recherche » refroidit, ne pas employer ce mot devant les élèves) juste après le lancement : pour chaque épreuve, que dois-je faire exactement, quelles sont les règles. C'est le A(ii).
 - **La rétro-ingénierie devient la séance 3 « Mission MacGyver : que sait faire notre robot, et que lui manque-t-il ? »** (2 h, « super important » pour Pat) : ce que le robot sait faire, ce que je peux faire avec lui, ce qu'il faut ajouter ou améliorer. A(iii) et A(iv).
 - **Le « défi énergie » est retiré** : il n'est pas demandé dans le défi. La chaîne d'énergie reste vue en séance 3 (programme de technologie). Le compteur d'énergie du simulateur reste, sans séance dédiée.
