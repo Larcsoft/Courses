@@ -1,4 +1,4 @@
-# Note de reprise · PEI-3 Unités 3 & 4 · Robots en classe (mBot2)
+# Note de reprise · PEI-3 Unités 3 & 4 · Cinéma et héros (défi robotique, mBot2)
 
 État au 2 décembre 2026. Note écrite pour reprendre le travail depuis un autre compte.
 
