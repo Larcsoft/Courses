@@ -36,6 +36,11 @@
 .familles details{background:#fff;box-shadow:var(--ombre);border-radius:10px;padding:8px 14px}
 .familles summary{cursor:pointer;font-weight:700}
 .familles ul{margin:6px 0 2px}
+.consigne{display:grid;gap:10px;margin:0;padding-left:1.3em}
+.consigne ul{margin:4px 0 0}
+.attendu{background:#EEF6EF;border-left:5px solid #2E8B57;border-radius:8px;padding:8px 12px}
+.attendu h3{margin:0 0 4px;font-size:1rem}
+.attendu p{margin:0}
 .pas p{margin:0}
 .modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
 .modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -113,6 +118,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <p class="officiel">Tâche B.i du cycle de design : Élaborer un cahier des charges (design specification) qui énonce les critères de réussite de la conception d'une solution, à partir des données recueillies.</p>
     <p>D'abord la <strong>fonction principale</strong>, toujours avec le même modèle. Puis <strong>une contrainte par catégorie</strong> : public, contenu, sécurité et respect, navigation, forme graphique, technique, test (<a class="hors-sites" href="11-cahier-des-charges.html">chapitre 11</a><span class="dans-sites">chapitre 11 · Cahier des charges</span>).</p>
     <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><p>Mon site doit permettre à … de … en se sentant respecté(e)s et en sécurité.</p><table><thead><tr><th>Catégorie</th><th>Ma contrainte (vérifiable)</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
     <p class="piege">⚠️ « Le site doit être joli » ne se vérifie pas. « 2 couleurs + 1 fond » se vérifie.</p>
     
   </section>
@@ -121,6 +127,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <h2 id="t-b-ii">B.ii · Trois croquis différents</h2>
     <p class="officiel">Tâche B.ii du cycle de design : Présenter une gamme d'idées de conception réalisables, qui peuvent être correctement interprétées par d'autres.</p>
     <p>Dessine à la main <strong>trois pages d'accueil</strong> vraiment différentes : un autre ordre des boîtes, une autre place pour l'aide, d'autres composants. Écris le nom de chaque boîte.</p>
+    
     
     
     <details class="ailleurs"><summary>💡 Exemple de Kossi</summary><p>Croquis 1 : le menu à gauche. Croquis 2 : l'encadré « À qui parler ? » tout en haut. Croquis 3 : des cartes pour les clubs, l'aide en bas.</p></details>
@@ -132,6 +139,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <p>Garde un croquis et donne <strong>2 raisons</strong> tirées de ton cahier des charges. Puis fais :</p>
 <ul><li>le <strong>plan du site</strong> : les 4 pages, leurs noms de fichiers, les liens du menu (<a class="hors-sites" href="06-plusieurs-pages.html">chapitre 6</a><span class="dans-sites">chapitre 6 · Plusieurs pages</span>) ;</li>
 <li>la <strong>maquette annotée</strong> : une boîte par composant, avec son nom, sa couleur et son contenu.</li></ul>
+    
     
     
     <details class="ailleurs"><summary>💡 Exemple de Kossi</summary><p>« Je choisis le croquis n° 2 : l'aide se voit sans faire défiler (contrainte de test), et le menu est en haut de chaque page (navigation). »</p></details>

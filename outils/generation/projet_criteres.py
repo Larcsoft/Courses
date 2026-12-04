@@ -29,6 +29,11 @@ STYLE = """
 .familles details{background:#fff;box-shadow:var(--ombre);border-radius:10px;padding:8px 14px}
 .familles summary{cursor:pointer;font-weight:700}
 .familles ul{margin:6px 0 2px}
+.consigne{display:grid;gap:10px;margin:0;padding-left:1.3em}
+.consigne ul{margin:4px 0 0}
+.attendu{background:#EEF6EF;border-left:5px solid #2E8B57;border-radius:8px;padding:8px 12px}
+.attendu h3{margin:0 0 4px;font-size:1rem}
+.attendu p{margin:0}
 .pas p{margin:0}
 .modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
 .modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -261,6 +266,7 @@ class Unite:
             m = f'<div class="modele"><span class="ct">{T["modele"]}</span>{t["modele"]}</div>' if t.get("modele") else ""
             pg = f'<p class="piege">⚠️ {t["piege"]}</p>' if t.get("piege") else ""
             ex = f'<details class="ailleurs"><summary>💡 {self.fil_nom}</summary>{t["exemple"]}</details>' if t.get("exemple") else ""
+            at = f'<div class="attendu"><h3>📦 À mettre dans mon fascicule</h3>{t["attendu"]}</div>' if t.get("attendu") else ""
             ident = t["code"].lower().replace(".", "-")
             secs.append(f'''
   <section id="{ident}" data-menu="{t["code"]} · {t["titre"]}" class="bloc tache" aria-labelledby="t-{ident}">
@@ -269,6 +275,7 @@ class Unite:
     <p class="officiel">{T["tache"]} {t["code"]} {T["cycle"]} {t["officiel"]}</p>
     {t["html"]}
     {m}
+    {at}
     {pg}
     {ex}
   </section>''')

@@ -36,6 +36,11 @@
 .familles details{background:#fff;box-shadow:var(--ombre);border-radius:10px;padding:8px 14px}
 .familles summary{cursor:pointer;font-weight:700}
 .familles ul{margin:6px 0 2px}
+.consigne{display:grid;gap:10px;margin:0;padding-left:1.3em}
+.consigne ul{margin:4px 0 0}
+.attendu{background:#EEF6EF;border-left:5px solid #2E8B57;border-radius:8px;padding:8px 12px}
+.attendu h3{margin:0 0 4px;font-size:1rem}
+.attendu p{margin:0}
 .pas p{margin:0}
 .modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
 .modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -134,6 +139,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 <li><strong>Décris</strong> ton client : qui (âge, classe), ce qu'il crée, comment il utilise le groupe en ligne, et <strong>comment le problème le touche</strong>.</li></ul></li>
 <li><strong>Le besoin, expliqué et justifié.</strong> <em>Expliquer</em> : « Mon client a besoin d'une solution pour… ». <em>Justifier</em> : « C'est important, parce que si rien ne change… ». Fais le lien avec l'énoncé de recherche : <em>Internet permet de renforcer les liens communautaires</em>.</li></ol>
     <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><p><strong>1. Ma passion créative :</strong> … Je crée …</p><p><strong>2. Le problème qui me pousse à agir :</strong> Dans … (groupe, application), … (fait, chiffre ou observation).</p><p><strong>3. Mon client :</strong> La première personne qui vit ce problème, c'est … D'autres le vivent aussi : … (qui, âge, ce qu'ils créent). Le problème nous touche, parce que …</p><p><strong>4. Le besoin :</strong> Mon client a besoin d'une solution pour … C'est important, parce que si rien ne change, … Un site peut renforcer les liens de notre communauté, parce que …</p></div>
+    
     <p class="piege">⚠️ Le problème seul ne suffit pas. Sans <strong>client décrit</strong> et sans <strong>besoin expliqué et justifié</strong>, l'aspect A.i n'est pas complet.</p>
     <details class="ailleurs"><summary>💡 Exemple de Kossi</summary><p><strong>Ma passion créative :</strong> je dessine des BD. Je crée des planches de 4 cases.</p>
 <p><strong>Le problème qui me pousse à agir :</strong> dans le groupe WhatsApp du club BD, les nouveaux de 6e qui postent leurs premières planches ne reçoivent aucune réponse, ou des moqueries. Ce trimestre, 3 nouveaux sur 5 ont quitté le groupe.</p>
@@ -144,10 +150,22 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <p class="etiquette"><i>🔎</i> A. Recherche et analyse</p>
     <h2 id="t-a-ii">A.ii · Mon plan de recherche</h2>
     <p class="officiel">Tâche A.ii du cycle de design : Construire un plan de recherche, qui énonce et classe par ordre de priorité les recherches principales et secondaires nécessaires pour développer une solution.</p>
-    <p>Écris <strong>une question par page</strong> de ton site, avec où chercher. Ajoute une <strong>petite enquête</strong> : 3 questions posées à quelques élèves. Puis classe : quelle recherche compte le plus ? (<a class="hors-sites" href="10-recherche.html">chapitre 10</a><span class="dans-sites">chapitre 10 · Recherche</span>)</p>
-    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Ma question</th><th>Pour quelle page</th><th>Où chercher</th><th>Ce que j'ai trouvé + source</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
-    <p class="piege">⚠️ Note tes sources : le nom du site et l'année. Et pas de noms dans les réponses de ton enquête.</p>
-    
+    <p class="question-cle">❓ <strong>Pour faire un site simple en HTML, que dois-je rechercher ?</strong> Reprends la démarche du <a class="hors-sites" href="10-recherche.html">chapitre 10</a><span class="dans-sites">chapitre 10 · Recherche</span> et suis les 4 étapes dans l'ordre.</p>
+<ol class="consigne">
+<li><strong>La structure : la carte mentale de mon site.</strong> Commence par le début. Au centre, le nom de ton site. Autour, une branche par page : 🏠 Accueil, 🎨 Ma passion, 🤝 Nos règles, 💛 Messages, et l'encadré 🆘 « Besoin d'aide ? ». Au bout de chaque branche, <strong>énumère</strong> ce que la page doit contenir (<a class="hors-sites" href="01-site-web.html">chapitre 1</a><span class="dans-sites">chapitre 1 · Un site web</span>, <a class="hors-sites" href="06-plusieurs-pages.html">chapitre 6</a><span class="dans-sites">chapitre 6 · Plusieurs pages</span>).</li>
+<li><strong>Les contenus à rechercher, page par page.</strong> Pour chaque page de ta carte mentale, demande-toi ce qu'il te faut :
+<ul><li>📝 des <strong>textes</strong> : informations, règles, conseils, chiffres ;</li>
+<li>🖼️ des <strong>images</strong> : les tiennes, ou libres de droits avec leur auteur ;</li>
+<li>🎬 des <strong>vidéos</strong> : un lien, avec le nom de la chaîne et l'autorisation de l'utiliser.</li></ul>
+N'oublie pas ta <strong>petite enquête</strong> (3 questions posées à 5 membres de ta communauté) et les <strong>sites qui existent</strong> (A.iii).</li>
+<li><strong>Mon plan de recherche : le tableau.</strong> <strong>Numérote</strong> chaque ligne : une ligne = une question. <strong>Classe</strong> chaque recherche : principale ou secondaire.</li>
+<li><strong>Mes résultats, sous le tableau.</strong> Pour chaque numéro du tableau, <strong>présente</strong> ce que tu as trouvé : le texte résumé avec tes mots, l'image collée, le lien de la vidéo, et <strong>la source</strong>. Puis <strong>justifie</strong> quelle recherche compte le plus pour ton site, et laquelle compte le moins.</li></ol>
+    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>N°</th><th>Ma question</th><th>Pour quelle page</th><th>Texte, image ou vidéo ?</th><th>Principale ou secondaire</th><th>Où chercher</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table><p><strong>Sous le tableau :</strong></p><p>Résultat n° 1 : … Source : …</p><p>Résultat n° 2 : … Source : …</p><p>…</p><p>La recherche la plus importante est la n° …, parce que … La moins importante est la n° …, parce que …</p></div>
+    <div class="attendu"><h3>📦 À mettre dans mon fascicule</h3><p>Dans ton fascicule : la carte mentale de ton site, le tableau numéroté, puis <strong>tous les résultats</strong> de tes recherches, numérotés comme le tableau, avec leurs sources, et le classement justifié.</p></div>
+    <p class="piege">⚠️ <strong>Le tableau ne suffit pas.</strong> Un plan sans résultats n'est pas une recherche. Chaque ligne du tableau doit avoir son résultat, avec le même numéro, sous le tableau et dans ton fascicule. Et pas de noms dans les réponses de ton enquête.</p>
+    <details class="ailleurs"><summary>💡 Exemple de Kossi</summary><p><strong>Carte mentale :</strong> au centre « Le coin des nouveaux dessinateurs ». Branche « Ma passion » : 3 planches, les étapes d'une BD, une vidéo de technique. Branche « Nos règles » : 3 règles, le bouton signaler. Branche « Besoin d'aide ? » : à qui parler au collège.</p>
+<p><strong>Ligne 2 du tableau :</strong> « Quelles sont les étapes pour faire une planche de BD ? » · Ma passion · texte et vidéo · secondaire · une vidéo de tutoriel, le CDI.</p>
+<p><strong>Résultat n° 2 :</strong> « 1. le scénario, 2. le crayonné, 3. l'encrage, 4. la couleur. » Vidéo : lien de la chaîne, autorisée pour un usage scolaire. Source : la chaîne, 2024.</p></details>
   </section>
   <section id="a-iii" data-menu="A.iii · J'analyse un site qui existe" class="bloc tache" aria-labelledby="t-a-iii">
     <p class="etiquette"><i>🔎</i> A. Recherche et analyse</p>
@@ -155,6 +173,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <p class="officiel">Tâche A.iii du cycle de design : Analyser un groupe de produits similaires qui inspirent une solution au problème.</p>
     <p>Choisis un site ou une application que des jeunes utilisent. Réponds à trois questions :</p>
 <ol><li>Comment protège-t-il ses utilisateurs (règles, bouton signaler, aide) ?</li><li>Qu'est-ce qui est facile à trouver ?</li><li>Qu'est-ce que je reprends pour mon site ?</li></ol>
+    
     
     
     
@@ -166,6 +185,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <p>En 2 ou 3 phrases : ce que tu vas créer, <strong>pour qui</strong>, <strong>pourquoi</strong>, avec quels outils.</p>
     <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><p>Je vais créer un site de 4 pages pour … Ils pourront … Le site leur dira … Je le fabriquerai avec …</p></div>
     
+    
     <details class="ailleurs"><summary>💡 Exemple de Kossi</summary><p>« Je vais créer un site de 4 pages pour les nouveaux élèves de 6e. Ils trouveront les clubs et un encadré « À qui parler ? ». Je le fabriquerai avec les composants, puis dans VS Code. »</p></details>
   </section>
 
@@ -173,7 +193,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <p class="etiquette"><i>🛑</i> Point d'arrêt · fin du critère A</p>
     <h2 id="t-arret">Avant de passer à la suite</h2>
     <p>Petit test, puis ta checklist.</p>
-    <div class="exo" data-type="vraifaux"><p class="q">Bonne pratique ou pas ?</p><ol><li data-reponse="faux" data-explication="Choisis une passion où tu crées quelque chose.">Ma passion : regarder des séries.</li><li data-reponse="faux" data-explication="Trop vague : dis quoi, où, avec un fait.">Mon problème : « Internet, c'est dangereux ».</li><li data-reponse="faux" data-explication="Décris une seule personne ou un seul groupe précis.">Mon client : « tout le monde ».</li><li data-reponse="vrai" data-explication="Chaque page a besoin d'informations.">J'ai une question pour chaque page de mon site.</li><li data-reponse="faux" data-explication="Pas de noms : on garde les réponses seulement.">J'écris le prénom des élèves qui ont répondu à mon enquête.</li><li data-reponse="vrai" data-explication="Quoi, pour qui, pourquoi.">Mon énoncé dit pour qui est mon site.</li></ol></div>
+    <div class="exo" data-type="vraifaux"><p class="q">Bonne pratique ou pas ?</p><ol><li data-reponse="faux" data-explication="Choisis une passion où tu crées quelque chose.">Ma passion : regarder des séries.</li><li data-reponse="faux" data-explication="Trop vague : dis quoi, où, avec un fait.">Mon problème : « Internet, c'est dangereux ».</li><li data-reponse="faux" data-explication="Décris une seule personne ou un seul groupe précis.">Mon client : « tout le monde ».</li><li data-reponse="faux" data-explication="Sous le tableau, il faut tous les résultats, numérotés, avec leurs sources.">Mon tableau de recherche est rempli : c'est suffisant.</li><li data-reponse="vrai" data-explication="La structure d'abord, puis les contenus de chaque page.">Je commence par la carte mentale de mon site.</li><li data-reponse="faux" data-explication="Pas de noms : on garde les réponses seulement.">J'écris le prénom des élèves qui ont répondu à mon enquête.</li><li data-reponse="vrai" data-explication="Quoi, pour qui, pourquoi.">Mon énoncé dit pour qui est mon site.</li></ol></div>
     <div class="diapos">
       <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
       <ul>
@@ -190,8 +210,10 @@ details.ailleurs[open] summary{margin-bottom:6px}
       <label><input type="checkbox"> <span>J'ai trouvé <strong>la première personne</strong> qui vit le problème, puis les autres qui le vivent comme elle.</span></label>
       <label><input type="checkbox"> <span>Mon <strong>client</strong> est décrit : qui, ce qu'il crée, comment le problème le touche.</span></label>
       <label><input type="checkbox"> <span>Le <strong>besoin</strong> est <strong>expliqué</strong> (« a besoin de… ») et <strong>justifié</strong> (« si rien ne change… »).</span></label>
-      <label><input type="checkbox"> <span>J'ai une question pour <strong>chaque page</strong> de mon site.</span></label>
-      <label><input type="checkbox"> <span>J'ai noté <strong>2 sources</strong> et les réponses de mon enquête, <strong>sans noms</strong>.</span></label>
+      <label><input type="checkbox"> <span>J'ai fait la <strong>carte mentale</strong> de mon site : une branche par page.</span></label>
+      <label><input type="checkbox"> <span>J'ai cherché les <strong>textes, images et vidéos</strong> de chaque page.</span></label>
+      <label><input type="checkbox"> <span>Chaque ligne de mon tableau est <strong>numérotée</strong> et a son <strong>résultat</strong> sous le tableau, avec sa source.</span></label>
+      <label><input type="checkbox"> <span>Tous mes résultats sont <strong>dans mon fascicule</strong>, et mon classement est justifié.</span></label>
       <label><input type="checkbox"> <span>J'ai analysé <strong>un site existant</strong>.</span></label>
       <label><input type="checkbox"> <span>Mon énoncé dit <strong>quoi, pour qui, pourquoi</strong>.</span></label>
     </div>
