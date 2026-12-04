@@ -15,29 +15,70 @@
 (function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
 <style>
 .rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
-.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;counter-reset:r}
-.rail li{counter-increment:r;position:relative;padding:8px 10px 8px 44px;border-radius:10px;background:var(--paper)}
-.rail li::before{content:counter(r);position:absolute;left:8px;top:8px;width:28px;height:28px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
-.rail li.fini{background:#E5F4EA}.rail li.fini::before{background:#1E7F46;content:"✓"}
-.rail a{font-weight:700;color:inherit;text-decoration:none;display:block}
-.rail small{display:block;color:var(--muted)}
-.rail .prog{font-family:"Roboto Mono",monospace;font-size:.75rem}
-.etape h2 small{font-weight:500;font-size:.55em;color:var(--muted);margin-left:.4em}
-.produire,.diapos,.exemple-p,.liste-ctrl{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
-.produire h3,.diapos h3,.exemple-p h3,.liste-ctrl h3{margin:0 0 6px}
-.produire ol,.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.rail li{position:relative;padding:44px 10px 8px 10px;font-size:.92rem;border-radius:10px;background:var(--paper)}
+.rail li b.n{position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.rail li[aria-current]{outline:3px solid var(--accent);background:var(--accent-soft)}
+.rail a,.rail span.dans-sites{font-weight:700;color:inherit;text-decoration:none;display:block}
+.rail small{display:block;color:var(--muted);font-weight:400}
+.objectifs{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden;font-size:.96rem}
+.objectifs th,.objectifs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.objectifs th{background:#204394;color:#fff}
+.objectifs td:first-child{font-family:"Roboto Mono",monospace;font-weight:700;white-space:nowrap}
+.pas{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
+.pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.pas h3{margin:0}
+.pas p{margin:0}
+.modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
+.modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.modele table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+.modele th,.modele td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.modele th{background:#EEF1F8}
+.modele td.v{height:1.8em}
+.piege{font-size:.95rem;background:#FFF4E0;border-left:5px solid #E07B12;border-radius:8px;padding:8px 12px}
+.ailleurs{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;border-top:6px solid #0E87B5}
+.ailleurs .contexte{background:#E6F4FA;border-radius:10px;padding:8px 12px;font-size:.95rem}
+.ailleurs h3{margin:.4rem 0 0}
+.ailleurs table{border-collapse:collapse;width:100%;font-size:.92rem}
+.ailleurs th,.ailleurs td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ailleurs th{background:#EEF1F8}
+.ailleurs summary{cursor:pointer;font-weight:700;color:#0E5F80}
+details.ailleurs{border-top:0;border-left:6px solid #0E87B5}
+details.ailleurs[open] summary{margin-bottom:6px}
+.officiel{font-size:.92rem;color:var(--muted);font-style:italic;margin:0}
+.lettre{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px 20px;border-left:6px solid #204394;display:grid;gap:8px}
+.lettre p{margin:0}
+.lettre .de{font-size:.9rem;color:var(--muted)}
+.tache{display:grid;gap:12px}
+.arret{display:grid;gap:12px;background:#EAF0FB;border-radius:var(--r);padding:16px 18px;border:2px solid #204394}
+.arret>p{margin:0}
+.tache>p{margin:0}
+.ailleurs pre{background:var(--paper);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.88rem;margin:0}
+.diapos,.liste-ctrl,.etapes-projet li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
+.diapos h3,.liste-ctrl h3{margin:0 0 6px}
+.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
 .diapos{border-left:5px solid #F2B705}
-.exemple-p{background:var(--accent-soft)}
 .liste-ctrl{display:grid;gap:8px}
 .liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
+.liste-ctrl .prog{font-family:"Roboto Mono",monospace;font-size:.85rem;color:var(--muted)}
+.liste-ctrl.fini{background:#E5F4EA}
 .rappel{font-size:.95rem;color:var(--muted)}
 .rappel a{font-weight:600}
 .sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
 .sommative h3{margin:0 0 4px;color:#fff}
+.etapes-projet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.etapes-projet li{display:grid;gap:6px;border-top:6px solid #204394}
+.etapes-projet li:nth-child(2){border-top-color:#0E87B5}.etapes-projet li:nth-child(3){border-top-color:#E07B12}.etapes-projet li:nth-child(4){border-top-color:#B88700}
+.etapes-projet h3{margin:0}
+.etapes-projet ul{margin:0;padding-left:1.2rem;font-size:.95rem}
+.etapes-projet a,.etapes-projet .dans-sites{font-weight:700}
 #intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
 #intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
 #intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
-#e1>.etiquette{background:#204394}#e2>.etiquette{background:#0E87B5}#e3>.etiquette{background:#E07B12}#e4>.etiquette{background:#B88700}#e5>.etiquette{background:#2E8B57}
+.suite-projet{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.suite-projet a,.suite-projet .dans-sites{background:#204394;color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;text-decoration:none}
+.suite-projet .dans-sites{background:transparent;color:#204394;border:2px solid #204394}
 </style>
 </head>
 <body>
@@ -46,224 +87,98 @@
     <nav class="unite" data-partie="projet"></nav>
     <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
     <div>
-      <p class="silk">Design PEI 2 · Interactions · critères A, B, C et D</p>
+      <p class="silk">Design PEI 2 · Interactions · Projet</p>
       <h1>Le projet : <span>mon site</span></h1>
     </div>
   </div>
 </header>
 <div class="avec-sections">
 <nav class="sections"></nav>
-
 <main class="chapitre projet">
+<nav class="rail" aria-label="Les pages du projet"><ol><li aria-current="page"><b class="n">★</b><a class="hors-sites" href="projet.html">Le projet</a><span class="dans-sites">page « Projet · Accueil »</span><small>la mission, les étapes</small></li><li><b class="n">A</b><a class="hors-sites" href="projet-a.html">Recherche et analyse</a><span class="dans-sites">page « Projet · A »</span><small>problème, recherche, énoncé</small></li><li><b class="n">B</b><a class="hors-sites" href="projet-b.html">Développement des idées</a><span class="dans-sites">page « Projet · B »</span><small>cahier des charges, croquis, maquette</small></li><li><b class="n">C</b><a class="hors-sites" href="projet-c.html">Création</a><span class="dans-sites">page « Projet · C »</span><small>mes 4 pages</small></li><li><b class="n">D</b><a class="hors-sites" href="projet-d.html">Évaluation</a><span class="dans-sites">page « Projet · D »</span><small>tests, réussite, conseil des élèves</small></li></ol></nav>
+
   <p class="lead"><strong>Ta mission :</strong> créer un <strong>site internet qui protège les utilisateurs du harcèlement</strong>, pour une communauté en ligne, en suivant le cycle de design de A à D.</p>
-
-  <section id="intro" data-menu="Le défi" class="bloc" aria-labelledby="t-intro">
-    <p class="etiquette"><i>🏁</i> Le défi</p>
-    <h2 id="t-intro">Un site où chacun se sent respecté et en sécurité</h2>
-    <p><strong>Énoncé de recherche :</strong> Internet permet de renforcer les liens communautaires.</p>
-    <ul class="defis">
-      <li>🏠 Accueil</li><li>🎨 Ma passion</li><li>🤝 Nos règles</li><li>💛 Messages</li>
-    </ul>
-    <p>Ton site a ces <strong>4 pages</strong>, chacune dans son fichier. Le rail ci-dessous te montre où tu en es : coche les cases de chaque checklist pour le faire avancer.</p>
-    <nav class="rail" aria-label="Les étapes du projet" id="rail"><ol>
-      <li data-e="1"><a href="#e1">Rechercher<small>A · <span class="prog"></span></small></a></li>
-      <li data-e="2"><a href="#e2">Concevoir<small>B · <span class="prog"></span></small></a></li>
-      <li data-e="3"><a href="#e3">Réaliser<small>C · <span class="prog"></span></small></a></li>
-      <li data-e="4"><a href="#e4">Évaluer<small>D · <span class="prog"></span></small></a></li>
-      <li data-e="5"><a href="#e5">Présenter<small><span class="prog"></span></small></a></li>
-    </ol></nav>
+  <section id="client" data-menu="La lettre du client" class="bloc" aria-labelledby="t-client">
+    <p class="etiquette"><i>✉️</i> Le défi</p>
+    <h2 id="t-client">La lettre du client</h2>
+    <div class="lettre"><p class="de">De : le conseil des élèves · À : les designers de la classe</p>
+<p>Bonjour,</p>
+<p>Dans nos groupes en ligne, certains élèves sont blessés par des moqueries ou mis à l'écart. Nous voulons des <strong>sites où chacun se sent respecté et en sécurité</strong>.</p>
+<p>Chaque site parle d'une <strong>passion</strong> et a <strong>4 pages</strong> :</p>
+<ul><li>🏠 <strong>Accueil</strong></li><li>🎨 <strong>Ma passion</strong></li><li>🤝 <strong>Nos règles</strong>, avec un encadré « Besoin d'aide ? »</li><li>💛 <strong>Messages</strong> bienveillants</li></ul>
+<p>Pas de nom de famille, pas d'adresse, pas de photo de visage. À la fin, venez nous proposer vos idées pour que nos groupes en ligne rapprochent tous les élèves. Merci !</p></div>
+    <p><strong>Énoncé de recherche :</strong> Internet permet de renforcer les liens communautaires.</p><div class="sommative"><h3>🎯 Temps fort</h3><p>Présentation au ministère de l'Économie numérique. Ton enseignant te donnera la date.</p></div>
   </section>
-
+  <section id="cours" data-menu="Avant de commencer" class="bloc" aria-labelledby="t-cours">
+    <p class="etiquette"><i>📚</i> Avant de commencer</p>
+    <h2 id="t-cours">Les cours qui t'aident</h2>
+    <p>Les cours sont tes outils. Tu t'en sers quand une tâche te le demande.</p>
+<ul><li><strong>Fabriquer une page</strong> : <a class="hors-sites" href="02-html.html">chapitre 2</a><span class="dans-sites">chapitre 2 · HTML</span>, <a class="hors-sites" href="03-css.html">chapitre 3</a><span class="dans-sites">chapitre 3 · CSS</span>, <a class="hors-sites" href="04-boites.html">chapitre 4</a><span class="dans-sites">chapitre 4 · Boîtes</span>, <a class="hors-sites" href="05-composants.html">chapitre 5</a><span class="dans-sites">chapitre 5 · Composants</span>, la <a class="hors-sites" href="boite-a-composants.html">boîte à composants</a><span class="dans-sites">page « Boîte à composants »</span> et l'<a class="hors-sites" href="editeur.html">éditeur</a><span class="dans-sites">page « Éditeur »</span>.</li>
+<li><strong>Relier les pages</strong> : <a class="hors-sites" href="06-plusieurs-pages.html">chapitre 6</a><span class="dans-sites">chapitre 6 · Plusieurs pages</span>.</li>
+<li><strong>Bien vivre ensemble en ligne</strong> : <a class="hors-sites" href="07-vivre-ensemble.html">chapitre 7</a><span class="dans-sites">chapitre 7 · Vivre ensemble</span>.</li>
+<li><strong>Chercher, puis écrire le cahier des charges</strong> : <a class="hors-sites" href="10-recherche.html">chapitre 10</a><span class="dans-sites">chapitre 10 · Recherche</span>, <a class="hors-sites" href="11-cahier-des-charges.html">chapitre 11</a><span class="dans-sites">chapitre 11 · Cahier des charges</span>.</li>
+<li><strong>La boîte à messages de la classe</strong> : <a class="hors-sites" href="08-boitier.html">chapitre 8</a><span class="dans-sites">chapitre 8 · Boîtier</span>, <a class="hors-sites" href="09-tinkercad.html">chapitre 9</a><span class="dans-sites">chapitre 9 · Tinkercad</span>.</li></ul>
+  </section>
+  <section id="etapes" data-menu="Les étapes" class="bloc" aria-labelledby="t-etapes">
+    <p class="etiquette"><i>🧭</i> Les étapes</p>
+    <h2 id="t-etapes">Quatre étapes, une page chacune</h2>
+    <ol class="etapes-projet">
+      <li><h3>A · Recherche et analyse</h3><p>Mon problème, mes recherches, un site analysé, mon énoncé.</p><a class="hors-sites" href="projet-a.html">Ouvrir →</a><span class="dans-sites">page « Projet · A »</span></li>
+      <li><h3>B · Développement des idées</h3><p>Mon cahier des charges, 3 croquis, mon choix, ma maquette.</p><a class="hors-sites" href="projet-b.html">Ouvrir →</a><span class="dans-sites">page « Projet · B »</span></li>
+      <li><h3>C · Création</h3><p>Mes 4 pages, avec les composants puis VS Code.</p><a class="hors-sites" href="projet-c.html">Ouvrir →</a><span class="dans-sites">page « Projet · C »</span></li>
+      <li><h3>D · Évaluation</h3><p>Mes tests, ma réussite, l'impact, ma proposition.</p><a class="hors-sites" href="projet-d.html">Ouvrir →</a><span class="dans-sites">page « Projet · D »</span></li>
+    </ol>
+  </section>
+  <section id="evaluation" data-menu="Ce qui sera évalué" class="bloc" aria-labelledby="t-eval">
+    <p class="etiquette"><i>🎯</i> Ce qui sera évalué</p>
+    <h2 id="t-eval">Ce qui sera évalué</h2>
+    <p>Chaque élève est évalué <strong>seul</strong>, sur son site et son portfolio. Chaque page se termine par un <strong>point d'arrêt</strong> : tu vérifies ta checklist avant de passer à la suite.</p>
+    <table class="objectifs">
+      <thead><tr><th>Tâche</th><th>Intitulé officiel</th><th>Avec mes mots : je suis capable de…</th></tr></thead>
+      <tbody>
+<tr><td>A.i</td><td>Expliquer et justifier la nécessité d'une solution à un problème.</td><td>dire quel élève est blessé ou mis à l'écart en ligne, où, et pourquoi un site peut aider.</td></tr>
+<tr><td>A.ii</td><td>Construire un plan de recherche, qui énonce et classe par ordre de priorité les recherches principales et secondaires nécessaires pour développer une solution.</td><td>faire mes recherches (une question par page, une petite enquête) et dire laquelle compte le plus.</td></tr>
+<tr><td>A.iii</td><td>Analyser un groupe de produits similaires qui inspirent une solution au problème.</td><td>analyser un site ou une application qui protège ses utilisateurs.</td></tr>
+<tr><td>A.iv</td><td>Élaborer un dossier de conception (design brief) qui présente l'analyse des recherches pertinentes.</td><td>résumer mon site en 2 ou 3 phrases : quoi, pour qui, pourquoi.</td></tr>
+<tr><td>B.i</td><td>Élaborer un cahier des charges (design specification) qui énonce les critères de réussite de la conception d'une solution, à partir des données recueillies.</td><td>écrire ce que mon site doit respecter, avec des contraintes que je pourrai vérifier.</td></tr>
+<tr><td>B.ii</td><td>Présenter une gamme d'idées de conception réalisables, qui peuvent être correctement interprétées par d'autres.</td><td>dessiner 3 pages d'accueil vraiment différentes, que d'autres comprennent.</td></tr>
+<tr><td>B.iii</td><td>Présenter la conception choisie et exposer les raisons de sa sélection.</td><td>choisir un croquis, dire pourquoi, et faire ma maquette annotée.</td></tr>
+<tr><td>C.ii</td><td>Faire preuve d'excellentes compétences techniques lors de la création de la solution.</td><td>fabriquer mes pages avec les composants, puis dans VS Code, avec soin.</td></tr>
+<tr><td>C.iii</td><td>Suivre le plan pour créer la solution, qui fonctionne comme prévu.</td><td>suivre mon plan et ma maquette, obtenir 4 pages qui marchent, noter mes changements.</td></tr>
+<tr><td>D.i</td><td>Décrire des méthodes de test détaillées et pertinentes, qui génèrent des données exactes, pour mesurer la réussite de la solution.</td><td>prévoir des tests avec de vrais utilisateurs, qui donnent des chiffres.</td></tr>
+<tr><td>D.ii</td><td>Expliquer la réussite de la solution par rapport au cahier des charges.</td><td>dire, avec mes chiffres, ce qui respecte ou non mon cahier des charges.</td></tr>
+<tr><td>D.iii</td><td>Décrire comment la solution pourrait être améliorée.</td><td>proposer 2 améliorations précises.</td></tr>
+<tr><td>D.iv</td><td>Décrire l'impact de la solution sur le client ou le public cible.</td><td>dire si mon site rapproche et protège les membres de ma communauté.</td></tr>
+      </tbody>
+    </table>
+  </section>
   <section id="portfolio" data-menu="Mon portfolio" class="bloc" aria-labelledby="t-port">
     <p class="etiquette"><i>🗂️</i> Mon portfolio</p>
     <h2 id="t-port">Un seul document pour tout garder</h2>
-    <p>Ton <strong>portfolio</strong> est un document de présentation avec <strong>une diapositive par aspect</strong>. Tu en remplis quelques-unes à la fin de chaque étape. Ton enseignant te donne le <strong>modèle à copier</strong> et l'endroit où le déposer.</p>
-    <p>Ce site <strong>n'enregistre rien</strong> : les cases à cocher servent seulement à te guider. Ton vrai travail vit dans ton portfolio.</p>
+    <p>Ton <strong>portfolio</strong> est un document de présentation avec <strong>une diapositive par aspect</strong>. Tu en remplis quelques-unes à chaque point d'arrêt. Ton enseignant te donne le modèle.</p>
+<p>Ce site <strong>n'enregistre rien</strong> : les cases à cocher servent seulement à te guider.</p>
   </section>
-
-  <section id="e1" data-menu="1 · Rechercher" class="bloc etape" data-etape="1" aria-labelledby="t-e1">
-    <p class="etiquette"><i>🔎</i> Étape 1 · critère A</p>
-    <h2 id="t-e1">Rechercher</h2>
-    <div class="produire">
-      <h3>Ce que je dois produire</h3>
-      <ol>
-        <li><strong>Mon problème précis</strong> : je repars de mon projet 4.1 de l'activité conceptuelle (une situation où un élève est blessé ou mis à l'écart en ligne) et je vérifie : quoi, qui, où, et un site peut-il aider ?</li>
-        <li><strong>Mon plan de recherche</strong> : une question par page de mon site, avec où chercher, et au moins <strong>2 sources fiables</strong>.</li>
-        <li><strong>Ma petite enquête</strong> : 3 questions posées à quelques élèves du collège.</li>
-        <li><strong>L'analyse d'un site ou d'une application qui existe</strong> : comment protège-t-il ses utilisateurs ?</li>
-        <li><strong>Mon énoncé de projet</strong> : 2 ou 3 phrases qui disent ce que je vais créer, pour qui, et pourquoi.</li>
-      </ol>
-    </div>
-    <div class="diapos">
-      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
-      <ul>
-        <li>Diapo « Mon problème et ma communauté »</li>
-        <li>Diapo « Ma recherche » (faits, réponses de l'enquête, sources)</li>
-        <li>Diapo « Mon analyse d'un site existant »</li>
-        <li>Diapo « Mon énoncé de projet »</li>
-      </ul>
-    </div>
-    <div class="exemple-p"><h3>💡 Exemple</h3><p>« Je vais créer un site de 4 pages pour les élèves dessinateurs du collège. Ils pourront partager leurs dessins, et le site leur dira clairement les règles et quoi faire en cas de moquerie. Je le fabriquerai avec les composants, puis dans VS Code. »</p></div>
-    <div class="liste-ctrl" data-etape="1">
-      <h3>✅ Ma checklist</h3>
-      <label><input type="checkbox"> <span>Mon problème dit <strong>quoi, qui et où</strong>.</span></label>
-      <label><input type="checkbox"> <span>J'ai une question pour <strong>chaque page</strong> de mon site.</span></label>
-      <label><input type="checkbox"> <span>J'ai noté <strong>2 sources fiables</strong> et les réponses de mon enquête, <strong>sans noms</strong>.</span></label>
-      <label><input type="checkbox"> <span>J'ai analysé <strong>un site existant</strong>.</span></label>
-      <label><input type="checkbox"> <span>Mon énoncé dit : <strong>quoi, pour qui, pourquoi, avec quels outils</strong>.</span></label>
-    </div>
-    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="10-recherche.html">chapitre 10</a><span class="dans-sites">chapitre 10 · Recherche</span>, <a class="hors-sites" href="07-vivre-ensemble.html">chapitre 7</a><span class="dans-sites">chapitre 7 · Vivre ensemble</span>.</p>
+  <section id="fil-rouge" data-menu="Le fil rouge" class="bloc" aria-labelledby="t-fil">
+    <p class="etiquette"><i>🧵</i> Le fil rouge</p>
+    <h2 id="t-fil">Kossi et le site des nouveaux</h2>
+    <div class="ailleurs"><p>Chaque tâche montre un exemple <strong>dans un autre contexte</strong>. Kossi fait un site pour les <strong>nouveaux élèves</strong> du collège, qui se sentent seuls les premières semaines. Son site présente le collège, les clubs, et dit à qui parler.</p>
+<p>Son sujet n'est pas le tien : regarde <strong>comment</strong> il fait, puis fais-le pour ta passion et ta communauté.</p></div>
   </section>
-
-  <section id="e2" data-menu="2 · Concevoir" class="bloc etape" data-etape="2" aria-labelledby="t-e2">
-    <p class="etiquette"><i>✏️</i> Étape 2 · critère B</p>
-    <h2 id="t-e2">Concevoir</h2>
-    <div class="produire">
-      <h3>Ce que je dois produire</h3>
-      <ol>
-        <li><strong>Mon cahier des charges</strong> : ma fonction principale en une phrase, et une contrainte vérifiable par catégorie (public, contenu, sécurité et respect, navigation, forme graphique, technique, test).</li>
-        <li><strong>Le plan de mon site</strong> : les pages, leurs noms de fichiers et les liens du menu.</li>
-        <li><strong>Trois croquis différents</strong> de ma page d'accueil, dessinés à la main.</li>
-        <li><strong>Mon choix justifié</strong> : je garde un croquis et j'explique pourquoi, en citant mon cahier des charges.</li>
-        <li><strong>Ma maquette annotée</strong> : une boîte par composant, avec son nom, sa couleur et son contenu.</li>
-      </ol>
-    </div>
-    <div class="diapos">
-      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
-      <ul>
-        <li>Diapo « Mon cahier des charges »</li>
-        <li>Diapo « Le plan de mon site »</li>
-        <li>Diapo « Mes trois croquis » (photos)</li>
-        <li>Diapo « Mon choix et ma maquette »</li>
-      </ul>
-    </div>
-    <div class="exemple-p"><h3>💡 Exemple</h3><p>« Je choisis le croquis n° 3 parce que l'encadré « Besoin d'aide ? » est visible sans faire défiler (contrainte de test) et que le menu est en haut de chaque page (navigation). »</p></div>
-    <div class="liste-ctrl" data-etape="2">
-      <h3>✅ Ma checklist</h3>
-      <label><input type="checkbox"> <span>Ma fonction principale suit le modèle <strong>« Mon site doit permettre à … de … en se sentant respectée et en sécurité »</strong>.</span></label>
-      <label><input type="checkbox"> <span>Chaque contrainte se vérifie par <strong>oui ou non</strong>.</span></label>
-      <label><input type="checkbox"> <span>Mes trois croquis sont <strong>vraiment différents</strong>.</span></label>
-      <label><input type="checkbox"> <span>Mon choix donne <strong>au moins 2 raisons</strong> tirées du cahier des charges.</span></label>
-      <label><input type="checkbox"> <span>Ma maquette nomme <strong>chaque composant</strong>.</span></label>
-    </div>
-    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="11-cahier-des-charges.html">chapitre 11</a><span class="dans-sites">chapitre 11 · Cahier des charges</span>, <a class="hors-sites" href="06-plusieurs-pages.html">chapitre 6</a><span class="dans-sites">chapitre 6 · Plusieurs pages</span>, <a class="hors-sites" href="05-composants.html">chapitre 5</a><span class="dans-sites">chapitre 5 · Composants</span>.</p>
-  </section>
-
-  <section id="e3" data-menu="3 · Réaliser" class="bloc etape" data-etape="3" aria-labelledby="t-e3">
-    <p class="etiquette"><i>🛠️</i> Étape 3 · critère C</p>
-    <h2 id="t-e3">Réaliser</h2>
-    <div class="produire">
-      <h3>Ce que je dois produire</h3>
-      <ol>
-        <li><strong>Mon plan de travail</strong> : les étapes dans l'ordre, page par page.</li>
-        <li><strong>Mes pages</strong> : assemblées dans l'<a href="editeur.html">éditeur</a> avec les composants, puis enregistrées dans mon dossier <code>mon-site</code> et terminées dans VS Code.</li>
-        <li><strong>Mon site terminé</strong> : 4 pages reliées par le même menu, avec mes règles, l'encadré d'aide et mes messages bienveillants.</li>
-        <li><strong>Mon journal des modifications</strong> : à chaque fois que je m'écarte de ma maquette, j'écris quoi et pourquoi.</li>
-      </ol>
-    </div>
-    <div class="diapos">
-      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
-      <ul>
-        <li>Diapo « Mon plan de travail »</li>
-        <li>Diapo « Ma réalisation » (captures d'écran à 2 ou 3 moments)</li>
-        <li>Diapo « Mes modifications justifiées »</li>
-      </ul>
-    </div>
-    <div class="exemple-p"><h3>💡 Exemple</h3><p>« J'ai déplacé l'encadré d'aide tout en haut de la page « Nos règles » : en bas, on ne le voyait pas sur un téléphone. »</p></div>
-    <p class="rappel">📮 La boîte à messages bienveillants de la classe (chapitres 8 et 9) alimente ta page « Messages ».</p>
-    <div class="liste-ctrl" data-etape="3">
-      <h3>✅ Ma checklist</h3>
-      <label><input type="checkbox"> <span>Mon plan de travail est <strong>écrit avant</strong> de commencer.</span></label>
-      <label><input type="checkbox"> <span>Mes fichiers sont nommés <strong>sans espace ni accent</strong>, dans un seul dossier.</span></label>
-      <label><input type="checkbox"> <span>Le <strong>même menu</strong> est sur chaque page et <strong>tous les liens marchent</strong>.</span></label>
-      <label><input type="checkbox"> <span>Aucune <strong>donnée personnelle</strong>, et chaque image est à moi ou libre, avec son auteur.</span></label>
-      <label><input type="checkbox"> <span>J'ai noté au moins <strong>un changement</strong> avec sa raison.</span></label>
-    </div>
-    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="02-html.html">chapitre 2</a><span class="dans-sites">chapitre 2 · HTML</span>, <a class="hors-sites" href="03-css.html">chapitre 3</a><span class="dans-sites">chapitre 3 · CSS</span>, <a class="hors-sites" href="04-boites.html">chapitre 4</a><span class="dans-sites">chapitre 4 · Boîtes</span>, <a class="hors-sites" href="05-composants.html">chapitre 5</a><span class="dans-sites">chapitre 5 · Composants</span>, <a class="hors-sites" href="06-plusieurs-pages.html">chapitre 6</a><span class="dans-sites">chapitre 6 · Plusieurs pages</span>, <a class="hors-sites" href="07-vivre-ensemble.html">chapitre 7</a><span class="dans-sites">chapitre 7 · Vivre ensemble</span>.</p>
-  </section>
-
-  <section id="e4" data-menu="4 · Évaluer" class="bloc etape" data-etape="4" aria-labelledby="t-e4">
-    <p class="etiquette"><i>🧪</i> Étape 4 · critère D</p>
-    <h2 id="t-e4">Évaluer</h2>
-    <div class="produire">
-      <h3>Ce que je dois produire</h3>
-      <ol>
-        <li><strong>Mes tests</strong> : je fais utiliser mon site à <strong>2 ou 3 élèves</strong> de ma communauté (trouver l'aide, passer d'une page à l'autre, lire les règles) et je note ce qui se passe.</li>
-        <li><strong>Mon évaluation</strong> : je compare mon site à mon cahier des charges, ligne par ligne.</li>
-        <li><strong>L'impact</strong> : mon site aide-t-il à rapprocher les membres et à les protéger du harcèlement ? Je réponds avec les résultats de mes tests.</li>
-        <li><strong>Mes améliorations</strong> : je propose au moins 2 changements que je ferais avec plus de temps.</li>
-      </ol>
-    </div>
-    <div class="diapos">
-      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
-      <ul>
-        <li>Diapo « Mes tests » (résultats, sans noms)</li>
-        <li>Diapo « Mon évaluation du cahier des charges »</li>
-        <li>Diapo « L'impact de mon site »</li>
-        <li>Diapo « Mes améliorations »</li>
-      </ul>
-    </div>
-    <div class="exemple-p"><h3>💡 Exemple</h3><p>« Trois élèves sur trois ont trouvé l'encadré d'aide en moins de 10 secondes, mais deux n'ont pas compris le lien « Messages ». J'écrirais « Mur des messages gentils » à la place. »</p></div>
-    <div class="liste-ctrl" data-etape="4">
-      <h3>✅ Ma checklist</h3>
-      <label><input type="checkbox"> <span>J'ai testé avec <strong>au moins 2 vrais utilisateurs</strong>.</span></label>
-      <label><input type="checkbox"> <span>J'ai noté leurs résultats <strong>sans écrire leur nom</strong>.</span></label>
-      <label><input type="checkbox"> <span>J'ai vérifié mon cahier des charges <strong>ligne par ligne</strong>.</span></label>
-      <label><input type="checkbox"> <span>J'ai écrit <strong>2 améliorations</strong> précises.</span></label>
-    </div>
-    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="11-cahier-des-charges.html">chapitre 11</a><span class="dans-sites">chapitre 11 · Cahier des charges</span>.</p>
-  </section>
-
-  <section id="e5" data-menu="5 · Présenter" class="bloc etape" data-etape="5" aria-labelledby="t-e5">
-    <p class="etiquette"><i>📣</i> Étape 5 · projet communautaire</p>
-    <h2 id="t-e5">Présenter</h2>
-    <div class="produire">
-      <h3>Ce que je dois produire</h3>
-      <ol>
-        <li><strong>Mon portfolio relu</strong> : orthographe, captures nettes, une diapositive par aspect.</li>
-        <li><strong>Ma proposition au conseil des élèves</strong> : comment faire des groupes de classe en ligne un lieu qui rapproche tous les élèves, en m'appuyant sur mon site.</li>
-        <li><strong>Le dépôt</strong> de mon portfolio et de mon dossier <code>mon-site</code>, comme l'indique mon enseignant.</li>
-      </ol>
-    </div>
-    <div class="diapos">
-      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
-      <ul>
-        <li>Diapo de titre (mon site, ma communauté)</li>
-        <li>Diapo « Ma proposition au conseil des élèves »</li>
-        <li>Diapo « Mes sources »</li>
-      </ul>
-    </div>
-    <div class="sommative"><h3>🎯 Temps fort</h3><p>Présentation au ministère de l'Économie numérique. Ton enseignant te donnera la date et la façon de présenter ton travail.</p></div>
-    <div class="liste-ctrl" data-etape="5">
-      <h3>✅ Ma checklist</h3>
-      <label><input type="checkbox"> <span>J'ai relu mon portfolio <strong>à voix haute</strong>.</span></label>
-      <label><input type="checkbox"> <span>Mes <strong>sources</strong> sont listées.</span></label>
-      <label><input type="checkbox"> <span>Ma proposition s'appuie sur <strong>mon site</strong>.</span></label>
-      <label><input type="checkbox"> <span>Mon travail est bien <strong>déposé</strong> (je vérifie qu'il s'ouvre).</span></label>
-      <label><input type="checkbox"> <span>Je peux <strong>présenter</strong> mon site en 2 minutes.</span></label>
-    </div>
-    
-  </section>
+<nav class="suite-projet" aria-label="Page suivante"><span></span><a class="hors-sites" href="projet-a.html">Recherche et analyse →</a><span class="dans-sites">page « Projet · A » →</span></nav>
 </main>
 </div>
 <script src="unite.js"></script>
 <script src="../../../commun/menus.js"></script>
 
+
 <script>
-/* Le rail avance avec les cases cochées (rien n'est enregistré) */
-(function(){
-  var rail = document.getElementById("rail");
-  function maj(){
-    document.querySelectorAll(".liste-ctrl").forEach(function(l){
-      var c = l.querySelectorAll("input"), n = [].filter.call(c, function(x){ return x.checked; }).length;
-      var li = rail.querySelector('li[data-e="' + l.dataset.etape + '"]');
-      li.querySelector(".prog").textContent = n + "/" + c.length;
-      li.classList.toggle("fini", n === c.length);
-    });
-  }
-  document.addEventListener("change", function(e){ if(e.target.closest(".liste-ctrl")) maj(); });
-  maj();
-})();
+/* Les checklists comptent les cases cochées (rien n'est enregistré) */
+document.querySelectorAll(".liste-ctrl").forEach(function(l){
+  var c = l.querySelectorAll("input"), p = l.querySelector(".prog");
+  function maj(){ var n = [].filter.call(c, function(x){ return x.checked; }).length;
+    p.textContent = n + " / " + c.length; l.classList.toggle("fini", n === c.length); }
+  l.addEventListener("change", maj); maj();
+});
 </script>
 </body>
 </html>

@@ -1,0 +1,281 @@
+"""Pages Projet découpées : une page d'accueil + une page par critère (A, B, C, D).
+Module commun aux unités PEI 3 et PEI 4 (outils/generation/pei3/projet.py, outils/generation/pei4/projet.py).
+
+Chaque page critère contient : ce qu'on regarde pour noter, un pas à pas expliqué (avec modèles à recopier),
+un exemple complet dans un AUTRE contexte que le projet (pour éviter le recopiage), un petit exercice,
+les diapositives du portfolio, la checklist et les rappels du cours. Rien n'est enregistré."""
+import re
+
+STYLE = """
+.rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.rail li{position:relative;padding:44px 10px 8px 10px;font-size:.92rem;border-radius:10px;background:var(--paper)}
+.rail li b.n{position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.rail li[aria-current]{outline:3px solid var(--accent);background:var(--accent-soft)}
+.rail a,.rail span.dans-sites{font-weight:700;color:inherit;text-decoration:none;display:block}
+.rail small{display:block;color:var(--muted);font-weight:400}
+.objectifs{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden;font-size:.96rem}
+.objectifs th,.objectifs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.objectifs th{background:#204394;color:#fff}
+.objectifs td:first-child{font-family:"Roboto Mono",monospace;font-weight:700;white-space:nowrap}
+.pas{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
+.pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.pas h3{margin:0}
+.pas p{margin:0}
+.modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
+.modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.modele table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+.modele th,.modele td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.modele th{background:#EEF1F8}
+.modele td.v{height:1.8em}
+.piege{font-size:.95rem;background:#FFF4E0;border-left:5px solid #E07B12;border-radius:8px;padding:8px 12px}
+.ailleurs{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;border-top:6px solid #0E87B5}
+.ailleurs .contexte{background:#E6F4FA;border-radius:10px;padding:8px 12px;font-size:.95rem}
+.ailleurs h3{margin:.4rem 0 0}
+.ailleurs table{border-collapse:collapse;width:100%;font-size:.92rem}
+.ailleurs th,.ailleurs td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ailleurs th{background:#EEF1F8}
+.ailleurs summary{cursor:pointer;font-weight:700;color:#0E5F80}
+details.ailleurs{border-top:0;border-left:6px solid #0E87B5}
+details.ailleurs[open] summary{margin-bottom:6px}
+.officiel{font-size:.92rem;color:var(--muted);font-style:italic;margin:0}
+.lettre{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px 20px;border-left:6px solid #204394;display:grid;gap:8px}
+.lettre p{margin:0}
+.lettre .de{font-size:.9rem;color:var(--muted)}
+.tache{display:grid;gap:12px}
+.arret{display:grid;gap:12px;background:#EAF0FB;border-radius:var(--r);padding:16px 18px;border:2px solid #204394}
+.arret>p{margin:0}
+.tache>p{margin:0}
+.ailleurs pre{background:var(--paper);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.88rem;margin:0}
+.diapos,.liste-ctrl,.etapes-projet li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
+.diapos h3,.liste-ctrl h3{margin:0 0 6px}
+.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
+.diapos{border-left:5px solid #F2B705}
+.liste-ctrl{display:grid;gap:8px}
+.liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
+.liste-ctrl .prog{font-family:"Roboto Mono",monospace;font-size:.85rem;color:var(--muted)}
+.liste-ctrl.fini{background:#E5F4EA}
+.rappel{font-size:.95rem;color:var(--muted)}
+.rappel a{font-weight:600}
+.sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
+.sommative h3{margin:0 0 4px;color:#fff}
+.etapes-projet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.etapes-projet li{display:grid;gap:6px;border-top:6px solid #204394}
+.etapes-projet li:nth-child(2){border-top-color:#0E87B5}.etapes-projet li:nth-child(3){border-top-color:#E07B12}.etapes-projet li:nth-child(4){border-top-color:#B88700}
+.etapes-projet h3{margin:0}
+.etapes-projet ul{margin:0;padding-left:1.2rem;font-size:.95rem}
+.etapes-projet a,.etapes-projet .dans-sites{font-weight:700}
+#intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+#intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
+#intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
+.suite-projet{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.suite-projet a,.suite-projet .dans-sites{background:#204394;color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;text-decoration:none}
+.suite-projet .dans-sites{background:transparent;color:#204394;border:2px solid #204394}
+"""
+
+SCRIPT = """
+<script>
+/* Les checklists comptent les cases cochées (rien n'est enregistré) */
+document.querySelectorAll(".liste-ctrl").forEach(function(l){
+  var c = l.querySelectorAll("input"), p = l.querySelector(".prog");
+  function maj(){ var n = [].filter.call(c, function(x){ return x.checked; }).length;
+    p.textContent = n + " / " + c.length; l.classList.toggle("fini", n === c.length); }
+  l.addEventListener("change", maj); maj();
+});
+</script>"""
+
+
+def lien(fichier, texte, nom_sites):
+    """Lien entre pages : vrai lien hors Google Sites, texte « page … » dans Google Sites (mode intégré)."""
+    return f'<a class="hors-sites" href="{fichier}">{texte}</a><span class="dans-sites">{nom_sites}</span>'
+
+
+class Unite:
+    def __init__(self, *, niveau, titre_unite, deco, css, integre, chapitres, pages, fil_nom):
+        self.niveau, self.titre_unite, self.deco, self.css, self.integre = niveau, titre_unite, deco, css, integre
+        self.chapitres = chapitres          # {n: (fichier, nom)}
+        self.pages = pages                  # [(fichier, lettre ou "", libellé, sous-titre)]
+        self.fil_nom = fil_nom              # libellé des exemples dépliables, ex. « Exemple de Séna et Komi »
+
+    # ---------- briques ----------
+    def rappel(self, *nums):
+        if not nums: return ""
+        l = ", ".join(lien(self.chapitres[n][0], f"chapitre {n}", f"chapitre {n} · {self.chapitres[n][1]}") for n in nums)
+        return f'<p class="rappel">🔁 Besoin d\'un rappel ? {l}.</p>'
+
+    def rail(self, ici):
+        lis = []
+        for f, lettre, lib, sous in self.pages:
+            cur = ' aria-current="page"' if f == ici else ""
+            n = lettre or "★"
+            lis.append(f'<li{cur}><b class="n">{n}</b>{lien(f, lib, "page « Projet · " + (lettre or "Accueil") + " »")}<small>{sous}</small></li>')
+        return '<nav class="rail" aria-label="Les pages du projet"><ol>' + "".join(lis) + "</ol></nav>"
+
+    def suite(self, ici):
+        fs = [p[0] for p in self.pages]; i = fs.index(ici); out = []
+        if i > 0:
+            p = self.pages[i-1]; out.append(lien(p[0], "← " + p[2], "← page « Projet · " + (p[1] or "Accueil") + " »"))
+        else: out.append("<span></span>")
+        if i < len(fs) - 1:
+            p = self.pages[i+1]; out.append(lien(p[0], p[2] + " →", "page « Projet · " + p[1] + " » →"))
+        return '<nav class="suite-projet" aria-label="Page suivante">' + "".join(out) + "</nav>"
+
+    @staticmethod
+    def checklist(items):
+        cases = "\n".join(f'      <label><input type="checkbox"> <span>{i}</span></label>' for i in items)
+        return f'''    <div class="liste-ctrl">
+      <h3>✅ Ma checklist <span class="prog"></span></h3>
+{cases}
+    </div>'''
+
+    # ---------- page ----------
+    def html(self, fichier, titre_page, h1, contenu, avec_exos=False):
+        links = "\n".join(f'<link rel="stylesheet" href="../../../commun/{c}">' for c in self.css)
+        exo = '<script src="../../../commun/exercices.js"></script>' if avec_exos else ""
+        return f'''<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{titre_page} · {self.titre_unite} · Design PEI {self.niveau}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{links}
+{self.integre}
+<style>{STYLE}</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="projet"></nav>
+    {self.deco}
+    <div>
+      <p class="silk">Design PEI {self.niveau} · {self.titre_unite} · Projet</p>
+      <h1>{h1}</h1>
+    </div>
+  </div>
+</header>
+<div class="avec-sections">
+<nav class="sections"></nav>
+<main class="chapitre projet">
+{self.rail(fichier)}
+{contenu}
+{self.suite(fichier)}
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+{exo}
+{SCRIPT}
+</body>
+</html>
+'''
+
+    def table_eval(self, taches):
+        rows = "\n".join(f'<tr><td>{t["code"]}</td><td>{t["officiel"]}</td><td>{t["mots"]}</td></tr>' for t in taches)
+        return f'''<table class="objectifs">
+      <thead><tr><th>Tâche</th><th>Intitulé officiel</th><th>Avec mes mots : je suis capable de…</th></tr></thead>
+      <tbody>
+{rows}
+      </tbody>
+    </table>'''
+
+    def page_accueil(self, d):
+        """d : fichier, h1, lead, lettre (html), cours (html), etapes [(fichier, lettre, titre, texte)], taches, evaluation (html), fil_rouge (titre, html), portfolio (html), defis (html, optionnel)"""
+        et = "\n".join(f'      <li><h3>{l} · {t}</h3><p>{x}</p>{lien(f, "Ouvrir →", "page « Projet · " + l + " »")}</li>' for f, l, t, x in d["etapes"])
+        contenu = f'''
+  <p class="lead">{d["lead"]}</p>
+  <section id="client" data-menu="La lettre du client" class="bloc" aria-labelledby="t-client">
+    <p class="etiquette"><i>✉️</i> Le défi</p>
+    <h2 id="t-client">La lettre du client</h2>
+    <div class="lettre">{d["lettre"]}</div>
+    {d.get("defis", "")}
+  </section>
+  <section id="cours" data-menu="Avant de commencer" class="bloc" aria-labelledby="t-cours">
+    <p class="etiquette"><i>📚</i> Avant de commencer</p>
+    <h2 id="t-cours">Les cours qui t'aident</h2>
+    {d["cours"]}
+  </section>
+  <section id="etapes" data-menu="Les étapes" class="bloc" aria-labelledby="t-etapes">
+    <p class="etiquette"><i>🧭</i> Les étapes</p>
+    <h2 id="t-etapes">Quatre étapes, une page chacune</h2>
+    <ol class="etapes-projet">
+{et}
+    </ol>
+  </section>
+  <section id="evaluation" data-menu="Ce qui sera évalué" class="bloc" aria-labelledby="t-eval">
+    <p class="etiquette"><i>🎯</i> Ce qui sera évalué</p>
+    <h2 id="t-eval">Ce qui sera évalué</h2>
+    {d["evaluation"]}
+    {self.table_eval(d["taches"])}
+  </section>
+  <section id="portfolio" data-menu="Mon portfolio" class="bloc" aria-labelledby="t-port">
+    <p class="etiquette"><i>🗂️</i> Mon portfolio</p>
+    <h2 id="t-port">Un seul document pour tout garder</h2>
+    {d["portfolio"]}
+  </section>
+  <section id="fil-rouge" data-menu="Le fil rouge" class="bloc" aria-labelledby="t-fil">
+    <p class="etiquette"><i>🧵</i> Le fil rouge</p>
+    <h2 id="t-fil">{d["fil_rouge"][0]}</h2>
+    <div class="ailleurs">{d["fil_rouge"][1]}</div>
+  </section>'''
+        return self.html(d["fichier"], "Projet", d["h1"], contenu)
+
+    def page_critere(self, c):
+        """c : fichier, lettre, titre, intro, taches [{code, titre, officiel, mots, html, modele, piege, exemple}], extra (html), exo_titre, exo, diapos, check, rappels"""
+        secs = []
+        for t in c["taches"]:
+            m = f'<div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span>{t["modele"]}</div>' if t.get("modele") else ""
+            pg = f'<p class="piege">⚠️ {t["piege"]}</p>' if t.get("piege") else ""
+            ex = f'<details class="ailleurs"><summary>💡 {self.fil_nom}</summary>{t["exemple"]}</details>' if t.get("exemple") else ""
+            ident = t["code"].lower().replace(".", "-")
+            secs.append(f'''
+  <section id="{ident}" data-menu="{t["code"]} · {t["titre"]}" class="bloc tache" aria-labelledby="t-{ident}">
+    <p class="etiquette"><i>{c["icone"]}</i> {c["etiquette"]}</p>
+    <h2 id="t-{ident}">{t["code"]} · {t["titre"]}</h2>
+    <p class="officiel">Tâche {t["code"]} du cycle de design : {t["officiel"]}</p>
+    {t["html"]}
+    {m}
+    {pg}
+    {ex}
+  </section>''')
+        diapos = "\n".join(f"        <li>{d}</li>" for d in c["diapos"])
+        contenu = f'''
+  <p class="lead">{c["intro"]}</p>
+{"".join(secs)}
+{c.get("extra", "")}
+  <section id="arret" data-menu="Point d'arrêt" class="bloc arret" aria-labelledby="t-arret">
+    <p class="etiquette"><i>🛑</i> Point d'arrêt · fin du critère {c["lettre"]}</p>
+    <h2 id="t-arret">Avant de passer à la suite</h2>
+    <p>{c["exo_titre"]}</p>
+    {c["exo"]}
+    <div class="diapos">
+      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
+      <ul>
+{diapos}
+      </ul>
+    </div>
+{self.checklist(c["check"])}
+    {self.rappel(*c["rappels"])}
+  </section>'''
+        h1 = f'{c["lettre"]}. <span>{c["titre"]}</span>'
+        return self.html(c["fichier"], f'Projet · {c["lettre"]}. {c["titre"]}', h1, contenu, avec_exos=True)
+
+    def ecrire(self, fichier, html):
+        assert not re.search(r"(sites|docs|drive|classroom)\.google\.com|arc-en-ciel", html), fichier
+        open(fichier, "w", encoding="utf-8").write(html)
+        print("écrit", fichier)
+
+
+def tableau(entetes, lignes=2):
+    """Tableau vide à recopier dans le portfolio."""
+    th = "".join(f"<th>{e}</th>" for e in entetes)
+    td = "".join("<tr>" + "".join('<td class="v"></td>' for _ in entetes) + "</tr>" for _ in range(lignes))
+    return f"<table><thead><tr>{th}</tr></thead><tbody>{td}</tbody></table>"
+
+
+def vf(titre, items):
+    """Petit vrai/faux du point d'arrêt (commun/exercices.js). items : (affirmation, "vrai"|"faux", explication)."""
+    lis = "".join(f'<li data-reponse="{r}" data-explication="{e}">{t}</li>' for t, r, e in items)
+    return f'<div class="exo" data-type="vraifaux"><p class="q">{titre}</p><ol>{lis}</ol></div>'

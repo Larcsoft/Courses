@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projet · C. Création · Interactions · Design PEI 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.rail li{position:relative;padding:44px 10px 8px 10px;font-size:.92rem;border-radius:10px;background:var(--paper)}
+.rail li b.n{position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.rail li[aria-current]{outline:3px solid var(--accent);background:var(--accent-soft)}
+.rail a,.rail span.dans-sites{font-weight:700;color:inherit;text-decoration:none;display:block}
+.rail small{display:block;color:var(--muted);font-weight:400}
+.objectifs{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden;font-size:.96rem}
+.objectifs th,.objectifs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.objectifs th{background:#204394;color:#fff}
+.objectifs td:first-child{font-family:"Roboto Mono",monospace;font-weight:700;white-space:nowrap}
+.pas{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
+.pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.pas h3{margin:0}
+.pas p{margin:0}
+.modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
+.modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.modele table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+.modele th,.modele td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.modele th{background:#EEF1F8}
+.modele td.v{height:1.8em}
+.piege{font-size:.95rem;background:#FFF4E0;border-left:5px solid #E07B12;border-radius:8px;padding:8px 12px}
+.ailleurs{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;border-top:6px solid #0E87B5}
+.ailleurs .contexte{background:#E6F4FA;border-radius:10px;padding:8px 12px;font-size:.95rem}
+.ailleurs h3{margin:.4rem 0 0}
+.ailleurs table{border-collapse:collapse;width:100%;font-size:.92rem}
+.ailleurs th,.ailleurs td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ailleurs th{background:#EEF1F8}
+.ailleurs summary{cursor:pointer;font-weight:700;color:#0E5F80}
+details.ailleurs{border-top:0;border-left:6px solid #0E87B5}
+details.ailleurs[open] summary{margin-bottom:6px}
+.officiel{font-size:.92rem;color:var(--muted);font-style:italic;margin:0}
+.lettre{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px 20px;border-left:6px solid #204394;display:grid;gap:8px}
+.lettre p{margin:0}
+.lettre .de{font-size:.9rem;color:var(--muted)}
+.tache{display:grid;gap:12px}
+.arret{display:grid;gap:12px;background:#EAF0FB;border-radius:var(--r);padding:16px 18px;border:2px solid #204394}
+.arret>p{margin:0}
+.tache>p{margin:0}
+.ailleurs pre{background:var(--paper);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.88rem;margin:0}
+.diapos,.liste-ctrl,.etapes-projet li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
+.diapos h3,.liste-ctrl h3{margin:0 0 6px}
+.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
+.diapos{border-left:5px solid #F2B705}
+.liste-ctrl{display:grid;gap:8px}
+.liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
+.liste-ctrl .prog{font-family:"Roboto Mono",monospace;font-size:.85rem;color:var(--muted)}
+.liste-ctrl.fini{background:#E5F4EA}
+.rappel{font-size:.95rem;color:var(--muted)}
+.rappel a{font-weight:600}
+.sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
+.sommative h3{margin:0 0 4px;color:#fff}
+.etapes-projet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.etapes-projet li{display:grid;gap:6px;border-top:6px solid #204394}
+.etapes-projet li:nth-child(2){border-top-color:#0E87B5}.etapes-projet li:nth-child(3){border-top-color:#E07B12}.etapes-projet li:nth-child(4){border-top-color:#B88700}
+.etapes-projet h3{margin:0}
+.etapes-projet ul{margin:0;padding-left:1.2rem;font-size:.95rem}
+.etapes-projet a,.etapes-projet .dans-sites{font-weight:700}
+#intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+#intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
+#intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
+.suite-projet{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.suite-projet a,.suite-projet .dans-sites{background:#204394;color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;text-decoration:none}
+.suite-projet .dans-sites{background:transparent;color:#204394;border:2px solid #204394}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="projet"></nav>
+    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
+    <div>
+      <p class="silk">Design PEI 2 · Interactions · Projet</p>
+      <h1>C. <span>Création</span></h1>
+    </div>
+  </div>
+</header>
+<div class="avec-sections">
+<nav class="sections"></nav>
+<main class="chapitre projet">
+<nav class="rail" aria-label="Les pages du projet"><ol><li><b class="n">★</b><a class="hors-sites" href="projet.html">Le projet</a><span class="dans-sites">page « Projet · Accueil »</span><small>la mission, les étapes</small></li><li><b class="n">A</b><a class="hors-sites" href="projet-a.html">Recherche et analyse</a><span class="dans-sites">page « Projet · A »</span><small>problème, recherche, énoncé</small></li><li><b class="n">B</b><a class="hors-sites" href="projet-b.html">Développement des idées</a><span class="dans-sites">page « Projet · B »</span><small>cahier des charges, croquis, maquette</small></li><li aria-current="page"><b class="n">C</b><a class="hors-sites" href="projet-c.html">Création</a><span class="dans-sites">page « Projet · C »</span><small>mes 4 pages</small></li><li><b class="n">D</b><a class="hors-sites" href="projet-d.html">Évaluation</a><span class="dans-sites">page « Projet · D »</span><small>tests, réussite, conseil des élèves</small></li></ol></nav>
+
+  <p class="lead">Tu fabriques tes 4 pages en suivant ta maquette. Quand tu changes quelque chose, tu le notes.</p>
+
+  <section id="c-ii" data-menu="C.ii · Je fabrique mes pages" class="bloc tache" aria-labelledby="t-c-ii">
+    <p class="etiquette"><i>🛠️</i> C. Création</p>
+    <h2 id="t-c-ii">C.ii · Je fabrique mes pages</h2>
+    <p class="officiel">Tâche C.ii du cycle de design : Faire preuve d'excellentes compétences techniques lors de la création de la solution.</p>
+    <p>Pour chaque page :</p>
+<ol><li>assemble les composants dans l'<a class="hors-sites" href="editeur.html">éditeur</a><span class="dans-sites">page « Éditeur »</span>, dans l'ordre de ta maquette ;</li>
+<li>enregistre la page dans ton dossier <code>mon-site</code> ;</li>
+<li>termine-la dans <strong>VS Code</strong> : textes, couleurs, liens du menu.</li></ol>
+<p>La boîte à messages bienveillants de la classe (<a class="hors-sites" href="08-boitier.html">chapitre 8</a><span class="dans-sites">chapitre 8 · Boîtier</span>, <a class="hors-sites" href="09-tinkercad.html">chapitre 9</a><span class="dans-sites">chapitre 9 · Tinkercad</span>) alimente ta page « Messages ».</p>
+    
+    <p class="piege">⚠️ Noms de fichiers sans espace ni accent : <code>nos-regles.html</code>, pas <code>Nos règles.html</code>.</p>
+    
+  </section>
+  <section id="c-iii" data-menu="C.iii · Je suis mon plan" class="bloc tache" aria-labelledby="t-c-iii">
+    <p class="etiquette"><i>🛠️</i> C. Création</p>
+    <h2 id="t-c-iii">C.iii · Je suis mon plan</h2>
+    <p class="officiel">Tâche C.iii du cycle de design : Suivre le plan pour créer la solution, qui fonctionne comme prévu.</p>
+    <p>Écris d'abord ton <strong>plan de travail</strong> : les étapes dans l'ordre, page par page. À la fin de chaque séance, coche ce qui est fait. Quand tu t'écartes de ta maquette, note <strong>quoi</strong> et <strong>pourquoi</strong>.</p>
+    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Date</th><th>Ce que j'ai changé</th><th>Pourquoi</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
+    <details class="ailleurs"><summary>💡 Exemple de Kossi</summary><p>« J'ai mis l'encadré « À qui parler ? » tout en haut de la page Clubs : en bas, on ne le voyait pas sur un téléphone. »</p></details>
+  </section>
+
+  <section id="arret" data-menu="Point d'arrêt" class="bloc arret" aria-labelledby="t-arret">
+    <p class="etiquette"><i>🛑</i> Point d'arrêt · fin du critère C</p>
+    <h2 id="t-arret">Avant de passer à la suite</h2>
+    <p>Petit test, puis ta checklist.</p>
+    <div class="exo" data-type="vraifaux"><p class="q">Bonne pratique ou pas ?</p><ol><li data-reponse="faux" data-explication="Pas de photo de visage : images à toi ou libres, avec l'auteur.">Je mets une photo de mon ami sans lui demander.</li><li data-reponse="vrai" data-explication="Sinon les liens ne marchent pas.">Tous mes fichiers sont dans le dossier mon-site.</li><li data-reponse="vrai" data-explication="Un lien cassé, c'est une page perdue.">Je clique sur chaque lien du menu pour vérifier.</li><li data-reponse="faux" data-explication="Note quoi et pourquoi.">Je change ma maquette sans rien noter.</li></ol></div>
+    <div class="diapos">
+      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
+      <ul>
+        <li>Diapo « Mon plan de travail »</li>
+        <li>Diapo « Ma réalisation » (captures à 2 ou 3 moments)</li>
+        <li>Diapo « Mes modifications justifiées »</li>
+      </ul>
+    </div>
+    <div class="liste-ctrl">
+      <h3>✅ Ma checklist <span class="prog"></span></h3>
+      <label><input type="checkbox"> <span>Mon plan de travail est écrit <strong>avant</strong> de commencer.</span></label>
+      <label><input type="checkbox"> <span>Mes fichiers sont nommés <strong>sans espace ni accent</strong>, dans un seul dossier.</span></label>
+      <label><input type="checkbox"> <span>Le même menu est sur chaque page et <strong>tous les liens marchent</strong>.</span></label>
+      <label><input type="checkbox"> <span>Aucune <strong>donnée personnelle</strong> ; chaque image est à moi ou libre, avec son auteur.</span></label>
+      <label><input type="checkbox"> <span>J'ai noté au moins <strong>un changement</strong> avec sa raison.</span></label>
+    </div>
+    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="02-html.html">chapitre 2</a><span class="dans-sites">chapitre 2 · HTML</span>, <a class="hors-sites" href="03-css.html">chapitre 3</a><span class="dans-sites">chapitre 3 · CSS</span>, <a class="hors-sites" href="04-boites.html">chapitre 4</a><span class="dans-sites">chapitre 4 · Boîtes</span>, <a class="hors-sites" href="05-composants.html">chapitre 5</a><span class="dans-sites">chapitre 5 · Composants</span>, <a class="hors-sites" href="06-plusieurs-pages.html">chapitre 6</a><span class="dans-sites">chapitre 6 · Plusieurs pages</span>, <a class="hors-sites" href="07-vivre-ensemble.html">chapitre 7</a><span class="dans-sites">chapitre 7 · Vivre ensemble</span>.</p>
+  </section>
+<nav class="suite-projet" aria-label="Page suivante"><a class="hors-sites" href="projet-b.html">← Développement des idées</a><span class="dans-sites">← page « Projet · B »</span><a class="hors-sites" href="projet-d.html">Évaluation →</a><span class="dans-sites">page « Projet · D » →</span></nav>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/exercices.js"></script>
+
+<script>
+/* Les checklists comptent les cases cochées (rien n'est enregistré) */
+document.querySelectorAll(".liste-ctrl").forEach(function(l){
+  var c = l.querySelectorAll("input"), p = l.querySelector(".prog");
+  function maj(){ var n = [].filter.call(c, function(x){ return x.checked; }).length;
+    p.textContent = n + " / " + c.length; l.classList.toggle("fini", n === c.length); }
+  l.addEventListener("change", maj); maj();
+});
+</script>
+</body>
+</html>

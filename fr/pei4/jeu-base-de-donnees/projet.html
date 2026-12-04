@@ -15,29 +15,70 @@
 (function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
 <style>
 .rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
-.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;counter-reset:r}
-.rail li{counter-increment:r;position:relative;padding:8px 10px 8px 44px;border-radius:10px;background:var(--paper)}
-.rail li::before{content:counter(r);position:absolute;left:8px;top:8px;width:28px;height:28px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
-.rail li.fini{background:#E5F4EA}.rail li.fini::before{background:#1E7F46;content:"✓"}
-.rail a{font-weight:700;color:inherit;text-decoration:none;display:block}
-.rail small{display:block;color:var(--muted)}
-.rail .prog{font-family:"Roboto Mono",monospace;font-size:.75rem}
-.etape h2 small{font-weight:500;font-size:.55em;color:var(--muted);margin-left:.4em}
-.produire,.diapos,.exemple-p,.liste-ctrl{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
-.produire h3,.diapos h3,.exemple-p h3,.liste-ctrl h3{margin:0 0 6px}
-.produire ol,.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.rail li{position:relative;padding:44px 10px 8px 10px;font-size:.92rem;border-radius:10px;background:var(--paper)}
+.rail li b.n{position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.rail li[aria-current]{outline:3px solid var(--accent);background:var(--accent-soft)}
+.rail a,.rail span.dans-sites{font-weight:700;color:inherit;text-decoration:none;display:block}
+.rail small{display:block;color:var(--muted);font-weight:400}
+.objectifs{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden;font-size:.96rem}
+.objectifs th,.objectifs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.objectifs th{background:#204394;color:#fff}
+.objectifs td:first-child{font-family:"Roboto Mono",monospace;font-weight:700;white-space:nowrap}
+.pas{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
+.pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.pas h3{margin:0}
+.pas p{margin:0}
+.modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
+.modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.modele table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+.modele th,.modele td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.modele th{background:#EEF1F8}
+.modele td.v{height:1.8em}
+.piege{font-size:.95rem;background:#FFF4E0;border-left:5px solid #E07B12;border-radius:8px;padding:8px 12px}
+.ailleurs{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;border-top:6px solid #0E87B5}
+.ailleurs .contexte{background:#E6F4FA;border-radius:10px;padding:8px 12px;font-size:.95rem}
+.ailleurs h3{margin:.4rem 0 0}
+.ailleurs table{border-collapse:collapse;width:100%;font-size:.92rem}
+.ailleurs th,.ailleurs td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ailleurs th{background:#EEF1F8}
+.ailleurs summary{cursor:pointer;font-weight:700;color:#0E5F80}
+details.ailleurs{border-top:0;border-left:6px solid #0E87B5}
+details.ailleurs[open] summary{margin-bottom:6px}
+.officiel{font-size:.92rem;color:var(--muted);font-style:italic;margin:0}
+.lettre{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px 20px;border-left:6px solid #204394;display:grid;gap:8px}
+.lettre p{margin:0}
+.lettre .de{font-size:.9rem;color:var(--muted)}
+.tache{display:grid;gap:12px}
+.arret{display:grid;gap:12px;background:#EAF0FB;border-radius:var(--r);padding:16px 18px;border:2px solid #204394}
+.arret>p{margin:0}
+.tache>p{margin:0}
+.ailleurs pre{background:var(--paper);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.88rem;margin:0}
+.diapos,.liste-ctrl,.etapes-projet li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
+.diapos h3,.liste-ctrl h3{margin:0 0 6px}
+.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
 .diapos{border-left:5px solid #F2B705}
-.exemple-p{background:var(--accent-soft)}
 .liste-ctrl{display:grid;gap:8px}
 .liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
+.liste-ctrl .prog{font-family:"Roboto Mono",monospace;font-size:.85rem;color:var(--muted)}
+.liste-ctrl.fini{background:#E5F4EA}
 .rappel{font-size:.95rem;color:var(--muted)}
 .rappel a{font-weight:600}
 .sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
 .sommative h3{margin:0 0 4px;color:#fff}
+.etapes-projet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.etapes-projet li{display:grid;gap:6px;border-top:6px solid #204394}
+.etapes-projet li:nth-child(2){border-top-color:#0E87B5}.etapes-projet li:nth-child(3){border-top-color:#E07B12}.etapes-projet li:nth-child(4){border-top-color:#B88700}
+.etapes-projet h3{margin:0}
+.etapes-projet ul{margin:0;padding-left:1.2rem;font-size:.95rem}
+.etapes-projet a,.etapes-projet .dans-sites{font-weight:700}
 #intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
 #intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
 #intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
-#e1>.etiquette{background:#204394}#e2>.etiquette{background:#0E87B5}#e3>.etiquette{background:#E07B12}#e4>.etiquette{background:#B88700}#e5>.etiquette{background:#2E8B57}
+.suite-projet{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.suite-projet a,.suite-projet .dans-sites{background:#204394;color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;text-decoration:none}
+.suite-projet .dans-sites{background:transparent;color:#204394;border:2px solid #204394}
 </style>
 </head>
 <body>
@@ -46,226 +87,105 @@
     <nav class="unite" data-partie="projet"></nav>
     <span class="balise-deco" aria-hidden="true">▦</span>
     <div>
-      <p class="silk">Design PEI 4 · Héritage · critères A, B, C et D</p>
+      <p class="silk">Design PEI 4 · Héritage · Projet</p>
       <h1>Le projet : <span>mon quiz</span></h1>
     </div>
   </div>
 </header>
 <div class="avec-sections">
 <nav class="sections"></nav>
-
 <main class="chapitre projet">
+<nav class="rail" aria-label="Les pages du projet"><ol><li aria-current="page"><b class="n">★</b><a class="hors-sites" href="projet.html">Le projet</a><span class="dans-sites">page « Projet · Accueil »</span><small>la lettre, les étapes</small></li><li><b class="n">A</b><a class="hors-sites" href="projet-a.html">Recherche et analyse</a><span class="dans-sites">page « Projet · A »</span><small>problème, recherches, énoncé</small></li><li><b class="n">B</b><a class="hors-sites" href="projet-b.html">Développement des idées</a><span class="dans-sites">page « Projet · B »</span><small>cahier des charges, idées, choix</small></li><li><b class="n">C</b><a class="hors-sites" href="projet-c.html">Création</a><span class="dans-sites">page « Projet · C »</span><small>plan, base, jeu</small></li><li><b class="n">D</b><a class="hors-sites" href="projet-d.html">Évaluation</a><span class="dans-sites">page « Projet · D »</span><small>tests, réussite, club lecture</small></li></ol></nav>
+
   <p class="lead"><strong>Ta mission :</strong> tu travailles dans une entreprise qui conçoit des jeux de connaissance et de sensibilisation. Tu crées <strong>un cahier des charges et un quiz</strong> sur <em>La Ferme des animaux</em>, qui s'appuie sur ta propre base de données, en suivant le cycle de design de A à D.</p>
-
-  <section id="intro" data-menu="Le défi" class="bloc" aria-labelledby="t-intro">
-    <p class="etiquette"><i>🏁</i> Le défi</p>
-    <h2 id="t-intro">Un jeu qui fait comprendre le roman</h2>
+  <section id="client" data-menu="La lettre du client" class="bloc" aria-labelledby="t-client">
+    <p class="etiquette"><i>✉️</i> Le défi</p>
+    <h2 id="t-client">La lettre du client</h2>
+    <div class="lettre"><p class="de">De : la direction des projets de l'entreprise · À : l'équipe de design</p>
+<p>Bonjour à toutes et à tous,</p>
+<p>Le <strong>club lecture</strong> du collège nous a écrit : beaucoup d'élèves lisent <em>La Ferme des animaux</em> comme une simple histoire d'animaux. Ils ne voient pas que le roman parle du pouvoir, de la propagande et des mensonges, ni que ces mécanismes existent encore aujourd'hui, avec les fausses informations et les contenus fabriqués par l'IA.</p>
+<p>Nous avons besoin d'un <strong>quiz ou d'un jeu</strong> qui fait comprendre le message du roman. Nos exigences :</p>
+<ul>
+<li>les questions viennent d'une <strong>base de données</strong> que vous concevez vous-mêmes : nous voulons pouvoir la réutiliser pour d'autres œuvres ;</li>
+<li>chaque question a une <strong>source vérifiée</strong> ;</li>
+<li>le jeu peut être un <strong>jeu vidéo</strong> (Access ou Thunkable ; Python en option) ou un <strong>jeu de plateau</strong> avec des cartes imprimées depuis la base ;</li>
+<li><strong>aucune donnée personnelle</strong> : des pseudos seulement.</li>
+</ul>
+<p>À la fin, présentez au club lecture une proposition pour réutiliser votre quiz avec une œuvre togolaise ou africaine qui fait réfléchir sur la société. Merci pour votre travail !</p></div>
     <p><strong>Énoncé de recherche :</strong> Les réalisations artistiques nous font réfléchir sur nos sociétés.</p>
-    <ul class="defis">
-      <li>🗄️ Une base de données</li><li>🎮 Un quiz ou un jeu</li><li>🐖 Le message du roman</li>
-    </ul>
-    <p>Ton jeu peut être un <strong>jeu vidéo</strong> (Access, Thunkable ou Python) ou un <strong>jeu de plateau</strong> avec des cartes imprimées depuis ta base. Le rail ci-dessous te montre où tu en es : coche les cases de chaque checklist pour le faire avancer.</p>
-    <nav class="rail" aria-label="Les étapes du projet" id="rail"><ol>
-      <li data-e="1"><a href="#e1">Rechercher<small>A · <span class="prog"></span></small></a></li>
-      <li data-e="2"><a href="#e2">Concevoir<small>B · <span class="prog"></span></small></a></li>
-      <li data-e="3"><a href="#e3">Réaliser<small>C · <span class="prog"></span></small></a></li>
-      <li data-e="4"><a href="#e4">Évaluer<small>D · <span class="prog"></span></small></a></li>
-      <li data-e="5"><a href="#e5">Présenter<small><span class="prog"></span></small></a></li>
-    </ol></nav>
   </section>
-
+  <section id="cours" data-menu="Avant de commencer" class="bloc" aria-labelledby="t-cours">
+    <p class="etiquette"><i>📚</i> Avant de commencer</p>
+    <h2 id="t-cours">Les cours qui t'aident</h2>
+    <p>Les cours ne font pas partie du projet : ce sont tes outils. Tu t'en sers quand une tâche te le demande, et tu les cites dans ton portfolio.</p>
+<ul>
+<li><strong>Comprendre le roman et la propagande</strong> : <a class="hors-sites" href="01-propagande.html">chapitre 1</a><span class="dans-sites">chapitre 1 · Propagande</span>.</li>
+<li><strong>Organiser des données</strong> : <a class="hors-sites" href="02-tableaux-croises.html">chapitre 2</a><span class="dans-sites">chapitre 2 · Tableaux croisés</span>, <a class="hors-sites" href="03-merise.html">chapitre 3</a><span class="dans-sites">chapitre 3 · Merise</span>, <a class="hors-sites" href="04-access.html">chapitre 4</a><span class="dans-sites">chapitre 4 · Access</span>.</li>
+<li><strong>Chercher et écrire les besoins</strong> : <a class="hors-sites" href="05-recherche.html">chapitre 5</a><span class="dans-sites">chapitre 5 · Recherche</span>.</li>
+<li><strong>Concevoir un jeu</strong> : <a class="hors-sites" href="06-regles-du-jeu.html">chapitre 6</a><span class="dans-sites">chapitre 6 · Règles du jeu</span>, <a class="hors-sites" href="07-interfaces.html">chapitre 7</a><span class="dans-sites">chapitre 7 · Interfaces</span>, <a class="hors-sites" href="08-cahier-des-charges.html">chapitre 8</a><span class="dans-sites">chapitre 8 · Cahier des charges</span>.</li>
+<li><strong>Réaliser</strong> : <a class="hors-sites" href="09-boucle-de-jeu.html">chapitre 9</a><span class="dans-sites">chapitre 9 · Boucle de jeu</span>, <a class="hors-sites" href="10-base-en-ligne.html">chapitre 10</a><span class="dans-sites">chapitre 10 · Base en ligne</span>, <a class="hors-sites" href="11-animaux-3d.html">chapitre 11</a><span class="dans-sites">chapitre 11 · Animaux en 3D</span>.</li>
+</ul>
+  </section>
+  <section id="etapes" data-menu="Les étapes" class="bloc" aria-labelledby="t-etapes">
+    <p class="etiquette"><i>🧭</i> Les étapes</p>
+    <h2 id="t-etapes">Quatre étapes, une page chacune</h2>
+    <ol class="etapes-projet">
+      <li><h3>A · Recherche et analyse</h3><p>Le problème et le public, mes recherches, deux quiz analysés, mon énoncé de projet.</p><a class="hors-sites" href="projet-a.html">Ouvrir →</a><span class="dans-sites">page « Projet · A »</span></li>
+      <li><h3>B · Développement des idées</h3><p>Mon cahier des charges, trois idées testées sur papier, mon choix et le plan de ma base.</p><a class="hors-sites" href="projet-b.html">Ouvrir →</a><span class="dans-sites">page « Projet · B »</span></li>
+      <li><h3>C · Création</h3><p>Mon plan logique, ma base dans Access, mon jeu, mon journal des modifications.</p><a class="hors-sites" href="projet-c.html">Ouvrir →</a><span class="dans-sites">page « Projet · C »</span></li>
+      <li><h3>D · Évaluation</h3><p>Mes tests avec des joueurs, ma réussite, mes améliorations, ma proposition au club lecture.</p><a class="hors-sites" href="projet-d.html">Ouvrir →</a><span class="dans-sites">page « Projet · D »</span></li>
+    </ol>
+  </section>
+  <section id="evaluation" data-menu="Ce qui sera évalué" class="bloc" aria-labelledby="t-eval">
+    <p class="etiquette"><i>🎯</i> Ce qui sera évalué</p>
+    <h2 id="t-eval">Ce qui sera évalué</h2>
+    <p>Chaque élève est évalué <strong>seul</strong>, sur son propre portfolio, même si l'équipe partage certaines pièces du jeu. Chaque page se termine par un <strong>point d'arrêt</strong> : tu vérifies ta checklist avant de passer au critère suivant.</p>
+    <table class="objectifs">
+      <thead><tr><th>Tâche</th><th>Intitulé officiel</th><th>Avec mes mots : je suis capable de…</th></tr></thead>
+      <tbody>
+<tr><td>A.i</td><td>Expliquer et justifier le besoin d'apporter une solution à un problème pour un client ou un public cible spécifique.</td><td>dire quelle difficulté les lecteurs ont avec le roman, qui exactement, et pourquoi un jeu peut les aider (avec un fait).</td></tr>
+<tr><td>A.ii</td><td>Identifier et hiérarchiser les recherches primaires et secondaires nécessaires au développement d'une solution au problème.</td><td>faire mes recherches primaires et secondaires, avec leurs sources, et dire laquelle compte le plus.</td></tr>
+<tr><td>A.iii</td><td>Analyser une gamme de produits existants servant d'inspiration pour trouver une solution au problème.</td><td>analyser deux quiz ou jeux qui existent et dire ce que je reprends et ce que j'évite.</td></tr>
+<tr><td>A.iv</td><td>Développer un énoncé de projet détaillé qui récapitule l'analyse des recherches pertinentes qu'ils ont menées.</td><td>résumer mon jeu en un énoncé de projet, avec mes user stories.</td></tr>
+<tr><td>B.i</td><td>Développer un cahier des charges énonçant clairement les critères de réussite établis pour la conception d'une solution.</td><td>écrire ce que mon jeu doit respecter : une fonction principale et des contraintes vérifiables.</td></tr>
+<tr><td>B.ii</td><td>Développer un éventail d'idées de conception réalisables pouvant être correctement interprétées par d'autres personnes.</td><td>présenter trois idées de jeu vraiment différentes, testées sur papier, que d'autres comprennent sans moi.</td></tr>
+<tr><td>B.iii</td><td>Présenter la conception retenue et justifier leur choix.</td><td>choisir une idée, la justifier avec mon cahier des charges, puis la détailler (plan de ma base, écrans ou plateau).</td></tr>
+<tr><td>C.i</td><td>Élaborer un plan logique qui décrit l'utilisation efficace du temps et des ressources, suffisamment détaillé pour que d'autres puissent le suivre pour créer la solution.</td><td>écrire l'algorithme de mon jeu et le plan de réalisation, avec le temps prévu.</td></tr>
+<tr><td>C.ii</td><td>Démontrer des compétences techniques excellentes lors de la réalisation de la solution.</td><td>construire ma base dans Access et mon jeu avec soin.</td></tr>
+<tr><td>C.iii</td><td>Suivre le plan afin de créer la solution, qui fonctionne comme prévu.</td><td>suivre mon plan, obtenir un jeu qui marche du début à la fin, et noter chaque changement avec sa raison.</td></tr>
+<tr><td>D.i</td><td>Élaborer des méthodes d'essai détaillées et pertinentes qui génèrent des données afin de mesurer l'efficacité de la solution.</td><td>prévoir des tests qui donnent des chiffres, tirés de mon cahier des charges.</td></tr>
+<tr><td>D.ii</td><td>Évaluer de manière critique dans quelle mesure la solution est une réussite par rapport au cahier des charges.</td><td>juger, avec mes chiffres, ce qui a réussi ou non, contrainte par contrainte, et expliquer pourquoi.</td></tr>
+<tr><td>D.iii</td><td>Expliquer comment la solution pourrait être améliorée.</td><td>proposer des améliorations précises, justifiées par mes tests.</td></tr>
+      </tbody>
+    </table>
+  </section>
   <section id="portfolio" data-menu="Mon portfolio" class="bloc" aria-labelledby="t-port">
     <p class="etiquette"><i>🗂️</i> Mon portfolio</p>
     <h2 id="t-port">Un seul document pour tout garder</h2>
-    <p>Ton <strong>portfolio électronique</strong> est un document de présentation avec <strong>une diapositive par aspect</strong>. Tu en remplis quelques-unes à la fin de chaque étape. Ton enseignant te donne le <strong>modèle à copier</strong> et l'endroit où le déposer.</p>
-    <p>Ce site <strong>n'enregistre rien</strong> : les cases à cocher servent seulement à te guider. Ton vrai travail vit dans ton portfolio.</p>
+    <p>Ton <strong>portfolio électronique</strong> est un document de présentation avec <strong>une diapositive par aspect</strong>. Tu en remplis quelques-unes à chaque point d'arrêt. Ton enseignant te donne le <strong>modèle à copier</strong> et l'endroit où le déposer.</p>
+<p>Ce site <strong>n'enregistre rien</strong> : les cases à cocher servent seulement à te guider. Ton vrai travail vit dans ton portfolio.</p>
   </section>
-
-  <section id="e1" data-menu="1 · Rechercher" class="bloc etape" data-etape="1" aria-labelledby="t-e1">
-    <p class="etiquette"><i>🔎</i> Étape 1 · critère A</p>
-    <h2 id="t-e1">Rechercher</h2>
-    <div class="produire">
-      <h3>Ce que je dois produire</h3>
-      <ol>
-        <li><strong>Mon problème précis</strong> : je repars de mon projet 4.1 de l'activité conceptuelle (une difficulté pour comprendre le message du roman) et je dis pour qui, et pourquoi un quiz peut aider (A i).</li>
-        <li><strong>Mon plan de recherche</strong> : des questions classées par priorité, avec des sources primaires (petite enquête) et secondaires (A ii).</li>
-        <li><strong>L'analyse d'un quiz qui existe</strong> : public, mécaniques, interface, ce que je garde.</li>
-        <li><strong>Mes user stories</strong> : 4 besoins de mon public, avec leur critère d'acceptation.</li>
-        <li><strong>Mon énoncé de projet</strong> : quoi, pour qui, pourquoi, et ce que ma recherche a montré (A iii).</li>
-      </ol>
-    </div>
-    <div class="diapos">
-      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
-      <ul>
-        <li>Diapo « Mon problème et mon public »</li>
-        <li>Diapo « Mon plan de recherche et mes résultats » (sans noms)</li>
-        <li>Diapo « L'analyse d'un quiz existant »</li>
-        <li>Diapo « Mes user stories »</li>
-        <li>Diapo « Mon énoncé de projet »</li>
-      </ul>
-    </div>
-    <div class="exemple-p"><h3>💡 Exemple</h3><p>« Je vais créer un quiz sur téléphone pour les élèves de 4e du club lecture, qui ne voient pas que le roman parle de la révolution russe. 4 élèves sur 5 de mon enquête ne connaissent pas Staline. Chaque réponse affichera qui représente qui. »</p></div>
-    <div class="liste-ctrl" data-etape="1">
-      <h3>✅ Ma checklist</h3>
-      <label><input type="checkbox"> <span>Mon problème dit <strong>quelle difficulté, pour qui</strong>, et il est justifié par un fait.</span></label>
-      <label><input type="checkbox"> <span>Mes questions de recherche sont <strong>classées par priorité</strong>.</span></label>
-      <label><input type="checkbox"> <span>J'ai au moins <strong>une source primaire</strong> et <strong>une secondaire</strong>.</span></label>
-      <label><input type="checkbox"> <span>Mes user stories ont un <strong>critère d'acceptation vérifiable</strong>.</span></label>
-      <label><input type="checkbox"> <span>Mon énoncé dit <strong>quoi, pour qui, pourquoi</strong>.</span></label>
-    </div>
-    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="05-recherche.html">chapitre 5</a><span class="dans-sites">chapitre 5 · Recherche</span>, <a class="hors-sites" href="01-propagande.html">chapitre 1</a><span class="dans-sites">chapitre 1 · Propagande</span>.</p>
+  <section id="fil-rouge" data-menu="Le fil rouge" class="bloc" aria-labelledby="t-fil">
+    <p class="etiquette"><i>🧵</i> Le fil rouge</p>
+    <h2 id="t-fil">Séna et Komi et le jeu du tri</h2>
+    <div class="ailleurs"><p>Pour t'aider, chaque tâche montre un exemple <strong>dans un autre contexte</strong> que le tien. Séna et Komi conçoivent un <strong>quiz sur le tri des déchets</strong> pour les élèves de CM2 de l'école primaire voisine, qui jettent tout dans la même poubelle à la cantine. Leur base contient les poubelles, les déchets et les questions ; leur jeu tourne sur la tablette de la classe, avec des cartes imprimées en secours.</p>
+<p>Leur sujet n'est pas le tien : regarde <strong>comment</strong> ils font, puis fais-le avec <em>La Ferme des animaux</em>.</p></div>
   </section>
-
-  <section id="e2" data-menu="2 · Concevoir" class="bloc etape" data-etape="2" aria-labelledby="t-e2">
-    <p class="etiquette"><i>✏️</i> Étape 2 · critère B</p>
-    <h2 id="t-e2">Concevoir</h2>
-    <div class="produire">
-      <h3>Ce que je dois produire</h3>
-      <ol>
-        <li><strong>Mon cahier des charges</strong> : ma fonction principale et une contrainte vérifiable par catégorie (public, contenu, données, règles, interface, message, sécurité) (B i).</li>
-        <li><strong>Le plan de ma base</strong> : mon MCD et mes tables (Merise).</li>
-        <li><strong>Mes règles du jeu</strong>, testées avec un prototype papier.</li>
-        <li><strong>Trois idées différentes</strong> : croquis annotés, maquettes d'écrans (ordinateur et/ou téléphone) ou de plateau (B ii).</li>
-        <li><strong>Mon choix justifié</strong> par le cahier des charges, avec ses limites (B iii).</li>
-      </ol>
-    </div>
-    <div class="diapos">
-      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
-      <ul>
-        <li>Diapo « Mon cahier des charges »</li>
-        <li>Diapo « Le plan de ma base » (MCD + tables)</li>
-        <li>Diapo « Mes règles et le test du prototype papier »</li>
-        <li>Diapo « Mes trois idées »</li>
-        <li>Diapo « Mon choix justifié »</li>
-      </ul>
-    </div>
-    <div class="exemple-p"><h3>💡 Exemple</h3><p>« Je choisis l'idée A : elle respecte 4 contraintes sur 4. L'idée C (ordinateur + téléphones) plaisait plus aux testeurs, mais elle risque de dépasser le temps : je la garde comme amélioration. »</p></div>
-    <div class="liste-ctrl" data-etape="2">
-      <h3>✅ Ma checklist</h3>
-      <label><input type="checkbox"> <span>Chaque contrainte se vérifie par <strong>oui ou non</strong>.</span></label>
-      <label><input type="checkbox"> <span>Mon MCD a des <strong>cardinalités</strong> et mes tables ont leurs <strong>clés</strong>.</span></label>
-      <label><input type="checkbox"> <span>Mes règles ont été <strong>testées sur papier</strong> par un autre groupe.</span></label>
-      <label><input type="checkbox"> <span>Mes trois idées sont <strong>vraiment différentes</strong>.</span></label>
-      <label><input type="checkbox"> <span>Mon choix cite <strong>mon cahier des charges</strong>.</span></label>
-    </div>
-    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="08-cahier-des-charges.html">chapitre 8</a><span class="dans-sites">chapitre 8 · Cahier des charges</span>, <a class="hors-sites" href="03-merise.html">chapitre 3</a><span class="dans-sites">chapitre 3 · Merise</span>, <a class="hors-sites" href="06-regles-du-jeu.html">chapitre 6</a><span class="dans-sites">chapitre 6 · Règles du jeu</span>, <a class="hors-sites" href="07-interfaces.html">chapitre 7</a><span class="dans-sites">chapitre 7 · Interfaces</span>.</p>
-  </section>
-
-  <section id="e3" data-menu="3 · Réaliser" class="bloc etape" data-etape="3" aria-labelledby="t-e3">
-    <p class="etiquette"><i>🛠️</i> Étape 3 · critère C</p>
-    <h2 id="t-e3">Réaliser</h2>
-    <div class="produire">
-      <h3>Ce que je dois produire</h3>
-      <ol>
-        <li><strong>Mon plan logique</strong> : l'algorithme ou l'organigramme de mon jeu et les étapes de réalisation dans l'ordre, avec le temps prévu (C ii).</li>
-        <li><strong>Ma base de données</strong> : construite dans Access (tables, relations, requête), avec au moins 12 questions vérifiées.</li>
-        <li><strong>Mon jeu</strong> : quiz Access, application Thunkable, programme Python ou jeu de plateau avec cartes imprimées depuis Access ; les questions viennent de ma base (C i).</li>
-        <li><strong>Ma pièce 3D</strong> (si mon jeu en a une) : un pion-personnage avec sa clé gravée, ou le moulin du hasard.</li>
-        <li><strong>Mon journal des modifications</strong> : chaque écart avec ma conception, et pourquoi (C iii).</li>
-      </ol>
-    </div>
-    <div class="diapos">
-      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
-      <ul>
-        <li>Diapo « Mon plan logique »</li>
-        <li>Diapo « Ma base » (captures des tables, relations, SQL)</li>
-        <li>Diapo « Mon jeu » (captures à 2 ou 3 moments)</li>
-        <li>Diapo « Mes changements justifiés »</li>
-      </ul>
-    </div>
-    <div class="exemple-p"><h3>💡 Exemple</h3><p>« J'ai remplacé la saisie de la réponse par trois boutons : les testeurs écrivaient « brille babil » sans trait d'union et le quiz disait « Raté ». »</p></div>
-    <div class="liste-ctrl" data-etape="3">
-      <h3>✅ Ma checklist</h3>
-      <label><input type="checkbox"> <span>Mon plan logique est <strong>écrit avant</strong> de programmer.</span></label>
-      <label><input type="checkbox"> <span>Les questions viennent <strong>de ma base</strong>, pas du programme.</span></label>
-      <label><input type="checkbox"> <span>Mon jeu <strong>fonctionne</strong> du début à la fin d'une partie.</span></label>
-      <label><input type="checkbox"> <span>Aucune <strong>donnée personnelle</strong> : pseudos seulement ; images libres ou à moi.</span></label>
-      <label><input type="checkbox"> <span>J'ai noté au moins <strong>deux changements</strong> avec leur raison.</span></label>
-    </div>
-    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="04-access.html">chapitre 4</a><span class="dans-sites">chapitre 4 · Access</span>, <a class="hors-sites" href="09-boucle-de-jeu.html">chapitre 9</a><span class="dans-sites">chapitre 9 · Boucle de jeu</span>, <a class="hors-sites" href="10-base-en-ligne.html">chapitre 10</a><span class="dans-sites">chapitre 10 · Base en ligne</span>, <a class="hors-sites" href="11-animaux-3d.html">chapitre 11</a><span class="dans-sites">chapitre 11 · Animaux en 3D</span>.</p>
-  </section>
-
-  <section id="e4" data-menu="4 · Évaluer" class="bloc etape" data-etape="4" aria-labelledby="t-e4">
-    <p class="etiquette"><i>🧪</i> Étape 4 · critère D</p>
-    <h2 id="t-e4">Évaluer</h2>
-    <div class="produire">
-      <h3>Ce que je dois produire</h3>
-      <ol>
-        <li><strong>Mes tests</strong> : je prépare des tests qui donnent des chiffres (temps de partie, taux de bonnes réponses, nombre de joueurs qui veulent rejouer), tirés de mes critères d'acceptation (D i).</li>
-        <li><strong>Mes résultats</strong> : je fais jouer au moins 3 élèves de mon public et je note les résultats, sans noms.</li>
-        <li><strong>Mon évaluation</strong> : je compare mon jeu à mon cahier des charges, ligne par ligne (D ii).</li>
-        <li><strong>Mes améliorations</strong> : au moins 2 changements précis, justifiés par mes tests (D iii).</li>
-      </ol>
-    </div>
-    <div class="diapos">
-      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
-      <ul>
-        <li>Diapo « Mes tests »</li>
-        <li>Diapo « Mes résultats » (tableau ou graphique)</li>
-        <li>Diapo « Mon évaluation du cahier des charges »</li>
-        <li>Diapo « Mes améliorations »</li>
-      </ul>
-    </div>
-    <div class="exemple-p"><h3>💡 Exemple</h3><p>« Avant de jouer, 1 testeur sur 4 savait qui représente Napoléon ; après une partie, 4 sur 4. Mais 2 testeurs ont dépassé 5 minutes : je passerais à 8 questions. »</p></div>
-    <div class="liste-ctrl" data-etape="4">
-      <h3>✅ Ma checklist</h3>
-      <label><input type="checkbox"> <span>Chaque test mesure <strong>une contrainte</strong> de mon cahier des charges.</span></label>
-      <label><input type="checkbox"> <span>J'ai testé avec <strong>au moins 3 joueurs</strong> de mon public.</span></label>
-      <label><input type="checkbox"> <span>J'ai vérifié mon cahier des charges <strong>ligne par ligne</strong>.</span></label>
-      <label><input type="checkbox"> <span>Mes améliorations sont <strong>précises</strong> et <strong>justifiées</strong>.</span></label>
-    </div>
-    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="08-cahier-des-charges.html">chapitre 8</a><span class="dans-sites">chapitre 8 · Cahier des charges</span>, <a class="hors-sites" href="05-recherche.html">chapitre 5</a><span class="dans-sites">chapitre 5 · Recherche</span>.</p>
-  </section>
-
-  <section id="e5" data-menu="5 · Présenter" class="bloc etape" data-etape="5" aria-labelledby="t-e5">
-    <p class="etiquette"><i>📣</i> Étape 5 · projet communautaire</p>
-    <h2 id="t-e5">Présenter</h2>
-    <div class="produire">
-      <h3>Ce que je dois produire</h3>
-      <ol>
-        <li><strong>Mon portfolio relu</strong> : orthographe, captures nettes, une diapositive par aspect.</li>
-        <li><strong>Ma proposition au club lecture</strong> : comment réutiliser mon quiz pour faire comprendre le message d'une œuvre togolaise ou africaine qui fait réfléchir sur la société.</li>
-        <li><strong>Le dépôt</strong> de mon portfolio, de ma base et de mon jeu, comme l'indique mon enseignant.</li>
-      </ol>
-    </div>
-    <div class="diapos">
-      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
-      <ul>
-        <li>Diapo de titre (mon jeu, mon public)</li>
-        <li>Diapo « Ma proposition au club lecture »</li>
-        <li>Diapo « Mes sources »</li>
-      </ul>
-    </div>
-    <div class="exemple-p"><h3>💡 Exemple</h3><p>« Ma base garde la même structure : il suffit de remplacer la table Personnage et les questions pour faire un quiz sur une autre œuvre. »</p></div>
-    <div class="liste-ctrl" data-etape="5">
-      <h3>✅ Ma checklist</h3>
-      <label><input type="checkbox"> <span>J'ai relu mon portfolio <strong>à voix haute</strong>.</span></label>
-      <label><input type="checkbox"> <span>Mes <strong>sources</strong> sont listées.</span></label>
-      <label><input type="checkbox"> <span>Ma proposition s'appuie sur <strong>ma base et mon quiz</strong>.</span></label>
-      <label><input type="checkbox"> <span>Mon travail est bien <strong>déposé</strong> (je vérifie qu'il s'ouvre).</span></label>
-    </div>
-    
-  </section>
+<nav class="suite-projet" aria-label="Page suivante"><span></span><a class="hors-sites" href="projet-a.html">Recherche et analyse →</a><span class="dans-sites">page « Projet · A » →</span></nav>
 </main>
 </div>
 <script src="unite.js"></script>
 <script src="../../../commun/menus.js"></script>
 
+
 <script>
-/* Le rail avance avec les cases cochées (rien n'est enregistré) */
-(function(){
-  var rail = document.getElementById("rail");
-  function maj(){
-    document.querySelectorAll(".liste-ctrl").forEach(function(l){
-      var c = l.querySelectorAll("input"), n = [].filter.call(c, function(x){ return x.checked; }).length;
-      var li = rail.querySelector('li[data-e="' + l.dataset.etape + '"]');
-      li.querySelector(".prog").textContent = n + "/" + c.length;
-      li.classList.toggle("fini", n === c.length);
-    });
-  }
-  document.addEventListener("change", function(e){ if(e.target.closest(".liste-ctrl")) maj(); });
-  maj();
-})();
+/* Les checklists comptent les cases cochées (rien n'est enregistré) */
+document.querySelectorAll(".liste-ctrl").forEach(function(l){
+  var c = l.querySelectorAll("input"), p = l.querySelector(".prog");
+  function maj(){ var n = [].filter.call(c, function(x){ return x.checked; }).length;
+    p.textContent = n + " / " + c.length; l.classList.toggle("fini", n === c.length); }
+  l.addEventListener("change", maj); maj();
+});
 </script>
 </body>
 </html>
