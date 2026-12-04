@@ -15,6 +15,7 @@
 <script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet */
 (function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
 <style>.board-in{padding-block:14px 16px;gap:8px}.board h1{font-size:clamp(1.5rem,3.5vw,2.1rem)}</style>
+<link rel="stylesheet" href="../../../commun/serein.css"><!-- style serein commun : en dernier -->
 </head>
 <body>
 <header class="board">

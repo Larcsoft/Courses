@@ -1,0 +1,123 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap");
+/* Style « serein » commun à tous les sites de cours (demande de Yao, 2026-12-04)
+   Modèle : le planning hebdomadaire MYP-3 (Word) : fond blanc, bleu de l'école #204394 utilisé
+   avec parcimonie, fonds bleu très pâle (#F5F7FC, #E9EDF7), filets fins #C9D2E8, texte gris
+   anthracite #1F2937, gris doux #5B6478, un seul filet orange fin comme accent, Roboto sans gras lourd.
+   Ce fichier se charge EN DERNIER (après le thème et les styles propres à la page) :
+   il ne change que l'apparence, jamais les textes. Pour revenir à l'ancien style : retirer son <link>. */
+:root{
+  --paper:#FFFFFF; --surface:#FFFFFF; --ink:#1F2937; --muted:#5B6478; --line:#DCE2EF;
+  --bleu:#204394; --bleu-fonce:#17306E; --bleu-pale:#F5F7FC; --bleu-voile:#E9EDF7; --filet:#C9D2E8;
+  --cyan:#3D6CB3; --cyan-soft:#EEF2FA;
+  --accent:#E07A10; --accent-soft:#FDF3EA; --accent-ink:#A65A12;
+  --jaune:#D9B65C; --jaune-soft:#FBF6E8; --jaune-ink:#7A6224;
+  --ok:#3F7F5A; --ok-soft:#EDF5F0; --bad:#B0544C; --bad-soft:#FAEFEE;
+  --pcb:#204394; --pcb-2:#DCE2EF; --pcb-ink:#204394; --silk:#5B6478;
+  --copper:#E07A10; --copper-soft:#FDF3EA; --copper-ink:#A65A12;
+  --f-display:"Roboto", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Roboto", "Segoe UI", system-ui, sans-serif;
+  --ombre:0 0 0 1px #C9D2E8; /* un filet fin à la place des ombres */
+  --r:10px;
+}
+body{background:#fff;color:var(--ink);font-size:16px;line-height:1.65;font-weight:400}
+h1,h2,h3{font-family:var(--f-display);letter-spacing:0!important}
+h2{font-size:clamp(1.3rem,2.6vw,1.6rem);font-weight:700;color:var(--bleu)}
+h3{font-size:1.06rem;font-weight:700;color:var(--ink)}
+strong,b{font-weight:600}
+a{color:var(--bleu)}
+:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
+
+/* ---------- bandeau : clair, titre bleu, un filet orange fin ---------- */
+.board{background:var(--bleu-pale)!important;background-image:none!important;color:var(--ink)!important;border-bottom:1px solid var(--filet)}
+.board::before{display:none!important}
+.board::after{height:3px!important;background:var(--accent)!important;opacity:.85}
+.board-in{padding-block:16px 22px!important}
+.board h1{font-size:clamp(1.6rem,3.6vw,2.2rem)!important;font-weight:700!important;color:var(--bleu)!important}
+.board h1 span{color:inherit!important}
+.silk{color:var(--muted)!important;font-family:var(--f-body)!important;letter-spacing:.06em!important;font-size:.76rem!important}
+.calage,.balise-deco{opacity:.25!important}
+.calage *{stroke:var(--bleu)!important}
+.balise-deco{color:var(--bleu)!important}
+.progression{color:var(--muted)!important;font-family:var(--f-body)!important}
+.progression li{width:9px!important;height:9px!important;border:1.5px solid var(--filet)!important}
+.progression li.fait{background:var(--filet)!important}
+.progression li.ici{background:var(--bleu)!important;border-color:var(--bleu)!important;transform:none!important}
+
+/* menu horizontal (onglets) */
+nav.unite ol{border-bottom:1px solid var(--filet)!important}
+nav.unite a{color:var(--bleu)!important;font-weight:500!important;opacity:.85}
+nav.unite a:hover{background:var(--bleu-voile)!important;opacity:1}
+nav.unite a[aria-current]{background:#fff!important;color:var(--bleu)!important;font-weight:700!important;box-shadow:inset 0 0 0 1px var(--filet),0 1px 0 #fff}
+.parcours a{color:var(--bleu)!important;border-color:var(--filet)!important}
+.parcours a b{background:#fff!important;border-color:var(--filet)!important;color:var(--bleu)}
+.parcours a[aria-current="page"]{background:var(--bleu)!important;color:#fff!important}
+.parcours a[aria-current="page"] b{background:#fff!important;color:var(--bleu)!important;border-color:#fff!important}
+
+/* menu vertical */
+nav.sections{border:1px solid var(--filet)!important;box-shadow:none!important;background:#fff!important}
+nav.sections summary{font-family:var(--f-body)!important;color:var(--bleu)!important;font-weight:700}
+nav.sections a{color:var(--ink)}
+nav.sections a::before{background:var(--bleu-pale)!important;color:var(--muted);font-family:var(--f-body)!important}
+nav.sections a[aria-current]{background:var(--bleu-voile)!important;border-left-color:var(--bleu)!important;font-weight:600!important}
+nav.sections a[aria-current]::before{background:var(--bleu)!important;color:#fff!important}
+nav.sections li.ici>a{background:var(--bleu-voile)!important;color:var(--bleu)!important;border-left-color:var(--bleu)!important;font-weight:700}
+nav.sections li.ici>a::before{background:var(--bleu)!important;color:#fff!important}
+
+/* ---------- étiquettes de partie : petites capitales bleues, sans aplat vif ---------- */
+.etiquette{font-family:var(--f-body)!important;letter-spacing:.08em!important;color:var(--bleu)!important}
+.bloc>.etiquette,#essentiel>.etiquette,#a-ecrire>.etiquette,#exercices>.etiquette,#exercice-cahier>.etiquette{
+  background:var(--bleu-voile)!important;color:var(--bleu)!important;font-weight:700!important;font-size:.72rem!important;padding:.25rem .8rem!important;border-radius:6px!important}
+
+/* ---------- cartes et encadrés : blanc, filet fin, pas d'ombre, pas de liseré coloré ---------- */
+.carte,.exo,.loin,.accroche figure,.tuile,.bloc-ac,.regles div,.callout,.qcard,
+.cartes>div,.trois>div,.questions3 div,.epreuves div,.familles div,.outil a,.outil div,.algo{
+  box-shadow:none!important;border:1px solid var(--filet)!important;border-radius:var(--r)!important;background:#fff}
+.carte,.carte:nth-child(3n+2),.carte:nth-child(3n),.epreuves div{border-top:1px solid var(--filet)!important}
+.carte h3,.carte h3 *{color:var(--bleu)}
+.carte h3 b{background:var(--bleu-voile)!important;color:var(--bleu)!important}
+.carte svg{background:var(--bleu-pale)!important}
+.bloc-ac.groupe{border-left:3px solid var(--accent)!important}
+.bloc-ac h2 i{background:var(--bleu-voile)!important}
+.qcard{background:var(--bleu-pale)!important}
+.qcard .qn{background:var(--bleu-voile)!important;color:var(--bleu)!important}
+.consigne{background:var(--bleu-pale)!important;border:1px solid var(--filet)!important;border-left:3px solid var(--bleu)!important;box-shadow:none!important;border-radius:0 var(--r) var(--r) 0}
+.cahier{background:#fff!important;border:1px solid var(--filet)!important;border-left:3px solid var(--accent)!important;box-shadow:none!important}
+.cahier h3{color:var(--ink)!important}
+.loin summary{font-weight:600!important;color:var(--bleu)}
+.loin summary::after{color:var(--bleu)!important}
+.piege{background:var(--accent-soft)!important;border-left:3px solid var(--accent)!important}
+.phrase{border:1px dashed var(--filet)!important;background:var(--bleu-pale)!important}
+.fil-rouge{background:var(--bleu-voile)!important;color:var(--bleu)!important;font-weight:600!important;border:0}
+.message{background:var(--bleu-pale)!important;color:var(--ink)!important;border:1px solid var(--filet);font-size:.92rem!important}
+.message b{color:var(--bleu)!important}
+.familles div{border-top:3px solid var(--c,var(--filet))!important}
+
+/* tableaux : en-tête bleu comme le planning, filets fins */
+table.t,table.journal{box-shadow:none!important;border:1px solid var(--filet)!important}
+table.t th,table.t td,table.journal th,table.journal td{border-bottom:1px solid var(--line)!important}
+table.t thead th,table.journal th{background:var(--bleu)!important;color:#fff!important;font-weight:600!important}
+
+/* code : reste lisible, mais moins sombre */
+pre.code{box-shadow:none!important;background:#26324A!important}
+code,kbd{background:var(--bleu-voile)}
+
+/* ---------- bas de chapitre ---------- */
+.bilan{background:var(--bleu-pale)!important;color:var(--ink)!important;border:1px solid var(--filet)}
+.bilan h2{color:var(--bleu)!important}
+.bilan input{accent-color:var(--bleu)!important}
+.suite{border-top:1px solid var(--filet)!important}
+.suite a{background:var(--bleu)!important;color:#fff!important;font-weight:600!important}
+.suite .dans-sites{background:#fff!important;color:var(--bleu)!important;border:1px solid var(--bleu)!important}
+
+/* exercices */
+.exo .choix button,.exo .vf button,.exo select,.exo[data-type="ordre"] li{border-width:1px!important;border-color:var(--filet)!important;background:#fff!important}
+.exo button:hover:not(:disabled){border-color:var(--bleu)!important}
+.exo .verifier{background:var(--bleu)!important;font-weight:600!important}
+.exo.reussi{box-shadow:inset 3px 0 0 var(--ok)!important}
+
+/* pages d'accueil et sommaires */
+.etapes a{border-color:var(--filet)!important}
+.etapes a::before{background:var(--bleu-voile)!important;color:var(--bleu)!important;font-family:var(--f-body)!important}
+.etapes a:hover{border-color:var(--bleu)!important}
+.sommaire h2{color:var(--bleu)}
+figure.photo{box-shadow:none!important}
