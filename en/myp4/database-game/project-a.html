@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project · A. Inquiring and analysing · Legacy · Design MYP 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.rail li{position:relative;padding:44px 10px 8px 10px;font-size:.92rem;border-radius:10px;background:var(--paper)}
+.rail li b.n{position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.rail li[aria-current]{outline:3px solid var(--accent);background:var(--accent-soft)}
+.rail a,.rail span.dans-sites{font-weight:700;color:inherit;text-decoration:none;display:block}
+.rail small{display:block;color:var(--muted);font-weight:400}
+.objectifs{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden;font-size:.96rem}
+.objectifs th,.objectifs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.objectifs th{background:#204394;color:#fff}
+.objectifs td:first-child{font-family:"Roboto Mono",monospace;font-weight:700;white-space:nowrap}
+.pas{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
+.pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.pas h3{margin:0}
+.pas p{margin:0}
+.modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
+.modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.modele table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+.modele th,.modele td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.modele th{background:#EEF1F8}
+.modele td.v{height:1.8em}
+.piege{font-size:.95rem;background:#FFF4E0;border-left:5px solid #E07B12;border-radius:8px;padding:8px 12px}
+.ailleurs{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;border-top:6px solid #0E87B5}
+.ailleurs .contexte{background:#E6F4FA;border-radius:10px;padding:8px 12px;font-size:.95rem}
+.ailleurs h3{margin:.4rem 0 0}
+.ailleurs table{border-collapse:collapse;width:100%;font-size:.92rem}
+.ailleurs th,.ailleurs td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ailleurs th{background:#EEF1F8}
+.ailleurs summary{cursor:pointer;font-weight:700;color:#0E5F80}
+details.ailleurs{border-top:0;border-left:6px solid #0E87B5}
+details.ailleurs[open] summary{margin-bottom:6px}
+.officiel{font-size:.92rem;color:var(--muted);font-style:italic;margin:0}
+.lettre{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px 20px;border-left:6px solid #204394;display:grid;gap:8px}
+.lettre p{margin:0}
+.lettre .de{font-size:.9rem;color:var(--muted)}
+.tache{display:grid;gap:12px}
+.arret{display:grid;gap:12px;background:#EAF0FB;border-radius:var(--r);padding:16px 18px;border:2px solid #204394}
+.arret>p{margin:0}
+.tache>p{margin:0}
+.ailleurs pre{background:var(--paper);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.88rem;margin:0}
+.diapos,.liste-ctrl,.etapes-projet li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
+.diapos h3,.liste-ctrl h3{margin:0 0 6px}
+.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
+.diapos{border-left:5px solid #F2B705}
+.liste-ctrl{display:grid;gap:8px}
+.liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
+.liste-ctrl .prog{font-family:"Roboto Mono",monospace;font-size:.85rem;color:var(--muted)}
+.liste-ctrl.fini{background:#E5F4EA}
+.rappel{font-size:.95rem;color:var(--muted)}
+.rappel a{font-weight:600}
+.sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
+.sommative h3{margin:0 0 4px;color:#fff}
+.etapes-projet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.etapes-projet li{display:grid;gap:6px;border-top:6px solid #204394}
+.etapes-projet li:nth-child(2){border-top-color:#0E87B5}.etapes-projet li:nth-child(3){border-top-color:#E07B12}.etapes-projet li:nth-child(4){border-top-color:#B88700}
+.etapes-projet h3{margin:0}
+.etapes-projet ul{margin:0;padding-left:1.2rem;font-size:.95rem}
+.etapes-projet a,.etapes-projet .dans-sites{font-weight:700}
+#intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+#intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
+#intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
+.suite-projet{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.suite-projet a,.suite-projet .dans-sites{background:#204394;color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;text-decoration:none}
+.suite-projet .dans-sites{background:transparent;color:#204394;border:2px solid #204394}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="projet"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design MYP 4 · Legacy · Project</p>
+      <h1>A. <span>Inquiring and analysing</span></h1>
+    </div>
+  </div>
+</header>
+<div class="avec-sections">
+<nav class="sections"></nav>
+<main class="chapitre projet">
+<nav class="rail" aria-label="The project pages"><ol><li><b class="n">★</b><a class="hors-sites" href="project.html">The project</a><span class="dans-sites">page “Project · Home”</span><small>the letter, the steps</small></li><li aria-current="page"><b class="n">A</b><a class="hors-sites" href="project-a.html">Inquiring and analysing</a><span class="dans-sites">page “Project · A”</span><small>problem, research, brief</small></li><li><b class="n">B</b><a class="hors-sites" href="project-b.html">Developing ideas</a><span class="dans-sites">page “Project · B”</span><small>specification, ideas, choice</small></li><li><b class="n">C</b><a class="hors-sites" href="project-c.html">Creating the solution</a><span class="dans-sites">page “Project · C”</span><small>plan, database, game</small></li><li><b class="n">D</b><a class="hors-sites" href="project-d.html">Evaluating</a><span class="dans-sites">page “Project · D”</span><small>tests, success, reading club</small></li></ol></nav>
+
+  <p class="lead">Before inventing your game, you need to understand <strong>who</strong> you are making it for and <strong>what they are missing</strong>. The four strands follow on: each one uses the previous one.</p>
+
+  <section id="a-i" data-menu="A.i · The problem, the audience, the need" class="bloc tache" aria-labelledby="t-a-i">
+    <p class="etiquette"><i>🔎</i> A. Inquiring and analysing</p>
+    <h2 id="t-a-i">A.i · The problem, the audience, the need</h2>
+    <p class="officiel">Strand A.i of the design cycle: Explain and justify the need for a solution to a problem for a specified client/target audience.</p>
+    <p>Start again from your project 4.1 in the conceptual activity. Write your problem in three parts:</p>
+<ol><li><strong>The difficulty</strong>: what do readers not understand in the novel?</li>
+<li><strong>My client</strong>: who exactly (age, class, club, habits), and <strong>how the difficulty affects them</strong>? One audience, not “everybody”.</li>
+<li><strong>The need, explained and justified</strong>: why a game can help, and what happens if nothing changes. Use <strong>a fact</strong>: an observation, a student's answer, a figure.</li></ol>
+    <div class="modele"><span class="ct">✍️ Template to copy into my portfolio</span><p>The … (audience) do not understand … (difficulty). I noticed it: … (fact). They need a game that … It matters, because if nothing changes, …</p></div>
+    
+    <details class="ailleurs"><summary>💡 Sena and Komi's example</summary><p>“The Grade 5 pupils at the nearby school do not know which bin to use. At the canteen, I counted 14 plastic bottles out of 20 in the food-waste bin. They need a short game that teaches them the right habit. If nothing changes, the school compost remains unusable.”</p></details>
+  </section>
+  <section id="a-ii" data-menu="A.ii · My research plan" class="bloc tache" aria-labelledby="t-a-ii">
+    <p class="etiquette"><i>🔎</i> A. Inquiring and analysing</p>
+    <h2 id="t-a-ii">A.ii · My research plan</h2>
+    <p class="officiel">Strand A.ii of the design cycle: Identify and prioritize the primary and secondary research needed to develop a solution to the problem.</p>
+    <p><strong>Primary</strong> research is what you collect yourself (survey, observation, interview). <strong>Secondary</strong> research has already been published by others (book, article, reading guide). Your plan contains at least these four, then you <strong>prioritise</strong> them: without which answer can you not start?</p>
+<ol><li><strong>The message of the novel</strong> (secondary): who represents whom, which propaganda techniques (<a class="hors-sites" href="01-propaganda.html">chapter 1</a><span class="dans-sites">chapter 1 · Propaganda</span>).</li>
+<li><strong>What my audience knows</strong> (primary): 3 questions asked to 5 students, answers counted.</li>
+<li><strong>My questions and their sources</strong> (secondary): where each piece of information comes from, is it checked, was it produced by AI?</li>
+<li><strong>What makes people want to play again</strong> (primary): watch a classmate play a quiz and note what they enjoy or dislike.</li></ol>
+    <div class="modele"><span class="ct">✍️ Template to copy into my portfolio</span><table><thead><tr><th>My question</th><th>Primary or secondary</th><th>Where to look</th><th>Priority (1, 2, 3)</th><th>What I found + source</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    <p class="piege">⚠️ “Will people like my game?” is not a research question: nobody can answer it before testing. Ask instead “How many students in my audience already know …?”</p>
+    
+  </section>
+  <section id="a-iii" data-menu="A.iii · I analyse two existing quizzes" class="bloc tache" aria-labelledby="t-a-iii">
+    <p class="etiquette"><i>🔎</i> A. Inquiring and analysing</p>
+    <h2 id="t-a-iii">A.iii · I analyse two existing quizzes</h2>
+    <p class="officiel">Strand A.iii of the design cycle: Analyse a range of existing products that inspire a solution to the problem.</p>
+    <p>Choose <strong>two</strong> very different question games: a screen quiz and a card or board game, for example. For each one, look at four things:</p>
+<table class="objectifs"><thead><tr><th>I look at</th><th>I ask myself</th></tr></thead><tbody>
+<tr><td>The audience</td><td>Who is it for? How do we know?</td></tr>
+<tr><td>The mechanics</td><td>How you answer, score points, time, lives.</td></tr>
+<tr><td>The interface</td><td>What you see first, button size, colours.</td></tr>
+<tr><td>For me</td><td>Two ideas to reuse, one mistake to avoid.</td></tr></tbody></table>
+    
+    
+    <details class="ailleurs"><summary>💡 Sena and Komi's example</summary><p>Sena analyses an online quiz about the environment: “The answers appear in 4 big colours, easy for Grade 5 pupils to tap (I keep this). But the right answer is never explained: you guess without learning (I avoid this).”</p></details>
+  </section>
+  <section id="a-iv" data-menu="A.iv · My design brief and my user stories" class="bloc tache" aria-labelledby="t-a-iv">
+    <p class="etiquette"><i>🔎</i> A. Inquiring and analysing</p>
+    <h2 id="t-a-iv">A.iv · My design brief and my user stories</h2>
+    <p class="officiel">Strand A.iv of the design cycle: Develop a detailed design brief which summarizes the analysis of relevant research.</p>
+    <p>Your research tells you <strong>your audience's needs</strong>. Write four of them as <strong>user stories</strong>, each with an acceptance criterion: this is what you will check in D (<a class="hors-sites" href="05-research.html">chapter 5</a><span class="dans-sites">chapter 5 · Research</span>). Then summarise everything in your <strong>design brief</strong>: what, for whom, why, and what your research showed.</p>
+    <div class="modele"><span class="ct">✍️ Template to copy into my portfolio</span><p><strong>User story:</strong> As a … I want … so that … · I will know it works if …</p><p><strong>Brief:</strong> I will create … for … who … My research shows that … My game … The questions will come from my database.</p></div>
+    
+    <details class="ailleurs"><summary>💡 Sena and Komi's example</summary><p>“As a Grade 5 pupil, I want to see a picture of the waste item so that I recognise it without reading · it works if each question shows a photo.”</p><p>“We will create a tablet quiz for the Grade 5 pupils at the nearby school, who mix up the bins. 4 pupils out of 5 in our survey do not know where a can goes. Each answer will show the right bin and say why. The questions will come from our database.”</p></details>
+  </section>
+
+  <section id="arret" data-menu="Checkpoint" class="bloc arret" aria-labelledby="t-arret">
+    <p class="etiquette"><i>🛑</i> Checkpoint · end of criterion A</p>
+    <h2 id="t-arret">Before you move on</h2>
+    <p>Check your A with this quick test, then your checklist.</p>
+    <div class="exo" data-type="vraifaux"><p class="q">Good practice or not?</p><ol><li data-reponse="faux" data-explication="Too broad: give the age, class or club.">My audience: “young people”.</li><li data-reponse="vrai" data-explication="That is primary research that gives a fact.">I asked 5 students from my audience and counted their answers.</li><li data-reponse="faux" data-explication="Each question has a checked source.">I copy a question found online without noting where it comes from.</li><li data-reponse="vrai" data-explication="These criteria will become your tests in D.">Each user story has a criterion I can check in testing.</li></ol></div>
+    <div class="diapos">
+      <h3>🖼️ In my portfolio (one slide per aspect)</h3>
+      <ul>
+        <li>Slide “My problem and my audience”</li>
+        <li>Slide “My research plan and my results” (no names)</li>
+        <li>Slide “Two quizzes analysed”</li>
+        <li>Slide “My user stories”</li>
+        <li>Slide “My design brief”</li>
+      </ul>
+    </div>
+    <div class="liste-ctrl">
+      <h3>✅ My checklist <span class="prog"></span></h3>
+      <label><input type="checkbox"> <span>My problem says <strong>which difficulty</strong> and is backed by a fact.</span></label>
+      <label><input type="checkbox"> <span>My <strong>client</strong> is described and the <strong>need</strong> is <strong>explained and justified</strong>.</span></label>
+      <label><input type="checkbox"> <span>My research is <strong>prioritised</strong>, with at least one primary and one secondary source.</span></label>
+      <label><input type="checkbox"> <span>I analysed <strong>two</strong> quizzes or games and noted what I reuse.</span></label>
+      <label><input type="checkbox"> <span>My 4 user stories have a <strong>checkable acceptance criterion</strong>.</span></label>
+      <label><input type="checkbox"> <span>My brief says <strong>what, for whom, why</strong> and what my research showed.</span></label>
+    </div>
+    <p class="rappel">🔁 Need a reminder? <a class="hors-sites" href="01-propaganda.html">chapter 1</a><span class="dans-sites">chapter 1 · Propaganda</span>, <a class="hors-sites" href="05-research.html">chapter 5</a><span class="dans-sites">chapter 5 · Research</span>.</p>
+  </section>
+<nav class="suite-projet" aria-label="Next page"><a class="hors-sites" href="project.html">← The project</a><span class="dans-sites">← page “Project · Home”</span><a class="hors-sites" href="project-b.html">Developing ideas →</a><span class="dans-sites">page “Project · B” →</span></nav>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/exercices.js"></script>
+
+<script>
+/* Les checklists comptent les cases cochées (rien n'est enregistré) */
+document.querySelectorAll(".liste-ctrl").forEach(function(l){
+  var c = l.querySelectorAll("input"), p = l.querySelector(".prog");
+  function maj(){ var n = [].filter.call(c, function(x){ return x.checked; }).length;
+    p.textContent = n + " / " + c.length; l.classList.toggle("fini", n === c.length); }
+  l.addEventListener("change", maj); maj();
+});
+</script>
+</body>
+</html>

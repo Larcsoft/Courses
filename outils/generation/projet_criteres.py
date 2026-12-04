@@ -91,8 +91,28 @@ def lien(fichier, texte, nom_sites):
     return f'<a class="hors-sites" href="{fichier}">{texte}</a><span class="dans-sites">{nom_sites}</span>'
 
 
+TEXTES = {
+ "fr": dict(lang="fr", prog="PEI", chapitre="chapitre", projet="Projet", accueil="Accueil", page="page", rappel="🔁 Besoin d'un rappel ?",
+   rail="Les pages du projet", suivante="Page suivante", checklist="✅ Ma checklist", ouvrir="Ouvrir →",
+   tache="Tâche", officiel="Intitulé officiel", mots="Avec mes mots : je suis capable de…",
+   client_m="La lettre du client", defi="Le défi", cours_m="Avant de commencer", cours_h="Les cours qui t'aident",
+   etapes_m="Les étapes", etapes_h="Quatre étapes, une page chacune", eval_m="Ce qui sera évalué",
+   port_m="Mon portfolio", port_h="Un seul document pour tout garder", fil_m="Le fil rouge",
+   modele="✍️ Modèle à recopier dans mon portfolio", cycle="du cycle de design :", arret_m="Point d'arrêt",
+   arret_e="Point d'arrêt · fin du critère", arret_h="Avant de passer à la suite", diapos="🖼️ Dans mon portfolio (une diapositive par aspect)"),
+ "en": dict(lang="en", prog="MYP", chapitre="chapter", projet="Project", accueil="Home", page="page", rappel="🔁 Need a reminder?",
+   rail="The project pages", suivante="Next page", checklist="✅ My checklist", ouvrir="Open →",
+   tache="Strand", officiel="Official wording", mots="In my own words: I can…",
+   client_m="The client's letter", defi="The challenge", cours_m="Before you start", cours_h="The lessons that help you",
+   etapes_m="The steps", etapes_h="Four steps, one page each", eval_m="What will be assessed",
+   port_m="My portfolio", port_h="One single document to keep everything", fil_m="The common thread",
+   modele="✍️ Template to copy into my portfolio", cycle="of the design cycle:", arret_m="Checkpoint",
+   arret_e="Checkpoint · end of criterion", arret_h="Before you move on", diapos="🖼️ In my portfolio (one slide per aspect)"),
+}
+
 class Unite:
-    def __init__(self, *, niveau, titre_unite, deco, css, integre, chapitres, pages, fil_nom):
+    def __init__(self, *, niveau, titre_unite, deco, css, integre, chapitres, pages, fil_nom, lang="fr"):
+        self.t = TEXTES[lang]
         self.niveau, self.titre_unite, self.deco, self.css, self.integre = niveau, titre_unite, deco, css, integre
         self.chapitres = chapitres          # {n: (fichier, nom)}
         self.pages = pages                  # [(fichier, lettre ou "", libellé, sous-titre)]
@@ -101,31 +121,34 @@ class Unite:
     # ---------- briques ----------
     def rappel(self, *nums):
         if not nums: return ""
-        l = ", ".join(lien(self.chapitres[n][0], f"chapitre {n}", f"chapitre {n} · {self.chapitres[n][1]}") for n in nums)
-        return f'<p class="rappel">🔁 Besoin d\'un rappel ? {l}.</p>'
+        l = ", ".join(lien(self.chapitres[n][0], f"{self.t['chapitre']} {n}", f"{self.t['chapitre']} {n} · {self.chapitres[n][1]}") for n in nums)
+        return f'<p class="rappel">{self.t["rappel"]} {l}.</p>'
+
+    def nom_page(self, lettre):
+        q = "« " if self.t["lang"] == "fr" else "“"; r = " »" if self.t["lang"] == "fr" else "”"
+        return f"{self.t['page']} {q}{self.t['projet']} · {lettre or self.t['accueil']}{r}"
 
     def rail(self, ici):
         lis = []
         for f, lettre, lib, sous in self.pages:
             cur = ' aria-current="page"' if f == ici else ""
             n = lettre or "★"
-            lis.append(f'<li{cur}><b class="n">{n}</b>{lien(f, lib, "page « Projet · " + (lettre or "Accueil") + " »")}<small>{sous}</small></li>')
-        return '<nav class="rail" aria-label="Les pages du projet"><ol>' + "".join(lis) + "</ol></nav>"
+            lis.append(f'<li{cur}><b class="n">{n}</b>{lien(f, lib, self.nom_page(lettre))}<small>{sous}</small></li>')
+        return '<nav class="rail" aria-label="' + self.t["rail"] + '"><ol>' + "".join(lis) + "</ol></nav>"
 
     def suite(self, ici):
         fs = [p[0] for p in self.pages]; i = fs.index(ici); out = []
         if i > 0:
-            p = self.pages[i-1]; out.append(lien(p[0], "← " + p[2], "← page « Projet · " + (p[1] or "Accueil") + " »"))
+            p = self.pages[i-1]; out.append(lien(p[0], "← " + p[2], "← " + self.nom_page(p[1])))
         else: out.append("<span></span>")
         if i < len(fs) - 1:
-            p = self.pages[i+1]; out.append(lien(p[0], p[2] + " →", "page « Projet · " + p[1] + " » →"))
-        return '<nav class="suite-projet" aria-label="Page suivante">' + "".join(out) + "</nav>"
+            p = self.pages[i+1]; out.append(lien(p[0], p[2] + " →", self.nom_page(p[1]) + " →"))
+        return '<nav class="suite-projet" aria-label="' + self.t["suivante"] + '">' + "".join(out) + "</nav>"
 
-    @staticmethod
-    def checklist(items):
+    def checklist(self, items):
         cases = "\n".join(f'      <label><input type="checkbox"> <span>{i}</span></label>' for i in items)
         return f'''    <div class="liste-ctrl">
-      <h3>✅ Ma checklist <span class="prog"></span></h3>
+      <h3>{self.t["checklist"]} <span class="prog"></span></h3>
 {cases}
     </div>'''
 
@@ -134,11 +157,11 @@ class Unite:
         links = "\n".join(f'<link rel="stylesheet" href="../../../commun/{c}">' for c in self.css)
         exo = '<script src="../../../commun/exercices.js"></script>' if avec_exos else ""
         return f'''<!doctype html>
-<html lang="fr">
+<html lang="{self.t['lang']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{titre_page} · {self.titre_unite} · Design PEI {self.niveau}</title>
+<title>{titre_page} · {self.titre_unite} · Design {self.t['prog']} {self.niveau}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {links}
@@ -151,7 +174,7 @@ class Unite:
     <nav class="unite" data-partie="projet"></nav>
     {self.deco}
     <div>
-      <p class="silk">Design PEI {self.niveau} · {self.titre_unite} · Projet</p>
+      <p class="silk">Design {self.t['prog']} {self.niveau} · {self.titre_unite} · {self.t['projet']}</p>
       <h1>{h1}</h1>
     </div>
   </div>
@@ -175,58 +198,60 @@ class Unite:
     def table_eval(self, taches):
         rows = "\n".join(f'<tr><td>{t["code"]}</td><td>{t["officiel"]}</td><td>{t["mots"]}</td></tr>' for t in taches)
         return f'''<table class="objectifs">
-      <thead><tr><th>Tâche</th><th>Intitulé officiel</th><th>Avec mes mots : je suis capable de…</th></tr></thead>
+      <thead><tr><th>{self.t["tache"]}</th><th>{self.t["officiel"]}</th><th>{self.t["mots"]}</th></tr></thead>
       <tbody>
 {rows}
       </tbody>
     </table>'''
 
     def page_accueil(self, d):
+        T = self.t
         """d : fichier, h1, lead, lettre (html), cours (html), etapes [(fichier, lettre, titre, texte)], taches, evaluation (html), fil_rouge (titre, html), portfolio (html), defis (html, optionnel)"""
-        et = "\n".join(f'      <li><h3>{l} · {t}</h3><p>{x}</p>{lien(f, "Ouvrir →", "page « Projet · " + l + " »")}</li>' for f, l, t, x in d["etapes"])
+        et = "\n".join(f'      <li><h3>{l} · {t}</h3><p>{x}</p>{lien(f, self.t["ouvrir"], self.nom_page(l))}</li>' for f, l, t, x in d["etapes"])
         contenu = f'''
   <p class="lead">{d["lead"]}</p>
-  <section id="client" data-menu="La lettre du client" class="bloc" aria-labelledby="t-client">
-    <p class="etiquette"><i>✉️</i> Le défi</p>
-    <h2 id="t-client">La lettre du client</h2>
+  <section id="client" data-menu="{T["client_m"]}" class="bloc" aria-labelledby="t-client">
+    <p class="etiquette"><i>✉️</i> {T["defi"]}</p>
+    <h2 id="t-client">{T["client_m"]}</h2>
     <div class="lettre">{d["lettre"]}</div>
     {d.get("defis", "")}
   </section>
-  <section id="cours" data-menu="Avant de commencer" class="bloc" aria-labelledby="t-cours">
-    <p class="etiquette"><i>📚</i> Avant de commencer</p>
-    <h2 id="t-cours">Les cours qui t'aident</h2>
+  <section id="cours" data-menu="{T["cours_m"]}" class="bloc" aria-labelledby="t-cours">
+    <p class="etiquette"><i>📚</i> {T["cours_m"]}</p>
+    <h2 id="t-cours">{T["cours_h"]}</h2>
     {d["cours"]}
   </section>
-  <section id="etapes" data-menu="Les étapes" class="bloc" aria-labelledby="t-etapes">
-    <p class="etiquette"><i>🧭</i> Les étapes</p>
-    <h2 id="t-etapes">Quatre étapes, une page chacune</h2>
+  <section id="etapes" data-menu="{T["etapes_m"]}" class="bloc" aria-labelledby="t-etapes">
+    <p class="etiquette"><i>🧭</i> {T["etapes_m"]}</p>
+    <h2 id="t-etapes">{T["etapes_h"]}</h2>
     <ol class="etapes-projet">
 {et}
     </ol>
   </section>
-  <section id="evaluation" data-menu="Ce qui sera évalué" class="bloc" aria-labelledby="t-eval">
-    <p class="etiquette"><i>🎯</i> Ce qui sera évalué</p>
-    <h2 id="t-eval">Ce qui sera évalué</h2>
+  <section id="evaluation" data-menu="{T["eval_m"]}" class="bloc" aria-labelledby="t-eval">
+    <p class="etiquette"><i>🎯</i> {T["eval_m"]}</p>
+    <h2 id="t-eval">{T["eval_m"]}</h2>
     {d["evaluation"]}
     {self.table_eval(d["taches"])}
   </section>
-  <section id="portfolio" data-menu="Mon portfolio" class="bloc" aria-labelledby="t-port">
-    <p class="etiquette"><i>🗂️</i> Mon portfolio</p>
-    <h2 id="t-port">Un seul document pour tout garder</h2>
+  <section id="portfolio" data-menu="{T["port_m"]}" class="bloc" aria-labelledby="t-port">
+    <p class="etiquette"><i>🗂️</i> {T["port_m"]}</p>
+    <h2 id="t-port">{T["port_h"]}</h2>
     {d["portfolio"]}
   </section>
-  <section id="fil-rouge" data-menu="Le fil rouge" class="bloc" aria-labelledby="t-fil">
-    <p class="etiquette"><i>🧵</i> Le fil rouge</p>
+  <section id="fil-rouge" data-menu="{T["fil_m"]}" class="bloc" aria-labelledby="t-fil">
+    <p class="etiquette"><i>🧵</i> {T["fil_m"]}</p>
     <h2 id="t-fil">{d["fil_rouge"][0]}</h2>
     <div class="ailleurs">{d["fil_rouge"][1]}</div>
   </section>'''
-        return self.html(d["fichier"], "Projet", d["h1"], contenu)
+        return self.html(d["fichier"], T["projet"], d["h1"], contenu)
 
     def page_critere(self, c):
+        T = self.t
         """c : fichier, lettre, titre, intro, taches [{code, titre, officiel, mots, html, modele, piege, exemple}], extra (html), exo_titre, exo, diapos, check, rappels"""
         secs = []
         for t in c["taches"]:
-            m = f'<div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span>{t["modele"]}</div>' if t.get("modele") else ""
+            m = f'<div class="modele"><span class="ct">{T["modele"]}</span>{t["modele"]}</div>' if t.get("modele") else ""
             pg = f'<p class="piege">⚠️ {t["piege"]}</p>' if t.get("piege") else ""
             ex = f'<details class="ailleurs"><summary>💡 {self.fil_nom}</summary>{t["exemple"]}</details>' if t.get("exemple") else ""
             ident = t["code"].lower().replace(".", "-")
@@ -234,7 +259,7 @@ class Unite:
   <section id="{ident}" data-menu="{t["code"]} · {t["titre"]}" class="bloc tache" aria-labelledby="t-{ident}">
     <p class="etiquette"><i>{c["icone"]}</i> {c["etiquette"]}</p>
     <h2 id="t-{ident}">{t["code"]} · {t["titre"]}</h2>
-    <p class="officiel">Tâche {t["code"]} du cycle de design : {t["officiel"]}</p>
+    <p class="officiel">{T["tache"]} {t["code"]} {T["cycle"]} {t["officiel"]}</p>
     {t["html"]}
     {m}
     {pg}
@@ -245,13 +270,13 @@ class Unite:
   <p class="lead">{c["intro"]}</p>
 {"".join(secs)}
 {c.get("extra", "")}
-  <section id="arret" data-menu="Point d'arrêt" class="bloc arret" aria-labelledby="t-arret">
-    <p class="etiquette"><i>🛑</i> Point d'arrêt · fin du critère {c["lettre"]}</p>
-    <h2 id="t-arret">Avant de passer à la suite</h2>
+  <section id="arret" data-menu="{T["arret_m"]}" class="bloc arret" aria-labelledby="t-arret">
+    <p class="etiquette"><i>🛑</i> {T["arret_e"]} {c["lettre"]}</p>
+    <h2 id="t-arret">{T["arret_h"]}</h2>
     <p>{c["exo_titre"]}</p>
     {c["exo"]}
     <div class="diapos">
-      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
+      <h3>{T["diapos"]}</h3>
       <ul>
 {diapos}
       </ul>
@@ -260,7 +285,7 @@ class Unite:
     {self.rappel(*c["rappels"])}
   </section>'''
         h1 = f'{c["lettre"]}. <span>{c["titre"]}</span>'
-        return self.html(c["fichier"], f'Projet · {c["lettre"]}. {c["titre"]}', h1, contenu, avec_exos=True)
+        return self.html(c["fichier"], f'{T["projet"]} · {c["lettre"]}. {c["titre"]}', h1, contenu, avec_exos=True)
 
     def ecrire(self, fichier, html):
         assert not re.search(r"(sites|docs|drive|classroom)\.google\.com|arc-en-ciel", html), fichier
