@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The component box · Design MYP 2 · Interactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="composants"></nav>
+    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
+    <div>
+      <p class="silk">Design MYP 2 · Interactions · Choose, change, copy</p>
+      <h1>The component <span>box</span></h1>
+    </div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections"></nav>
+<main class="chapitre">
+
+  <section id="fabrique-ta-page" data-menu="Build your page" class="bloc" aria-labelledby="t-fab">
+    <p class="etiquette"><i>🧰</i> Build your page</p>
+    <h2 id="t-fab">Your page in 3 steps</h2>
+    <p class="lead">Here, you try a ready-made page. To <strong>add, move or remove components</strong>, open <a href="editor.html">the component editor</a>.</p>
+    <div class="etapes-fab">
+      <div class="etape-fab"><b>1</b><h3>Choose the page you are making</h3><div id="choix-page"></div></div>
+      <div class="etape-fab"><b>2</b><h3>Choose your colours</h3><p class="prose">In the yellow frame 🎨: the whole site changes at once.</p></div>
+      <div class="etape-fab"><b>3</b><h3>Change the texts, then copy your page</h3>
+        <p class="prose">Change the texts in the code on the left: the result changes on the right. When it is right, click on <strong>📋 Copy my whole page</strong>, then paste it into an empty file or into Google Sites.</p></div>
+    </div>
+    <div class="atelier" id="fabrique" data-simple data-hauteur="560"></div>
+  </section>
+
+  <section id="tous" data-menu="All the components" class="bloc" aria-labelledby="t-tous">
+    <p class="etiquette"><i>📦</i> All the components</p>
+    <h2 id="t-tous">The 8 components of your site</h2>
+    <p class="lead">Each page uses the header, the menu and the footer, plus a component of its own. You can also add a component from another page, for example the video player.</p>
+    <div id="catalogue"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="components/liste.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+<script src="../../../commun/boite-composants.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!--
+Component : Video player
+Used for : showing a YouTube video on your page (a tutorial, a demonstration of your passion).
+You can change : the title and the sentence · the video (replace YOUR_VIDEO_ID) · the maximum width of the player
+Challenge : find a video for your passion, check it with your teacher, then put its ID in the player.
+Watch out : the ID is the 11 characters after “v=” in the YouTube address (example: youtube.com/watch?v=abcdEFGH123). The video plays on your published site; in the workshop, you only see its place.
+-->
+<style>
+/* ===== Video player ===== */
+.video { max-width: 800px; margin: 30px auto; padding: 0 16px; }   /* ✏️ maximum width */
+.video h2 { font-family: var(--heading-font); color: var(--main-colour); }
+.video iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;     /* the shape of a TV screen */
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.video p { color: gray; font-size: 15px; }
+</style>
+
+<section class="video">
+  <h2>🎬 Watch how I do it</h2>
+  <iframe src="https://www.youtube-nocookie.com/embed/YOUR_VIDEO_ID" title="Video: my tutorial" allowfullscreen></iframe>
+  <p>Video chosen to learn how to draw a face.</p>
+</section>

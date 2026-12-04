@@ -1,0 +1,26 @@
+<!--
+Component : Header
+Used for : showing the title of your site, at the very top of each page.
+You can change : the title and the emoji · the sentence · the position of the text (text-align) · the height (padding)
+Challenge : put the text on the left, then make the title bigger, 50px.
+-->
+<style>
+/* ===== Header ===== */
+.top {
+  background: var(--main-colour);  /* the main colour chosen at the top */
+  color: white;                    /* ✏️ text colour */
+  text-align: center;              /* ✏️ left = on the left, center = in the middle */
+  padding: 40px 20px;              /* ✏️ bigger = taller header */
+}
+.top h1 {
+  font-family: var(--heading-font); /* the font chosen at the top */
+  font-size: 40px;                  /* ✏️ size of the title */
+  margin: 0;
+}
+.top p { font-size: 20px; margin: 8px 0 0; }
+</style>
+
+<header class="top">
+  <h1>🎨 The drawing corner</h1>
+  <p>Sharing our drawings, learning together.</p>
+</header>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9. Tinkercad workshop · Design MYP 2 · Interactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+
+.formule{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--surface);border-radius:var(--r);box-shadow:var(--ombre);padding:18px;justify-content:center}
+.formule span{border-radius:10px;padding:14px 16px;text-align:center;font-weight:700;line-height:1.3}
+.formule small{font-weight:400;font-family:var(--f-mono);font-size:.8rem}
+.formule b{font-size:1.6rem;color:var(--muted)}
+.f-plein{background:#E0533D;color:#fff}
+.f-trou{background:repeating-linear-gradient(45deg,#fff 0 6px,#D7DCE6 6px 12px);border:2px dashed #8A90A6}
+.f-res{background:var(--accent-soft);color:var(--accent-ink);border:3px solid #E0533D}
+
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
+    <div>
+      <p class="silk">Design MYP 2 · Interactions · about 1 h 30</p>
+      <h1><span>Tinkercad</span> workshop</h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="9"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">From your sketch to a 3D object</h2>
+    <p class="lead">In chapter 8, you drew your message box with all its dimensions. Today, you <strong>model</strong> it in 3D in <strong>Tinkercad</strong>, free software that works in the browser. The file you get can be sent to a 3D printer.</p>
+    <p class="prose">🔐 Your teacher gives you the <strong>class code</strong> to log in to Tinkercad, without an e-mail address.</p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">Modelling = adding and removing shapes</h2>
+    <div class="duo">
+      <div class="prose" style="display:grid;gap:8px">
+        <p>In Tinkercad, every object is made of <strong>simple shapes</strong> (box, cylinder, sphere…).</p>
+        <p>A <strong>solid</strong> shape adds material. A <strong>hole</strong> shape removes some.</p>
+        <p>When you <strong>group</strong> a solid shape and a hole, the hole hollows out the solid shape. That is how you make a hollow box, a slot or a hole.</p>
+      </div>
+      <div class="formule" aria-label="Solid box plus hole, grouped, give a hollow box">
+        <span class="f-plein">solid block<br><small>90 × 68 × 91</small></span><b>+</b>
+        <span class="f-trou">hole<br><small>84 × 62</small></span><b>=</b>
+        <span class="f-res">hollow box<br><small>3 mm walls</small></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="outils" data-menu="The tools" data-niveau="2" class="bloc" aria-labelledby="t-outils">
+    <h3 id="t-outils" style="font-size:1.35rem">The 7 tools you need</h3>
+    <table class="journal"><thead><tr><th>Tool</th><th>Where to find it</th><th>Used for</th></tr></thead><tbody><tr><td>🟥 <strong>Box</strong> (solid shape)</td><td>right-hand panel, “Basic Shapes”</td><td>making a solid block</td></tr><tr><td>⬜ <strong>Hole</strong> (empty shape, striped)</td><td>at the top of each shape, click on “Hole”</td><td>hollowing out: the shape removes material</td></tr><tr><td>📏 <strong>Ruler</strong></td><td>right-hand panel (or R key)</td><td>reading and typing the exact dimensions, in mm</td></tr><tr><td>🔗 <strong>Group</strong></td><td>at the top (or Ctrl + G)</td><td>putting the shapes together: the hole hollows out the block</td></tr><tr><td>↔️ <strong>Align</strong></td><td>at the top (or L key)</td><td>centring a shape on another one</td></tr><tr><td>⬆️ <strong>Black arrow</strong></td><td>above a selected shape</td><td>moving a shape up or down</td></tr><tr><td>🔤 <strong>Text</strong></td><td>“Basic Shapes”</td><td>writing a title in relief</td></tr></tbody></table>
+    <p class="prose">🖱️ To turn around the object: hold down the right mouse button. To zoom: the mouse wheel.</p>
+  </section>
+
+  <section id="etapes" data-menu="Workshop: my box" class="bloc" aria-labelledby="t-etapes">
+    <p class="etiquette"><i>🛠️</i> Workshop</p>
+    <h2 id="t-etapes">Model your box in 7 steps</h2>
+    <p>Keep your dimensioned sketch in front of you: each measurement comes from it.</p>
+    <ol class="mode-emploi">
+      <li><b>The outer block</b>Place a <strong>Box</strong>. With the ruler, type the <strong>outside</strong> dimensions from your sketch (example: 90 × 68 × 91 mm).</li><li><b>The hollow</b>Place a second box and turn it into a <strong>Hole</strong>. Type the <strong>inside</strong> dimensions (84 × 62 mm), and a height bigger than the block.</li><li><b>Centre and raise</b>Select both shapes, click on <strong>Align</strong> and centre them. Raise the hole by the thickness of the bottom (3 mm) with the black arrow.</li><li><b>Group</b>Select everything and click on <strong>Group</strong>: you get a hollow box, open at the top.</li><li><b>The lid</b>Place a new box of the outside size, 3 mm high. Add a <strong>hole</strong> for the slot (78 × 5 mm), centre it, group.</li><li><b>The decoration</b>With the <strong>Text</strong> shape, write the title of your box in relief on the front or on the lid.</li><li><b>Check and export</b>Check each dimension with the ruler. Place the lid next to the box (not on it), then <strong>Export</strong> → <strong>.STL</strong> for 3D printing.</li>
+    </ol>
+    <p class="prose">🧯 The hole does not hollow out? Check that you have <strong>grouped</strong> the two shapes. The box has no bottom? The hole is too low: raise it by the thickness of the bottom.</p>
+  </section>
+
+  <section id="verifier" data-menu="Checking" data-niveau="2" class="bloc" aria-labelledby="t-verif">
+    <h3 id="t-verif" style="font-size:1.35rem">Before exporting, I check</h3>
+    <div class="consigne large">
+      <label><input type="checkbox"> The outside dimensions are those of my sketch.</label><br>
+      <label><input type="checkbox"> The box is hollow and has a bottom.</label><br>
+      <label><input type="checkbox"> The slot is a little longer than the folded paper.</label><br>
+      <label><input type="checkbox"> The lid is the same size as the box.</label><br>
+      <label><input type="checkbox"> The title is readable.</label><br>
+      <label><input type="checkbox"> The lid is placed next to the box, flat.</label>
+    </div>
+  </section>
+
+  <section id="a-ecrire" data-menu="To write" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> To write in your exercise book</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">Tinkercad workshop</h3>
+      <ul>
+        <li><strong>Modelling</strong> means making the object in 3D on the computer before making it for real.</li>
+        <li>A <strong>solid</strong> shape adds material, a <strong>hole</strong> removes some.</li>
+        <li><strong>Grouping</strong> a solid shape and a hole hollows out the shape.</li>
+        <li>I type the dimensions from my sketch with the <strong>ruler</strong>, then I export as <strong>.STL</strong> for the 3D printer.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercises on the site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercises on the site</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="Hole|Group|Ruler|Align">
+        <p class="q">Which tool for…?</p>
+        <ol>
+          <li data-reponse="Hole">Turning a shape into one that hollows out.</li>
+          <li data-reponse="Ruler">Typing an exact dimension in millimetres.</li>
+          <li data-reponse="Align">Centring the hollow in the block.</li>
+          <li data-reponse="Group">Making the hole really hollow out.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="ordre" data-explication="The block, the hollow, centre and raise, group, then check and export.">
+        <p class="q">Put back in order.</p>
+        <ol>
+          <li>I place the block with the outside dimensions.</li>
+          <li>I place the hole with the inside dimensions.</li>
+          <li>I align and raise the hole.</li>
+          <li>I group.</li>
+          <li>I check and export as .STL.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="If the hole starts at the floor, it goes right through: it must be raised by the thickness of the bottom.">
+        <p class="q">After “Group”, Nadia sees that her box has no bottom. Why?</p>
+        <div class="choix"><button>The block is too big.</button><button data-ok>The hole was not raised by the thickness of the bottom.</button><button>She forgot the text.</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">True or false?</p>
+        <ol>
+          <li data-reponse="vrai" data-explication="Tinkercad works in millimetres, like the sketch.">In Tinkercad, the dimensions are in millimetres.</li>
+          <li data-reponse="faux" data-explication="For the 3D printer, we export as .STL.">To print in 3D, I export a .PNG image.</li>
+          <li data-reponse="vrai" data-explication="Placed flat, each piece prints without supports.">We place the lid next to the box, flat, before exporting.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercise in your exercise book" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercise in your exercise book</p>
+    <h2 id="t-cahier">My modelling log</h2>
+    <div class="consigne">
+      <ol>
+        <li>Take a screenshot of your finished box and stick it (or draw it) in your exercise book.</li>
+        <li>Write down each dimension you typed in Tinkercad, next to the one on your sketch. Are they all the same?</li>
+        <li>Write down a problem you had and how you solved it.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Going further</p>
+    <details class="loin">
+      <summary id="t-loin">A lid that stays on by itself</summary>
+      <div class="dedans"><p>Under the lid, add a rim: a frame a little smaller than the inside of the box (take off 0.5 mm on each side). It fits into the box and the lid no longer slides.</p></div>
+    </details>
+    <details class="loin">
+      <summary>Rounded corners</summary>
+      <div class="dedans"><p>Replace the box with the <strong>“Rounded box”</strong> shape and set the radius: the box is softer to the touch and stronger.</p></div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> place shapes and type their dimensions with the ruler;</label>
+    <label><input type="checkbox"> hollow out a shape with a hole and the Group tool;</label>
+    <label><input type="checkbox"> model my message box from my dimensioned sketch;</label>
+    <label><input type="checkbox"> check my model and export it as .STL.</label>
+    <p><em>Remember: a solid shape adds, a hole removes, and Group puts them together. Each dimension comes from my sketch.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="components/liste.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

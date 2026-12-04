@@ -1,0 +1,30 @@
+<!--
+Component : Text + image
+Used for : presenting your passion with an image and a few sentences (home page).
+You can change : the title and the text · the image (src = its address, alt = its description) · the width of the image
+Challenge : add a third paragraph, then make the image smaller (250px).
+-->
+<style>
+/* ===== Text + image ===== */
+.text-image {
+  display: flex;        /* the image and the text side by side */
+  flex-wrap: wrap;      /* one under the other on a phone */
+  align-items: center;
+  gap: 24px;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+.text-image img { width: 320px; border-radius: 12px; }   /* ✏️ width of the image */
+.text-image div { flex: 1; min-width: 250px; }
+.text-image h2 { font-family: var(--heading-font); color: var(--main-colour); margin-top: 0; }
+</style>
+
+<section class="text-image">
+  <img src="https://larcsoft.github.io/Courses/en/myp2/websites/components/images/carnet.svg" alt="An open sketchbook">
+  <div>
+    <h2>Welcome!</h2>
+    <p>Here, we share our drawings, our tips and our progress. Beginner or expert, everyone has a place.</p>
+    <p>Our golden rule: we encourage, we never make fun.</p>
+  </div>
+</section>

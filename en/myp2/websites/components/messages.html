@@ -1,0 +1,32 @@
+<!--
+Component : Message wall
+Used for : showing kind messages (the same ones as in the class message box).
+You can change : the title and the sentence · the messages · the number of messages (copy a p class="message" line) · the colour of the messages
+Challenge : write 3 messages of your own, then give one of them the class “message other”.
+-->
+<style>
+/* ===== Message wall ===== */
+.messages { max-width: 1100px; margin: 30px auto; padding: 0 16px; text-align: center; }
+.messages h2 { font-family: var(--heading-font); color: var(--main-colour); }
+.message {
+  display: inline-block;
+  vertical-align: top;
+  width: 230px;                          /* ✏️ width of a message */
+  background: var(--accent-colour);      /* the accent colour chosen at the top */
+  color: white;
+  font-size: 18px;
+  padding: 16px 20px;
+  margin: 8px;
+  border-radius: 16px;
+}
+.message.other { background: var(--main-colour); }   /* ✏️ a 2nd colour */
+</style>
+
+<section class="messages">
+  <h2>Our kind messages 💛</h2>
+  <p>These messages also appear, at random, in the class message box.</p>
+  <p class="message">Your drawing today is better than yesterday's!</p>
+  <p class="message other">Every mistake teaches you something.</p>
+  <p class="message">Thank you for sharing your work with us.</p>
+  <p class="message other">You are allowed to start again.</p>
+</section>

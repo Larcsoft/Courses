@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11. The design specification and design ideas · Design MYP 2 · Interactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+
+.ex-v{background:var(--surface);border-radius:var(--r);box-shadow:var(--ombre);padding:14px 18px;border-top:5px solid #2E8B57}
+.ex-v.non{border-top-color:#C0392B}
+.maquette{display:grid;gap:8px;max-width:520px;background:#fff;border:2px dashed #9AA3B8;border-radius:var(--r);padding:14px;font-family:var(--f-mono);font-size:.85rem}
+.maquette .zone{border:2px solid #C9CFDB;border-radius:8px;padding:10px 12px;display:grid;gap:2px}
+.maquette small{color:var(--muted)}
+.maquette .z-entete{min-height:70px;border-color:var(--pcb)}
+.maquette .z-texte{min-height:110px}
+.maquette .z-aide{border-color:var(--accent);background:var(--accent-soft)}
+
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
+    <div>
+      <p class="silk">Design MYP 2 · Interactions · about 1 h</p>
+      <h1>The design specification and <span>design ideas</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="11"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">How will I know that my site is successful?</h2>
+    <p class="lead">“My site must be nice and safe.” It is a good intention… but at the end of the project, how do you check it? Nice for whom? Safe how? Before making it, we write what the site <strong>must do</strong> and what it <strong>must respect</strong>, in a way that we can <strong>check</strong>. This is the <strong>design specification</strong>.</p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">From the design specification to the mock-up</h2>
+    <ol class="mode-emploi">
+      <li><b>I write the main function</b>What my site must do, in one sentence.</li>
+      <li><b>I list the requirements</b>What it must respect, and that I will be able to check.</li>
+      <li><b>I draw 3 sketches</b>Three really different ideas for the home page.</li>
+      <li><b>I choose and make the mock-up</b>I justify my choice, then I annotate my mock-up.</li>
+    </ol>
+  </section>
+
+  <section id="fonction" data-menu="The main function" data-niveau="2" class="bloc" aria-labelledby="t-fp">
+    <h3 id="t-fp" style="font-size:1.35rem">1 · The main function, in one sentence</h3>
+    <p>It comes from your final task and your research. It always follows the same model:</p>
+    <p class="consigne large"><strong>My site must allow</strong> [my community] <strong>to</strong> [what it does together] <strong>while feeling respected and safe</strong>.</p>
+    <p class="prose">Example: “My site must allow the students at school who draw to share their drawings while feeling respected and safe.”</p>
+  </section>
+
+  <section id="contraintes" data-menu="The requirements" data-niveau="2" class="bloc" aria-labelledby="t-c">
+    <h3 id="t-c" style="font-size:1.35rem">2 · The requirements, worked out from what you know</h3>
+    <p>Each requirement comes from somewhere: from your research, from the mission of the site, or from the chapters of the course.</p>
+    <table class="journal"><thead><tr><th>Category</th><th>Where does it come from?</th><th>Example of a requirement (checkable)</th></tr></thead><tbody><tr><td>👥 Audience</td><td>My research: who my members are</td><td>Sentences of 15 words maximum, words that a Grade 7 student understands</td></tr><tr><td>🧱 Compulsory content</td><td>The mission of the site (chapter 10)</td><td>4 pages: home, my passion, our rules, messages; at least 4 rules and a “Need help?” box</td></tr><tr><td>🔒 Safety and respect</td><td>Living well together online (chapter 7)</td><td>No surname, no address, no photo of a face; each image is mine or free, with its author credited</td></tr><tr><td>🧭 Navigation</td><td>A site with several pages (chapter 6)</td><td>The same menu on the 4 pages; all the links work; the page you are on is shown</td></tr><tr><td>🎨 Graphic form</td><td>CSS, boxes, components (chapters 3 to 5)</td><td>2 colours + 1 background, 1 font for the titles, text easy to read on its background</td></tr><tr><td>⚙️ Technique</td><td>The tools of the unit</td><td>Made in HTML and CSS (editor then VS Code), files named without spaces or accents, in a my-site folder</td></tr><tr><td>⏱️ Time</td><td>The project time</td><td>Made during the criterion C lessons</td></tr><tr><td>🧪 Test</td><td>The mission: help</td><td>3 students out of 3 find “Need help?” in less than 10 seconds</td></tr></tbody></table>
+  </section>
+
+  <section id="verifiable" data-menu="Checkable?" data-niveau="2" class="bloc" aria-labelledby="t-v">
+    <h3 id="t-v" style="font-size:1.35rem">3 · A requirement must be checkable</h3>
+    <p>At the end of the project (criterion D), you will go back to each requirement and answer <strong>yes</strong> or <strong>no</strong>: “Did I respect it?”. So you must be able to count, look or test.</p>
+    <div class="duo">
+      <div class="ex-v ok"><p><strong>✅ Checkable</strong></p><p>“The same menu on the 4 pages”: I look at the 4 pages.<br>“3 students out of 3 find the help in less than 10 seconds”: I test with a stopwatch.</p></div>
+      <div class="ex-v non"><p><strong>❌ Not checkable</strong></p><p>“The site must be pretty”: pretty for whom?<br>“The site must be safe”: how do you check it? You must say exactly what.</p></div>
+    </div>
+  </section>
+
+  <section id="idees" data-menu="Sketches and mock-up" data-niveau="2" class="bloc" aria-labelledby="t-i">
+    <h3 id="t-i" style="font-size:1.35rem">4 · Three sketches, one choice, one mock-up</h3>
+    <ol class="mode-emploi">
+      <li><b>Three sketches</b>Draw by hand three really different home pages: another order of boxes, another place for the help, other components.</li>
+      <li><b>A justified choice</b>Keep one sketch and give at least 2 reasons taken from your design specification: “I choose number 2 because…”.</li>
+      <li><b>An annotated mock-up</b>Redraw the chosen sketch neatly: one box per component, with its name, its colour and its content.</li>
+    </ol>
+    <p>The mock-up is the <strong>plan</strong> of your page: at the computer, you already know which components to take in the <a href="editor.html">editor</a>, and in which order.</p>
+    <div class="maquette" aria-label="Example of an annotated mock-up of the home page">
+  <div class="zone z-entete">header · title + sentence · main colour <small>Header component</small></div>
+  <div class="zone z-menu">menu · 4 links · “here” on Home <small>Menu component</small></div>
+  <div class="zone z-texte">text + image · “Welcome” · my drawing <small>Text and image component</small></div>
+  <div class="zone z-aide">🆘 “Need help?” box, easy to see <small>taken from the Rules component</small></div>
+  <div class="zone z-pied">footer · contact of the school life adviser <small>Footer component</small></div>
+</div>
+  </section>
+
+  <section id="a-ecrire" data-menu="To write" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> To write in your exercise book</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">The design specification</h3>
+      <ul>
+        <li>The <strong>design specification</strong> says what the site <strong>must do</strong> (the main function) and what it <strong>must respect</strong> (the requirements).</li>
+        <li>Main function: “My site must allow … to … while feeling respected and safe.”</li>
+        <li>A requirement is <strong>checkable</strong>: you can answer yes or no.</li>
+        <li>3 different sketches → a justified choice → an <strong>annotated mock-up</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercises on the site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercises on the site</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="Checkable|Not checkable" data-explication="A checkable requirement can be counted, looked at or tested.">
+        <p class="q">Checkable or not?</p>
+        <ol>
+          <li data-reponse="Checkable">At least 4 rules on the “Our rules” page.</li>
+          <li data-reponse="Not checkable">The site must be nice.</li>
+          <li data-reponse="Checkable">No photo of a face on the site.</li>
+          <li data-reponse="Not checkable">The colours must be cool.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="associer" data-options="Safety and respect|Navigation|Graphic form|Test">
+        <p class="q">Which category does each requirement go in?</p>
+        <ol>
+          <li data-reponse="Navigation">All the links in the menu work.</li>
+          <li data-reponse="Safety and respect">Each image is free, with its author credited.</li>
+          <li data-reponse="Graphic form">2 colours + 1 background.</li>
+          <li data-reponse="Test">3 students out of 3 find the help in less than 10 seconds.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="It says for whom, to do what, and the mission of protection.">
+        <p class="q">Which main function is the best written?</p>
+        <div class="choix"><button>My site must be beautiful.</button><button>My site is about music.</button><button data-ok>My site must allow the musicians at school to share their pieces while feeling respected and safe.</button></div>
+      </div>
+      <div class="exo" data-type="ordre" data-explication="We first write what the site must do and respect, then we imagine, choose and prepare.">
+        <p class="q">Put back in order.</p>
+        <ol>
+          <li>I write the main function.</li>
+          <li>I list the checkable requirements.</li>
+          <li>I draw 3 different sketches.</li>
+          <li>I choose a sketch and I justify it.</li>
+          <li>I make the annotated mock-up.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercise in your exercise book" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercise in your exercise book</p>
+    <h2 id="t-cahier">My design specification and my mock-up</h2>
+    <div class="consigne">
+      <ol>
+        <li>Write the main function of your site with the model.</li>
+        <li>Copy the table “Category · My requirement · How I check · Respected?” and write <strong>one requirement per category</strong> (leave the last column empty: you will fill it in for criterion D).</li>
+        <li>Draw <strong>3 different sketches</strong> of your home page.</li>
+        <li>Choose one with 2 reasons, then make the annotated mock-up: name of the component, colour, content of each box.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Going further</p>
+    <details class="loin">
+      <summary id="t-loin">A mock-up for the phone</summary>
+      <div class="dedans"><p>Many students will open your site on a phone. Also draw your home page in a narrow version: the boxes go one under the other. Is the help box still visible without scrolling?</p></div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> write the main function of my site in one sentence;</label>
+    <label><input type="checkbox"> list checkable requirements, one per category;</label>
+    <label><input type="checkbox"> draw 3 different sketches and justify my choice;</label>
+    <label><input type="checkbox"> make an annotated mock-up with the names of the components.</label>
+    <p><em>Remember: a requirement is checked with yes or no. The mock-up is the plan of my page: one box per component.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="components/liste.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

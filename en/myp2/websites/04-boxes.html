@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4. Boxes and classes · Design MYP 2 · Interactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
+    <div>
+      <p class="silk">Design MYP 2 · Interactions · about 1 h</p>
+      <h1>Boxes and <span>classes</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="4"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">A web page is an arrangement of boxes</h2>
+    <p class="lead">Look at a site you like: header, menu, cards, footer… Each part is a rectangular <strong>box</strong>. Knowing how to set up a box means knowing how to make a nice page.</p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">Each element is a box</h2>
+    <div class="duo">
+      <div class="boite-schema" aria-label="The margin surrounds the border, which surrounds the padding, which surrounds the content">
+        <div class="m" data-nom="margin : l'espace autour">
+          <div class="b" data-nom="border : le cadre">
+            <div class="p" data-nom="padding : l'espace dedans">
+              <div class="c">The content (the text)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="prose" style="display:grid;gap:10px">
+        <p>Like a picture hanging on the wall:</p>
+        <ul style="margin:0;display:grid;gap:6px">
+          <li>the <strong>content</strong> is the drawing;</li>
+          <li>the <strong>padding</strong> is the white mount around the drawing;</li>
+          <li>the <strong>border</strong> is the frame;</li>
+          <li>the <strong>margin</strong> is the space between this picture and the next one.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="proprietes" data-menu="Setting up a box" data-niveau="2" class="bloc" aria-labelledby="t-prop">
+    <h3 id="t-prop" style="font-size:1.35rem">5 properties to set up a box</h3>
+    <table class="journal"><thead><tr><th>Property</th><th>What it changes</th><th>Example</th></tr></thead><tbody><tr><td><code>padding</code></td><td>the space <strong>inside</strong> the box, around the text</td><td><code>padding: 16px;</code></td></tr><tr><td><code>border</code></td><td>the frame: thickness, style, colour</td><td><code>border: 3px solid navy;</code></td></tr><tr><td><code>margin</code></td><td>the space <strong>around</strong> the box</td><td><code>margin: 12px;</code></td></tr><tr><td><code>border-radius</code></td><td>rounded corners</td><td><code>border-radius: 16px;</code></td></tr><tr><td><code>box-shadow</code></td><td>a shadow under the box</td><td><code>box-shadow: 0 4px 12px #0003;</code></td></tr></tbody></table>
+  </section>
+
+  <section id="classes" data-menu="Classes" data-niveau="2" class="bloc" aria-labelledby="t-classes">
+    <h3 id="t-classes" style="font-size:1.35rem">Classes: dressing up only some boxes</h3>
+    <p>The rule <code>p { … }</code> changes <em>all</em> the paragraphs. To dress up only some boxes, we stick a <strong>label</strong> on them: a <strong>class</strong>.</p>
+    <div class="etiquettes-lien" aria-label="class card in the HTML matches .card in the CSS">
+      <span>&lt;div class="<mark>card</mark>"&gt;</span><i>⟷</i><span>.<mark>card</mark> { … }</span>
+    </div>
+    <ul class="prose" style="display:grid;gap:6px">
+      <li><code>&lt;div&gt;</code> is an empty box used to <strong>group</strong> other tags (a title + a text, for example).</li>
+      <li>In the HTML: <code>class="card"</code>. In the CSS: <code>.card</code> with a <strong>full stop</strong> in front.</li>
+      <li>Several boxes can have the same class: they will all wear the same outfit.</li>
+    </ul>
+  </section>
+
+  <section id="atelier" data-menu="Workshop: your turn" class="bloc" aria-labelledby="t-atelier">
+    <p class="etiquette"><i>⌨️</i> Workshop</p>
+    <h2 id="t-atelier">Make some cards</h2>
+    <p>The two <code>class="card"</code> boxes are dressed up by the <code>.card</code> rule. The last paragraph has no label.</p>
+    <div class="atelier" data-titre="My cards" data-hauteur="460"><textarea>&lt;h1&gt;My drawing techniques&lt;/h1&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;✏️ Pencil&lt;/h2&gt;
+  &lt;p&gt;For quick sketches.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;🖌️ Watercolour&lt;/h2&gt;
+  &lt;p&gt;Soft and transparent colours.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;p&gt;This paragraph is not a card.&lt;/p&gt;
+
+&lt;style&gt;
+  body {
+    background-color: #F4F6FA;
+    font-family: Arial;
+  }
+  .card {
+    background-color: white;
+    padding: 16px;
+    border: 3px solid #204394;
+    margin: 12px;
+  }
+  /* Your turn: round the corners (border-radius: 16px;),
+     add a shadow (box-shadow: 0 4px 12px #0003;),
+     then make a 3rd card in the HTML. */
+&lt;/style&gt;</textarea></div>
+    <p class="prose">🧯 The class does not work? Check the full stop in front of <code>.card</code> in the CSS, and the exact same name in the HTML.</p>
+  </section>
+
+  <section id="vers-composants" data-menu="Towards components" data-niveau="2" class="bloc" aria-labelledby="t-vers">
+    <h3 id="t-vers" style="font-size:1.35rem">Well done: you have just made a component!</h3>
+    <p class="prose">A box with a class + the CSS rule that dresses it up is exactly what a <strong>component</strong> is. In chapter 5, you will find 8 ready-made ones (header, menu, cards…) to copy and personalise.</p>
+  </section>
+
+  <section id="a-ecrire" data-menu="To write" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> To write in your exercise book</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">Boxes and classes</h3>
+      <ul>
+        <li>Each element is a <strong>box</strong>: content, <code>padding</code> (inside), <code>border</code> (frame), <code>margin</code> (around).</li>
+        <li><code>border-radius</code> rounds the corners, <code>box-shadow</code> adds a shadow.</li>
+        <li>A <strong>class</strong> is a label: <code>class="card"</code> in the HTML, <code>.card</code> in the CSS.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercises on the site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercises on the site</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="padding|border|margin|border-radius">
+        <p class="q">Which property for…?</p>
+        <ol>
+          <li data-reponse="margin">Moving two cards away from each other</li>
+          <li data-reponse="padding">Leaving some space between the text and the edge of the card</li>
+          <li data-reponse="border">Drawing a blue frame</li>
+          <li data-reponse="border-radius">Rounding the corners</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="ordre" data-explication="From the outside to the inside: margin, border, padding, content.">
+        <p class="q">Sort from the outside to the inside.</p>
+        <ol>
+          <li>margin</li>
+          <li>border</li>
+          <li>padding</li>
+          <li>the content</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="In CSS, a class starts with a full stop.">
+        <p class="q">The HTML contains <code>&lt;div class="rule"&gt;</code>. Which CSS selector dresses it up?</p>
+        <div class="choix"><button>rule { … }</button><button data-ok>.rule { … }</button><button>#rule { … }</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">True or false?</p>
+        <ol>
+          <li data-reponse="vrai" data-explication="That is the whole point of a class: one outfit for several boxes.">Three boxes can have the same class.</li>
+          <li data-reponse="faux" data-explication="The div is invisible as long as it is not dressed up: it is used to group.">A &lt;div&gt; without CSS always has a frame.</li>
+          <li data-reponse="vrai" data-explication="A component = HTML with a class + the CSS of that class.">A card with its class and its CSS is a component.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercise in your exercise book" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercise in your exercise book</p>
+    <h2 id="t-cahier">Spot the boxes</h2>
+    <div class="consigne">
+      <ol>
+        <li>Quickly draw the home page of a site you know.</li>
+        <li>Circle each box (header, menu, cards, footer…).</li>
+        <li>Give each box a class name, in lower case and without spaces (example: <code>menu</code>, <code>card</code>).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Going further</p>
+    <details class="loin">
+      <summary id="t-loin">Different spaces on each side</summary>
+      <div class="dedans">
+        <p>With two values: the first one for the top and bottom, the second one for the left and right.</p>
+        <pre class="code" data-colorer><code>.card { padding: 8px 24px; }</code></pre>
+      </div>
+    </details>
+    <details class="loin">
+      <summary>Putting the cards side by side</summary>
+      <div class="dedans">
+        <p>Group your cards in a <code>class="cards"</code> box, then:</p>
+        <pre class="code" data-colorer><code>.cards { display: flex; gap: 12px; }</code></pre>
+        <p>The “Cards” component in chapter 5 already does this for you.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> set up a box with padding, border and margin;</label>
+    <label><input type="checkbox"> round the corners and add a shadow;</label>
+    <label><input type="checkbox"> dress up some boxes with a class.</label>
+    <p><em>Remember: each element is a box. A class is a label: class “card” in the HTML = .card in the CSS.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="components/liste.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

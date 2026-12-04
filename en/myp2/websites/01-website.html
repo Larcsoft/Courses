@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1. How a website works · Design MYP 2 · Interactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
+    <div>
+      <p class="silk">Design MYP 2 · Interactions · about 45 min</p>
+      <h1>How <span>a website works</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="1"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">What happens when you open a site?</h2>
+    <p class="lead">You type an address, and in one second a page appears. Yet this page was not on your computer! It has made a journey.</p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">The journey of a web page</h2>
+    <div class="duo">
+      <figure style="margin:0;background:#fff;border-radius:var(--r);box-shadow:var(--ombre);padding:14px"><svg viewBox="0 0 760 200" role="img" aria-label="Your computer asks the server for the page through the Internet, the server sends it back, the browser displays it">
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E07B12"/></marker></defs>
+  <rect x="20" y="40" width="170" height="110" rx="12" fill="#fff" stroke="#204394" stroke-width="3"/>
+  <rect x="34" y="54" width="142" height="70" rx="6" fill="#E2F2F8"/>
+  <rect x="44" y="64" width="80" height="10" rx="3" fill="#204394"/><rect x="44" y="82" width="120" height="7" rx="3" fill="#9AA3B8"/><rect x="44" y="96" width="100" height="7" rx="3" fill="#9AA3B8"/>
+  <text x="105" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#1B1F2E">Your browser</text>
+  <ellipse cx="380" cy="95" rx="95" ry="52" fill="#FDF3D3"/>
+  <text x="380" y="100" text-anchor="middle" font-size="18" font-weight="700" fill="#7A5A00">🌍 Internet</text>
+  <rect x="570" y="30" width="170" height="130" rx="12" fill="#204394"/>
+  <rect x="590" y="50" width="130" height="18" rx="4" fill="#2E56AD"/><rect x="590" y="76" width="130" height="18" rx="4" fill="#2E56AD"/><rect x="590" y="102" width="130" height="18" rx="4" fill="#2E56AD"/>
+  <circle cx="705" cy="59" r="4" fill="#25AAE2"/><circle cx="705" cy="85" r="4" fill="#25AAE2"/><circle cx="705" cy="111" r="4" fill="#25AAE2"/>
+  <text x="655" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">The server</text>
+  <path d="M195 70 C 260 40, 300 40, 300 60" fill="none" stroke="#E07B12" stroke-width="3" marker-end="url(#f)"/>
+  <path d="M460 60 C 500 40, 530 45, 565 60" fill="none" stroke="#E07B12" stroke-width="3" marker-end="url(#f)"/>
+  <path d="M565 130 C 530 150, 500 150, 462 130" fill="none" stroke="#25AAE2" stroke-width="3" marker-end="url(#f)"/>
+  <path d="M300 130 C 280 150, 240 150, 195 125" fill="none" stroke="#25AAE2" stroke-width="3" marker-end="url(#f)"/>
+  <text x="250" y="30" text-anchor="middle" font-size="13" fill="#A35405">1. “I want this page”</text>
+  <text x="500" y="185" text-anchor="middle" font-size="13" fill="#0E6F94">2. “Here is the HTML file”</text>
+</svg></figure>
+      <ol class="prose" style="display:grid;gap:8px;margin:0;padding-left:1.3em">
+        <li>Your <strong>browser</strong> (Chrome, Edge, Firefox…) asks for the page, using its <strong>address</strong>.</li>
+        <li>The request goes through the <strong>Internet</strong> to the <strong>server</strong>: a computer switched on day and night, which keeps the files of the site.</li>
+        <li>The server sends back the <strong>HTML file</strong> of the page.</li>
+        <li>The browser reads this file and <strong>draws the page</strong> on the screen.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="html-css" data-menu="HTML and CSS" data-niveau="2" class="bloc" aria-labelledby="t-hc">
+    <h3 id="t-hc" style="font-size:1.35rem">Two languages: HTML and CSS</h3>
+    <div class="ou-coller">
+      <div><b>🧱 HTML = what there is</b><span>The titles, the texts, the images, the links. Like the <strong>walls and rooms</strong> of a house.</span></div>
+      <div><b>🎨 CSS = what it looks like</b><span>The colours, the sizes, the place of the elements. Like the <strong>paint and decoration</strong>.</span></div>
+    </div>
+    <div class="demontage" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div><h3>Without CSS</h3><iframe data-auto="non" srcdoc="&lt;h1&gt;🎨 Le coin des dessinateurs&lt;/h1&gt;&lt;p&gt;Partager nos dessins.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Accueil&lt;/li&gt;&lt;li&gt;Ma passion&lt;/li&gt;&lt;/ul&gt;" title="A page without CSS" sandbox style="height:220px"></iframe><p>The content is there, but everything is black on white.</p></div>
+      <div><h3>With CSS</h3><iframe data-apercu="header menu" data-auto="non" title="The same page with CSS" style="height:220px"></iframe><p>The same content, dressed up.</p></div>
+    </div>
+  </section>
+
+  <section id="plan" data-menu="A site = pages" data-niveau="2" class="bloc" aria-labelledby="t-plan">
+    <h3 id="t-plan" style="font-size:1.35rem">A site = several pages joined by links</h3>
+    <div class="duo">
+      <div class="arbre" aria-label="Site map: Home, then My passion, Our rules and Messages">
+        <span class="arbre-racine">🏠 Home</span>
+        <div class="arbre-branches"><span>🎨 My passion</span><span>🤝 Our rules</span><span>💛 Messages</span></div>
+      </div>
+      <div class="prose" style="display:grid;gap:10px">
+        <p>Each page is <strong>an HTML file</strong>. The <strong>menu</strong> contains links that lead from one page to another.</p>
+        <p>The drawing of all the pages and their links is called the <strong>site map</strong> (or tree structure). Here is the one you are going to build: 4 pages.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="a-ecrire" data-menu="To write" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> To write in your exercise book</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">How a website works</h3>
+      <ul>
+        <li>The <strong>browser</strong> asks the <strong>server</strong> for the page through the Internet, using its address.</li>
+        <li><strong>HTML</strong> = what there is (the content). <strong>CSS</strong> = what it looks like (the appearance).</li>
+        <li>A <strong>site</strong> = several pages joined by links. Its drawing = the <strong>site map</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercises on the site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercises on the site</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="HTML (what there is)|CSS (what it looks like)">
+        <p class="q">HTML or CSS?</p>
+        <ol>
+          <li data-reponse="HTML (what there is)">The title of the page</li>
+          <li data-reponse="CSS (what it looks like)">The background colour</li>
+          <li data-reponse="HTML (what there is)">A photo of my drawing</li>
+          <li data-reponse="CSS (what it looks like)">The size of the letters</li>
+          <li data-reponse="HTML (what there is)">The link to the “Our rules” page</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="ordre" data-explication="Request, journey, answer, display.">
+        <p class="q">Put the journey of a page back in order.</p>
+        <ol>
+          <li>I type the address in the browser.</li>
+          <li>The request goes through the Internet.</li>
+          <li>The server finds the HTML file.</li>
+          <li>The server sends back the file.</li>
+          <li>The browser draws the page.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="The server keeps the files of the site and sends them when they are asked for.">
+        <p class="q">Where are the files of a published site kept?</p>
+        <div class="choix"><button>On my computer</button><button data-ok>On a server</button><button>In the browser</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">True or false?</p>
+        <ol>
+          <li data-reponse="vrai" data-explication="Each page has its own file.">A site with 4 pages has 4 HTML files.</li>
+          <li data-reponse="faux" data-explication="The browser is the program that displays the pages: Chrome, Edge, Firefox…">Google is a browser.</li>
+          <li data-reponse="vrai" data-explication="That is the job of the menu.">The links in the menu let you go from one page to another.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercise in your exercise book" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercise in your exercise book</p>
+    <h2 id="t-cahier">The map of a site you know</h2>
+    <div class="consigne">
+      <ol>
+        <li>Choose a site you use (a game, a club, a shop…).</li>
+        <li>Draw its map: the home page at the top, then the pages of the menu below, joined by lines.</li>
+        <li>Circle in colour the page that is the most useful to you.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Going further</p>
+    <details class="loin">
+      <summary id="t-loin">A light site is more sustainable</summary>
+      <div class="dedans">
+        <p>Each page travels from a server to you, and servers use electricity day and night. The heavier a page is (big images, videos), the more it uses.</p>
+        <p>A good web designer chooses light images and only the useful pages: this is <strong>digital sobriety</strong>.</p>
+      </div>
+    </details>
+    <details class="loin">
+      <summary>What does a web address mean?</summary>
+      <div class="dedans">
+        <pre class="code" data-colorer><code>https://larcsoft.github.io/Courses/en/myp2/websites/course.html</code></pre>
+        <p><code>https</code> = the way of travelling (the “s” means secure) · <code>larcsoft.github.io</code> = the name of the server · <code>/Courses/…/course.html</code> = the path to the file.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> explain the journey of a page (browser, Internet, server);</label>
+    <label><input type="checkbox"> say what HTML does and what CSS does;</label>
+    <label><input type="checkbox"> draw the map of a site.</label>
+    <p><em>Remember: HTML = what there is, CSS = what it looks like. A site = pages joined by links.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="components/liste.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

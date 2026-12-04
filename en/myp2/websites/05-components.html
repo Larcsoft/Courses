@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5. Components · Design MYP 2 · Interactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
+    <div>
+      <p class="silk">Design MYP 2 · Interactions · about 1 h 30</p>
+      <h1><span>Components</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="5"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">A page made with ready-made pieces</h2>
+    <div class="duo">
+      <div class="prose" style="display:grid;gap:12px">
+        <p class="lead">This page was built like a construction set, with <strong>4 pieces</strong>: a header, a menu, a text with an image and a footer.</p>
+        <p>These pieces are called <strong>components</strong>. You are going to use them to build your site: you choose them, you change the texts and the colours, and you copy your page.</p>
+      </div>
+      <iframe data-apercu="header menu text-image footer" data-auto="non" title="A page made with 4 components" style="width:100%;height:460px;border:0;border-radius:14px;box-shadow:var(--ombre);background:#fff"></iframe>
+    </div>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">A component = 2 pieces</h2>
+    <div class="demontage">
+      <div><h3>🧱 The HTML <small>· what there is</small></h3><pre class="code" data-colorer><code>&lt;header class=&quot;top&quot;&gt;
+  &lt;h1&gt;🎨 The drawing corner&lt;/h1&gt;
+  &lt;p&gt;Sharing our drawings.&lt;/p&gt;
+&lt;/header&gt;</code></pre><p>The title, the sentence…</p></div>
+      <div><h3>🎨 The CSS <small>· what it looks like</small></h3><pre class="code" data-colorer><code>.top {
+  background: blue;
+  color: white;
+  text-align: center;   /* ✏️ */
+  padding: 40px 20px;   /* ✏️ */
+}</code></pre><p>The colours, the place, the size…</p></div>
+      <div><h3>✨ The result</h3><iframe data-apercu="header" data-auto="non" title="The Header component"></iframe><p>The browser puts the two together.</p></div>
+    </div>
+  </section>
+
+  <section id="etiquette" data-menu="The name that links" data-niveau="2" class="bloc" aria-labelledby="t-etiquette">
+    <h3 id="t-etiquette" style="font-size:1.35rem">The name that links the two pieces</h3>
+    <div class="etiquettes-lien" aria-label="class top in the HTML matches .top in the CSS">
+      <span>&lt;header class="<mark>top</mark>"&gt;</span><i>⟷</i><span>.<mark>top</mark> { … }</span>
+    </div>
+    <p>It is like a <strong>label</strong>: the HTML sticks the label <em>top</em> on a part of the page, and the CSS says how to dress up everything that carries this label.</p>
+  </section>
+
+  <section id="ou-coller" data-menu="Where does each piece go?" data-niveau="2" class="bloc" aria-labelledby="t-ou">
+    <h3 id="t-ou" style="font-size:1.35rem">Where does each piece go?</h3>
+    <div class="ou-coller">
+      <div><b>🎨 The CSS</b><span>At the top of the page, in the <code>&lt;style&gt;</code> tag.</span></div>
+      <div><b>🧱 The HTML</b><span>At the bottom, in <code>&lt;body&gt;</code>, in the order of the page.</span></div>
+    </div>
+    <p><strong>Good news:</strong> in the workshop, the <strong>📋 Copy my whole page</strong> button puts everything in the right place for you.</p>
+  </section>
+
+  <section id="personnaliser" data-menu="Personalising" data-niveau="2" class="bloc" aria-labelledby="t-perso">
+    <h3 id="t-perso" style="font-size:1.35rem">3 ways to make the page yours</h3>
+    <ol class="niveaux">
+      <li><b>I change the texts and the images</b>Write your own sentences, choose your emojis.</li>
+      <li><b>I choose my colours</b>With the colour dots: the whole site changes at once.</li>
+      <li><b>I change the ✏️ lines</b>The lines marked ✏️ in the CSS: size, position, height…</li>
+    </ol>
+  </section>
+
+  <section id="a-ecrire" data-menu="To write" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> To write in your exercise book</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">Components</h3>
+      <ul>
+        <li>A <strong>component</strong> is a ready-made piece of a page.</li>
+        <li>It has 2 pieces: the <strong>HTML</strong> (what there is) and the <strong>CSS</strong> (what it looks like).</li>
+        <li>The same <strong>name</strong> links them: <code>class="top"</code> ⟷ <code>.top</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercises on the site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercises on the site</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+    <div class="consigne large">
+      <p><strong>Workshop: make the header of your site.</strong></p>
+      <ol>
+        <li>Change the title, the emoji and the sentence to talk about <strong>your</strong> passion.</li>
+        <li>Choose your colours with the colour dots.</li>
+        <li>On the <code>text-align</code> line, replace <code>center</code> with <code>left</code>. What happens?</li>
+      </ol>
+    </div>
+    <div class="atelier" data-titre="My header" data-composants="header menu" data-simple data-hauteur="420"></div>
+
+    <div class="exos-grille">
+      <div class="exo" data-type="qcm" data-explication="The rules of a community are the “Rules” component.">
+        <p class="q">Lilou wants to show the rules of her dancers’ community. Which component does she choose?</p>
+        <div class="choix"><button>📄 Header</button><button>🧭 Menu</button><button data-ok>🤝 Rules</button><button>🖼️ Cards</button></div>
+      </div>
+      <div class="exo" data-type="associer" data-options="HTML (what there is)|CSS (what it looks like)">
+        <p class="q">HTML or CSS?</p>
+        <ol>
+          <li data-reponse="HTML (what there is)">The title “The musicians’ corner”</li>
+          <li data-reponse="CSS (what it looks like)">The blue background of the header</li>
+          <li data-reponse="HTML (what there is)">The “My passion” link in the menu</li>
+          <li data-reponse="CSS (what it looks like)">The text placed in the middle</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">True or false?</p>
+        <ol>
+          <li data-reponse="vrai" data-explication="It is the same name, like a label.">In the CSS, <code>.menu</code> dresses up the part that has <code>class="menu"</code>.</li>
+          <li data-reponse="faux" data-explication="You need both: without the CSS, the component has no colours and no layout.">To add a component, the HTML is enough.</li>
+          <li data-reponse="vrai" data-explication="The components all use the chosen colours.">If I change the main colour, my whole site changes.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="ordre" data-explication="We choose, we personalise, we check, then we copy.">
+        <p class="q">Put back in order to build a page.</p>
+        <ol>
+          <li>I choose the colours and the page to build.</li>
+          <li>I change the texts and the images.</li>
+          <li>I check the result on the right.</li>
+          <li>I click on “Copy my whole page” and I paste it into my file.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercise in your exercise book" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercise in your exercise book</p>
+    <h2 id="t-cahier">My log of changes</h2>
+    <div class="consigne">
+      <p>In your project, you will write down each important change. Copy this table and add 2 lines with what you did in the workshop.</p>
+    </div>
+    <table class="journal">
+      <thead><tr><th>Component</th><th>What I changed</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Header</td><td>I put the title on the left.</td><td>It looks more like a real site.</td></tr>
+        <tr><td class="vide"></td><td></td><td></td></tr>
+        <tr><td class="vide"></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Going further</p>
+    <details class="loin">
+      <summary id="t-loin">How do the colour dots change the whole site?</summary>
+      <div class="dedans">
+        <p>At the top of the whole page, your colours are stored under a name:</p>
+        <pre class="code" data-colorer><code>:root {
+  --main-colour: #204394;
+}</code></pre>
+        <p>The components do not say “blue”, they say <code>var(--main-colour)</code>: “take the main colour”. We change the colour in one single place, and all the components follow.</p>
+      </div>
+    </details>
+    <details class="loin">
+      <summary>A card that lifts up when the mouse goes over it</summary>
+      <div class="dedans">
+        <p>Add these two lines to the CSS of the cards:</p>
+        <pre class="code" data-colorer><code>.card { transition: transform 0.2s; }
+.card:hover { transform: translateY(-6px); }</code></pre>
+      </div>
+    </details>
+    <details class="loin">
+      <summary>Look at the code of real sites</summary>
+      <div class="dedans">
+        <p>On any site, right-click then <strong>Inspect</strong> (<kbd>F12</kbd> key). You see the HTML and the CSS of each part. You can even change a colour to test it: nothing is really changed.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> say what a component is;</label>
+    <label><input type="checkbox"> say what HTML does and what CSS does;</label>
+    <label><input type="checkbox"> find the name that links the HTML and the CSS;</label>
+    <label><input type="checkbox"> personalise a component and copy my page.</label>
+    <p><em>Remember: a component = HTML (what there is) + CSS (what it looks like).</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="components/liste.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

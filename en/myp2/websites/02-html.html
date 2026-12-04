@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2. HTML tags · Design MYP 2 · Interactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
+    <div>
+      <p class="silk">Design MYP 2 · Interactions · about 1 h</p>
+      <h1>HTML <span>tags</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="2"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">How does the browser know what is a title?</h2>
+    <p class="lead">In an HTML file, each piece of the page carries a <strong>label</strong>. The browser reads these labels to know: this is a title, this is an image, this is a link.</p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">A tag is a label</h2>
+    <p>A <strong>tag</strong> is written between <code>&lt;</code> and <code>&gt;</code>. It opens, then closes with a slash <code>/</code>. The text is in between.</p>
+    <div class="anatomie" aria-label="Opening tag, content, closing tag">
+      <span><code>&lt;h1&gt;</code><small>opening tag</small></span>
+      <span><code>The drawing corner</code><small>the content</small></span>
+      <span><code>&lt;/h1&gt;</code><small>closing tag (with /)</small></span>
+    </div>
+  </section>
+
+  <section id="sept-balises" data-menu="7 useful tags" data-niveau="2" class="bloc" aria-labelledby="t-sept">
+    <h3 id="t-sept" style="font-size:1.35rem">7 tags are enough to get started</h3>
+    <table class="journal"><thead><tr><th>Tag</th><th>Used for</th><th>Example</th></tr></thead><tbody><tr><td><code>&lt;h1&gt;</code></td><td>the main title of the page (only one)</td><td><code>&lt;h1&gt;My site&lt;/h1&gt;</code></td></tr><tr><td><code>&lt;h2&gt;</code></td><td>a subtitle</td><td><code>&lt;h2&gt;My drawings&lt;/h2&gt;</code></td></tr><tr><td><code>&lt;p&gt;</code></td><td>a paragraph of text</td><td><code>&lt;p&gt;Hello!&lt;/p&gt;</code></td></tr><tr><td><code>&lt;strong&gt;</code></td><td>an important word (in bold)</td><td><code>&lt;strong&gt;great&lt;/strong&gt;</code></td></tr><tr><td><code>&lt;ul&gt;</code> + <code>&lt;li&gt;</code></td><td>a bullet list, and each item</td><td><code>&lt;ul&gt;&lt;li&gt;Felt-tip pens&lt;/li&gt;&lt;/ul&gt;</code></td></tr><tr><td><code>&lt;a href="…"&gt;</code></td><td>a link to another page</td><td><code>&lt;a href="rules.html"&gt;Our rules&lt;/a&gt;</code></td></tr><tr><td><code>&lt;img src="…" alt="…"&gt;</code></td><td>an image (no closing tag)</td><td><code>&lt;img src="cat.png" alt="My cat"&gt;</code></td></tr></tbody></table>
+  </section>
+
+  <section id="attributs" data-menu="Attributes" data-niveau="2" class="bloc" aria-labelledby="t-attr">
+    <h3 id="t-attr" style="font-size:1.35rem">Attributes: details inside the tag</h3>
+    <p>Some tags need a detail: <em>where</em> the link leads, <em>which</em> image to show. We write it in the opening tag: <code>name="value"</code>.</p>
+    <div class="anatomie" aria-label="img tag with the src and alt attributes">
+      <span><code>&lt;img</code><small>the tag</small></span>
+      <span><code>src="cat.png"</code><small>the image file</small></span>
+      <span><code>alt="My ginger cat"</code><small>the description of the image</small></span>
+      <span><code>&gt;</code><small>end (no &lt;/img&gt;)</small></span>
+    </div>
+    <p class="prose">💡 The <code>alt</code> text is read aloud to blind people, and is shown if the image does not load. <strong>A welcoming site always describes its images.</strong></p>
+  </section>
+
+  <section id="atelier" data-menu="Workshop: your turn" class="bloc" aria-labelledby="t-atelier">
+    <p class="etiquette"><i>⌨️</i> Workshop</p>
+    <h2 id="t-atelier">Complete the page</h2>
+    <p>Change the code on the left: the page on the right changes by itself. Follow the instructions written in grey in the code.</p>
+    <div class="atelier" data-titre="My first page" data-hauteur="420"><textarea>&lt;h1&gt;The drawing corner&lt;/h1&gt;
+&lt;p&gt;Welcome! Here, we share our drawings.&lt;/p&gt;
+
+&lt;h2&gt;My favourite equipment&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;An HB pencil&lt;/li&gt;
+  &lt;li&gt;Felt-tip pens&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;img src=&quot;components/images/crayons.svg&quot; alt=&quot;Coloured pencils&quot; width=&quot;300&quot;&gt;
+
+&lt;p&gt;Go and see &lt;a href=&quot;https://en.wikipedia.org/wiki/Drawing&quot;&gt;the Drawing page&lt;/a&gt;.&lt;/p&gt;
+
+&lt;!-- Your turn: add a 3rd item to the list,
+     put “share” in bold with &lt;strong&gt;,
+     then add an &lt;h2&gt; title and a paragraph about YOUR passion. --&gt;</textarea></div>
+    <p class="prose">🧯 An error? Check that each opened tag is closed. The “Start again” button brings back the starting code.</p>
+  </section>
+
+  <section id="a-ecrire" data-menu="To write" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> To write in your exercise book</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">HTML tags</h3>
+      <ul>
+        <li>A <strong>tag</strong> is a label: <code>&lt;p&gt;</code> opens, <code>&lt;/p&gt;</code> closes.</li>
+        <li><code>h1</code> title · <code>h2</code> subtitle · <code>p</code> paragraph · <code>ul/li</code> list · <code>a</code> link · <code>img</code> image · <code>strong</code> important.</li>
+        <li>An <strong>attribute</strong> gives a detail: <code>href</code> (where the link leads), <code>src</code> (the file), <code>alt</code> (the description of the image).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercises on the site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercises on the site</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="&lt;h1&gt;|&lt;p&gt;|&lt;a&gt;|&lt;img&gt;|&lt;li&gt;">
+        <p class="q">Which tag for…?</p>
+        <ol>
+          <li data-reponse="&lt;h1&gt;">The main title of the page</li>
+          <li data-reponse="&lt;p&gt;">A paragraph of introduction</li>
+          <li data-reponse="&lt;a&gt;">A link to the “Messages” page</li>
+          <li data-reponse="&lt;img&gt;">The photo of my model</li>
+          <li data-reponse="&lt;li&gt;">An item in a list</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="The closing tag repeats the same name, with a slash / in front.">
+        <p class="q">How do you close <code>&lt;h2&gt;</code>?</p>
+        <div class="choix"><button>&lt;h2/&gt;</button><button data-ok>&lt;/h2&gt;</button><button>&lt;end h2&gt;</button></div>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="alt describes the image: useful for blind people and if the image does not show.">
+        <p class="q">What is <code>alt="My ginger cat"</code> for?</p>
+        <div class="choix"><button>To change the size of the image</button><button data-ok>To describe the image with words</button><button>To put a link on the image</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">True or false?</p>
+        <ol>
+          <li data-reponse="faux" data-explication="Only one h1 tag per page: it is THE title. For the other titles, we use h2.">You can put five <code>&lt;h1&gt;</code> in a page.</li>
+          <li data-reponse="vrai" data-explication="href says where the link leads.">In <code>&lt;a href="rules.html"&gt;</code>, href is an attribute.</li>
+          <li data-reponse="vrai" data-explication="img has no content: everything is in its attributes.">The <code>&lt;img&gt;</code> tag has no closing tag.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercise in your exercise book" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercise in your exercise book</p>
+    <h2 id="t-cahier">Write the HTML by hand</h2>
+    <div class="consigne">
+      <p>Write the HTML code of a small sheet about your passion:</p>
+      <ol>
+        <li>an <code>h1</code> title with the name of your passion;</li>
+        <li>a paragraph that explains why you like it;</li>
+        <li>a list of 3 things you need;</li>
+        <li>an image (make up the file name) with a good <code>alt</code> text.</li>
+      </ol>
+      <p>Then check: is each opened tag closed? Copy your code into the workshop to test it.</p>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Going further</p>
+    <details class="loin">
+      <summary id="t-loin">The skeleton of a complete page</summary>
+      <div class="dedans">
+        <p>A real HTML page puts everything in two parts: <code>head</code> (the settings, invisible) and <code>body</code> (what we see).</p>
+        <pre class="code" data-colorer><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;The drawing corner&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;The drawing corner&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <p>Good news: the components in chapter 5 are already placed in this skeleton.</p>
+      </div>
+    </details>
+    <details class="loin">
+      <summary>Comments</summary>
+      <div class="dedans">
+        <p>What is written between <code>&lt;!--</code> and <code>--&gt;</code> is not displayed. It is a note for you or for a classmate.</p>
+        <pre class="code" data-colorer><code>&lt;!-- Here: the menu of my site --&gt;</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> recognise an opening tag and a closing tag;</label>
+    <label><input type="checkbox"> use h1, h2, p, ul/li, a, img and strong;</label>
+    <label><input type="checkbox"> describe an image with alt.</label>
+    <p><em>Remember: a tag opens and closes. Attributes (href, src, alt) give details.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="components/liste.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

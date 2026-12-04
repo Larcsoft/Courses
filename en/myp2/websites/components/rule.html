@@ -1,0 +1,46 @@
+<!--
+Component : Rules + “Need help?”
+Used for : showing the rules of your community and saying what to do in case of bullying.
+You can change : the title · the rules and their emojis · the number of rules (copy a div class="rule" block) · the text of the help box
+Challenge : write a 5th rule: what do you do if you see someone being made fun of?
+-->
+<style>
+/* ===== Rules ===== */
+.rules { max-width: 900px; margin: 30px auto; padding: 0 16px; }
+.rules h2 { font-family: var(--heading-font); color: var(--main-colour); }
+.rule {
+  background: white;
+  border-left: 8px solid var(--main-colour);   /* ✏️ the line on the left */
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  padding: 12px 18px;
+  margin: 12px 0;
+}
+.rule h3 { margin: 0; color: var(--main-colour); }
+.rule p { margin: 4px 0 0; }
+.rule.help { background: #FFF4E0; border-left-color: var(--accent-colour); }   /* ✏️ the help box */
+</style>
+
+<section class="rules">
+  <h2>Our rules for living well together</h2>
+  <div class="rule">
+    <h3>🤝 I respect others</h3>
+    <p>I comment on the drawing, never on the person.</p>
+  </div>
+  <div class="rule">
+    <h3>💬 I stay kind</h3>
+    <p>Useful criticism starts with what works well.</p>
+  </div>
+  <div class="rule">
+    <h3>🔒 I protect my privacy</h3>
+    <p>No surname, no address, no photo of me.</p>
+  </div>
+  <div class="rule">
+    <h3>🚫 No mockery</h3>
+    <p>Mockery, insults, leaving someone out: that is bullying.</p>
+  </div>
+  <div class="rule help">
+    <h3>🆘 Need help?</h3>
+    <p>If someone is bullying you, or if you see it happen: do not reply, keep a screenshot, and talk to a trusted adult (parent, teacher, school counsellor, nurse).</p>
+  </div>
+</section>

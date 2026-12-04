@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3. CSS in the style tag · Design MYP 2 · Interactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
+    <div>
+      <p class="silk">Design MYP 2 · Interactions · about 1 h</p>
+      <h1>CSS in the <span>style</span> tag</h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="3"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">Your page is correct… but it is dull</h2>
+    <p class="lead">In chapter 2, you wrote what there is in the page. Now, you are going to choose <strong>what it looks like</strong>: colours, sizes, alignment. That is the job of <strong>CSS</strong>.</p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">A CSS rule = who? what? how?</h2>
+    <div class="anatomie" aria-label="A CSS rule: the selector h1, the property color, the value navy">
+      <span><code>h1</code><small>WHO? the selector (the h1 titles)</small></span>
+      <span><code>{ color:</code><small>WHAT? the property (the colour)</small></span>
+      <span><code>navy;</code><small>HOW? the value (navy blue)</small></span>
+      <span><code>}</code><small>end of the rule</small></span>
+    </div>
+    <p class="prose">We read: “<em>all the h1 titles will be written in navy blue</em>”. Do not forget the colon <code>:</code> after the property and the semicolon <code>;</code> at the end.</p>
+  </section>
+
+  <section id="style" data-menu="Where do you write it?" data-niveau="2" class="bloc" aria-labelledby="t-style">
+    <h3 id="t-style" style="font-size:1.35rem">Where do you write it? In the &lt;style&gt; tag</h3>
+    <div class="duo">
+      <pre class="code" data-colorer><code>&lt;style&gt;
+  h1 {
+    color: navy;
+    text-align: center;
+  }
+  p {
+    font-size: 18px;
+  }
+&lt;/style&gt;</code></pre>
+      <div class="prose" style="display:grid;gap:10px">
+        <p>All the CSS rules of the page go into <strong>one single</strong> <code>&lt;style&gt;</code> tag.</p>
+        <p>A rule can contain several lines: one line per property, each one ends with <code>;</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="proprietes" data-menu="5 useful properties" data-niveau="2" class="bloc" aria-labelledby="t-prop">
+    <h3 id="t-prop" style="font-size:1.35rem">5 properties to get started</h3>
+    <table class="journal"><thead><tr><th>Property</th><th>What it changes</th><th>Example</th></tr></thead><tbody><tr><td><code>color</code></td><td>the colour of the text</td><td><code>color: navy;</code></td></tr><tr><td><code>background-color</code></td><td>the background colour</td><td><code>background-color: #FFF8EC;</code></td></tr><tr><td><code>font-size</code></td><td>the size of the letters</td><td><code>font-size: 20px;</code></td></tr><tr><td><code>font-family</code></td><td>the font</td><td><code>font-family: Georgia;</code></td></tr><tr><td><code>text-align</code></td><td>the alignment (left, center, right)</td><td><code>text-align: center;</code></td></tr></tbody></table>
+  </section>
+
+  <section id="couleurs" data-menu="Colours" data-niveau="2" class="bloc" aria-labelledby="t-coul">
+    <h3 id="t-coul" style="font-size:1.35rem">Writing a colour</h3>
+    <div class="ou-coller">
+      <div><b>With an English name</b><span><code>red</code>, <code>navy</code>, <code>orange</code>, <code>white</code>… Easy, but not much choice.</span></div>
+      <div><b>With a # code</b><span><code>#204394</code> = the school blue. Millions of colours! A colour picker gives you the code.</span></div>
+    </div>
+    <p class="prose">💡 Choose colours with good <strong>contrast</strong>: dark text on a light background, or light text on a dark background. Everyone must be able to read.</p>
+  </section>
+
+  <section id="atelier" data-menu="Workshop: your turn" class="bloc" aria-labelledby="t-atelier">
+    <p class="etiquette"><i>⌨️</i> Workshop</p>
+    <h2 id="t-atelier">Dress up the page</h2>
+    <p>The HTML is at the top, the CSS is in <code>&lt;style&gt;</code> at the bottom. Change the values and look at the result.</p>
+    <div class="atelier" data-titre="Dress up my page" data-hauteur="440"><textarea>&lt;h1&gt;The drawing corner&lt;/h1&gt;
+&lt;p&gt;Welcome! Here, we share our drawings.&lt;/p&gt;
+&lt;h2&gt;My favourite equipment&lt;/h2&gt;
+&lt;p&gt;An HB pencil, some felt-tip pens and lots of patience.&lt;/p&gt;
+
+&lt;style&gt;
+  body {
+    background-color: #FFF8EC;
+    font-family: Arial;
+  }
+  h1 {
+    color: #204394;
+    text-align: center;
+  }
+  h2 {
+    color: #E07B12;
+  }
+  /* Your turn: change the colours,
+     make the paragraphs bigger (font-size: 20px;),
+     then centre the h2 titles too. */
+&lt;/style&gt;</textarea></div>
+    <p class="prose">🧯 Nothing changes? Check the <code>:</code>, the <code>;</code> and the curly brackets <code>{ }</code>.</p>
+  </section>
+
+  <section id="a-ecrire" data-menu="To write" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> To write in your exercise book</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">CSS</h3>
+      <ul>
+        <li>CSS decides <strong>what the page looks like</strong>. We write it in the <code>&lt;style&gt;</code> tag.</li>
+        <li>A rule: <code>selector { property: value; }</code> → who? what? how?</li>
+        <li><code>color</code> text · <code>background-color</code> background · <code>font-size</code> size · <code>font-family</code> font · <code>text-align</code> alignment.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercises on the site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercises on the site</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="color|background-color|font-size|text-align">
+        <p class="q">Which property for…?</p>
+        <ol>
+          <li data-reponse="color">Writing the text in red</li>
+          <li data-reponse="background-color">Putting a yellow background</li>
+          <li data-reponse="font-size">Writing bigger</li>
+          <li data-reponse="text-align">Centring a title</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="ordre" data-explication="The selector, the curly bracket, the property, the colon, the value, the semicolon, the curly bracket.">
+        <p class="q">Put the rule back in order.</p>
+        <ol>
+          <li>h2</li>
+          <li>{</li>
+          <li>color:</li>
+          <li>orange;</li>
+          <li>}</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="The colon is missing between color and navy.">
+        <p class="q">Which rule contains a mistake?</p>
+        <div class="choix"><button>p { font-size: 20px; }</button><button data-ok>p { color navy; }</button><button>h1 { text-align: center; }</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">True or false?</p>
+        <ol>
+          <li data-reponse="vrai" data-explication="The selector p targets all the paragraphs of the page.">The rule <code>p { color: navy; }</code> colours ALL the paragraphs.</li>
+          <li data-reponse="faux" data-explication="CSS changes the appearance, not the content: the text is written in the HTML.">CSS is used to write the text of the paragraphs.</li>
+          <li data-reponse="vrai" data-explication="A # code gives a precise colour.">#204394 is a colour.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercise in your exercise book" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercise in your exercise book</p>
+    <h2 id="t-cahier">The colours of your site</h2>
+    <div class="consigne">
+      <ol>
+        <li>Choose 3 colours for the site about your passion: a main one, an accent one, a background one.</li>
+        <li>Find their # code with a colour picker (or in the workshop).</li>
+        <li>Write 3 CSS rules that use them: for <code>body</code>, <code>h1</code> and <code>h2</code>.</li>
+        <li>Explain in one sentence why these colours go well with your passion.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Going further</p>
+    <details class="loin">
+      <summary id="t-loin">More original fonts</summary>
+      <div class="dedans">
+        <p>You can give several fonts: if the first one does not exist on the computer, the browser takes the next one.</p>
+        <pre class="code" data-colorer><code>h1 { font-family: Georgia, serif; }</code></pre>
+      </div>
+    </details>
+    <details class="loin">
+      <summary>Why separate HTML and CSS?</summary>
+      <div class="dedans">
+        <p>If your 4 pages use the same CSS, you change a colour <strong>only once</strong> and the whole site changes. It is quicker and the site stays consistent.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> write a CSS rule (selector, property, value);</label>
+    <label><input type="checkbox"> use color, background-color, font-size, font-family and text-align;</label>
+    <label><input type="checkbox"> choose readable colours with a # code.</label>
+    <p><em>Remember: CSS is written in &lt;style&gt;. A rule = who? { what: how; }</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="components/liste.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

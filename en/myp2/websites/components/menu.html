@@ -1,0 +1,30 @@
+<!--
+Component : Menu
+Used for : going from one page of your site to another.
+You can change : the names of the pages · the address of each page (replace # with the address) · the page you are on (class="here")
+Challenge : move class="here" to “My passion”, as if you were on that page.
+Watch out : keep target="_top" on each link: without it, in Google Sites, the page opens in a small frame.
+-->
+<style>
+/* ===== Menu ===== */
+.menu {
+  background: var(--accent-colour);  /* the accent colour chosen at the top */
+  text-align: center;                /* ✏️ left = on the left, center = in the middle */
+  padding: 10px;
+}
+.menu a {
+  display: inline-block;
+  color: white;
+  text-decoration: none;             /* no underline */
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+.menu a.here { background: white; color: var(--accent-colour); font-weight: bold; }
+</style>
+
+<nav class="menu">
+  <a href="#" target="_top" class="here">Home</a>
+  <a href="#" target="_top">My passion</a>
+  <a href="#" target="_top">Our rules</a>
+  <a href="#" target="_top">Messages</a>
+</nav>

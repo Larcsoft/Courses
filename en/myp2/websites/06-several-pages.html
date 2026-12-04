@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6. A site with several pages · Design MYP 2 · Interactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
+    <div>
+      <p class="silk">Design MYP 2 · Interactions · about 1 h</p>
+      <h1>A site with several <span>pages</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="6"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">One page is good. Four linked pages make a site.</h2>
+    <p class="lead">In chapter 1, you saw the map of your future site: a home page and three pages. Today, you make these 4 files and you link them with a menu, so that people can go from one to another.</p>
+    <div class="arbre" aria-label="Site map: Home, then My passion, Our rules and Messages">
+      <span class="arbre-racine">🏠 home.html</span>
+      <div class="arbre-branches"><span>🎨 passion.html</span><span>🤝 rules.html</span><span>💛 messages.html</span></div>
+    </div>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">One folder, some files, some links</h2>
+    <div class="duo">
+      <div class="prose" style="display:grid;gap:10px">
+        <p><strong>1. One single folder.</strong> All the pages and all the images go into the same folder, for example <code>my-site</code>.</p>
+        <p><strong>2. One page = one file.</strong> <code>home.html</code>, <code>passion.html</code>, <code>rules.html</code>, <code>messages.html</code>.</p>
+        <p><strong>3. Links by file name.</strong> As the files are in the same folder, the link just gives the name: <code>&lt;a href="rules.html"&gt;</code>.</p>
+      </div>
+      <pre class="code" aria-label="Contents of the my-site folder"><code>📁 my-site
+   📄 home.html
+   📄 passion.html
+   📄 rules.html
+   📄 messages.html
+   🖼️ drawing.png</code></pre>
+    </div>
+  </section>
+
+  <section id="menu" data-menu="The same menu everywhere" data-niveau="2" class="bloc" aria-labelledby="t-menu">
+    <h3 id="t-menu" style="font-size:1.35rem">The same menu on each page</h3>
+    <p>Visitors must be able to go everywhere, from any page. So we copy <strong>the same menu</strong> at the top of the 4 files. Only one thing changes: the <code>here</code> class, which shows which page you are on.</p>
+    <div class="duo">
+      <div><p><strong>In home.html</strong></p><pre class="code" data-colorer><code>&lt;nav class=&quot;menu&quot;&gt;
+  &lt;a href=&quot;home.html&quot; class=&quot;here&quot;&gt;Home&lt;/a&gt;
+  &lt;a href=&quot;passion.html&quot;&gt;My passion&lt;/a&gt;
+  &lt;a href=&quot;rules.html&quot;&gt;Our rules&lt;/a&gt;
+  &lt;a href=&quot;messages.html&quot;&gt;Messages&lt;/a&gt;
+&lt;/nav&gt;</code></pre></div>
+      <div><p><strong>In passion.html</strong></p><pre class="code" data-colorer><code>&lt;nav class=&quot;menu&quot;&gt;
+  &lt;a href=&quot;home.html&quot;&gt;Home&lt;/a&gt;
+  &lt;a href=&quot;passion.html&quot; class=&quot;here&quot;&gt;My passion&lt;/a&gt;
+  &lt;a href=&quot;rules.html&quot;&gt;Our rules&lt;/a&gt;
+  &lt;a href=&quot;messages.html&quot;&gt;Messages&lt;/a&gt;
+&lt;/nav&gt;</code></pre></div>
+    </div>
+    <p class="prose">🧯 If you change the menu (one more page, a changed name), change it in <strong>all 4 files</strong>. Otherwise, some pages will have a different menu.</p>
+  </section>
+
+  <section id="noms" data-menu="Naming your files well" data-niveau="2" class="bloc" aria-labelledby="t-noms">
+    <h3 id="t-noms" style="font-size:1.35rem">Naming your files well</h3>
+    <p>On your computer, a name with spaces or accents often works. Once the site is published on a server, it often breaks the links. Get into good habits straight away: <strong>lower case, no spaces, no accents</strong>.</p>
+    <table class="journal"><thead><tr><th>✅ Good name</th><th>❌ To avoid</th><th>Why</th></tr></thead><tbody><tr><td><code>rules.html</code></td><td><code>Our Rules.html</code></td><td>no spaces, no accents, no capital letters</td></tr><tr><td><code>my-passion.html</code></td><td><code>my passion.html</code></td><td>a hyphen <code>-</code> instead of the space</td></tr><tr><td><code>drawing.png</code></td><td><code>Drawing.PNG</code></td><td>the server sees a difference between <code>D</code> and <code>d</code></td></tr></tbody></table>
+  </section>
+
+  <section id="atelier" data-menu="Workshop: your turn" class="bloc" aria-labelledby="t-atelier">
+    <p class="etiquette"><i>⌨️</i> Workshop</p>
+    <h2 id="t-atelier">Complete the menu of the home page</h2>
+    <p>Add the two missing links, to <code>rules.html</code> and <code>messages.html</code>. The other pages do not exist yet: do not click on the links, just check that the menu has 4 buttons.</p>
+    <div class="atelier" data-titre="My menu" data-hauteur="380"><textarea>&lt;nav class=&quot;menu&quot;&gt;
+  &lt;a href=&quot;home.html&quot; class=&quot;here&quot;&gt;Home&lt;/a&gt;
+  &lt;a href=&quot;passion.html&quot;&gt;My passion&lt;/a&gt;
+  &lt;!-- Your turn: add the links to rules.html and messages.html --&gt;
+&lt;/nav&gt;
+
+&lt;h1&gt;Welcome to the drawing corner&lt;/h1&gt;
+&lt;p&gt;Here, we share our drawings and our tips.&lt;/p&gt;
+
+&lt;style&gt;
+  body { font-family: Arial; margin: 0; }
+  .menu { background: #204394; padding: 10px; text-align: center; }
+  .menu a { color: white; text-decoration: none; padding: 8px 14px; border-radius: 8px; }
+  .menu a.here { background: white; color: #204394; font-weight: bold; }
+  h1, p { padding: 0 16px; }
+&lt;/style&gt;</textarea></div>
+  </section>
+
+  <section id="fabriquer" data-menu="Building the 4 pages" data-niveau="2" class="bloc" aria-labelledby="t-fab">
+    <h3 id="t-fab" style="font-size:1.35rem">Building the 4 pages of your site</h3>
+    <ol class="mode-emploi">
+      <li><b>I make the home page</b>In the <a href="editor.html">editor</a>, I put together the header, the menu and the footer. I copy my page and I save it as <code>home.html</code> in my <code>my-site</code> folder.</li>
+      <li><b>I make a copy for each page</b>In VS Code, I copy <code>home.html</code> three times and I rename the copies <code>passion.html</code>, <code>rules.html</code>, <code>messages.html</code>.</li>
+      <li><b>I change the content</b>In each page, I keep the header, the menu and the footer; I replace the middle, and I move <code>class="here"</code> to the right link.</li>
+      <li><b>I test all the links</b>I open the home page with Live Server and I click on each button of the menu, from each page.</li>
+    </ol>
+  </section>
+
+  <section id="a-ecrire" data-menu="To write" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> To write in your exercise book</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">A site with several pages</h3>
+      <ul>
+        <li>All the pages and images of a site go into <strong>one single folder</strong>.</li>
+        <li>A link to a page in the same folder just gives its name: <code>&lt;a href="rules.html"&gt;</code>.</li>
+        <li>The <strong>same menu</strong> is copied onto each page; <code>class="here"</code> shows the page you are on.</li>
+        <li>File names: <strong>lower case, no spaces, no accents</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercises on the site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercises on the site</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="qcm" data-explication="No spaces, no accents, no capital letters.">
+        <p class="q">Which file name is the best?</p>
+        <div class="choix"><button>My Drawings.html</button><button>my_favourite drawings.html</button><button data-ok>my-drawings.html</button><button>MyDrawings.HTML</button></div>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="The two files are in the same folder: the file name is enough.">
+        <p class="q">On the home page, Sami wants a link to his <code>messages.html</code> page, kept in the same folder. He writes:</p>
+        <div class="choix"><button data-ok>&lt;a href="messages.html"&gt;Messages&lt;/a&gt;</button><button>&lt;a href="Messages"&gt;Messages&lt;/a&gt;</button><button>&lt;a&gt;messages.html&lt;/a&gt;</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">True or false?</p>
+        <ol>
+          <li data-reponse="vrai" data-explication="One page = one HTML file.">A site with 4 pages has 4 HTML files.</li>
+          <li data-reponse="faux" data-explication="The menu must be on each page, otherwise you are stuck on one page.">The menu is enough on the home page.</li>
+          <li data-reponse="vrai" data-explication="Only class=&quot;here&quot; moves.">On the “Our rules” page, it is the “Our rules” link that carries the here class.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="ordre" data-explication="We make a model page, we copy it, we change the content, then we test.">
+        <p class="q">Put back in order to build your site.</p>
+        <ol>
+          <li>I build home.html with the header, the menu and the footer.</li>
+          <li>I copy home.html and I rename the copies.</li>
+          <li>I change the content and the here class in each page.</li>
+          <li>I click on all the links to check.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercise in your exercise book" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercise in your exercise book</p>
+    <h2 id="t-cahier">The map of my site</h2>
+    <div class="consigne">
+      <ol>
+        <li>Draw the map of <strong>your</strong> site: the home page at the top, the other pages below, joined by lines.</li>
+        <li>Under each page, write the name of its file (lower case, no spaces, no accents).</li>
+        <li>For each page, write in one sentence what people will find there.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Going further</p>
+    <details class="loin">
+      <summary id="t-loin">Putting the images in a subfolder</summary>
+      <div class="dedans">
+        <p>When there are a lot of images, we put them in an <code>images</code> folder, inside <code>my-site</code>. The path then contains the name of the folder:</p>
+        <pre class="code" data-colorer><code>&lt;img src=&quot;images/drawing.png&quot; alt=&quot;My drawing of a cat&quot;&gt;</code></pre>
+      </div>
+    </details>
+    <details class="loin">
+      <summary>A link to another site</summary>
+      <div class="dedans">
+        <p>For a site that is not yours, we give the full address, and we can open it in a new tab:</p>
+        <pre class="code" data-colorer><code>&lt;a href=&quot;https://en.wikipedia.org/wiki/Drawing&quot; target=&quot;_blank&quot;&gt;Drawing on Wikipedia&lt;/a&gt;</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> put all the pages of my site in one single folder;</label>
+    <label><input type="checkbox"> link my pages with an href link to the file name;</label>
+    <label><input type="checkbox"> put the same menu on each page and move the here class;</label>
+    <label><input type="checkbox"> give good names to my files.</label>
+    <p><em>Remember: a site = a folder of pages linked by the same menu. File names: lower case, no spaces, no accents.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="components/liste.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

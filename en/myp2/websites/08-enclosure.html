@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8. Designing an enclosure from what it contains · Design MYP 2 · Interactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+
+.calc{background:var(--surface);border-radius:var(--r);box-shadow:var(--ombre);padding:16px;display:grid;gap:14px;max-width:900px}
+.calc-champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.calc label{display:grid;gap:4px;font-weight:600;font-size:.92rem}
+.calc input{font:inherit;padding:.4rem .6rem;border-radius:8px;border:1.5px solid #C9CFDB;width:100%;box-sizing:border-box}
+.calc-res{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:0 var(--r) var(--r) 0;padding:10px 16px;display:grid;gap:4px}
+.calc-res p{margin:0}.calc-res b{display:inline-block;min-width:6.5em}
+
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
+    <div>
+      <p class="silk">Design MYP 2 · Interactions · about 1 h</p>
+      <h1>Designing an enclosure from <span>what it contains</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="8"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">A box of kind messages for the class</h2>
+    <p class="lead">Your site has a “Messages” page. Where do these messages come from? From a real <strong>box</strong>, placed in the classroom: everyone can slip a kind note into it, without signing. Each week, we choose the nicest messages and put them on the site.</p>
+    <p>You are the one who is going to design this box. And to design a box well, we do not start with its shape: we start with <strong>what it contains</strong>.</p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">From the contents to the enclosure, in 4 steps</h2>
+    <ol class="mode-emploi">
+      <li><b>I observe the contents</b>What goes inside? How many? What size?</li>
+      <li><b>I list the functions</b>What the box must do for its users.</li>
+      <li><b>I calculate the dimensions</b>The contents + a clearance + the thickness of the walls.</li>
+      <li><b>I draw and dimension</b>A sketch with all the measurements, ready for Tinkercad.</li>
+    </ol>
+  </section>
+
+  <section id="contenu" data-menu="The contents" data-niveau="2" class="bloc" aria-labelledby="t-contenu">
+    <h3 id="t-contenu" style="font-size:1.35rem">1 · What the box contains</h3>
+    <p>The contents are <strong>small pieces of paper</strong>, all identical, folded in two. For example, an A4 sheet cut into 8 gives pieces of 105 × 74 mm; folded in two, they measure <strong>74 × 52 mm</strong>.</p>
+    <ul class="prose" style="display:grid;gap:6px">
+      <li><strong>How many?</strong> A class of 30 students, one message each per week, for 3 weeks: 90 pieces of paper.</li>
+      <li><strong>What height?</strong> Measure a pile of 10 folded pieces of paper, then multiply: that is the height of the pile of messages.</li>
+    </ul>
+  </section>
+
+  <section id="fonctions" data-menu="The functions" data-niveau="2" class="bloc" aria-labelledby="t-fonctions">
+    <h3 id="t-fonctions" style="font-size:1.35rem">2 · What the box must do</h3>
+    <p>A <strong>function</strong> is a service given to someone. Each function gives an idea for a solution:</p>
+    <table class="journal"><thead><tr><th>The box must…</th><th>Why?</th><th>A possible solution</th></tr></thead><tbody><tr><td>📥 receive the messages</td><td>each student must be able to slip in their piece of paper</td><td>a slot on the top, a little wider than the folded paper</td></tr><tr><td>🔒 keep the messages secret</td><td>nobody must read or take back a message</td><td>a narrow slot and a lid that only the teacher opens</td></tr><tr><td>🙈 protect the author</td><td>people write more freely when they are not recognised</td><td>pieces of paper all identical, no name to write</td></tr><tr><td>📤 be easy to empty</td><td>the teacher collects the messages each week</td><td>a lid that comes off, or a hatch</td></tr><tr><td>👀 be seen and understood</td><td>the class must know what it is for</td><td>a title and a decoration on the front</td></tr></tbody></table>
+  </section>
+
+  <section id="dimensions" data-menu="The dimensions" data-niveau="2" class="bloc" aria-labelledby="t-dim">
+    <h3 id="t-dim" style="font-size:1.35rem">3 · Calculating the dimensions</h3>
+    <div class="duo">
+      <div class="prose" style="display:grid;gap:8px">
+        <p><strong>Inside</strong> = the contents + a <strong>clearance</strong> (a little space) on each side, so that the pieces of paper do not get stuck.</p>
+        <p><strong>Outside</strong> = the inside + the <strong>thickness of the walls</strong> on both sides.</p>
+        <p><strong>The slot</strong> = a little longer than the folded paper, and narrow enough that you cannot put your fingers through it.</p>
+      </div>
+      <div class="boite-schema" aria-label="The wall surrounds the clearance, which surrounds the contents">
+        <div class="b" data-nom="paroi (3 mm)">
+          <div class="p" data-nom="jeu (5 mm)">
+            <div class="c">the contents: the pile of paper</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p>Change the values: the tool calculates the dimensions of your box.</p>
+    <div class="calc" id="calc">
+  <div class="calc-champs">
+    <label>Length of the folded paper (mm)<input type="number" id="c-l" value="74" min="20" max="300"></label>
+    <label>Width of the folded paper (mm)<input type="number" id="c-w" value="52" min="20" max="300"></label>
+    <label>Height of the pile of messages (mm)<input type="number" id="c-h" value="80" min="10" max="300"></label>
+    <label>Clearance around the contents (mm)<input type="number" id="c-j" value="5" min="0" max="30"></label>
+    <label>Thickness of the walls (mm)<input type="number" id="c-e" value="3" min="1" max="10"></label>
+  </div>
+  <div class="calc-res" aria-live="polite">
+    <p><b>Inside</b> <span id="r-in"></span></p>
+    <p><b>Outside</b> <span id="r-out"></span></p>
+    <p><b>Slot</b> <span id="r-fente"></span></p>
+  </div>
+</div>
+<script>
+(function(){
+  function v(id){ return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+  function maj(){
+    var l=v("c-l"), w=v("c-w"), h=v("c-h"), j=v("c-j"), e=v("c-e");
+    var il=l+2*j, iw=w+2*j, ih=h+j;
+    document.getElementById("r-in").textContent = il+" × "+iw+" × "+ih+" mm (length × width × height)";
+    document.getElementById("r-out").textContent = (il+2*e)+" × "+(iw+2*e)+" × "+(ih+2*e)+" mm";
+    document.getElementById("r-fente").textContent = (l+4)+" × 5 mm (the folded paper + 2 mm on each side)";
+  }
+  document.querySelectorAll("#calc input").forEach(function(i){ i.addEventListener("input", maj); }); maj();
+})();
+</script>
+  </section>
+
+  <section id="croquis" data-menu="The dimensioned sketch" data-niveau="2" class="bloc" aria-labelledby="t-croquis">
+    <h3 id="t-croquis" style="font-size:1.35rem">4 · The dimensioned sketch</h3>
+    <p>A <strong>dimensioned</strong> sketch shows all the measurements (the <strong>dimensions</strong>), in millimetres. Draw your box in perspective, then seen from above, and write down:</p>
+    <ul class="prose" style="display:grid;gap:6px">
+      <li>the outside length, width and height;</li>
+      <li>the thickness of the walls;</li>
+      <li>the position and the dimensions of the slot;</li>
+      <li>how the box opens (lid, hatch);</li>
+      <li>the decoration: title, colours, pattern.</li>
+    </ul>
+    <p>In chapter 9, this sketch will be your plan to model your box in 3D in Tinkercad.</p>
+  </section>
+
+  <section id="a-ecrire" data-menu="To write" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> To write in your exercise book</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">Designing an enclosure</h3>
+      <ul>
+        <li>We design an enclosure <strong>from what it contains</strong>: what, how many, what size.</li>
+        <li>A <strong>function</strong> is a service given; each function gives an idea for a solution.</li>
+        <li>Inside = contents + <strong>clearance</strong>. Outside = inside + <strong>walls</strong>.</li>
+        <li>A <strong>dimensioned</strong> sketch shows all the measurements in millimetres.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercises on the site" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercises on the site</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="a narrow slot|a lid that comes off|a title on the front|pieces of paper all identical">
+        <p class="q">Which solution for each function?</p>
+        <ol>
+          <li data-reponse="a narrow slot">Nobody can take back a message.</li>
+          <li data-reponse="a lid that comes off">The teacher collects the messages.</li>
+          <li data-reponse="a title on the front">The class knows what the box is for.</li>
+          <li data-reponse="pieces of paper all identical">The author is not recognised.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="80 + 2 × 5 = 90 mm inside, then 90 + 2 × 3 = 96 mm outside.">
+        <p class="q">The contents measure 80 mm. Clearance: 5 mm on each side. Walls: 3 mm. What is the outside measurement?</p>
+        <div class="choix"><button>83 mm</button><button>88 mm</button><button data-ok>96 mm</button><button>100 mm</button></div>
+      </div>
+      <div class="exo" data-type="ordre" data-explication="We start from the contents, we work out the functions, then the dimensions, and finally the sketch.">
+        <p class="q">Put the process back in order.</p>
+        <ol>
+          <li>I observe what the box contains.</li>
+          <li>I list what the box must do.</li>
+          <li>I calculate the dimensions.</li>
+          <li>I draw the dimensioned sketch.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">True or false?</p>
+        <ol>
+          <li data-reponse="faux" data-explication="We start with the contents: they decide the size.">We first choose a nice shape, then we see what fits inside.</li>
+          <li data-reponse="vrai" data-explication="Without clearance, the pieces of paper get stuck.">The clearance stops the pieces of paper getting stuck.</li>
+          <li data-reponse="vrai" data-explication="The dimensions are the measurements written on the sketch.">On a dimensioned sketch, the measurements are in millimetres.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercise in your exercise book" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Exercise in your exercise book</p>
+    <h2 id="t-cahier">My message box</h2>
+    <div class="consigne">
+      <ol>
+        <li>Measure a folded piece of paper and a pile of 10 pieces. Calculate the height for 90 messages.</li>
+        <li>Copy the table of functions and add <strong>your</strong> solution for each line.</li>
+        <li>Calculate the inside and outside dimensions of your box (with the tool or by hand).</li>
+        <li>Draw your box in perspective and seen from above, with all the dimensions and the decoration.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Going further</p>
+    <details class="loin">
+      <summary id="t-loin">The box and the site, one single project</summary>
+      <div class="dedans"><p>On the “Messages” page of your site, add a sentence that explains the box: where it is, how to use it, and that the messages are anonymous. The site and the object answer each other.</p></div>
+    </details>
+    <details class="loin">
+      <summary>A cardboard net</summary>
+      <div class="dedans"><p>Before 3D printing, make your box out of cardboard: draw its <strong>net</strong> (the box unfolded flat), cut out, fold and glue. This way you check your dimensions with real pieces of paper.</p></div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> start from what an enclosure contains to design it;</label>
+    <label><input type="checkbox"> list the functions of the box and a solution for each one;</label>
+    <label><input type="checkbox"> calculate the dimensions with the clearance and the thickness of the walls;</label>
+    <label><input type="checkbox"> draw a dimensioned sketch.</label>
+    <p><em>Remember: we design a box from what it contains. Inside = contents + clearance; outside = inside + walls.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="components/liste.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

@@ -51,6 +51,7 @@ pre.code code{background:none;padding:0;font-size:inherit;color:inherit}
 .niveaux{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;counter-reset:n}
 .niveaux li{counter-increment:n;background:var(--surface);border-radius:var(--r);box-shadow:var(--ombre);padding:14px 16px;display:grid;gap:6px;align-content:start}
 .niveaux li::before{content:"Niveau " counter(n);font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--pcb);justify-self:start;border-radius:999px;padding:.15rem .7rem}
+html[lang^="en"] .niveaux li::before{content:"Level " counter(n)}
 .niveaux li:nth-child(2)::before{background:var(--bleu-clair)}
 .niveaux li:nth-child(3)::before{background:var(--accent)}
 .niveaux li:nth-child(4)::before{background:#2E8B57}

@@ -1,0 +1,47 @@
+<!--
+Component : Cards
+Used for : showing several things side by side (your equipment, your work, some steps).
+You can change : the titles and the texts · the images (src and alt) · the number of cards (copy an article block) · the colour of the line at the top
+Challenge : add a 4th card (copy an article block, from start to end).
+-->
+<style>
+/* ===== Cards ===== */
+.cards {
+  display: flex;        /* the cards side by side */
+  flex-wrap: wrap;      /* they go to the next line if there is not enough room */
+  gap: 20px;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+.card {
+  flex: 1;
+  min-width: 240px;                              /* ✏️ minimum width of a card */
+  background: white;
+  border-top: 6px solid var(--accent-colour);    /* ✏️ the line at the top */
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);     /* the shadow */
+  overflow: hidden;
+}
+.card img { display: block; width: 100%; height: 160px; object-fit: cover; }
+.card h3 { font-family: var(--heading-font); color: var(--main-colour); margin: 14px 18px 4px; }
+.card p { margin: 0 18px 18px; }
+</style>
+
+<section class="cards">
+  <article class="card">
+    <img src="https://larcsoft.github.io/Courses/en/myp2/websites/components/images/crayons.svg" alt="Coloured pencils">
+    <h3>My equipment</h3>
+    <p>A pencil, a rubber and some felt-tip pens: no need for more to get started.</p>
+  </article>
+  <article class="card">
+    <img src="https://larcsoft.github.io/Courses/en/myp2/websites/components/images/carnet.svg" alt="An open sketchbook">
+    <h3>My sketchbook</h3>
+    <p>I draw for 10 minutes a day. The failed drawings also show my progress.</p>
+  </article>
+  <article class="card">
+    <img src="https://larcsoft.github.io/Courses/en/myp2/websites/components/images/palette.svg" alt="A paint palette">
+    <h3>My colours</h3>
+    <p>Three well-chosen colours are better than the whole box.</p>
+  </article>
+</section>

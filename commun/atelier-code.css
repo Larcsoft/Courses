@@ -35,5 +35,6 @@ html.at-bloque{overflow:hidden}
 .pastilles select{font:inherit;font-size:.95rem;padding:.45rem;border-radius:8px;border:1.5px solid var(--line,#DDE2EC);background:#fff;color:var(--ink,#1B1F2E)}
 .at-pastilles{background:var(--jaune-soft,#FDF3D3);border-radius:10px;padding:10px 14px}
 .at-pastilles::before{content:"🎨 Les couleurs de ton site";display:block;width:100%;font-weight:700;margin-bottom:2px}
+html[lang^="en"] .at-pastilles::before{content:"🎨 The colours of your site"}
 .at-barre .at-principal{background:var(--pcb,#204394);color:#fff}
 .at-barre .at-principal:hover{background:#2E56AD}
