@@ -11,15 +11,15 @@ def entite(x, y, nom, attrs, cle, couleur="#204394", w=200):
     t += f'<rect x="{x}" y="{y}" width="{w}" height="30" rx="10" fill="{couleur}"/><rect x="{x}" y="{y+20}" width="{w}" height="10" fill="{couleur}"/>'
     t += f'<text x="{x+w/2}" y="{y+21}" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">{nom}</text>'
     for i, a in enumerate(attrs):
-        deco = ' text-decoration="underline" font-weight="700"' if a == cle else (' font-style="italic" fill="#A35405"' if a.startswith("Ref_") else '')
+        deco = ' text-decoration="underline" font-weight="700"' if a == cle else (' font-style="italic" fill="#0B6E99"' if a.startswith("Ref_") else '')
         t += f'<text x="{x+12}" y="{y+52+22*i}" font-size="14"{deco}>{a}</text>'
     return t + '</g>'
 
 def asso(x, y, nom):
-    return f'<g><ellipse cx="{x}" cy="{y}" rx="62" ry="26" fill="#FFF3E2" stroke="#E07B12" stroke-width="2.5"/><text x="{x}" y="{y+5}" text-anchor="middle" font-size="14" font-weight="700">{nom}</text></g>'
+    return f'<g><ellipse cx="{x}" cy="{y}" rx="62" ry="26" fill="#FFF3E2" stroke="#25AAE2" stroke-width="2.5"/><text x="{x}" y="{y+5}" text-anchor="middle" font-size="14" font-weight="700">{nom}</text></g>'
 
 def card(x, y, t):
-    return f'<text x="{x}" y="{y}" text-anchor="middle" font-size="14" font-weight="700" fill="#A35405">{t}</text>'
+    return f'<text x="{x}" y="{y}" text-anchor="middle" font-size="14" font-weight="700" fill="#0B6E99">{t}</text>'
 
 MCD = f'''<figure class="schema"><svg viewBox="0 0 980 300" role="img" aria-label="CDM: THEME (0,n) CONTAINS (1,1) QUESTION (1,n) IS ABOUT (0,n) CHARACTER" font-family="Roboto, sans-serif">
 <line x1="200" y1="80" x2="238" y2="80" stroke="#555" stroke-width="2"/><line x1="362" y1="80" x2="460" y2="80" stroke="#555" stroke-width="2"/>
@@ -33,14 +33,14 @@ MCD = f'''<figure class="schema"><svg viewBox="0 0 980 300" role="img" aria-labe
 </svg><figcaption>Step 3: the quiz CDM. The entities, their identifiers (underlined) and their links.</figcaption></figure>'''
 
 MLD = f'''<figure class="schema"><svg viewBox="0 0 980 260" role="img" aria-label="LDM: tables Theme, Question with Ref_IdTheme, IsAbout with Ref_IdQuestion and Ref_IdCharacter, Character. Arrows link each foreign key to the primary key it points to." font-family="Roboto, sans-serif">
-<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#A35405"/></marker></defs>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#0B6E99"/></marker></defs>
 {entite(10, 20, "Theme", ["IdTheme", "ThemeName"], "IdTheme", "#0E87B5", 170)}
 {entite(250, 20, "Question", ["IdQuestion", "Wording", "RightAnswer", "Wrong1", "Wrong2", "Ref_IdTheme"], "IdQuestion", w=190)}
-{entite(520, 60, "IsAbout", ["Ref_IdQuestion", "Ref_IdCharacter"], "", "#E07B12", 190)}
+{entite(520, 60, "IsAbout", ["Ref_IdQuestion", "Ref_IdCharacter"], "", "#25AAE2", 190)}
 {entite(780, 20, "Character", ["IdCharacter", "Name", "Species", "Represents"], "IdCharacter", "#2E8B57", 190)}
-<path d="M262 177 C 220 200, 200 120, 180 72" fill="none" stroke="#A35405" stroke-width="2" marker-end="url(#fl)"/>
-<path d="M532 112 C 480 112, 470 72, 440 72" fill="none" stroke="#A35405" stroke-width="2" marker-end="url(#fl)"/>
-<path d="M710 134 C 750 134, 750 72, 780 72" fill="none" stroke="#A35405" stroke-width="2" marker-end="url(#fl)"/>
+<path d="M262 177 C 220 200, 200 120, 180 72" fill="none" stroke="#0B6E99" stroke-width="2" marker-end="url(#fl)"/>
+<path d="M532 112 C 480 112, 470 72, 440 72" fill="none" stroke="#0B6E99" stroke-width="2" marker-end="url(#fl)"/>
+<path d="M710 134 C 750 134, 750 72, 780 72" fill="none" stroke="#0B6E99" stroke-width="2" marker-end="url(#fl)"/>
 </svg><figcaption>Step 5: the LDM. Each arrow starts from a foreign key (Ref_…) and shows the primary key it points to.</figcaption></figure>'''
 
 FORMATS = tableau(["Kind of information", "Format", "In Access", "Example in the quiz"], [

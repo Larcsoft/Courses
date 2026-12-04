@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from gabarit import page, bilan, code, ecrire
 
 SCHEMA = '''<svg viewBox="0 0 760 200" role="img" aria-label="Ton ordinateur demande la page au serveur par Internet, le serveur la renvoie, le navigateur l'affiche">
-  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E07B12"/></marker></defs>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#25AAE2"/></marker></defs>
   <rect x="20" y="40" width="170" height="110" rx="12" fill="#fff" stroke="#204394" stroke-width="3"/>
   <rect x="34" y="54" width="142" height="70" rx="6" fill="#E2F2F8"/>
   <rect x="44" y="64" width="80" height="10" rx="3" fill="#204394"/><rect x="44" y="82" width="120" height="7" rx="3" fill="#9AA3B8"/><rect x="44" y="96" width="100" height="7" rx="3" fill="#9AA3B8"/>
@@ -15,11 +15,11 @@ SCHEMA = '''<svg viewBox="0 0 760 200" role="img" aria-label="Ton ordinateur dem
   <rect x="590" y="50" width="130" height="18" rx="4" fill="#2E56AD"/><rect x="590" y="76" width="130" height="18" rx="4" fill="#2E56AD"/><rect x="590" y="102" width="130" height="18" rx="4" fill="#2E56AD"/>
   <circle cx="705" cy="59" r="4" fill="#25AAE2"/><circle cx="705" cy="85" r="4" fill="#25AAE2"/><circle cx="705" cy="111" r="4" fill="#25AAE2"/>
   <text x="655" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Le serveur</text>
-  <path d="M195 70 C 260 40, 300 40, 300 60" fill="none" stroke="#E07B12" stroke-width="3" marker-end="url(#f)"/>
-  <path d="M460 60 C 500 40, 530 45, 565 60" fill="none" stroke="#E07B12" stroke-width="3" marker-end="url(#f)"/>
+  <path d="M195 70 C 260 40, 300 40, 300 60" fill="none" stroke="#25AAE2" stroke-width="3" marker-end="url(#f)"/>
+  <path d="M460 60 C 500 40, 530 45, 565 60" fill="none" stroke="#25AAE2" stroke-width="3" marker-end="url(#f)"/>
   <path d="M565 130 C 530 150, 500 150, 462 130" fill="none" stroke="#25AAE2" stroke-width="3" marker-end="url(#f)"/>
   <path d="M300 130 C 280 150, 240 150, 195 125" fill="none" stroke="#25AAE2" stroke-width="3" marker-end="url(#f)"/>
-  <text x="250" y="30" text-anchor="middle" font-size="13" fill="#A35405">1. « Je veux cette page »</text>
+  <text x="250" y="30" text-anchor="middle" font-size="13" fill="#0B6E99">1. « Je veux cette page »</text>
   <text x="500" y="185" text-anchor="middle" font-size="13" fill="#0E6F94">2. « Voici le fichier HTML »</text>
 </svg>'''
 

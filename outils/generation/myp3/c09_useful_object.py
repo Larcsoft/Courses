@@ -16,13 +16,13 @@ STYLE7 = STYLE + """
 # Dimensioned orthographic views of the handle (first-angle projection: top view under the front view, left view on the right)
 SVG = """<svg viewBox="0 0 640 400" role="img" aria-label="Dimensioned orthographic views of the ruler handle">
   <defs>
-    <marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#E07B12"/></marker>
+    <marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#25AAE2"/></marker>
     <style>
       .co{stroke:#1B2440;stroke-width:2.2;fill:none}
       .ca{stroke:#1B2440;stroke-width:1.2;fill:none;stroke-dasharray:6 4}
-      .cot{stroke:#E07B12;stroke-width:1.2;fill:none;marker-start:url(#fl);marker-end:url(#fl)}
-      .at{stroke:#E07B12;stroke-width:.8;fill:none}
-      .v{font-size:13px;fill:#E07B12;font-weight:700;text-anchor:middle}
+      .cot{stroke:#25AAE2;stroke-width:1.2;fill:none;marker-start:url(#fl);marker-end:url(#fl)}
+      .at{stroke:#25AAE2;stroke-width:.8;fill:none}
+      .v{font-size:13px;fill:#25AAE2;font-weight:700;text-anchor:middle}
       .n{font-size:13px;fill:#204394;font-weight:700;text-anchor:middle}
     </style>
   </defs>

@@ -6,11 +6,11 @@
 :root{
   --paper:#F4F6FA; --surface:#FFFFFF; --ink:#1B1F2E; --muted:#596079; --line:#DDE2EC;
   --cyan:#0E87B5; --cyan-soft:#E2F2F8;
-  --accent:#E07B12; --accent-soft:#FDEBD6; --accent-ink:#A35405; /* orange : texte en --accent-ink pour la lisibilité */
+  --accent:#25AAE2; --accent-soft:#E3F4FC; --accent-ink:#0B6E99; /* orange : texte en --accent-ink pour la lisibilité */
   --jaune:#F2B705; --jaune-soft:#FDF3D3; --jaune-ink:#7A5A00;
   --ok:#1E7F46; --ok-soft:#E3F3E8; --bad:#B83A33; --bad-soft:#FBE7E5;
   /* Variables lues par commun/parcours.css (fil de navigation dans le bandeau) */
-  --pcb:#204394; --pcb-2:#2E56AD; --pcb-ink:#F7F3EA; --silk:#BCD0F0; --copper:#E07B12; --copper-soft:#FDEBD6; --copper-ink:#8A4706;
+  --pcb:#204394; --pcb-2:#2E56AD; --pcb-ink:#F7F3EA; --silk:#BCD0F0; --copper:#25AAE2; --copper-soft:#E3F4FC; --copper-ink:#0B5F85;
   --f-display:"Roboto Flex", "Roboto", system-ui, sans-serif;
   --f-body:"Roboto", "Segoe UI", system-ui, sans-serif;
   --f-mono:"Roboto Mono", Consolas, "Courier New", monospace;

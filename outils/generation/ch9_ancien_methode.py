@@ -15,7 +15,7 @@ style = """
 .maquette svg{width:100%;height:auto;display:block}
 .etapes-meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:m}
 .etapes-meth li{counter-increment:m;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px 12px 54px;position:relative;border-top:5px solid var(--accent)}
-.etapes-meth li:nth-child(3n+2){border-top-color:#0E87B5}.etapes-meth li:nth-child(3n){border-top-color:#F2B705}
+.etapes-meth li:nth-child(3n+2){border-top-color:#0E87B5}.etapes-meth li:nth-child(3n){border-top-color:#25AAE2}
 .etapes-meth li::before{content:counter(m);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
 .etapes-meth strong{display:block}
 .liste-ctrl{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:8px}
@@ -29,15 +29,15 @@ maquette = """<svg viewBox="0 0 520 330" role="img" aria-label="Maquette annoté
   <g font-family="Roboto,sans-serif" font-weight="700" fill="#1B1F2E" font-size="12" text-anchor="middle">
     <rect x="32" y="32" width="176" height="34" fill="#DCE3F3" stroke="#1B1F2E"/><text x="120" y="54">TITRE</text>
     <rect x="32" y="78" width="176" height="70" fill="#CFEBF5" stroke="#1B1F2E"/><text x="120" y="118">CHIFFRE CLÉ</text>
-    <rect x="32" y="160" width="52" height="52" fill="#FDEBD6" stroke="#1B1F2E"/><text x="58" y="190">icône</text>
+    <rect x="32" y="160" width="52" height="52" fill="#E3F4FC" stroke="#1B1F2E"/><text x="58" y="190">icône</text>
     <rect x="94" y="160" width="114" height="52" fill="#fff" stroke="#1B1F2E" stroke-dasharray="3 3"/><text x="151" y="190">texte</text>
-    <rect x="32" y="222" width="52" height="52" fill="#FDEBD6" stroke="#1B1F2E"/><text x="58" y="252">icône</text>
+    <rect x="32" y="222" width="52" height="52" fill="#E3F4FC" stroke="#1B1F2E"/><text x="58" y="252">icône</text>
     <rect x="94" y="222" width="114" height="52" fill="#fff" stroke="#1B1F2E" stroke-dasharray="3 3"/><text x="151" y="252">texte</text>
     <rect x="32" y="284" width="176" height="16" fill="#fff" stroke="#1B1F2E" stroke-dasharray="3 3"/><text x="120" y="297" font-size="10">source</text>
   </g>
   <g font-family="Roboto,sans-serif" font-size="13" fill="#1B1F2E">
-    <g stroke="#E07B12" stroke-width="2" fill="none"><path d="M222 49 H262"/><path d="M222 113 H262"/><path d="M222 186 H262"/><path d="M222 292 H262"/></g>
-    <circle cx="272" cy="49" r="10" fill="#E07B12"/><circle cx="272" cy="113" r="10" fill="#E07B12"/><circle cx="272" cy="186" r="10" fill="#E07B12"/><circle cx="272" cy="292" r="10" fill="#E07B12"/>
+    <g stroke="#25AAE2" stroke-width="2" fill="none"><path d="M222 49 H262"/><path d="M222 113 H262"/><path d="M222 186 H262"/><path d="M222 292 H262"/></g>
+    <circle cx="272" cy="49" r="10" fill="#25AAE2"/><circle cx="272" cy="113" r="10" fill="#25AAE2"/><circle cx="272" cy="186" r="10" fill="#25AAE2"/><circle cx="272" cy="292" r="10" fill="#25AAE2"/>
     <g fill="#fff" font-weight="700" text-anchor="middle"><text x="272" y="54">1</text><text x="272" y="118">2</text><text x="272" y="191">3</text><text x="272" y="297">4</text></g>
     <text x="292" y="45" font-weight="700">1 · Titre</text><text x="292" y="62">police ronde, bleu foncé, grande taille</text>
     <text x="292" y="109" font-weight="700">2 · Donnée clé</text><text x="292" y="126">très gros, orange, en haut à gauche</text>

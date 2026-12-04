@@ -22,15 +22,15 @@
 .sim-infos{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:var(--ombre,0 1px 3px rgba(0,0,0,.12))}
 .sim-chrono{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 #sim-temps{font:700 1.8rem/1 "Roboto Mono",monospace;color:#204394}
-#sim-score{font-weight:700;color:#A35405}
+#sim-score{font-weight:700;color:#0B6E99}
 .sim-ecran{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600}
 .sim-ecran output{display:block;min-height:46px;background:#20232a;color:#7CF29A;border-radius:8px;padding:8px 10px;font:600 .95rem "Roboto Mono",monospace;overflow-wrap:anywhere}
 .sim-capteurs{margin:0;display:grid;gap:6px;font-size:.88rem}
 .sim-capteurs div{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .sim-capteurs dt{font-weight:600}
 .sim-capteurs dd{margin:0;font-family:"Roboto Mono",monospace}
-.sim-energie dd{color:#A35405;font-weight:700;white-space:nowrap}
-.sim-sonde{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #e07b12;margin-left:3px;vertical-align:middle}
+.sim-energie dd{color:#0B6E99;font-weight:700;white-space:nowrap}
+.sim-sonde{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #25AAE2;margin-left:3px;vertical-align:middle}
 .c-noir{background:#1a1a1a}.c-blanc{background:#fff}.c-rouge{background:#e53935}.c-vert{background:#43a047}.c-bleu{background:#1e6fd9}.c-jaune{background:#fdd835}
 .sim-options{grid-column:1/-1;display:flex;gap:16px;flex-wrap:wrap;font-size:.88rem}
 .sim-tele{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid #e3e8f2;padding-top:10px}
@@ -38,10 +38,10 @@
 .sim-tele small{font-weight:400;color:#556}
 .sim-croix{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,44px);gap:4px}
 .sim-croix button,.sim-touches button{font:700 1.1rem Roboto,Arial,sans-serif;border:0;border-radius:10px;background:#204394;color:#fff;cursor:pointer;touch-action:none;user-select:none}
-.sim-croix button:active,.sim-touches button:active{background:#E07B12}
+.sim-croix button:active,.sim-touches button:active{background:#25AAE2}
 .sim-croix [data-dir=haut]{grid-area:1/2}.sim-croix [data-dir=gauche]{grid-area:2/1}.sim-croix [data-dir=droite]{grid-area:2/3}.sim-croix [data-dir=bas]{grid-area:3/2}
 .sim-touches{display:flex;gap:8px}
-.sim-touches button{width:48px;height:48px;background:#E07B12}
+.sim-touches button{width:48px;height:48px;background:#25AAE2}
 .sim-erreur{margin:12px 0 0;background:#fdecea;color:#8a1c1c;border-radius:10px;padding:10px 14px;font-weight:600}
 @media (max-width:1100px){.sim-zone{grid-template-columns:minmax(0,1fr)}.sim-blocs{min-height:480px}}
 @media (max-width:560px){.sim-infos{grid-template-columns:1fr}}

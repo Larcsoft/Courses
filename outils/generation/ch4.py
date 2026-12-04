@@ -55,31 +55,31 @@ def carte(n, titre, svg, texte, effet):
       </article>'''
 
 c_eq = carte(1, "L'équilibre", mini(
-    '<path d="M60 70 L50 86 H70 Z" fill="#1B1F2E"/><line x1="14" y1="80" x2="106" y2="60" stroke="#1B1F2E" stroke-width="3"/><rect x="16" y="50" width="28" height="28" fill="#E07B12"/><rect x="92" y="50" width="10" height="10" fill="#0E87B5"/>',
-    '<path d="M180 70 L170 86 H190 Z" fill="#1B1F2E"/><line x1="134" y1="70" x2="226" y2="70" stroke="#1B1F2E" stroke-width="3"/><rect x="140" y="48" width="22" height="22" fill="#E07B12"/><rect x="198" y="48" width="22" height="22" fill="#0E87B5"/>'),
+    '<path d="M60 70 L50 86 H70 Z" fill="#1B1F2E"/><line x1="14" y1="80" x2="106" y2="60" stroke="#1B1F2E" stroke-width="3"/><rect x="16" y="50" width="28" height="28" fill="#25AAE2"/><rect x="92" y="50" width="10" height="10" fill="#0E87B5"/>',
+    '<path d="M180 70 L170 86 H190 Z" fill="#1B1F2E"/><line x1="134" y1="70" x2="226" y2="70" stroke="#1B1F2E" stroke-width="3"/><rect x="140" y="48" width="22" height="22" fill="#25AAE2"/><rect x="198" y="48" width="22" height="22" fill="#0E87B5"/>'),
     "Répartir le « poids » visuel (grands éléments, couleurs foncées) pour que l'affiche ne penche pas d'un côté.",
     "Symétrique = <strong>calme, sérieux</strong> · asymétrique = <strong>mouvement</strong>")
 
 c_al = carte(2, "L'alignement", mini(
     '<rect x="30" y="24" width="60" height="8" rx="3" fill="#204394"/><rect x="14" y="40" width="70" height="6" rx="3" fill="#8A90A6"/><rect x="40" y="54" width="56" height="6" rx="3" fill="#8A90A6"/><rect x="22" y="68" width="64" height="6" rx="3" fill="#8A90A6"/>',
-    '<line x1="137" y1="20" x2="137" y2="80" stroke="#E07B12" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="138" y="24" width="60" height="8" rx="3" fill="#204394"/><rect x="138" y="40" width="70" height="6" rx="3" fill="#8A90A6"/><rect x="138" y="54" width="56" height="6" rx="3" fill="#8A90A6"/><rect x="138" y="68" width="64" height="6" rx="3" fill="#8A90A6"/>'),
+    '<line x1="137" y1="20" x2="137" y2="80" stroke="#25AAE2" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="138" y="24" width="60" height="8" rx="3" fill="#204394"/><rect x="138" y="40" width="70" height="6" rx="3" fill="#8A90A6"/><rect x="138" y="54" width="56" height="6" rx="3" fill="#8A90A6"/><rect x="138" y="68" width="64" height="6" rx="3" fill="#8A90A6"/>'),
     "Placer les éléments sur des lignes invisibles communes. Rien n'est posé au hasard.",
     "Effet : <strong>ordre, propreté, confiance</strong>")
 
 c_hi = carte(3, "La hiérarchie", mini(
     '<rect x="16" y="30" width="80" height="10" rx="3" fill="#8A90A6"/><rect x="16" y="48" width="80" height="10" rx="3" fill="#8A90A6"/><rect x="16" y="66" width="80" height="10" rx="3" fill="#8A90A6"/>',
-    '<rect x="136" y="24" width="90" height="22" rx="4" fill="#204394"/><rect x="136" y="54" width="70" height="10" rx="3" fill="#E07B12"/><rect x="136" y="72" width="54" height="5" rx="2" fill="#8A90A6"/>'),
+    '<rect x="136" y="24" width="90" height="22" rx="4" fill="#204394"/><rect x="136" y="54" width="70" height="10" rx="3" fill="#25AAE2"/><rect x="136" y="72" width="54" height="5" rx="2" fill="#8A90A6"/>'),
     "Le plus important est le plus grand, le plus gras ou le plus coloré : on le lit en premier.",
     "Effet : on comprend <strong>tout de suite</strong> le message")
 
 c_pr = carte(4, "La proximité", mini(
     ''.join(f'<circle cx="{22+i*16}" cy="{36 if j==0 else 64}" r="6" fill="#0E87B5"/>' for i in range(6) for j in range(2)),
-    ''.join(f'<circle cx="{140+(i%3)*14}" cy="{36+(i//3)*14}" r="6" fill="#0E87B5"/>' for i in range(6)) + ''.join(f'<circle cx="{190+(i%3)*14}" cy="{50+(i//3)*14}" r="6" fill="#E07B12"/>' for i in range(6))),
+    ''.join(f'<circle cx="{140+(i%3)*14}" cy="{36+(i//3)*14}" r="6" fill="#0E87B5"/>' for i in range(6)) + ''.join(f'<circle cx="{190+(i%3)*14}" cy="{50+(i//3)*14}" r="6" fill="#25AAE2"/>' for i in range(6))),
     "Rapprocher ce qui va ensemble, éloigner ce qui est différent. Un pictogramme reste collé à son texte.",
     "Effet : l'œil voit des <strong>groupes</strong> d'informations")
 
 c_re = carte(5, "La répétition", mini(
-    '<circle cx="26" cy="40" r="9" fill="#D7261E"/><rect x="46" y="31" width="18" height="18" fill="#2E8B57"/><path d="M84 31 L94 49 H74 Z" fill="#7B4BB0"/><rect x="14" y="60" width="24" height="5" fill="#8A90A6"/><rect x="46" y="60" width="18" height="9" fill="#1B1F2E"/><rect x="74" y="60" width="24" height="3" fill="#E07B12"/>',
+    '<circle cx="26" cy="40" r="9" fill="#D7261E"/><rect x="46" y="31" width="18" height="18" fill="#2E8B57"/><path d="M84 31 L94 49 H74 Z" fill="#7B4BB0"/><rect x="14" y="60" width="24" height="5" fill="#8A90A6"/><rect x="46" y="60" width="18" height="9" fill="#1B1F2E"/><rect x="74" y="60" width="24" height="3" fill="#25AAE2"/>',
     '<circle cx="146" cy="40" r="9" fill="#0E87B5"/><circle cx="178" cy="40" r="9" fill="#0E87B5"/><circle cx="210" cy="40" r="9" fill="#0E87B5"/><rect x="134" y="60" width="24" height="5" fill="#8A90A6"/><rect x="166" y="60" width="24" height="5" fill="#8A90A6"/><rect x="198" y="60" width="24" height="5" fill="#8A90A6"/>'),
     "Réutiliser les mêmes couleurs, polices et formes d'un bout à l'autre du document.",
     "Effet : <strong>unité</strong>, tout semble faire partie d'un même ensemble")
@@ -106,7 +106,7 @@ contenu = """
           <rect width="200" height="150" fill="#E3F2FA"/>
           <g font-family="Roboto, sans-serif">
             <text x="16" y="34" font-size="20" font-weight="800" fill="#204394">Économise l'eau</text>
-            <rect x="16" y="42" width="40" height="3" fill="#E07B12"/>
+            <rect x="16" y="42" width="40" height="3" fill="#25AAE2"/>
             <circle cx="24" cy="70" r="8" fill="#0E87B5"/><text x="40" y="74" font-size="11" fill="#1B1F2E">Ferme le robinet</text>
             <circle cx="24" cy="96" r="8" fill="#0E87B5"/><text x="40" y="100" font-size="11" fill="#1B1F2E">Douche courte</text>
             <circle cx="24" cy="122" r="8" fill="#0E87B5"/><text x="40" y="126" font-size="11" fill="#1B1F2E">Répare les fuites</text>

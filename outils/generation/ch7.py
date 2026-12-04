@@ -29,16 +29,16 @@ demo = """<svg viewBox="0 0 640 250" role="img" aria-label="À gauche, des blocs
   <rect x="10" y="10" width="300" height="230" rx="8" fill="#F4F6FA" stroke="#C9CFDB"/>
   <rect x="36" y="26" width="150" height="26" rx="4" fill="#204394"/>
   <rect x="150" y="70" width="110" height="60" rx="4" fill="#0E87B5"/>
-  <rect x="30" y="112" width="90" height="48" rx="4" fill="#E07B12"/>
+  <rect x="30" y="112" width="90" height="48" rx="4" fill="#25AAE2"/>
   <rect x="96" y="180" width="170" height="38" rx="4" fill="#8A90A6"/>
   <text x="160" y="240" font-family="Roboto,sans-serif" font-size="12" font-weight="700" fill="#B83A33" text-anchor="middle" transform="translate(0,-4)">Sans grille</text>
   <rect x="330" y="10" width="300" height="230" rx="8" fill="#F4F6FA" stroke="#C9CFDB"/>
-  <g stroke="#E07B12" stroke-width="1" stroke-dasharray="4 3" opacity=".8">
+  <g stroke="#25AAE2" stroke-width="1" stroke-dasharray="4 3" opacity=".8">
     <line x1="350" y1="20" x2="350" y2="230"/><line x1="480" y1="20" x2="480" y2="230"/><line x1="610" y1="20" x2="610" y2="230"/>
   </g>
   <rect x="350" y="26" width="260" height="26" rx="4" fill="#204394"/>
   <rect x="350" y="70" width="125" height="60" rx="4" fill="#0E87B5"/>
-  <rect x="485" y="70" width="125" height="60" rx="4" fill="#E07B12"/>
+  <rect x="485" y="70" width="125" height="60" rx="4" fill="#25AAE2"/>
   <rect x="350" y="148" width="260" height="38" rx="4" fill="#8A90A6"/>
   <text x="480" y="232" font-family="Roboto,sans-serif" font-size="12" font-weight="700" fill="#1E7F46" text-anchor="middle" transform="translate(0,-4)">Sur une grille (colonnes en pointillés)</text>
 </svg>"""

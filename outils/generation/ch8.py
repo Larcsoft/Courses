@@ -7,7 +7,7 @@ style = """
 .types svg{width:100%;height:auto;border-radius:8px;background:var(--paper)}
 .parties{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .parties li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px;display:grid;grid-template-columns:2rem 1fr;gap:10px;align-items:start}
-.parties b.n{width:2rem;height:2rem;border-radius:50%;background:#E07B12;color:#fff;display:grid;place-items:center}
+.parties b.n{width:2rem;height:2rem;border-radius:50%;background:#1479AD;color:#fff;display:grid;place-items:center}
 .parties strong{display:block}
 .emotions{display:flex;flex-wrap:wrap;gap:10px}
 .emotions span{border-radius:999px;padding:.35rem 1rem;color:#fff;font-weight:700}
@@ -24,7 +24,7 @@ exemple = """<svg viewBox="0 0 320 440" role="img" aria-label="Exemple d'infogra
   <rect width="320" height="440" rx="10" fill="#E3F2FA"/>
   <g font-family="Roboto,sans-serif">
     <text x="24" y="52" font-size="28" font-weight="800" fill="#204394">Sauvons l'eau !</text>
-    <rect x="24" y="62" width="60" height="4" fill="#E07B12"/>
+    <rect x="24" y="62" width="60" height="4" fill="#25AAE2"/>
     <text x="24" y="136" font-size="62" font-weight="800" fill="#0E87B5">1 sur 4</text>
     <text x="24" y="160" font-size="14" fill="#1B1F2E">n'a pas d'eau potable chez soi</text>
     <g transform="translate(24 195)">
@@ -42,10 +42,10 @@ exemple = """<svg viewBox="0 0 320 440" role="img" aria-label="Exemple d'infogra
     <text x="24" y="418" font-size="10" fill="#5B6275">Source : OMS / UNICEF, 2023 (chiffres arrondis)</text>
   </g>
   <g font-family="Roboto,sans-serif" font-weight="700" font-size="13" text-anchor="middle" fill="#fff">
-    <circle cx="296" cy="40" r="13" fill="#E07B12"/><text x="296" y="45">1</text>
-    <circle cx="296" cy="108" r="13" fill="#E07B12"/><text x="296" y="113">2</text>
-    <circle cx="296" cy="236" r="13" fill="#E07B12"/><text x="296" y="241">3</text>
-    <circle cx="296" cy="414" r="13" fill="#E07B12"/><text x="296" y="419">4</text>
+    <circle cx="296" cy="40" r="13" fill="#25AAE2"/><text x="296" y="45">1</text>
+    <circle cx="296" cy="108" r="13" fill="#25AAE2"/><text x="296" y="113">2</text>
+    <circle cx="296" cy="236" r="13" fill="#25AAE2"/><text x="296" y="241">3</text>
+    <circle cx="296" cy="414" r="13" fill="#25AAE2"/><text x="296" y="419">4</text>
   </g>
 </svg>"""
 
@@ -61,16 +61,16 @@ t_chiffres = type_carte(1, "Les chiffres clés",
     '<svg viewBox="0 0 240 90" aria-hidden="true"><text x="12" y="62" font-family="Roboto,sans-serif" font-weight="800" font-size="46" fill="#0E87B5">70 %</text><text x="118" y="42" font-family="Roboto,sans-serif" font-size="12" fill="#1B1F2E">de la planète</text><text x="118" y="60" font-family="Roboto,sans-serif" font-size="12" fill="#1B1F2E">est couverte d\'eau</text></svg>',
     "Un ou deux très grands chiffres, accompagnés d'une phrase courte.", "« 1 personne sur 4 »")
 t_etapes = type_carte(2, "Les étapes",
-    '<svg viewBox="0 0 240 90" aria-hidden="true"><g fill="#0E87B5"><circle cx="40" cy="45" r="18"/><circle cx="120" cy="45" r="18"/><circle cx="200" cy="45" r="18"/></g><g stroke="#E07B12" stroke-width="3"><line x1="60" y1="45" x2="100" y2="45"/><line x1="140" y1="45" x2="180" y2="45"/></g><g font-family="Roboto,sans-serif" font-weight="700" font-size="16" fill="#fff" text-anchor="middle"><text x="40" y="51">1</text><text x="120" y="51">2</text><text x="200" y="51">3</text></g></svg>',
+    '<svg viewBox="0 0 240 90" aria-hidden="true"><g fill="#0E87B5"><circle cx="40" cy="45" r="18"/><circle cx="120" cy="45" r="18"/><circle cx="200" cy="45" r="18"/></g><g stroke="#25AAE2" stroke-width="3"><line x1="60" y1="45" x2="100" y2="45"/><line x1="140" y1="45" x2="180" y2="45"/></g><g font-family="Roboto,sans-serif" font-weight="700" font-size="16" fill="#fff" text-anchor="middle"><text x="40" y="51">1</text><text x="120" y="51">2</text><text x="200" y="51">3</text></g></svg>',
     "Une suite numérotée d'actions à faire dans l'ordre.", "comment trier ses déchets")
 t_compar = type_carte(3, "La comparaison",
-    '<svg viewBox="0 0 240 90" aria-hidden="true"><rect x="40" y="20" width="60" height="60" fill="#0E87B5"/><rect x="140" y="50" width="60" height="30" fill="#E07B12"/><g font-family="Roboto,sans-serif" font-size="12" font-weight="700" fill="#1B1F2E" text-anchor="middle"><text x="70" y="15">avant</text><text x="170" y="45">après</text></g></svg>',
+    '<svg viewBox="0 0 240 90" aria-hidden="true"><rect x="40" y="20" width="60" height="60" fill="#0E87B5"/><rect x="140" y="50" width="60" height="30" fill="#25AAE2"/><g font-family="Roboto,sans-serif" font-size="12" font-weight="700" fill="#1B1F2E" text-anchor="middle"><text x="70" y="15">avant</text><text x="170" y="45">après</text></g></svg>',
     "Deux choses côte à côte pour voir la différence.", "un bain contre une douche")
 t_chrono = type_carte(4, "La chronologie",
-    '<svg viewBox="0 0 240 90" aria-hidden="true"><line x1="20" y1="45" x2="220" y2="45" stroke="#1B1F2E" stroke-width="3"/><g fill="#E07B12"><circle cx="40" cy="45" r="8"/><circle cx="110" cy="45" r="8"/><circle cx="190" cy="45" r="8"/></g><g font-family="Roboto,sans-serif" font-size="11" fill="#1B1F2E" text-anchor="middle"><text x="40" y="72">1990</text><text x="110" y="72">2005</text><text x="190" y="72">2025</text></g></svg>',
+    '<svg viewBox="0 0 240 90" aria-hidden="true"><line x1="20" y1="45" x2="220" y2="45" stroke="#1B1F2E" stroke-width="3"/><g fill="#25AAE2"><circle cx="40" cy="45" r="8"/><circle cx="110" cy="45" r="8"/><circle cx="190" cy="45" r="8"/></g><g font-family="Roboto,sans-serif" font-size="11" fill="#1B1F2E" text-anchor="middle"><text x="40" y="72">1990</text><text x="110" y="72">2005</text><text x="190" y="72">2025</text></g></svg>',
     "Des événements rangés dans l'ordre du temps.", "l'histoire de l'énergie solaire")
 t_carte = type_carte(5, "La carte",
-    '<svg viewBox="0 0 240 90" aria-hidden="true"><path d="M30 60 C20 30 60 10 100 20 C130 5 180 15 200 40 C215 60 170 80 130 75 C90 85 45 80 30 60Z" fill="#9FD3E8"/><g fill="#E07B12"><circle cx="80" cy="42" r="6"/><circle cx="130" cy="38" r="6"/><circle cx="165" cy="55" r="6"/></g></svg>',
+    '<svg viewBox="0 0 240 90" aria-hidden="true"><path d="M30 60 C20 30 60 10 100 20 C130 5 180 15 200 40 C215 60 170 80 130 75 C90 85 45 80 30 60Z" fill="#9FD3E8"/><g fill="#25AAE2"><circle cx="80" cy="42" r="6"/><circle cx="130" cy="38" r="6"/><circle cx="165" cy="55" r="6"/></g></svg>',
     "Un lieu avec des repères ou des couleurs qui montrent où se passe quelque chose.", "où manque l'eau potable")
 
 def case(t): return f'<label><input type="checkbox"> <span>{t}</span></label>'
@@ -107,7 +107,7 @@ contenu = """
     <div class="emotions">
       <span style="background:#7B4BB0">😟 L'inquiétude : « il faut réagir »</span>
       <span style="background:#2E8B57">🌱 L'espoir : « on peut y arriver »</span>
-      <span style="background:#E07B12">💪 L'envie d'agir : « moi aussi je peux »</span>
+      <span style="background:#25AAE2">💪 L'envie d'agir : « moi aussi je peux »</span>
     </div>
     <p>Dans ton projet, tu choisiras <strong>une seule</strong> émotion et tu t'en serviras pour décider de tes couleurs, de tes polices et de tes images.</p>
   </section>
@@ -196,8 +196,8 @@ contenu = """
       <div class="dedans">
         <p><strong>Les infographies trompeuses</strong> : on peut mentir avec un joli graphique. Regarde ces deux barres : elles montrent <em>exactement les mêmes chiffres</em> (96 et 100), mais pas du tout le même effet.</p>
         <div class="deux-barres">
-          <svg viewBox="0 0 240 130" role="img" aria-label="Graphique à barres dont l'axe commence à zéro : les deux barres ont presque la même hauteur"><rect x="50" y="20" width="50" height="96" fill="#0E87B5"/><rect x="140" y="16" width="50" height="100" fill="#E07B12"/><line x1="20" y1="116" x2="220" y2="116" stroke="#1B1F2E"/><text x="75" y="130" font-size="11" text-anchor="middle" font-family="Roboto,sans-serif">96</text><text x="165" y="130" font-size="11" text-anchor="middle" font-family="Roboto,sans-serif">100</text></svg>
-          <svg viewBox="0 0 240 130" role="img" aria-label="Même graphique dont l'axe commence à 95 : la deuxième barre paraît cinq fois plus haute"><rect x="50" y="100" width="50" height="16" fill="#0E87B5"/><rect x="140" y="16" width="50" height="100" fill="#E07B12"/><line x1="20" y1="116" x2="220" y2="116" stroke="#1B1F2E"/><text x="75" y="130" font-size="11" text-anchor="middle" font-family="Roboto,sans-serif">96</text><text x="165" y="130" font-size="11" text-anchor="middle" font-family="Roboto,sans-serif">100</text></svg>
+          <svg viewBox="0 0 240 130" role="img" aria-label="Graphique à barres dont l'axe commence à zéro : les deux barres ont presque la même hauteur"><rect x="50" y="20" width="50" height="96" fill="#0E87B5"/><rect x="140" y="16" width="50" height="100" fill="#25AAE2"/><line x1="20" y1="116" x2="220" y2="116" stroke="#1B1F2E"/><text x="75" y="130" font-size="11" text-anchor="middle" font-family="Roboto,sans-serif">96</text><text x="165" y="130" font-size="11" text-anchor="middle" font-family="Roboto,sans-serif">100</text></svg>
+          <svg viewBox="0 0 240 130" role="img" aria-label="Même graphique dont l'axe commence à 95 : la deuxième barre paraît cinq fois plus haute"><rect x="50" y="100" width="50" height="16" fill="#0E87B5"/><rect x="140" y="16" width="50" height="100" fill="#25AAE2"/><line x1="20" y1="116" x2="220" y2="116" stroke="#1B1F2E"/><text x="75" y="130" font-size="11" text-anchor="middle" font-family="Roboto,sans-serif">96</text><text x="165" y="130" font-size="11" text-anchor="middle" font-family="Roboto,sans-serif">100</text></svg>
         </div>
         <p>À gauche, l'axe commence à <strong>zéro</strong> : les barres sont presque égales. À droite, l'axe commence à 95 : l'une paraît énorme ! Pour être honnête, un graphique à barres doit toujours commencer à zéro.</p>
         <p><strong>Autres pièges</strong> : des chiffres sans source, des couleurs qui font peur sans raison, des images trop grosses qui exagèrent. Pose-toi toujours la question : « Qui a fait cette infographie, et pourquoi ? »</p>

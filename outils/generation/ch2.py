@@ -11,7 +11,7 @@ style = """
 .f-mono{font-family:"Roboto Mono",monospace}
 .invit{display:grid;place-items:center;text-align:center;min-height:170px;border-radius:12px;padding:16px;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.1}
 .invit.a{background:#1a1a1a;color:#9b1c1c}
-.invit.b{background:#FFF3C4;color:#E07B12}
+.invit.b{background:#FFF3C4;color:#1479AD}
 .invit.b span{color:#0E87B5}
 .famille .ech{font-size:2.6rem;line-height:1.1;background:var(--paper);border-radius:8px;padding:10px 12px;display:block}
 .hier{background:var(--paper);border-radius:12px;padding:18px;display:grid;gap:6px;max-width:520px}

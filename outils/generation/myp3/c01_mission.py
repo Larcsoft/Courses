@@ -4,12 +4,12 @@ from commun import STYLE
 
 STYLE1 = STYLE + """
 .message{background:#1B2440;color:#E8ECF5;border-radius:var(--r);padding:16px 18px;font-family:var(--f-mono,Consolas,monospace);font-size:.95rem;line-height:1.6}
-.message b{color:#FFC98A}
+.message b{color:#8FD3F4}
 .epreuves{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.epreuves div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px;border-top:6px solid #E07B12}
+.epreuves div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px;border-top:6px solid #25AAE2}
 .epreuves b{display:block;color:#204394;font-size:1.05rem}
 .epreuves small{display:block;margin-top:4px;color:#5A6275}
-.phrase{background:#fff;border:2px dashed #E07B12;border-radius:var(--r);padding:12px 16px;font-size:1.08rem}
+.phrase{background:#fff;border:2px dashed #25AAE2;border-radius:var(--r);padding:12px 16px;font-size:1.08rem}
 .phrase b{color:#204394}
 """
 

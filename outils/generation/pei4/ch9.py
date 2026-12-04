@@ -104,11 +104,11 @@ STYLE = """.jeu-demo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0
 .jd-q{font-size:1.25rem;font-weight:700;margin:0}
 .jd-choix{display:grid;gap:8px}.jd-choix button,.jd-go,.jd-suite{font:inherit;border:0;border-radius:10px;padding:12px;background:#fff;color:#204394;font-weight:700;cursor:pointer;min-height:48px}
 .jd-choix button.ok{background:#1E7F46;color:#fff}.jd-choix button.ok::before{content:"✓ "}.jd-choix button.ko{background:#B3261E;color:#fff}.jd-choix button.ko::before{content:"✗ "}
-.jd-go{background:#E07B12;color:#fff;justify-self:start;padding:12px 20px}.jd-suite{margin-top:8px;background:#E07B12;color:#fff}
+.jd-go{background:#1479AD;color:#fff;justify-self:start;padding:12px 20px}.jd-suite{margin-top:8px;background:#1479AD;color:#fff}
 .jd-msg{margin:0;min-height:1.5em}
 .jd-vars{background:#fff;box-shadow:var(--ombre);border-radius:16px;padding:16px 18px}
 .jd-vars h4{margin:0 0 8px}.jd-vars dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-family:var(--f-mono)}
-.jd-vars dt{color:var(--muted)}.jd-vars dd{margin:0;font-weight:700;color:#A35405}"""
+.jd-vars dt{color:var(--muted)}.jd-vars dd{margin:0;font-weight:700;color:#0B6E99}"""
 
 contenu = f'''
 {section("commencer", "Pour commencer", "Pour commencer", "💬", "Ce que fait le jeu, pas à pas", f"""

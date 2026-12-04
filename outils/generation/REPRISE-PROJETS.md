@@ -1,6 +1,7 @@
 # Reprise : pages Projet U3&4 « une page par critère » (mise à jour 2026-12-04)
 
 À lire en premier par un nouveau compte ou une nouvelle session.
+Style visuel commun (couleurs, angles droits, feuille `commun/serein.css`) : voir `outils/style/REPRISE-STYLE.md`.
 
 ## Ce que l'enseignant·e veut (règles)
 - Les pages Projet U3&4 suivent le modèle des projets U1&2 : **une page d'accueil** (lettre du client, cours utiles, étapes, « Ce qui sera évalué » avec intitulé officiel + « avec mes mots », portfolio, fil rouge) puis **une page par critère** (A, B, C, D).

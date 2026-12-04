@@ -4,14 +4,14 @@ from commun import STYLE
 
 STYLE8 = STYLE + """
 .epreuves{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.epreuves div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px;border-top:6px solid #E07B12}
+.epreuves div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px;border-top:6px solid #25AAE2}
 .epreuves b{display:block;color:#204394;font-size:1.05rem}
 .epreuves small{display:block;margin-top:4px;color:#5A6275}
 .tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .tri div{border-radius:var(--r);padding:12px 14px;color:#fff;font-weight:600}
 .tri small{display:block;font-weight:400;opacity:.92;margin-top:4px}
 .revele{background:#204394;color:#fff;border-radius:var(--r);padding:16px 18px;font-size:1.08rem;line-height:1.5}
-.revele b{color:#FFC98A}
+.revele b{color:#8FD3F4}
 """
 
 contenu = """
@@ -48,7 +48,7 @@ contenu = """
     <p>For 5 minutes, everyone writes <strong>all</strong> the questions that come to mind, without sorting. To help you, think of these families:</p>
     <div class="familles">
       <div style="--c:#204394"><b>Rules and events</b>How much time? How many points? What is forbidden?</div>
-      <div style="--c:#E07B12"><b>Field</b>What size? What colours? How many rocks, what size?</div>
+      <div style="--c:#25AAE2"><b>Field</b>What size? What colours? How many rocks, what size?</div>
       <div style="--c:#2E8B57"><b>The robot and its limits</b>What does the sensor see? What speed? How long does the battery last?</div>
       <div style="--c:#7A4DB3"><b>Time and equipment</b>How many lessons? How many robots for the class? When can we print?</div>
       <div style="--c:#C0392B"><b>What I can act on</b>The program? An instrument? The settings? The driving?</div>
@@ -58,7 +58,7 @@ contenu = """
     <h3>3 · Step 2: I sort</h3>
     <div class="tri">
       <div style="background:#204394">Essential<small>Without the answer, I cannot take part. I look for it first.</small></div>
-      <div style="background:#E07B12">Useful<small>The answer helps me do better.</small></div>
+      <div style="background:#25AAE2">Useful<small>The answer helps me do better.</small></div>
       <div style="background:#7F8A9E">Bonus<small>To go further if I have time.</small></div>
     </div>
 
