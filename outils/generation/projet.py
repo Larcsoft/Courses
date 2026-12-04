@@ -1,213 +1,191 @@
-"""Génère projet.html : la page « tout en un » du Projet (lancer depuis fr/pei1/design-graphique)."""
-import re, sys
+"""Génère les pages Projet du PEI 1 (Expression des émotions, infographie) : projet.html (accueil) + projet-a/b/c/d.html.
+Lancer depuis fr/pei1/design-graphique : python3 ../../../outils/generation/projet.py
+Structure calquée sur les projets U1&2 de l'enseignant (une page par critère, découpée par tâche, point d'arrêt en fin de critère).
+Intitulés officiels : projet U1&2 PEI-1 « Mon défi ATL » (A.i, A.ii, B.i, B.ii, C.ii, C.iii, D.i, D.ii)
+et objectifs de 1re année des évaluations U3 (A.iii, A.iv, B.iii, B.iv).
+Textes courts (11-12 ans). Le fil rouge (Ama, l'infographie sur le sommeil) est dans un AUTRE contexte que les défis des élèves."""
+import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from projet_criteres import Unite, tableau, vf
 
 src = open("activite-conceptuelle.html", encoding="utf-8").read()
 integre = re.search(r"<script>/\* Dans une iframe.*?</script>", src, re.S).group(0)
 
-style = """
-.rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
-.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;counter-reset:r}
-.rail li{counter-increment:r;position:relative;padding:8px 10px 8px 44px;border-radius:10px;background:var(--paper)}
-.rail li::before{content:counter(r);position:absolute;left:8px;top:8px;width:28px;height:28px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
-.rail li.fini{background:#E5F4EA}.rail li.fini::before{background:#1E7F46;content:"✓"}
-.rail a{font-weight:700;color:inherit;text-decoration:none;display:block}
-.rail small{display:block;color:var(--muted)}
-.rail .prog{font-family:"Roboto Mono",monospace;font-size:.75rem}
-.etape h2 small{font-weight:500;font-size:.55em;color:var(--muted);margin-left:.4em}
-.produire,.diapos,.exemple-p,.liste-ctrl{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
-.produire h3,.diapos h3,.exemple-p h3,.liste-ctrl h3{margin:0 0 6px}
-.produire ol,.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
-.diapos{border-left:5px solid #F2B705}
-.exemple-p{background:var(--accent-soft)}
-.liste-ctrl{display:grid;gap:8px}
-.liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
-.rappel{font-size:.95rem;color:var(--muted)}
-.rappel a{font-weight:600}
-.sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
-.sommative h3{margin:0 0 4px;color:#fff}
-#intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
-#intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
-#intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
-#e1>.etiquette{background:#204394}#e2>.etiquette{background:#0E87B5}#e3>.etiquette{background:#E07B12}#e4>.etiquette{background:#B88700}#e5>.etiquette{background:#2E8B57}
-"""
+CH = {1:("01-elements.html","Les éléments"),2:("02-typographie.html","La typographie"),3:("03-couleur.html","La couleur"),
+      4:("04-composition.html","La composition"),5:("05-images.html","Les images"),6:("06-paint-net.html","Paint.net"),
+      7:("07-mise-en-page.html","Canva et Word"),8:("08-infographie.html","L'infographie"),9:("09-recherche.html","La recherche"),
+      10:("10-cahier-des-charges.html","Le cahier des charges")}
 
-CH = {1:"01-elements.html",2:"02-typographie.html",3:"03-couleur.html",4:"04-composition.html",5:"05-images.html",
-      6:"06-paint-net.html",7:"07-mise-en-page.html",8:"08-infographie.html",9:"09-recherche.html",10:"10-cahier-des-charges.html"}
-NOM = {1:"Les éléments",2:"La typographie",3:"La couleur",4:"La composition",5:"Les images",6:"Paint.net",7:"Canva et Word",8:"L'infographie",9:"La recherche",10:"Le cahier des charges"}
+PAGES = [("projet.html","","Le projet","la mission, les étapes"),
+         ("projet-a.html","A","Rechercher","2 h"),
+         ("projet-b.html","B","Concevoir","2 h"),
+         ("projet-c.html","C","Réaliser","4 h"),
+         ("projet-d.html","D","Évaluer et rendre","1 h 30 + 30 min")]
 
-def rappel(*nums):
-    liens = ", ".join(f'<a class="hors-sites" href="{CH[n]}">chapitre {n}</a><span class="dans-sites">chapitre {n} · {NOM[n]}</span>' for n in nums)
-    return f'<p class="rappel">🔁 Besoin d\'un rappel ? {liens}.</p>'
+DECO = '<svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>'
 
-def cases(*items):
-    return "\n".join(f'      <label><input type="checkbox"> <span>{i}</span></label>' for i in items)
+U = Unite(niveau=1, titre_unite="Expression des émotions", deco=DECO,
+          css=["base.css","themes/atelier-graphique.css","exercices.css","menus.css"],
+          integre=integre, chapitres=CH, pages=PAGES, fil_nom="Exemple d'Ama")
 
-def etape(n, titre, duree, critere, produire, diapos, exemple, check, rappels, extra=""):
-    p = "\n".join(f"        <li>{x}</li>" for x in produire)
-    d = "\n".join(f"        <li>{x}</li>" for x in diapos)
-    ex = f'    <div class="exemple-p"><h3>💡 Exemple</h3>{exemple}</div>\n' if exemple else ""
-    return f'''
-  <section id="e{n}" data-menu="{n} · {titre}" class="bloc etape" data-etape="{n}" aria-labelledby="t-e{n}">
-    <p class="etiquette"><i>{["🔎","✏️","🛠️","🧪","📦"][n-1]}</i> Étape {n} · {duree} · {critere}</p>
-    <h2 id="t-e{n}">{titre}</h2>
-    <div class="produire">
-      <h3>Ce que je dois produire</h3>
-      <ol>
-{p}
-      </ol>
-    </div>
-    <div class="diapos">
-      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
-      <ul>
-{d}
-      </ul>
-    </div>
-{ex}{extra}    <div class="liste-ctrl" data-etape="{n}">
-      <h3>✅ Ma checklist</h3>
-{cases(*check)}
-    </div>
-    {rappel(*rappels)}
-  </section>'''
+def ch(n): return f'<a class="hors-sites" href="{CH[n][0]}">chapitre {n}</a><span class="dans-sites">chapitre {n} · {CH[n][1]}</span>'
 
-e1 = etape(1, "Rechercher", "2 h", "critère A",
-    ["<strong>Mon problème, mon public, mon émotion</strong> : dans mon défi mondial, je choisis <strong>un problème précis</strong> (quoi, qui, où) et je note ma question de recherche (le générateur du chapitre 9 m'aide).",
-     "<strong>Mon plan de recherche</strong> : une question par partie de l'infographie, et <strong>2 sources fiables</strong> (nom, titre, année).",
-     "<strong>L'analyse d'une infographie existante</strong>, avec la grille du chapitre 8.",
-     "<strong>Mon énoncé de projet</strong> : 2 ou 3 phrases qui disent ce que je vais créer, pour qui, et pourquoi."],
-    ["Diapo « Mon problème et mon public »", "Diapo « Ma recherche » (faits, chiffres, sources)", "Diapo « Mon analyse d'un exemple »", "Diapo « Mon énoncé de projet »"],
-    "<p>« Je vais créer une infographie verticale pour les élèves de mon collège sur <strong>l'eau</strong>. Elle montrera <strong>trois gestes simples</strong> pour économiser l'eau et donnera envie d'agir. Je la réaliserai avec Canva. »</p>",
-    ["J'ai transformé mon défi en <strong>un problème précis</strong>, pour <strong>un seul public</strong>.", "Mes questions cherchent les <strong>causes</strong>, les <strong>conséquences</strong>, un <strong>chiffre</strong> et des <strong>gestes</strong>.", "J'ai noté <strong>2 sources fiables</strong> avec leur année.", "J'ai rempli la grille d'analyse pour <strong>une infographie existante</strong>.", "Mon énoncé dit : <strong>quoi, pour qui, pourquoi, avec quel outil</strong>."],
-    (8, 9))
+OFF = {"A.i":"Expliquer et justifier la nécessité d'une solution à un problème.",
+ "A.ii":"Énoncer et classer par ordre de priorité les recherches principales et secondaires nécessaires pour développer une solution au problème.",
+ "A.iii":"Décrire les caractéristiques principales d'un produit existant servant d'inspiration pour trouver une solution au problème.",
+ "A.iv":"Présenter les principales conclusions des recherches pertinentes qu'ils ont menées.",
+ "B.i":"Élaborer une liste de critères de réussite pour la solution.",
+ "B.ii":"Présenter des idées de conception faisables, qui peuvent être correctement interprétées par d'autres.",
+ "B.iii":"Présenter la conception retenue.",
+ "B.iv":"Créer un dessin ou un schéma de planification qui présente les principaux détails pour réaliser la solution retenue.",
+ "C.ii":"Faire preuve d'excellentes compétences techniques lors de la création de la solution.",
+ "C.iii":"Suivre le plan pour créer la solution, qui fonctionne comme prévu.",
+ "D.i":"Concevoir des méthodes de test pour mesurer le degré de réussite de la solution.",
+ "D.ii":"Expliquer le degré de réussite de la solution."}
+MOTS = {"A.i":"dire mon problème précis, pour quel public, et pourquoi il faut agir.",
+ "A.ii":"faire mon plan de recherche, avec 2 sources fiables, et dire quelle question compte le plus.",
+ "A.iii":"analyser une infographie qui existe avec la grille du cours.",
+ "A.iv":"écrire mon énoncé de projet : quoi, pour qui, pourquoi, avec quel outil.",
+ "B.i":"écrire mon cahier des charges : ma fonction principale et des contraintes que je peux vérifier.",
+ "B.ii":"dessiner 3 croquis vraiment différents, annotés.",
+ "B.iii":"choisir un croquis et dire pourquoi.",
+ "B.iv":"faire ma maquette annotée : couleurs, polices, tailles.",
+ "C.ii":"préparer mes images dans Paint.net et assembler mon infographie dans Canva ou Word, avec soin.",
+ "C.iii":"suivre mon plan de travail et noter chaque changement avec sa raison.",
+ "D.i":"tester mon infographie sur de vrais lecteurs de mon public.",
+ "D.ii":"dire, avec les réponses des lecteurs et mon cahier des charges, si j'ai réussi, et comment améliorer."}
 
-e2 = etape(2, "Concevoir", "2 h", "critère B",
-    ["<strong>Mon cahier des charges</strong> : ma fonction principale en une phrase, et mes contraintes vérifiables (public, contenu obligatoire, forme graphique, format et technique, temps, émotion).",
-     "<strong>Trois croquis différents</strong> de mon infographie, dessinés à la main.",
-     "<strong>Mon choix justifié</strong> : je garde un croquis et j'explique pourquoi, en citant mon cahier des charges.",
-     "<strong>Ma maquette annotée</strong> : le croquis choisi au propre, avec couleurs, polices et tailles (la checklist du chapitre 10 m'aide)."],
-    ["Diapo « Mon cahier des charges »", "Diapo « Mes trois croquis » (photos)", "Diapo « Mon choix et mes raisons »", "Diapo « Ma maquette annotée »"],
-    "<p>« Je choisis le croquis n° 2 parce que les trois gestes sont alignés à gauche (plus facile à lire pour mon public) et que le chiffre clé est en haut, très grand (hiérarchie). Il respecte mes 3 couleurs. »</p>",
-    ["Mon cahier des charges liste <strong>3 couleurs</strong> et <strong>2 polices</strong>.", "Mes trois croquis sont <strong>vraiment différents</strong> (pas la même page recopiée).", "Chaque croquis est <strong>annoté</strong> (couleurs, polices, blocs).", "Mon choix donne <strong>au moins 2 raisons</strong> liées au cahier des charges.", "Chaque contrainte de mon cahier des charges se vérifie par <strong>oui ou non</strong>."],
-    (10, 3, 4))
+def T(code, titre, html, modele=None, piege=None, exemple=None):
+    return dict(code=code, titre=titre, officiel=OFF[code], mots=MOTS[code], html=html, modele=modele, piege=piege, exemple=exemple)
 
-e3 = etape(3, "Réaliser", "4 h", "critère C",
-    ["<strong>Mon plan de travail</strong> : les étapes dans l'ordre, et l'outil choisi (Canva en priorité, ou Word).",
-     "<strong>Mes images préparées</strong> avec Paint.net (recadrées, détourées, au bon format).",
-     "<strong>Mon infographie terminée</strong>, assemblée dans Canva ou Word, exportée en <strong>PDF</strong> et en <strong>PNG</strong>.",
-     "<strong>Mon journal des changements</strong> : à chaque fois que je m'écarte de mon croquis, j'écris quoi et pourquoi."],
-    ["Diapo « Mon plan de travail »", "Diapo « Ma réalisation » (captures d'écran à 2 ou 3 moments)", "Diapo « Mes changements justifiés »"],
-    "<p>« J'ai remplacé la police du titre : elle était trop fine sur le fond bleu (contraste). J'ai gardé la même icône bleue pour les trois gestes (répétition). »</p>",
-    ["Mon plan de travail est <strong>écrit avant</strong> de commencer.", "Mes images sont <strong>nettes</strong> et dans le bon format (PNG pour la transparence).", "Mes blocs sont <strong>alignés</strong> sur une grille.", "Il y a un <strong>titre</strong>, un <strong>chiffre clé</strong>, des <strong>pictogrammes de même style</strong> et une <strong>source</strong>.", "J'ai exporté en <strong>PDF</strong> et en <strong>PNG</strong>.", "J'ai noté au moins <strong>un changement</strong> avec sa raison."],
-    (5, 6, 7))
+accueil = dict(
+ fichier="projet.html",
+ h1="Le projet : <span>mon infographie</span>",
+ lead="<strong>Ta mission :</strong> créer une <strong>infographie de sensibilisation</strong> sur un défi mondial, pour un public de tous âges, et provoquer une émotion : inquiétude, espoir ou envie d'agir.",
+ lettre="""<p class="de">De : l'équipe de la semaine de sensibilisation · À : les designers de la classe</p>
+<p>Bonjour,</p>
+<p>Pour notre semaine de sensibilisation, nous voulons afficher des <strong>infographies</strong> dans le collège. Chacune parle d'un <strong>défi mondial</strong> et doit faire <strong>ressentir</strong> quelque chose : de l'inquiétude, de l'espoir ou l'envie d'agir.</p>
+<p>Choisissez votre défi :</p>
+<ul class="defis"><li>💧 L'eau</li><li>♻️ Les déchets plastiques</li><li>🍎 Le gaspillage alimentaire</li><li>🦋 La biodiversité</li><li>⚡ L'énergie</li><li>🤝 Le harcèlement</li></ul>
+<p>Format vertical, réalisé dans Canva (ou Word), avec des images libres de droits et une source. Merci !</p>""",
+ cours=f"""<p>Les cours sont tes outils. Tu t'en sers quand une tâche te le demande.</p>
+<ul><li><strong>Les bases du design graphique</strong> : {ch(1)}, {ch(2)}, {ch(3)}, {ch(4)}.</li>
+<li><strong>Les images et les outils</strong> : {ch(5)}, {ch(6)}, {ch(7)}.</li>
+<li><strong>Le projet</strong> : {ch(8)}, {ch(9)}, {ch(10)}.</li></ul>""",
+ etapes=[("projet-a.html","A","Rechercher · 2 h","Mon problème, mon plan de recherche, une infographie analysée, mon énoncé."),
+         ("projet-b.html","B","Concevoir · 2 h","Mon cahier des charges, 3 croquis, mon choix, ma maquette."),
+         ("projet-c.html","C","Réaliser · 4 h","Mes images, mon infographie dans Canva ou Word, mes changements."),
+         ("projet-d.html","D","Évaluer et rendre · 2 h","Mes tests, ma réussite, mes améliorations, le dépôt.")],
+ taches=[dict(code=k, officiel=OFF[k], mots=MOTS[k]) for k in OFF],
+ evaluation="""<p>Chaque page se termine par un <strong>point d'arrêt</strong> : tu vérifies ta checklist avant de passer à la suite.</p>
+<div class="sommative"><h3>🎯 L'évaluation finale (1 h 30)</h3><p>À la fin du projet, tu présentes ton infographie et ton portfolio. Ton enseignant te donnera la date.</p></div>""",
+ portfolio="""<p>Ton <strong>portfolio</strong> est un document de présentation (Google Slides recommandé, PowerPoint accepté) avec <strong>une diapositive par aspect</strong>. Tu en remplis quelques-unes à chaque point d'arrêt. Ton enseignant te donne le modèle.</p>
+<p>Ce site <strong>n'enregistre rien</strong> : les cases à cocher servent seulement à te guider.</p>""",
+ fil_rouge=("Ama et l'infographie sur le sommeil", """<p>Chaque tâche montre un exemple <strong>sur un autre sujet</strong> que les défis de la liste. Ama crée une infographie <strong>« Dors mieux, apprends mieux »</strong> pour les élèves de 6e, qui se couchent tard avec leur téléphone. Elle veut leur donner <strong>envie d'agir</strong>.</p>
+<p>Son sujet n'est pas le tien : regarde <strong>comment</strong> elle fait, puis fais-le avec ton défi.</p>"""),
+)
 
-e4 = etape(4, "Évaluer", "1 h 30", "critère D",
-    ["<strong>Mes tests</strong> : je montre mon infographie pendant 5 secondes à <strong>2 ou 3 lecteurs de mon public</strong>, puis je leur pose 3 questions (de quoi ça parle ? que retiens-tu ? qu'as-tu ressenti ?).",
-     "<strong>Mon évaluation</strong> : je compare mon infographie à mon cahier des charges, ligne par ligne.",
-     "<strong>Mes améliorations</strong> : je propose au moins 2 changements que je ferais avec plus de temps."],
-    ["Diapo « Mes tests » (réponses, sans noms)", "Diapo « Mon évaluation du cahier des charges »", "Diapo « Mes améliorations »"],
-    "<p>« Deux lecteurs sur trois ont retenu le chiffre clé, mais personne n'a vu la source. Si j'avais plus de temps, je l'écrirais un peu plus gros et je changerais sa couleur. »</p>",
-    ["J'ai testé avec <strong>au moins 2 vrais lecteurs</strong> de mon public.", "J'ai noté leurs réponses <strong>sans écrire leur nom</strong>.", "J'ai coché mon cahier des charges <strong>ligne par ligne</strong>.", "J'ai écrit <strong>2 améliorations</strong> précises."],
-    (10,))
+A = dict(fichier="projet-a.html", lettre="A", titre="Rechercher", icone="🔎", etiquette="Étape 1 · 2 h · critère A",
+ intro="Tu choisis ton défi, tu cherches des faits, tu regardes une vraie infographie. À la fin, tu sais ce que tu vas créer.",
+ taches=[
+  T("A.i","Mon problème, mon public, mon émotion",
+    f"""<p>Dans ton défi mondial, choisis <strong>un problème précis</strong> : quoi, qui, où. Choisis <strong>un seul public</strong> et <strong>l'émotion</strong> que tu veux provoquer. Dis pourquoi il faut agir.</p>""",
+    modele="<p>Le problème : … Mon public : … L'émotion : … Il faut agir, parce que …</p>",
+    exemple="<p>« Beaucoup d'élèves de 6e se couchent après 23 h avec leur téléphone. Le matin, ils s'endorment en classe. Je veux leur donner envie d'agir. »</p>"),
+  T("A.ii","Mon plan de recherche",
+    f"""<p>Écris <strong>une question par partie</strong> de ton infographie : les causes, les conséquences, un chiffre, des gestes. Trouve <strong>2 sources fiables</strong> (nom, titre, année). Puis dis quelle question compte le plus. Le générateur du {ch(9)} t'aide.</p>""",
+    modele=tableau(["Ma question","Où chercher","Ce que j'ai trouvé","Source (nom, année)"], 4),
+    piege="Un chiffre sans source ne compte pas : note toujours d'où il vient."),
+  T("A.iii","J'analyse une infographie qui existe",
+    f"""<p>Prends une vraie infographie et remplis la grille du {ch(8)} : le titre, le chiffre clé, les pictogrammes, les couleurs, la source. Qu'est-ce que tu veux reprendre ?</p>"""),
+  T("A.iv","Mon énoncé de projet",
+    """<p>En 2 ou 3 phrases : ce que tu vas créer, <strong>pour qui</strong>, <strong>pourquoi</strong>, avec quel outil.</p>""",
+    exemple="<p>« Je vais créer une infographie verticale pour les élèves de 6e sur le sommeil. Elle montrera trois gestes simples pour dormir plus. Je la réaliserai avec Canva. »</p>"),
+ ],
+ exo_titre="Petit test, puis ta checklist.",
+ exo=vf("Bonne idée ou pas ?", [
+   ("Mon public : « tout le monde ».", "faux", "Choisis un seul public."),
+   ("J'ai noté le nom et l'année de mes 2 sources.", "vrai", "Une source fiable se cite."),
+   ("Mon problème : « la pollution ».", "faux", "Trop large : quoi, qui, où ?"),
+   ("Mon énoncé dit avec quel outil je vais travailler.", "vrai", "Quoi, pour qui, pourquoi, avec quel outil.")]),
+ diapos=["Diapo « Mon problème et mon public »","Diapo « Ma recherche » (faits, chiffres, sources)","Diapo « Mon analyse d'un exemple »","Diapo « Mon énoncé de projet »"],
+ check=["J'ai un <strong>problème précis</strong>, pour <strong>un seul public</strong>.","Mes questions cherchent les <strong>causes</strong>, les <strong>conséquences</strong>, un <strong>chiffre</strong> et des <strong>gestes</strong>.","J'ai noté <strong>2 sources fiables</strong> avec leur année.","J'ai rempli la grille pour <strong>une infographie existante</strong>.","Mon énoncé dit <strong>quoi, pour qui, pourquoi, avec quel outil</strong>."],
+ rappels=(8, 9))
 
-e5 = etape(5, "Rendre le portfolio", "30 min", "dépôt",
-    ["<strong>Mon portfolio relu</strong> : orthographe, images nettes, une diapositive par aspect.",
-     "<strong>Mon infographie finale</strong> (PDF et PNG) placée dans le portfolio.",
-     "<strong>Le dépôt</strong> dans mon espace de rendu, avec un nom de fichier clair."],
-    ["Diapo de titre (mon nom, mon défi)", "Diapo « Mon infographie finale »", "Diapo « Mes sources »"],
-    "",
-    ["Mon fichier s'appelle <strong>Nom_Prénom_Infographie</strong>.", "J'ai relu mon portfolio <strong>à voix haute</strong>.", "Mes <strong>sources</strong> sont listées.", "Mon portfolio est bien <strong>déposé</strong> (je vérifie qu'il s'ouvre).", "Je peux <strong>présenter</strong> mon infographie en 2 minutes."],
-    (),
-    extra='''    <div class="sommative"><h3>🎯 L'évaluation finale (1 h 30)</h3><p>À la fin du projet, tu présentes ton infographie et ton portfolio. Ton enseignant te donnera la date et la façon de rendre ton travail.</p></div>
-''')
-e5 = e5.replace('<p class="rappel">🔁 Besoin d\'un rappel ? .</p>', '<p class="rappel">🔁 Besoin d\'un rappel ? Relis ton cahier des charges et ta checklist de l\'étape 4.</p>')
+B = dict(fichier="projet-b.html", lettre="B", titre="Concevoir", icone="✏️", etiquette="Étape 2 · 2 h · critère B",
+ intro="Tu écris tes règles, tu dessines 3 idées à la main, tu choisis, puis tu fais ta maquette au propre.",
+ taches=[
+  T("B.i","Mon cahier des charges",
+    f"""<p>Ta <strong>fonction principale</strong> en une phrase, puis tes <strong>contraintes</strong> : public, contenu obligatoire, forme graphique, format et technique, temps, émotion ({ch(10)}).</p>""",
+    modele="<p>Mon infographie doit faire comprendre … à … pour …</p>" + tableau(["Catégorie","Ma contrainte"], 3),
+    piege="« Elle doit être jolie » ne se vérifie pas. « 3 couleurs maximum » se vérifie : je compte."),
+  T("B.ii","Trois croquis différents",
+    """<p>Dessine <strong>trois croquis</strong> à la main, vraiment différents : autre place pour le titre, autre ordre des blocs, autres pictogrammes. Annote chacun : couleurs, polices, blocs.</p>"""),
+  T("B.iii","Mon choix",
+    """<p>Garde un croquis et donne <strong>au moins 2 raisons</strong> tirées de ton cahier des charges.</p>""",
+    exemple="<p>« Je choisis le croquis n° 2 : le chiffre clé est en haut, très grand (hiérarchie), et les trois gestes sont alignés à gauche, faciles à lire pour des 6e. »</p>"),
+  T("B.iv","Ma maquette annotée",
+    f"""<p>Redessine le croquis choisi <strong>au propre</strong> : couleurs (codes), polices, tailles, place de chaque bloc. Avec ta maquette, tu sais déjà quoi faire devant l'ordinateur. La checklist du {ch(10)} t'aide.</p>"""),
+ ],
+ exo_titre="Petit test, puis ta checklist.",
+ exo=vf("Contrainte vérifiable ?", [
+   ("3 couleurs maximum.", "vrai", "Je compte les couleurs."),
+   ("Des couleurs sympas.", "faux", "On ne peut pas répondre par oui ou non."),
+   ("Une source en bas de l'infographie.", "vrai", "Je regarde si elle y est."),
+   ("Elle doit plaire.", "faux", "À qui ? Comment le vérifier ?")]),
+ diapos=["Diapo « Mon cahier des charges »","Diapo « Mes trois croquis » (photos)","Diapo « Mon choix et mes raisons »","Diapo « Ma maquette annotée »"],
+ check=["Mon cahier des charges liste <strong>3 couleurs</strong> et <strong>2 polices</strong>.","Chaque contrainte se vérifie par <strong>oui ou non</strong>.","Mes trois croquis sont <strong>vraiment différents</strong> et annotés.","Mon choix donne <strong>2 raisons</strong> liées au cahier des charges.","Ma maquette indique couleurs, polices et tailles."],
+ rappels=(10, 3, 4))
 
-portfolio = """
-  <section id="portfolio" data-menu="Mon portfolio" class="bloc" aria-labelledby="t-port">
-    <p class="etiquette"><i>🗂️</i> Mon portfolio</p>
-    <h2 id="t-port">Un seul document pour tout garder</h2>
-    <p>Ton <strong>portfolio</strong> est un document de présentation (Google Slides recommandé, PowerPoint accepté) avec <strong>une diapositive par aspect</strong>. Tu en remplis quelques-unes à la fin de chaque étape. Ton enseignant te donne le <strong>modèle à copier</strong> et l'endroit où le déposer.</p>
-    <p>Ce site <strong>n'enregistre rien</strong> : les cases à cocher servent seulement à te guider. Ton vrai travail vit dans ton portfolio.</p>
-  </section>"""
+C = dict(fichier="projet-c.html", lettre="C", titre="Réaliser", icone="🛠️", etiquette="Étape 3 · 4 h · critère C",
+ intro="Tu passes à l'ordinateur avec ta maquette à côté de toi. Tu prépares les images, tu assembles, tu exportes.",
+ taches=[
+  T("C.ii","Je fabrique mon infographie",
+    f"""<ol><li><strong>Mes images</strong> dans Paint.net : recadrées, détourées, au bon format ({ch(5)}, {ch(6)}).</li>
+<li><strong>Mon infographie</strong> dans Canva (ou Word) : blocs alignés sur une grille, titre, chiffre clé, pictogrammes de même style, source ({ch(7)}).</li>
+<li><strong>L'export</strong> en PDF et en PNG.</li></ol>""",
+    piege="Une image avec un fond transparent s'enregistre en PNG, pas en JPG."),
+  T("C.iii","Je suis mon plan",
+    """<p>Avant de commencer, écris ton <strong>plan de travail</strong> : les étapes dans l'ordre. Quand tu t'écartes de ta maquette, note <strong>quoi</strong> et <strong>pourquoi</strong> dans ton journal.</p>""",
+    modele=tableau(["Ce que j'ai changé","Pourquoi"], 2),
+    exemple="<p>« J'ai changé la police du titre : elle était trop fine sur le fond bleu nuit (contraste). »</p>"),
+ ],
+ exo_titre="Petit test, puis ta checklist.",
+ exo=vf("Bonne pratique ou pas ?", [
+   ("J'utilise une image trouvée sur Internet sans savoir si elle est libre.", "faux", "Images libres de droits, ou les tiennes."),
+   ("J'aligne mes blocs sur une grille.", "vrai", "C'est la règle de la composition."),
+   ("Je mélange des pictogrammes de styles différents.", "faux", "Même style partout (répétition)."),
+   ("Je note pourquoi j'ai changé une couleur.", "vrai", "Un changement se justifie.")]),
+ diapos=["Diapo « Mon plan de travail »","Diapo « Ma réalisation » (captures à 2 ou 3 moments)","Diapo « Mes changements justifiés »"],
+ check=["Mon plan de travail est écrit <strong>avant</strong> de commencer.","Mes images sont <strong>nettes</strong> et dans le bon format.","Mes blocs sont <strong>alignés</strong> sur une grille.","Il y a un <strong>titre</strong>, un <strong>chiffre clé</strong>, des <strong>pictogrammes</strong> de même style et une <strong>source</strong>.","J'ai exporté en <strong>PDF</strong> et en <strong>PNG</strong>, et noté au moins un changement."],
+ rappels=(5, 6, 7))
 
-contenu = f'''
-<main class="chapitre projet">
-  <p class="lead"><strong>Ta mission :</strong> créer une <strong>infographie de sensibilisation</strong> sur un défi mondial, pour un public de tous âges, et provoquer une émotion : inquiétude, espoir ou envie d'agir.</p>
+D = dict(fichier="projet-d.html", lettre="D", titre="Évaluer et rendre", icone="🧪", etiquette="Étape 4 · 1 h 30 · critère D",
+ intro="Tu montres ton infographie à de vrais lecteurs. Leurs réponses te disent si elle marche.",
+ taches=[
+  T("D.i","Mes tests",
+    """<p>Montre ton infographie pendant <strong>5 secondes</strong> à 2 ou 3 lecteurs de ton public. Puis pose 3 questions : De quoi ça parle ? Que retiens-tu ? Qu'as-tu ressenti ?</p>""",
+    modele=tableau(["Question","Lecteur 1","Lecteur 2","Lecteur 3"], 3)),
+  T("D.ii","Ai-je réussi ?",
+    """<p>Reprends ton cahier des charges <strong>ligne par ligne</strong> : oui ou non. Puis propose <strong>2 améliorations</strong> que tu ferais avec plus de temps.</p>""",
+    exemple="<p>« Deux lecteurs sur trois ont retenu le chiffre clé, mais personne n'a vu la source. Je l'écrirais un peu plus gros. »</p>"),
+ ],
+ extra="""
+  <section id="rendre-portfolio" data-menu="Rendre le portfolio" class="bloc tache" aria-labelledby="t-rendre-p">
+    <p class="etiquette"><i>📦</i> 30 min · dépôt</p>
+    <h2 id="t-rendre-p">Rendre le portfolio</h2>
+    <p>Relis ton portfolio <strong>à voix haute</strong>. Ajoute une diapo de titre, ton infographie finale (PDF et PNG) et tes sources. Dépose-le avec un nom clair : <code>Nom_Prénom_Infographie</code>. Vérifie qu'il s'ouvre.</p>
+  </section>""",
+ exo_titre="Petit test, puis ta checklist.",
+ exo=vf("Bonne évaluation ou pas ?", [
+   ("J'ai réussi parce que mon infographie est belle.", "faux", "Il faut une preuve : les réponses des lecteurs."),
+   ("2 lecteurs sur 3 ont ressenti l'émotion choisie.", "vrai", "Un chiffre, relié au cahier des charges."),
+   ("J'écris le nom de mes lecteurs.", "faux", "Réponses sans noms."),
+   ("Mes améliorations viennent de mes tests.", "vrai", "Elles sont justifiées.")]),
+ diapos=["Diapo « Mes tests » (réponses, sans noms)","Diapo « Mon évaluation du cahier des charges »","Diapo « Mes améliorations »","Diapo de titre, « Mon infographie finale » et « Mes sources »"],
+ check=["J'ai testé avec au moins <strong>2 vrais lecteurs</strong> de mon public, sans noter leurs noms.","J'ai coché mon cahier des charges <strong>ligne par ligne</strong>.","J'ai écrit <strong>2 améliorations</strong> précises.","Mon fichier s'appelle <strong>Nom_Prénom_Infographie</strong> et il est <strong>déposé</strong>.","Je peux présenter mon infographie en <strong>2 minutes</strong>."],
+ rappels=(10,))
 
-  <section id="intro" data-menu="Le défi" class="bloc" aria-labelledby="t-intro">
-    <p class="etiquette"><i>🏁</i> Le défi</p>
-    <h2 id="t-intro">Choisis ton défi mondial</h2>
-    <ul class="defis">
-      <li>💧 L'eau</li><li>♻️ Les déchets plastiques</li><li>🍎 Le gaspillage alimentaire</li>
-      <li>🦋 La biodiversité</li><li>⚡ L'énergie</li><li>🤝 Le harcèlement</li>
-    </ul>
-    <p>Tu as <strong>10 heures</strong>, en 5 étapes. Le rail ci-dessous te montre où tu en es : coche les cases de chaque checklist pour le faire avancer.</p>
-    <nav class="rail" aria-label="Les étapes du projet" id="rail"><ol>
-      <li data-e="1"><a href="#e1">Rechercher<small>2 h · <span class="prog"></span></small></a></li>
-      <li data-e="2"><a href="#e2">Concevoir<small>2 h · <span class="prog"></span></small></a></li>
-      <li data-e="3"><a href="#e3">Réaliser<small>4 h · <span class="prog"></span></small></a></li>
-      <li data-e="4"><a href="#e4">Évaluer<small>1 h 30 · <span class="prog"></span></small></a></li>
-      <li data-e="5"><a href="#e5">Rendre<small>30 min · <span class="prog"></span></small></a></li>
-    </ol></nav>
-  </section>
-{portfolio}
-{e1}
-{e2}
-{e3}
-{e4}
-{e5}
-</main>'''
-
-script = """
-<script>
-/* Le rail avance avec les cases cochées (rien n'est enregistré) */
-(function(){
-  var rail = document.getElementById("rail");
-  function maj(){
-    document.querySelectorAll(".liste-ctrl").forEach(function(l){
-      var c = l.querySelectorAll("input"), n = [].filter.call(c, function(x){ return x.checked; }).length;
-      var li = rail.querySelector('li[data-e="' + l.dataset.etape + '"]');
-      li.querySelector(".prog").textContent = n + "/" + c.length;
-      li.classList.toggle("fini", n === c.length);
-    });
-  }
-  document.addEventListener("change", function(e){ if(e.target.closest(".liste-ctrl")) maj(); });
-  maj();
-})();
-</script>"""
-
-html = f'''<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Projet · Expression des émotions · Design PEI 1</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../../../commun/base.css">
-<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
-<link rel="stylesheet" href="../../../commun/exercices.css">
-<link rel="stylesheet" href="../../../commun/menus.css">
-{integre}
-<style>{style}</style>
-</head>
-<body>
-<header class="board">
-  <div class="board-in">
-    <nav class="unite" data-partie="projet"></nav>
-    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
-    <div>
-      <p class="silk">Design PEI 1 · Expression des émotions · 10 h</p>
-      <h1>Le projet : <span>mon infographie</span></h1>
-    </div>
-  </div>
-</header>
-<div class="avec-sections">
-<nav class="sections"></nav>
-{contenu}
-</div>
-<script src="unite.js"></script>
-<script src="../../../commun/menus.js"></script>
-{script}
-</body>
-</html>
-'''
-open("projet.html", "w", encoding="utf-8").write(html)
+U.ecrire("projet.html", U.page_accueil(accueil))
+for c in (A, B, C, D):
+    U.ecrire(c["fichier"], U.page_critere(c))

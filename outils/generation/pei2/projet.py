@@ -1,220 +1,215 @@
-"""Génère projet.html du PEI 2 (même modèle que le PEI 1, outils/generation/projet.py). Depuis fr/pei2/sites-web : python3 ../../../outils/generation/pei2/projet.py
-Mission, critères et projet communautaire repris de la présentation et de l'activité conceptuelle de l'enseignant."""
-import re, sys
+"""Génère les pages Projet du PEI 2 (Interactions, sites web) : projet.html (accueil) + projet-a/b/c/d.html.
+Lancer depuis fr/pei2/sites-web : python3 ../../../outils/generation/pei2/projet.py
+Structure calquée sur les projets U1&2 de l'enseignant (une page par critère, découpée par tâche, point d'arrêt en fin de critère).
+Intitulés officiels repris du projet U1&2 PEI-2 « Mon spot ODD » (descripteurs de 3e année).
+Textes courts : élèves de 12-13 ans débutants. Le fil rouge (Kossi, le site d'accueil des nouveaux) est dans un AUTRE contexte."""
+import os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from projet_criteres import Unite, tableau, vf
 
 src = open("activite-conceptuelle.html", encoding="utf-8").read()
 integre = re.search(r"<script>/\* Dans une iframe.*?</script>", src, re.S).group(0)
 
-style = """
-.rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
-.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;counter-reset:r}
-.rail li{counter-increment:r;position:relative;padding:8px 10px 8px 44px;border-radius:10px;background:var(--paper)}
-.rail li::before{content:counter(r);position:absolute;left:8px;top:8px;width:28px;height:28px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
-.rail li.fini{background:#E5F4EA}.rail li.fini::before{background:#1E7F46;content:"✓"}
-.rail a{font-weight:700;color:inherit;text-decoration:none;display:block}
-.rail small{display:block;color:var(--muted)}
-.rail .prog{font-family:"Roboto Mono",monospace;font-size:.75rem}
-.etape h2 small{font-weight:500;font-size:.55em;color:var(--muted);margin-left:.4em}
-.produire,.diapos,.exemple-p,.liste-ctrl{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
-.produire h3,.diapos h3,.exemple-p h3,.liste-ctrl h3{margin:0 0 6px}
-.produire ol,.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
-.diapos{border-left:5px solid #F2B705}
-.exemple-p{background:var(--accent-soft)}
-.liste-ctrl{display:grid;gap:8px}
-.liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
-.rappel{font-size:.95rem;color:var(--muted)}
-.rappel a{font-weight:600}
-.sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
-.sommative h3{margin:0 0 4px;color:#fff}
-#intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
-#intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
-#intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
-#e1>.etiquette{background:#204394}#e2>.etiquette{background:#0E87B5}#e3>.etiquette{background:#E07B12}#e4>.etiquette{background:#B88700}#e5>.etiquette{background:#2E8B57}
-"""
+CH = {1:("01-site-web.html","Un site web"),2:("02-html.html","HTML"),3:("03-css.html","CSS"),4:("04-boites.html","Boîtes"),
+      5:("05-composants.html","Composants"),6:("06-plusieurs-pages.html","Plusieurs pages"),7:("07-vivre-ensemble.html","Vivre ensemble"),
+      8:("08-boitier.html","Boîtier"),9:("09-tinkercad.html","Tinkercad"),10:("10-recherche.html","Recherche"),11:("11-cahier-des-charges.html","Cahier des charges")}
 
-CH = {1:"01-site-web.html",2:"02-html.html",3:"03-css.html",4:"04-boites.html",5:"05-composants.html",6:"06-plusieurs-pages.html",
-      7:"07-vivre-ensemble.html",8:"08-boitier.html",9:"09-tinkercad.html",10:"10-recherche.html",11:"11-cahier-des-charges.html"}
-NOM = {1:"Un site web",2:"HTML",3:"CSS",4:"Boîtes",5:"Composants",6:"Plusieurs pages",7:"Vivre ensemble",8:"Boîtier",9:"Tinkercad",10:"Recherche",11:"Cahier des charges"}
+PAGES = [("projet.html","","Le projet","la mission, les étapes"),
+         ("projet-a.html","A","Recherche et analyse","problème, recherche, énoncé"),
+         ("projet-b.html","B","Développement des idées","cahier des charges, croquis, maquette"),
+         ("projet-c.html","C","Création","mes 4 pages"),
+         ("projet-d.html","D","Évaluation","tests, réussite, conseil des élèves")]
 
-def rappel(*nums):
-    liens = ", ".join(f'<a class="hors-sites" href="{CH[n]}">chapitre {n}</a><span class="dans-sites">chapitre {n} · {NOM[n]}</span>' for n in nums)
-    return f'<p class="rappel">🔁 Besoin d\'un rappel ? {liens}.</p>'
+U = Unite(niveau=2, titre_unite="Interactions", deco='<span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>',
+          css=["base.css","themes/atelier-graphique.css","exercices.css","menus.css","themes/atelier-web.css"],
+          integre=integre, chapitres=CH, pages=PAGES, fil_nom="Exemple de Kossi")
 
-def cases(*items):
-    return "\n".join(f'      <label><input type="checkbox"> <span>{i}</span></label>' for i in items)
+def ch(n): return f'<a class="hors-sites" href="{CH[n][0]}">chapitre {n}</a><span class="dans-sites">chapitre {n} · {CH[n][1]}</span>'
+def page(f, t, nom): return f'<a class="hors-sites" href="{f}">{t}</a><span class="dans-sites">page « {nom} »</span>'
+EDIT = page("editeur.html", "éditeur", "Éditeur")
+BOITE = page("boite-a-composants.html", "boîte à composants", "Boîte à composants")
 
-def etape(n, titre, critere, produire, diapos, exemple, check, rappels, extra=""):
-    p = "\n".join(f"        <li>{x}</li>" for x in produire)
-    d = "\n".join(f"        <li>{x}</li>" for x in diapos)
-    ex = f'    <div class="exemple-p"><h3>💡 Exemple</h3>{exemple}</div>\n' if exemple else ""
-    rp = rappel(*rappels) if rappels else ""
-    return f'''
-  <section id="e{n}" data-menu="{n} · {titre}" class="bloc etape" data-etape="{n}" aria-labelledby="t-e{n}">
-    <p class="etiquette"><i>{["🔎","✏️","🛠️","🧪","📣"][n-1]}</i> Étape {n} · {critere}</p>
-    <h2 id="t-e{n}">{titre}</h2>
-    <div class="produire">
-      <h3>Ce que je dois produire</h3>
-      <ol>
-{p}
-      </ol>
-    </div>
-    <div class="diapos">
-      <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
-      <ul>
-{d}
-      </ul>
-    </div>
-{ex}{extra}    <div class="liste-ctrl" data-etape="{n}">
-      <h3>✅ Ma checklist</h3>
-{cases(*check)}
-    </div>
-    {rp}
-  </section>'''
+OFF = {"A.i":"Expliquer et justifier la nécessité d'une solution à un problème.",
+ "A.ii":"Construire un plan de recherche, qui énonce et classe par ordre de priorité les recherches principales et secondaires nécessaires pour développer une solution.",
+ "A.iii":"Analyser un groupe de produits similaires qui inspirent une solution au problème.",
+ "A.iv":"Élaborer un dossier de conception (design brief) qui présente l'analyse des recherches pertinentes.",
+ "B.i":"Élaborer un cahier des charges (design specification) qui énonce les critères de réussite de la conception d'une solution, à partir des données recueillies.",
+ "B.ii":"Présenter une gamme d'idées de conception réalisables, qui peuvent être correctement interprétées par d'autres.",
+ "B.iii":"Présenter la conception choisie et exposer les raisons de sa sélection.",
+ "C.ii":"Faire preuve d'excellentes compétences techniques lors de la création de la solution.",
+ "C.iii":"Suivre le plan pour créer la solution, qui fonctionne comme prévu.",
+ "D.i":"Décrire des méthodes de test détaillées et pertinentes, qui génèrent des données exactes, pour mesurer la réussite de la solution.",
+ "D.ii":"Expliquer la réussite de la solution par rapport au cahier des charges.",
+ "D.iii":"Décrire comment la solution pourrait être améliorée.",
+ "D.iv":"Décrire l'impact de la solution sur le client ou le public cible."}
+MOTS = {"A.i":"choisir ma passion créative, décrire le problème qui me pousse à agir, décrire mon client, puis expliquer et justifier son besoin.",
+ "A.ii":"faire mes recherches (une question par page, une petite enquête) et dire laquelle compte le plus.",
+ "A.iii":"analyser un site ou une application qui protège ses utilisateurs.",
+ "A.iv":"résumer mon site en 2 ou 3 phrases : quoi, pour qui, pourquoi.",
+ "B.i":"écrire ce que mon site doit respecter, avec des contraintes que je pourrai vérifier.",
+ "B.ii":"dessiner 3 pages d'accueil vraiment différentes, que d'autres comprennent.",
+ "B.iii":"choisir un croquis, dire pourquoi, et faire ma maquette annotée.",
+ "C.ii":"fabriquer mes pages avec les composants, puis dans VS Code, avec soin.",
+ "C.iii":"suivre mon plan et ma maquette, obtenir 4 pages qui marchent, noter mes changements.",
+ "D.i":"prévoir des tests avec de vrais utilisateurs, qui donnent des chiffres.",
+ "D.ii":"dire, avec mes chiffres, ce qui respecte ou non mon cahier des charges.",
+ "D.iii":"proposer 2 améliorations précises.",
+ "D.iv":"dire si mon site rapproche et protège les membres de ma communauté."}
 
-e1 = etape(1, "Rechercher", "critère A",
-    ["<strong>Mon problème précis</strong> : je repars de mon projet 4.1 de l'activité conceptuelle (une situation où un élève est blessé ou mis à l'écart en ligne) et je vérifie : quoi, qui, où, et un site peut-il aider ?",
-     "<strong>Mon plan de recherche</strong> : une question par page de mon site, avec où chercher, et au moins <strong>2 sources fiables</strong>.",
-     "<strong>Ma petite enquête</strong> : 3 questions posées à quelques élèves du collège.",
-     "<strong>L'analyse d'un site ou d'une application qui existe</strong> : comment protège-t-il ses utilisateurs ?",
-     "<strong>Mon énoncé de projet</strong> : 2 ou 3 phrases qui disent ce que je vais créer, pour qui, et pourquoi."],
-    ["Diapo « Mon problème et ma communauté »", "Diapo « Ma recherche » (faits, réponses de l'enquête, sources)", "Diapo « Mon analyse d'un site existant »", "Diapo « Mon énoncé de projet »"],
-    "<p>« Je vais créer un site de 4 pages pour les élèves dessinateurs du collège. Ils pourront partager leurs dessins, et le site leur dira clairement les règles et quoi faire en cas de moquerie. Je le fabriquerai avec les composants, puis dans VS Code. »</p>",
-    ["Mon problème dit <strong>quoi, qui et où</strong>.", "J'ai une question pour <strong>chaque page</strong> de mon site.", "J'ai noté <strong>2 sources fiables</strong> et les réponses de mon enquête, <strong>sans noms</strong>.", "J'ai analysé <strong>un site existant</strong>.", "Mon énoncé dit : <strong>quoi, pour qui, pourquoi, avec quels outils</strong>."],
-    (10, 7))
+def T(code, titre, html, modele=None, piege=None, exemple=None):
+    return dict(code=code, titre=titre, officiel=OFF[code], mots=MOTS[code], html=html, modele=modele, piege=piege, exemple=exemple)
 
-e2 = etape(2, "Concevoir", "critère B",
-    ["<strong>Mon cahier des charges</strong> : ma fonction principale en une phrase, et une contrainte vérifiable par catégorie (public, contenu, sécurité et respect, navigation, forme graphique, technique, test).",
-     "<strong>Le plan de mon site</strong> : les pages, leurs noms de fichiers et les liens du menu.",
-     "<strong>Trois croquis différents</strong> de ma page d'accueil, dessinés à la main.",
-     "<strong>Mon choix justifié</strong> : je garde un croquis et j'explique pourquoi, en citant mon cahier des charges.",
-     "<strong>Ma maquette annotée</strong> : une boîte par composant, avec son nom, sa couleur et son contenu."],
-    ["Diapo « Mon cahier des charges »", "Diapo « Le plan de mon site »", "Diapo « Mes trois croquis » (photos)", "Diapo « Mon choix et ma maquette »"],
-    "<p>« Je choisis le croquis n° 3 parce que l'encadré « Besoin d'aide ? » est visible sans faire défiler (contrainte de test) et que le menu est en haut de chaque page (navigation). »</p>",
-    ["Ma fonction principale suit le modèle <strong>« Mon site doit permettre à … de … en se sentant respectée et en sécurité »</strong>.", "Chaque contrainte se vérifie par <strong>oui ou non</strong>.", "Mes trois croquis sont <strong>vraiment différents</strong>.", "Mon choix donne <strong>au moins 2 raisons</strong> tirées du cahier des charges.", "Ma maquette nomme <strong>chaque composant</strong>."],
-    (11, 6, 5))
+accueil = dict(
+ fichier="projet.html",
+ h1="Le projet : <span>mon site</span>",
+ lead="<strong>Ta mission :</strong> créer un <strong>site internet qui protège les utilisateurs du harcèlement</strong>, pour une communauté en ligne, en suivant le cycle de design de A à D.",
+ lettre="""<p class="de">De : le conseil des élèves · À : les designers de la classe</p>
+<p>Bonjour,</p>
+<p>Dans nos groupes en ligne, certains élèves sont blessés par des moqueries ou mis à l'écart. Nous voulons des <strong>sites où chacun se sent respecté et en sécurité</strong>.</p>
+<p>Chaque site parle d'une <strong>passion créative</strong>, une activité où l'on <strong>crée quelque chose</strong> (dessin, musique, cuisine, couture, photo, danse, BD…), et a <strong>4 pages</strong> :</p>
+<ul><li>🏠 <strong>Accueil</strong></li><li>🎨 <strong>Ma passion</strong></li><li>🤝 <strong>Nos règles</strong>, avec un encadré « Besoin d'aide ? »</li><li>💛 <strong>Messages</strong> bienveillants</li></ul>
+<p>Pas de nom de famille, pas d'adresse, pas de photo de visage. À la fin, venez nous proposer vos idées pour que nos groupes en ligne rapprochent tous les élèves. Merci !</p>""",
+ defis="<p><strong>Énoncé de recherche :</strong> Internet permet de renforcer les liens communautaires.</p><div class=\"sommative\"><h3>🎯 Temps fort</h3><p>Présentation au ministère de l'Économie numérique. Ton enseignant te donnera la date.</p></div>",
+ cours=f"""<p>Les cours sont tes outils. Tu t'en sers quand une tâche te le demande.</p>
+<ul><li><strong>Fabriquer une page</strong> : {ch(2)}, {ch(3)}, {ch(4)}, {ch(5)}, la {BOITE} et l'{EDIT}.</li>
+<li><strong>Relier les pages</strong> : {ch(6)}.</li>
+<li><strong>Bien vivre ensemble en ligne</strong> : {ch(7)}.</li>
+<li><strong>Chercher, puis écrire le cahier des charges</strong> : {ch(10)}, {ch(11)}.</li>
+<li><strong>La boîte à messages de la classe</strong> : {ch(8)}, {ch(9)}.</li></ul>""",
+ etapes=[("projet-a.html","A","Recherche et analyse","Mon problème, mes recherches, un site analysé, mon énoncé."),
+         ("projet-b.html","B","Développement des idées","Mon cahier des charges, 3 croquis, mon choix, ma maquette."),
+         ("projet-c.html","C","Création","Mes 4 pages, avec les composants puis VS Code."),
+         ("projet-d.html","D","Évaluation","Mes tests, ma réussite, l'impact, ma proposition.")],
+ taches=[dict(code=k, officiel=OFF[k], mots=MOTS[k]) for k in OFF],
+ evaluation="<p>Chaque élève est évalué <strong>seul</strong>, sur son site et son portfolio. Chaque page se termine par un <strong>point d'arrêt</strong> : tu vérifies ta checklist avant de passer à la suite.</p>",
+ portfolio="""<p>Ton <strong>portfolio</strong> est un document de présentation avec <strong>une diapositive par aspect</strong>. Tu en remplis quelques-unes à chaque point d'arrêt. Ton enseignant te donne le modèle.</p>
+<p>Ce site <strong>n'enregistre rien</strong> : les cases à cocher servent seulement à te guider.</p>""",
+ fil_rouge=("Kossi et le site des nouveaux", """<p>Chaque tâche montre un exemple <strong>dans un autre contexte</strong>. Kossi fait un site pour les <strong>nouveaux élèves</strong> du collège, qui se sentent seuls les premières semaines. Kossi dessine des <strong>BD</strong> : c'est sa passion créative. Son site présente le collège, les clubs, et dit à qui parler.</p>
+<p>Son sujet n'est pas le tien : regarde <strong>comment</strong> il fait, puis fais-le pour ta passion et ta communauté.</p>"""),
+)
 
-e3 = etape(3, "Réaliser", "critère C",
-    ["<strong>Mon plan de travail</strong> : les étapes dans l'ordre, page par page.",
-     "<strong>Mes pages</strong> : assemblées dans l'<a href=\"editeur.html\">éditeur</a> avec les composants, puis enregistrées dans mon dossier <code>mon-site</code> et terminées dans VS Code.",
-     "<strong>Mon site terminé</strong> : 4 pages reliées par le même menu, avec mes règles, l'encadré d'aide et mes messages bienveillants.",
-     "<strong>Mon journal des modifications</strong> : à chaque fois que je m'écarte de ma maquette, j'écris quoi et pourquoi."],
-    ["Diapo « Mon plan de travail »", "Diapo « Ma réalisation » (captures d'écran à 2 ou 3 moments)", "Diapo « Mes modifications justifiées »"],
-    "<p>« J'ai déplacé l'encadré d'aide tout en haut de la page « Nos règles » : en bas, on ne le voyait pas sur un téléphone. »</p>",
-    ["Mon plan de travail est <strong>écrit avant</strong> de commencer.", "Mes fichiers sont nommés <strong>sans espace ni accent</strong>, dans un seul dossier.", "Le <strong>même menu</strong> est sur chaque page et <strong>tous les liens marchent</strong>.", "Aucune <strong>donnée personnelle</strong>, et chaque image est à moi ou libre, avec son auteur.", "J'ai noté au moins <strong>un changement</strong> avec sa raison."],
-    (2, 3, 4, 5, 6, 7),
-    extra='''    <p class="rappel">📮 La boîte à messages bienveillants de la classe (chapitres 8 et 9) alimente ta page « Messages ».</p>
-''')
+A = dict(fichier="projet-a.html", lettre="A", titre="Recherche et analyse", icone="🔎", etiquette="A. Recherche et analyse",
+ intro="Tu comprends le problème, tu cherches, tu regardes ce qui existe. Puis tu résumes ton site en quelques phrases.",
+ taches=[
+  T("A.i","Mon problème précis",
+    """<p>Tu écris un texte en <strong>quatre parties</strong>. Repars de ton projet 4.1 de l'activité conceptuelle.</p>
+<ol><li><strong>Ma passion créative.</strong> Choisis une activité où tu <strong>crées quelque chose</strong> : dessin, musique, cuisine, couture, photo, danse, BD, code… Regarder des séries ou jouer à un jeu ne compte pas : tu ne crées rien.</li>
+<li><strong>Le problème qui me pousse à agir.</strong> Dans le groupe en ligne de cette passion, que se passe-t-il ? Où (quel groupe, quelle application) ? Appuie-toi sur <strong>un fait, un chiffre ou une observation</strong>.</li>
+<li><strong>Mon client.</strong> Décris <strong>une seule personne ou un seul groupe précis</strong> : qui (âge, classe), ce qu'il crée, comment il utilise le groupe en ligne, et <strong>comment le problème le touche</strong>.</li>
+<li><strong>Le besoin, expliqué et justifié.</strong> <em>Expliquer</em> : « Mon client a besoin d'une solution pour… ». <em>Justifier</em> : « C'est important, parce que si rien ne change… ». Fais le lien avec l'énoncé de recherche : <em>Internet permet de renforcer les liens communautaires</em>.</li></ol>""",
+    modele="<p><strong>1. Ma passion créative :</strong> … Je crée …</p><p><strong>2. Le problème qui me pousse à agir :</strong> Dans … (groupe, application), … (fait, chiffre ou observation).</p><p><strong>3. Mon client :</strong> … (qui, âge, ce qu'il crée). Le problème le touche, parce que …</p><p><strong>4. Le besoin :</strong> Mon client a besoin d'une solution pour … C'est important, parce que si rien ne change, … Un site peut renforcer les liens de notre communauté, parce que …</p>",
+    piege="Le problème seul ne suffit pas. Sans <strong>client décrit</strong> et sans <strong>besoin expliqué et justifié</strong>, l'aspect A.i n'est pas complet.",
+    exemple="""<p><strong>Ma passion créative :</strong> je dessine des BD. Je crée des planches de 4 cases.</p>
+<p><strong>Le problème qui me pousse à agir :</strong> dans le groupe WhatsApp du club BD, les nouveaux de 6e qui postent leurs premières planches ne reçoivent aucune réponse, ou des moqueries. Ce trimestre, 3 nouveaux sur 5 ont quitté le groupe.</p>
+<p><strong>Mon client :</strong> les nouveaux élèves de 6e (11 ans) qui dessinent. Ils ne connaissent encore personne au collège, et le groupe est leur premier contact avec le club. Après une moquerie, ils n'osent plus montrer leurs dessins.</p>
+<p><strong>Le besoin :</strong> ils ont besoin d'un endroit où partager leurs planches, recevoir des commentaires bienveillants et savoir à qui parler. C'est important, parce que si rien ne change, ils arrêteront de dessiner et resteront seuls. Un site avec des règles claires peut renforcer les liens entre anciens et nouveaux.</p>"""),
+  T("A.ii","Mon plan de recherche",
+    f"""<p>Écris <strong>une question par page</strong> de ton site, avec où chercher. Ajoute une <strong>petite enquête</strong> : 3 questions posées à quelques élèves. Puis classe : quelle recherche compte le plus ? ({ch(10)})</p>""",
+    modele=tableau(["Ma question","Pour quelle page","Où chercher","Ce que j'ai trouvé + source"], 4),
+    piege="Note tes sources : le nom du site et l'année. Et pas de noms dans les réponses de ton enquête."),
+  T("A.iii","J'analyse un site qui existe",
+    """<p>Choisis un site ou une application que des jeunes utilisent. Réponds à trois questions :</p>
+<ol><li>Comment protège-t-il ses utilisateurs (règles, bouton signaler, aide) ?</li><li>Qu'est-ce qui est facile à trouver ?</li><li>Qu'est-ce que je reprends pour mon site ?</li></ol>"""),
+  T("A.iv","Mon énoncé de projet",
+    """<p>En 2 ou 3 phrases : ce que tu vas créer, <strong>pour qui</strong>, <strong>pourquoi</strong>, avec quels outils.</p>""",
+    modele="<p>Je vais créer un site de 4 pages pour … Ils pourront … Le site leur dira … Je le fabriquerai avec …</p>",
+    exemple="<p>« Je vais créer un site de 4 pages pour les nouveaux élèves de 6e. Ils trouveront les clubs et un encadré « À qui parler ? ». Je le fabriquerai avec les composants, puis dans VS Code. »</p>"),
+ ],
+ exo_titre="Petit test, puis ta checklist.",
+ exo=vf("Bonne pratique ou pas ?", [
+   ("Ma passion : regarder des séries.", "faux", "Choisis une passion où tu crées quelque chose."),
+   ("Mon problème : « Internet, c'est dangereux ».", "faux", "Trop vague : dis quoi, où, avec un fait."),
+   ("Mon client : « tout le monde ».", "faux", "Décris une seule personne ou un seul groupe précis."),
+   ("J'ai une question pour chaque page de mon site.", "vrai", "Chaque page a besoin d'informations."),
+   ("J'écris le prénom des élèves qui ont répondu à mon enquête.", "faux", "Pas de noms : on garde les réponses seulement."),
+   ("Mon énoncé dit pour qui est mon site.", "vrai", "Quoi, pour qui, pourquoi.")]),
+ diapos=["Diapo « Mon problème et ma communauté »","Diapo « Ma recherche » (enquête, sources)","Diapo « Mon analyse d'un site existant »","Diapo « Mon énoncé de projet »"],
+ check=["Ma passion est <strong>créative</strong> : je crée quelque chose.","Mon problème dit <strong>quoi et où</strong>, avec <strong>un fait ou un chiffre</strong>.","Mon <strong>client</strong> est décrit : qui, ce qu'il crée, comment le problème le touche.","Le <strong>besoin</strong> est <strong>expliqué</strong> (« a besoin de… ») et <strong>justifié</strong> (« si rien ne change… »).","J'ai une question pour <strong>chaque page</strong> de mon site.","J'ai noté <strong>2 sources</strong> et les réponses de mon enquête, <strong>sans noms</strong>.","J'ai analysé <strong>un site existant</strong>.","Mon énoncé dit <strong>quoi, pour qui, pourquoi</strong>."],
+ rappels=(10, 7))
 
-e4 = etape(4, "Évaluer", "critère D",
-    ["<strong>Mes tests</strong> : je fais utiliser mon site à <strong>2 ou 3 élèves</strong> de ma communauté (trouver l'aide, passer d'une page à l'autre, lire les règles) et je note ce qui se passe.",
-     "<strong>Mon évaluation</strong> : je compare mon site à mon cahier des charges, ligne par ligne.",
-     "<strong>L'impact</strong> : mon site aide-t-il à rapprocher les membres et à les protéger du harcèlement ? Je réponds avec les résultats de mes tests.",
-     "<strong>Mes améliorations</strong> : je propose au moins 2 changements que je ferais avec plus de temps."],
-    ["Diapo « Mes tests » (résultats, sans noms)", "Diapo « Mon évaluation du cahier des charges »", "Diapo « L'impact de mon site »", "Diapo « Mes améliorations »"],
-    "<p>« Trois élèves sur trois ont trouvé l'encadré d'aide en moins de 10 secondes, mais deux n'ont pas compris le lien « Messages ». J'écrirais « Mur des messages gentils » à la place. »</p>",
-    ["J'ai testé avec <strong>au moins 2 vrais utilisateurs</strong>.", "J'ai noté leurs résultats <strong>sans écrire leur nom</strong>.", "J'ai vérifié mon cahier des charges <strong>ligne par ligne</strong>.", "J'ai écrit <strong>2 améliorations</strong> précises."],
-    (11,))
+B = dict(fichier="projet-b.html", lettre="B", titre="Développement des idées", icone="✏️", etiquette="B. Développement des idées",
+ intro="Tu écris ce que ton site doit respecter, tu dessines 3 idées, tu choisis, puis tu fais le plan de ta page.",
+ taches=[
+  T("B.i","Mon cahier des charges",
+    f"""<p>D'abord la <strong>fonction principale</strong>, toujours avec le même modèle. Puis <strong>une contrainte par catégorie</strong> : public, contenu, sécurité et respect, navigation, forme graphique, technique, test ({ch(11)}).</p>""",
+    modele="<p>Mon site doit permettre à … de … en se sentant respecté(e)s et en sécurité.</p>" + tableau(["Catégorie","Ma contrainte (vérifiable)"], 3),
+    piege="« Le site doit être joli » ne se vérifie pas. « 2 couleurs + 1 fond » se vérifie."),
+  T("B.ii","Trois croquis différents",
+    """<p>Dessine à la main <strong>trois pages d'accueil</strong> vraiment différentes : un autre ordre des boîtes, une autre place pour l'aide, d'autres composants. Écris le nom de chaque boîte.</p>""",
+    exemple="<p>Croquis 1 : le menu à gauche. Croquis 2 : l'encadré « À qui parler ? » tout en haut. Croquis 3 : des cartes pour les clubs, l'aide en bas.</p>"),
+  T("B.iii","Mon choix et ma maquette",
+    f"""<p>Garde un croquis et donne <strong>2 raisons</strong> tirées de ton cahier des charges. Puis fais :</p>
+<ul><li>le <strong>plan du site</strong> : les 4 pages, leurs noms de fichiers, les liens du menu ({ch(6)}) ;</li>
+<li>la <strong>maquette annotée</strong> : une boîte par composant, avec son nom, sa couleur et son contenu.</li></ul>""",
+    exemple="<p>« Je choisis le croquis n° 2 : l'aide se voit sans faire défiler (contrainte de test), et le menu est en haut de chaque page (navigation). »</p>"),
+ ],
+ exo_titre="Petit test, puis ta checklist.",
+ exo=vf("Contrainte vérifiable ?", [
+   ("Le même menu sur les 4 pages.", "vrai", "On regarde les 4 pages."),
+   ("Le site est sécurisé.", "faux", "Dis quoi exactement : « aucun nom de famille, aucune photo de visage »."),
+   ("3 élèves sur 3 trouvent l'aide en moins de 10 secondes.", "vrai", "On teste avec un chronomètre."),
+   ("Le site plaît à tout le monde.", "faux", "Impossible à vérifier.")]),
+ diapos=["Diapo « Mon cahier des charges »","Diapo « Mes trois croquis » (photos)","Diapo « Mon choix »","Diapo « Le plan de mon site et ma maquette »"],
+ check=["Ma fonction principale suit le <strong>modèle</strong>.","Chaque contrainte se vérifie par <strong>oui ou non</strong>.","Mes trois croquis sont <strong>vraiment différents</strong>.","Mon choix donne <strong>2 raisons</strong> tirées du cahier des charges.","Ma maquette nomme <strong>chaque composant</strong>."],
+ rappels=(11, 6, 5))
 
-e5 = etape(5, "Présenter", "projet communautaire",
-    ["<strong>Mon portfolio relu</strong> : orthographe, captures nettes, une diapositive par aspect.",
-     "<strong>Ma proposition au conseil des élèves</strong> : comment faire des groupes de classe en ligne un lieu qui rapproche tous les élèves, en m'appuyant sur mon site.",
-     "<strong>Le dépôt</strong> de mon portfolio et de mon dossier <code>mon-site</code>, comme l'indique mon enseignant."],
-    ["Diapo de titre (mon site, ma communauté)", "Diapo « Ma proposition au conseil des élèves »", "Diapo « Mes sources »"],
-    "",
-    ["J'ai relu mon portfolio <strong>à voix haute</strong>.", "Mes <strong>sources</strong> sont listées.", "Ma proposition s'appuie sur <strong>mon site</strong>.", "Mon travail est bien <strong>déposé</strong> (je vérifie qu'il s'ouvre).", "Je peux <strong>présenter</strong> mon site en 2 minutes."],
-    (),
-    extra='''    <div class="sommative"><h3>🎯 Temps fort</h3><p>Présentation au ministère de l'Économie numérique. Ton enseignant te donnera la date et la façon de présenter ton travail.</p></div>
-''')
+C = dict(fichier="projet-c.html", lettre="C", titre="Création", icone="🛠️", etiquette="C. Création",
+ intro="Tu fabriques tes 4 pages en suivant ta maquette. Quand tu changes quelque chose, tu le notes.",
+ taches=[
+  T("C.ii","Je fabrique mes pages",
+    f"""<p>Pour chaque page :</p>
+<ol><li>assemble les composants dans l'{EDIT}, dans l'ordre de ta maquette ;</li>
+<li>enregistre la page dans ton dossier <code>mon-site</code> ;</li>
+<li>termine-la dans <strong>VS Code</strong> : textes, couleurs, liens du menu.</li></ol>
+<p>La boîte à messages bienveillants de la classe ({ch(8)}, {ch(9)}) alimente ta page « Messages ».</p>""",
+    piege="Noms de fichiers sans espace ni accent : <code>nos-regles.html</code>, pas <code>Nos règles.html</code>."),
+  T("C.iii","Je suis mon plan",
+    """<p>Écris d'abord ton <strong>plan de travail</strong> : les étapes dans l'ordre, page par page. À la fin de chaque séance, coche ce qui est fait. Quand tu t'écartes de ta maquette, note <strong>quoi</strong> et <strong>pourquoi</strong>.</p>""",
+    modele=tableau(["Date","Ce que j'ai changé","Pourquoi"], 2),
+    exemple="<p>« J'ai mis l'encadré « À qui parler ? » tout en haut de la page Clubs : en bas, on ne le voyait pas sur un téléphone. »</p>"),
+ ],
+ exo_titre="Petit test, puis ta checklist.",
+ exo=vf("Bonne pratique ou pas ?", [
+   ("Je mets une photo de mon ami sans lui demander.", "faux", "Pas de photo de visage : images à toi ou libres, avec l'auteur."),
+   ("Tous mes fichiers sont dans le dossier mon-site.", "vrai", "Sinon les liens ne marchent pas."),
+   ("Je clique sur chaque lien du menu pour vérifier.", "vrai", "Un lien cassé, c'est une page perdue."),
+   ("Je change ma maquette sans rien noter.", "faux", "Note quoi et pourquoi.")]),
+ diapos=["Diapo « Mon plan de travail »","Diapo « Ma réalisation » (captures à 2 ou 3 moments)","Diapo « Mes modifications justifiées »"],
+ check=["Mon plan de travail est écrit <strong>avant</strong> de commencer.","Mes fichiers sont nommés <strong>sans espace ni accent</strong>, dans un seul dossier.","Le même menu est sur chaque page et <strong>tous les liens marchent</strong>.","Aucune <strong>donnée personnelle</strong> ; chaque image est à moi ou libre, avec son auteur.","J'ai noté au moins <strong>un changement</strong> avec sa raison."],
+ rappels=(2, 3, 4, 5, 6, 7))
 
-portfolio = """
-  <section id="portfolio" data-menu="Mon portfolio" class="bloc" aria-labelledby="t-port">
-    <p class="etiquette"><i>🗂️</i> Mon portfolio</p>
-    <h2 id="t-port">Un seul document pour tout garder</h2>
-    <p>Ton <strong>portfolio</strong> est un document de présentation avec <strong>une diapositive par aspect</strong>. Tu en remplis quelques-unes à la fin de chaque étape. Ton enseignant te donne le <strong>modèle à copier</strong> et l'endroit où le déposer.</p>
-    <p>Ce site <strong>n'enregistre rien</strong> : les cases à cocher servent seulement à te guider. Ton vrai travail vit dans ton portfolio.</p>
-  </section>"""
+D = dict(fichier="projet-d.html", lettre="D", titre="Évaluation", icone="🧪", etiquette="D. Évaluation",
+ intro="Tu fais utiliser ton site à de vrais élèves, tu notes les résultats, et tu juges ton site avec ces chiffres.",
+ taches=[
+  T("D.i","Mes tests",
+    """<p>Fais utiliser ton site à <strong>2 ou 3 élèves</strong> de ta communauté. Donne-leur des missions et mesure :</p>
+<ul><li>trouver l'aide (combien de secondes ?) ;</li><li>passer d'une page à l'autre (réussi ou non ?) ;</li><li>lire les règles (combien en retiennent-ils ?).</li></ul>""",
+    modele=tableau(["Mission","Élève 1","Élève 2","Élève 3"], 3)),
+  T("D.ii","Mon site réussit-il ?",
+    """<p>Reprends <strong>chaque contrainte</strong> de ton cahier des charges : oui ou non, avec la preuve.</p>""",
+    exemple="<p>« 3 élèves sur 3 ont trouvé « À qui parler ? » en moins de 10 secondes : oui. Mais 2 sur 3 n'ont pas compris le lien « Clubs » : non. »</p>"),
+  T("D.iii","Mes améliorations",
+    """<p>Propose <strong>2 changements précis</strong> que tu ferais avec plus de temps, chacun justifié par un test.</p>""",
+    exemple="<p>« J'écrirais « Les clubs du collège » à la place de « Clubs », parce que 2 testeurs sur 3 ne l'ont pas compris. »</p>"),
+  T("D.iv","L'impact de mon site",
+    """<p>Ton site aide-t-il à <strong>rapprocher</strong> les membres et à les <strong>protéger</strong> du harcèlement ? Réponds avec les résultats de tes tests et ce qu'ont dit les testeurs.</p>"""),
+ ],
+ extra="""
+  <section id="conseil" data-menu="Ma proposition" class="bloc tache" aria-labelledby="t-conseil">
+    <p class="etiquette"><i>📣</i> Projet communautaire</p>
+    <h2 id="t-conseil">Ma proposition au conseil des élèves</h2>
+    <p>Propose au conseil des élèves comment faire des groupes de classe en ligne un lieu qui <strong>rapproche tous les élèves</strong>, en t'appuyant sur ton site. Tu dois pouvoir la présenter en 2 minutes.</p>
+  </section>""",
+ exo_titre="Petit test, puis ta checklist. Ensuite, relis et dépose ton portfolio et ton dossier mon-site.",
+ exo=vf("Bonne évaluation ou pas ?", [
+   ("Mon site est réussi parce que je le trouve beau.", "faux", "Il faut une preuve : un test, un chiffre."),
+   ("2 testeurs sur 3 ont trouvé les règles en moins de 10 secondes.", "vrai", "Un chiffre, relié à une contrainte."),
+   ("J'écris le nom de mes testeurs dans mon portfolio.", "faux", "Résultats sans noms."),
+   ("Mes améliorations viennent de mes tests.", "vrai", "C'est ce qui les rend justifiées.")]),
+ diapos=["Diapo « Mes tests » (résultats, sans noms)","Diapo « Mon évaluation du cahier des charges »","Diapo « Mes améliorations »","Diapo « L'impact de mon site »","Diapo « Ma proposition au conseil des élèves »","Diapo « Mes sources »"],
+ check=["J'ai testé avec au moins <strong>2 vrais utilisateurs</strong>, sans noter leurs noms.","J'ai vérifié mon cahier des charges <strong>ligne par ligne</strong>.","J'ai écrit <strong>2 améliorations</strong> précises.","Ma proposition s'appuie sur <strong>mon site</strong>.","Mon portfolio et mon dossier <code>mon-site</code> sont <strong>déposés</strong>."],
+ rappels=(11, 7))
 
-contenu = f'''
-<main class="chapitre projet">
-  <p class="lead"><strong>Ta mission :</strong> créer un <strong>site internet qui protège les utilisateurs du harcèlement</strong>, pour une communauté en ligne, en suivant le cycle de design de A à D.</p>
-
-  <section id="intro" data-menu="Le défi" class="bloc" aria-labelledby="t-intro">
-    <p class="etiquette"><i>🏁</i> Le défi</p>
-    <h2 id="t-intro">Un site où chacun se sent respecté et en sécurité</h2>
-    <p><strong>Énoncé de recherche :</strong> Internet permet de renforcer les liens communautaires.</p>
-    <ul class="defis">
-      <li>🏠 Accueil</li><li>🎨 Ma passion</li><li>🤝 Nos règles</li><li>💛 Messages</li>
-    </ul>
-    <p>Ton site a ces <strong>4 pages</strong>, chacune dans son fichier. Le rail ci-dessous te montre où tu en es : coche les cases de chaque checklist pour le faire avancer.</p>
-    <nav class="rail" aria-label="Les étapes du projet" id="rail"><ol>
-      <li data-e="1"><a href="#e1">Rechercher<small>A · <span class="prog"></span></small></a></li>
-      <li data-e="2"><a href="#e2">Concevoir<small>B · <span class="prog"></span></small></a></li>
-      <li data-e="3"><a href="#e3">Réaliser<small>C · <span class="prog"></span></small></a></li>
-      <li data-e="4"><a href="#e4">Évaluer<small>D · <span class="prog"></span></small></a></li>
-      <li data-e="5"><a href="#e5">Présenter<small><span class="prog"></span></small></a></li>
-    </ol></nav>
-  </section>
-{portfolio}
-{e1}
-{e2}
-{e3}
-{e4}
-{e5}
-</main>'''
-
-script = """
-<script>
-/* Le rail avance avec les cases cochées (rien n'est enregistré) */
-(function(){
-  var rail = document.getElementById("rail");
-  function maj(){
-    document.querySelectorAll(".liste-ctrl").forEach(function(l){
-      var c = l.querySelectorAll("input"), n = [].filter.call(c, function(x){ return x.checked; }).length;
-      var li = rail.querySelector('li[data-e="' + l.dataset.etape + '"]');
-      li.querySelector(".prog").textContent = n + "/" + c.length;
-      li.classList.toggle("fini", n === c.length);
-    });
-  }
-  document.addEventListener("change", function(e){ if(e.target.closest(".liste-ctrl")) maj(); });
-  maj();
-})();
-</script>"""
-
-html = f'''<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Projet · Interactions · Design PEI 2</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../../../commun/base.css">
-<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
-<link rel="stylesheet" href="../../../commun/exercices.css">
-<link rel="stylesheet" href="../../../commun/menus.css">
-<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
-{integre}
-<style>{style}</style>
-</head>
-<body>
-<header class="board">
-  <div class="board-in">
-    <nav class="unite" data-partie="projet"></nav>
-    <span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>
-    <div>
-      <p class="silk">Design PEI 2 · Interactions · critères A, B, C et D</p>
-      <h1>Le projet : <span>mon site</span></h1>
-    </div>
-  </div>
-</header>
-<div class="avec-sections">
-<nav class="sections"></nav>
-{contenu}
-</div>
-<script src="unite.js"></script>
-<script src="../../../commun/menus.js"></script>
-{script}
-</body>
-</html>
-'''
-open("projet.html", "w", encoding="utf-8").write(html)
+U.ecrire("projet.html", U.page_accueil(accueil))
+for c in (A, B, C, D):
+    U.ecrire(c["fichier"], U.page_critere(c))
