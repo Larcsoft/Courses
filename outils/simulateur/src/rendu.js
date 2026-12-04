@@ -18,7 +18,7 @@ export function dessiner(canvas, sim, options) {
   c.save(); c.scale(1, -1); c.drawImage(sim.sol, 0, -def.H, def.W, def.H); c.restore();
 
   // maisons : étiquettes
-  for (const h of def.maisons || []) texte(c, `Maison ${h.c}`, h.x + h.w / 2, h.y + h.h / 2, 42, h.c === 'jaune' ? '#5b4a00' : '#fff');
+  for (const h of def.maisons || []) texte(c, h.nom || `Maison ${h.c}`, h.x + h.w / 2, h.y + h.h / 2, 42, h.c === 'jaune' ? '#5b4a00' : '#fff');
   // fromage
   if (def.fromage) {
     const f = def.fromage; c.save(); c.translate(f.x, f.y);
@@ -31,6 +31,14 @@ export function dessiner(canvas, sim, options) {
   if (options.trace) for (const r of sim.robots) {
     c.strokeStyle = 'rgba(224,123,18,.55)'; c.lineWidth = 8; c.lineJoin = 'round'; c.beginPath();
     r.trace.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.lineTo(r.x, r.y); c.stroke();
+  }
+  // roches martiennes
+  for (const k of sim.roches || []) {
+    c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.arc(k.x + 10, k.y - 10, k.r, 0, 7); c.fill();
+    c.fillStyle = '#8a5a3c'; c.strokeStyle = '#5d3a24'; c.lineWidth = 6; c.beginPath();
+    for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, rr2 = k.r * (0.86 + 0.14 * Math.sin(i * 2.7 + k.x)); i ? c.lineTo(k.x + Math.cos(a) * rr2, k.y + Math.sin(a) * rr2) : c.moveTo(k.x + Math.cos(a) * rr2, k.y + Math.sin(a) * rr2); }
+    c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.18)'; c.beginPath(); c.arc(k.x - k.r * 0.3, k.y + k.r * 0.3, k.r * 0.3, 0, 7); c.fill();
   }
   // murs
   c.strokeStyle = def.couleurMur; c.lineWidth = def.epaisseur; c.lineCap = 'square';
@@ -78,7 +86,7 @@ function robot(c, sim, r, options) {
   c.fillStyle = '#16a3c9'; rr(c, 62, -30, 20, 60, 5); c.fill();
   c.fillStyle = '#d8dde6'; for (const y of [-15, 15]) { c.beginPath(); c.arc(80, y, 10, 0, 7); c.fill(); }
   // pince imprimée en 3D (facteur)
-  if (sim.def.colis) {
+  if (sim.def.colis || sim.def.placerColis) {
     c.fillStyle = '#8d6e4a'; const ouv = r.pinceFermee ? 40 : 58;
     c.fillRect(84, ouv, 90, 9); c.fillRect(84, -ouv - 9, 90, 9); c.fillRect(80, -ouv - 9, 10, 2 * ouv + 18);
     c.fillStyle = '#e07b12'; c.beginPath(); c.arc(92, 0, 7, 0, 7); c.fill();

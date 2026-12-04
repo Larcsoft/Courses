@@ -141,9 +141,79 @@ function epreuvePiste() {
   };
 }
 
+// ---------- Mission rover (défi d'entraînement du cours) ----------
+const SABLE = '#e0be96';
+function solMars(ctx, W, H) {
+  ctx.fillStyle = SABLE; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(150,90,50,.10)';
+  for (let i = 0; i < 60; i++) { const x = (i * 397) % W, y = (i * 211) % H; ctx.beginPath(); ctx.ellipse(x, y, 60 + (i % 5) * 20, 30 + (i % 3) * 12, i, 0, 7); ctx.fill(); }
+}
+function base(ctx, b) {
+  ctx.fillStyle = TEINTES.bleu; ctx.fillRect(b.x, b.y, b.w, b.h);
+}
+function epreuveRoches(variante) {
+  const W = 2400, H = 1400, B = { x: W - 340, y: 0, w: 340, h: H, c: 'bleu', nom: 'Base' };
+  const n = [7, 10, 13][variante] ?? 7;
+  const placerRoches = () => {
+    const res = [];
+    for (let essai = 0; res.length < n && essai < 2000; essai++) {
+      const r = 70 + Math.random() * 60, x = 450 + Math.random() * (W - 340 - 450 - 120), y = 120 + Math.random() * (H - 240);
+      if (res.every(k => Math.hypot(k.x - x, k.y - y) > k.r + r + 190)) res.push({ x, y, r });
+    }
+    return res;
+  };
+  return {
+    nom: 'La traversée du champ de roches', W, H, murs: [[0, 0, W, 0], [0, 0, 0, H], [W, 0, W, H], [0, H, W, H]], epaisseur: 20, couleurMur: '#7a4a2e',
+    sol(ctx) { solMars(ctx, W, H); base(ctx, B); },
+    maisons: [B], placerRoches, departs: [{ x: 200, y: H / 2, a: 0 }], telecommande: false,
+    consigne: 'Le rover part à gauche et doit atteindre seul la base bleue, à droite. Les roches changent de place à chaque départ : seuls les ultrasons peuvent les voir. Le capteur de couleur reconnaît la base.',
+    verifier(etat) {
+      const r = etat.robots[0];
+      if (!etat.fini && r.x > B.x + 60) { etat.fini = true; return `Base atteinte en ${etat.temps.toFixed(1)} s avec ${r.chocs} choc(s) !`; }
+      return null;
+    },
+    score: etat => `Chocs : ${etat.robots[0].chocs}`,
+  };
+}
+function epreuveEchantillon() {
+  const W = 2000, H = 1400, B = { x: 0, y: 0, w: 420, h: 420, c: 'bleu', nom: 'Base' };
+  const placerColis = () => {
+    const x = 1100 + Math.random() * 650, y = 500 + Math.random() * 700;
+    return [{ c: 'bleu', x, y, r: 40, livre: false, echantillon: true }];
+  };
+  const roches = [{ x: 800, y: 700, r: 110 }, { x: 1350, y: 300, r: 90 }, { x: 500, y: 1100, r: 80 }];
+  return {
+    nom: "L'échantillon", W, H, murs: [[0, 0, W, 0], [0, 0, 0, H], [W, 0, W, H], [0, H, W, H]], epaisseur: 20, couleurMur: '#7a4a2e',
+    sol(ctx) { solMars(ctx, W, H); base(ctx, B); },
+    maisons: [B], roches, placerColis, departs: [{ x: 210, y: 210, a: 0 }], telecommande: true,
+    consigne: 'Pilote le rover avec la télécommande jusqu\'à l\'échantillon (la petite caisse), attrape-le avec la pelle-pince, puis rapporte-le dans la base bleue. Les touches 1 à 4 lancent tes actions préprogrammées.',
+    verifier(etat) {
+      const p = etat.colis[0];
+      p.livre = !p.porte && p.x < B.w && p.y < B.h;
+      if (!etat.fini && p.livre) { etat.fini = true; return `Échantillon rapporté en ${etat.temps.toFixed(1)} s !`; }
+      return null;
+    },
+    score: etat => etat.colis[0]?.livre ? 'Échantillon à la base' : (etat.colis[0]?.porte ? 'Échantillon dans la pelle' : 'Échantillon à récupérer'),
+  };
+}
+function epreuveSignal() {
+  const W = 1400, H = 1000, B = { x: 450, y: 250, w: 500, h: 500, c: 'bleu', nom: '' };
+  return {
+    nom: 'Le signal', W, H, murs: [[0, 0, W, 0], [0, 0, 0, H], [W, 0, W, H], [0, H, W, H]], epaisseur: 20, couleurMur: '#7a4a2e',
+    sol(ctx) { solMars(ctx, W, H); base(ctx, B); },
+    departs: [{ x: W / 2, y: H / 2, a: Math.PI / 2 }], musique: true, telecommande: false,
+    consigne: 'Le rover est arrivé sur la base. Il envoie un signal en rythme (100 battements par minute) : une suite de couleurs, de sons et de petits mouvements que la base doit reconnaître. Utilise « attendre le prochain temps ».',
+    verifier: () => null,
+    score: etat => `Temps de la musique : ${Math.floor(etat.temps * 100 / 60) + 1}`,
+  };
+}
+
 export const EPREUVES = [
-  { id: 'fromage', titre: 'Robot chercheur de fromage', variantes: ['Labyrinthe 1', 'Labyrinthe 2', 'Labyrinthe 3'], creer: epreuveFromage },
-  { id: 'facteur', titre: 'Robot facteur', variantes: ['Colis au dépôt', 'Colis placés au hasard'], creer: epreuveFacteur },
-  { id: 'danse', titre: 'Robot danse', variantes: ['2 robots', '3 robots'], creer: epreuveDanse },
-  { id: 'piste', titre: 'Entraînement : suivre une ligne', variantes: ['Piste'], creer: epreuvePiste },
+  { id: 'roches', titre: 'Rover : la traversée du champ de roches', variantes: ['7 roches', '10 roches', '13 roches'], creer: epreuveRoches, cours: true },
+  { id: 'echantillon', titre: "Rover : l'échantillon", variantes: ['Terrain martien'], creer: epreuveEchantillon, cours: true },
+  { id: 'signal', titre: 'Rover : le signal', variantes: ['Base'], creer: epreuveSignal, cours: true },
+  { id: 'fromage', titre: 'Robot chercheur de fromage', projet: true, variantes: ['Labyrinthe 1', 'Labyrinthe 2', 'Labyrinthe 3'], creer: epreuveFromage },
+  { id: 'facteur', titre: 'Robot facteur', projet: true, variantes: ['Colis au dépôt', 'Colis placés au hasard'], creer: epreuveFacteur },
+  { id: 'danse', titre: 'Robot danse', projet: true, variantes: ['2 robots', '3 robots'], creer: epreuveDanse },
+  { id: 'piste', titre: 'Entraînement : suivre une ligne', cours: true, projet: true, variantes: ['Piste'], creer: epreuvePiste },
 ];

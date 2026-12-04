@@ -44,8 +44,8 @@ contenu = """
   <section id="commencer" data-menu="Pour commencer" class="bloc" aria-labelledby="t-accroche">
     <p class="etiquette"><i>💬</i> Pour commencer</p>
     <h2 id="t-accroche">Avant de fabriquer, à quoi ça sert ?</h2>
-    <p class="question" style="margin:0">Ton équipe veut fixer « un truc » à l'avant du mBot2 pour l'épreuve du facteur. Un camarade dessine déjà une pince géante. Mais à qui sert-elle ? Sur quoi agit-elle ? Et qu'est-ce qu'elle ne doit surtout pas gêner ?</p>
-    <p>Un designer ne commence pas par dessiner. Il commence par <strong>dire le besoin</strong> en une phrase, puis par <strong>repérer tout ce qui entoure</strong> l'objet. Deux outils simples suffisent : l'<strong>expression du besoin</strong> et le <strong>diagramme des interacteurs</strong>. On les apprend sur une lampe de bureau ; tu les appliqueras au robot dans le projet.</p>
+    <p class="question" style="margin:0">Pour l'épreuve de l'échantillon, ton équipe veut fixer « un truc » à l'avant du rover. Un camarade dessine déjà une pelle géante. Mais à qui sert-elle ? Sur quoi agit-elle ? Et qu'est-ce qu'elle ne doit surtout pas gêner ?</p>
+    <p>Un designer ne commence pas par dessiner. Il commence par <strong>dire le besoin</strong> en une phrase, puis par <strong>repérer tout ce qui entoure</strong> l'objet. Deux outils simples suffisent : l'<strong>expression du besoin</strong> et le <strong>diagramme des interacteurs</strong>. On les apprend sur une lampe de bureau, puis on les applique ensemble au rover. Dans le projet, tu les referas seul pour ton robot.</p>
     <p class="fil-rouge">Qui fait quoi, avec quoi ? L'expression du besoin dit à quoi sert l'objet. Sur quoi dois-je faire attention ? Le diagramme des interacteurs le montre.</p>
   </section>
 
@@ -71,14 +71,14 @@ contenu = """
     </div>
     <p>Chaque fonction se rédige avec un <strong>verbe à l'infinitif</strong>. Les contraintes que l'on oublie ici, on les découvre trop tard, pendant les essais.</p>
 
-    <h3>3 · Et pour le robot ?</h3>
-    <p>Dans le projet, l'objet au centre sera <strong>ton robot équipé</strong> pour une épreuve. Les éléments autour peuvent être : le pilote, le terrain, les colis ou le fromage, le règlement, les capteurs à ne pas cacher, la batterie, les spectateurs… Le minimum demandé : <strong>une phrase de besoin</strong> et <strong>un diagramme avec au plus 4 éléments</strong>.</p>
+    <h3>3 · Et pour le rover ?</h3>
+    <p>Pour l'épreuve de l'échantillon, l'objet au centre est <strong>le rover équipé de sa pelle</strong>. <span class="phrase" style="display:block;margin:8px 0">Le rover équipé <b>rend service au</b> pilote <b>en agissant sur</b> l'échantillon <b>pour</b> le rapporter à la base.</span>Les éléments autour peuvent être : le pilote, l'échantillon, les roches, le règlement, les capteurs à ne pas cacher, la batterie… Dans le projet, ce sera ton robot équipé pour une épreuve. Le minimum demandé : <strong>une phrase de besoin</strong> et <strong>un diagramme avec au plus 4 éléments</strong>.</p>
   </section>
 
   <section id="a-ecrire" data-menu="À écrire" class="bloc" aria-labelledby="t-cahier">
     <p class="etiquette"><i>✏️</i> À écrire dans le cahier</p>
     <div class="cahier">
-      <h3 id="t-cahier">Cours 5 · Expression du besoin et diagramme des interacteurs</h3>
+      <h3 id="t-cahier">Cours 7 · Expression du besoin et diagramme des interacteurs</h3>
       <p>L'<strong>expression du besoin</strong> répond à trois questions : <strong>à qui</strong> l'objet rend-il service ? <strong>sur quoi</strong> agit-il ? <strong>dans quel but</strong> ? On l'écrit en une phrase : « L'objet rend service à… en agissant sur… pour… ».</p>
       <p>Le <strong>diagramme des interacteurs</strong> place l'objet au centre et les éléments qui l'entourent autour.</p>
       <p>Une <strong>fonction principale (FP)</strong> relie deux éléments en passant par l'objet. Une <strong>fonction contrainte (FC)</strong> relie l'objet à un seul élément. Chaque fonction commence par un verbe à l'infinitif.</p>
@@ -106,9 +106,9 @@ contenu = """
     </div>
 
     <div class="exo" data-type="associer" data-options="Fonction principale|Fonction contrainte" data-explication="La FP relie deux éléments en passant par l'objet ; une FC relie l'objet à un seul élément.">
-      <p class="q">3. Robot facteur équipé d'une pince : FP ou FC ?</p>
+      <p class="q">3. Rover équipé d'une pelle : FP ou FC ?</p>
       <ol>
-        <li data-reponse="Fonction principale">Permettre au pilote de livrer les colis dans la bonne maison</li>
+        <li data-reponse="Fonction principale">Permettre au pilote de rapporter l'échantillon à la base</li>
         <li data-reponse="Fonction contrainte">Ne pas cacher le capteur à ultrasons</li>
         <li data-reponse="Fonction contrainte">Respecter les dimensions du règlement</li>
         <li data-reponse="Fonction contrainte">Ne pas trop décharger la batterie</li>
@@ -154,4 +154,4 @@ contenu = """
     "distinguer une fonction principale et une fonction contrainte ;",
     "rédiger une fonction avec un verbe à l'infinitif."], "avant de dessiner, je dis à quoi sert l'objet et je repère tout ce qui l'entoure.")
 
-open(sys.argv[1], "w").write(page(5, "Besoin et interacteurs", "Le besoin et <span>les interacteurs</span>", "environ 1 h", contenu, "", STYLE5))
+open(sys.argv[1], "w").write(page(7, "Besoin et interacteurs", "Le besoin et <span>les interacteurs</span>", "environ 30 min", contenu, "", STYLE5))

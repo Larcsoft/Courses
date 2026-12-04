@@ -1,4 +1,4 @@
-# Simulateur mBot2 (Design PEI 3 · robots en classe)
+# Simulateur mBot2 (Design PEI 3 · Cinéma et héros)
 
 Page : `fr/pei3/robots/simulateur.html`. Programme par blocs façon mBlock (Blockly), mBot2 vu de dessus.
 

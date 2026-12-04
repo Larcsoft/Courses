@@ -17,6 +17,27 @@ const compare = (op, a, v) => ({ type: 'logic_compare', fields: { OP: op }, inpu
 const toujours = blocs => ({ type: 'ct_toujours', inputs: { DO: { block: suite(blocs) } } });
 
 export const EXEMPLES = {
+  roches: espace(pile(30, 30, b('ev_demarrage'), [
+    b('le_afficher', null, { T: T('Cap sur la base !') }),
+    toujours([
+      si(compare('LT', b('cp_distance'), 25),
+        [b('mv_arreter'), b('mv_tourner_deg', { D: 'G' }, { A: N(90) })],
+        [b('mv_avancer', { D: '1' }, { P: N(40) })]),
+    ]),
+  ])),
+  echantillon: espace(
+    pile(30, 30, b('ev_demarrage'), [b('le_afficher', null, { T: T('Rover prêt !') }), b('le_led', { C: 'orange' })]),
+    pile(30, 230, b('ev_bouton', { B: '1' }), [b('in_fermer')]),
+    pile(30, 380, b('ev_bouton', { B: '2' }), [b('in_ouvrir'), b('mv_avancer_cm', { D: '-1' }, { CM: N(15) })]),
+  ),
+  signal: espace(pile(30, 30, b('ev_demarrage'), [
+    b('le_afficher', null, { T: T('Base, ici le rover !') }),
+    { type: 'controls_repeat_ext', inputs: { TIMES: N(3), DO: { block: suite([
+      b('le_led', { C: 'rouge' }), b('mu_temps'),
+      b('le_led', { C: 'vert' }), b('mu_temps'),
+    ]) } } },
+    b('le_eteindre'),
+  ])),
   fromage: espace(pile(30, 30, b('ev_demarrage'), [
     b('le_afficher', null, { T: T('Je cherche le fromage') }),
     b('le_led', { C: 'jaune' }),

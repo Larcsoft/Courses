@@ -1,4 +1,4 @@
-# Note de reprise · PEI-3 Unités 3 & 4 · Robots en classe (mBot2)
+# Note de reprise · PEI-3 Unités 3 & 4 · Cinéma et héros (défi robotique, mBot2)
 
 État au 2 décembre 2026. Note écrite pour reprendre le travail depuis un autre compte.
 
@@ -27,7 +27,7 @@
 | Page 3D de rétro-ingénierie du mBot2 (éclaté, fiche « qui fait quoi » par pièce, tableau élève) + modèle simplifié STEP/STL | dossier `retro-ingenierie/` | cotes approchées sauf CyberPi 84 × 35 × 13 mm |
 | **Simulateur mBot2** (Blockly, blocs façon mBlock) | dépôt, branche `claude/project-thread-4yiqeu` : `fr/pei3/robots/simulateur.html`, sources `outils/simulateur/` | **pas sur main** ; Pat le testera, « on finalisera après » |
 | Aperçu autonome du simulateur (un seul fichier HTML) | `simulateur-mbot2-apercu.html` | à jour |
-| Plan du cours v1 (11 séances, 22 h, critères + compétences) | `plan/unite3-pei3-robots.md` | en attente de validation |
+| Plan du cours v2 (11 séances, 22 h, critères + compétences) | `plan/unite3-pei3-robots.md` | v2 du 3 déc. après relecture de Pat, en attente de validation |
 
 ### Le simulateur en bref
 - Terrains : *Fromage* (3 labyrinthes de cases de 30 cm), *Facteur* (colis au dépôt ou placés au hasard, 4 maisons de couleur, routes noires, télécommande flèches + touches 1 à 4, pince avec capteur de couleur), *Danse* (2 ou 3 robots, même programme, 100 battements/min, bloc « numéro de ce robot »), *Piste* (suivi de ligne). BÔ robot : pas de simulateur (jugé sur le vrai robot).
@@ -42,3 +42,28 @@
 2. Finaliser le simulateur avec Pat (après ses essais), puis le publier sur main avec son accord.
 3. Si Pat donne les vrais noms qui remplacent la bête à cornes et la pieuvre, les utiliser en B.
 4. Éventuellement : vraies cotes du mBot2 mesurées en classe pour corriger le modèle 3D.
+
+## Mise à jour du 3 décembre (relecture du plan par Pat)
+
+- **Ajout d'une séance 2 « Mon défi, c'est quoi exactement ? Les règles à la loupe »** (Pat : « plan de recherche » refroidit, ne pas employer ce mot devant les élèves) juste après le lancement : pour chaque épreuve, que dois-je faire exactement, quelles sont les règles. C'est le A(ii).
+- **La rétro-ingénierie devient la séance 3 « Mission MacGyver : que sait faire notre robot, et que lui manque-t-il ? »** (2 h, « super important » pour Pat) : ce que le robot sait faire, ce que je peux faire avec lui, ce qu'il faut ajouter ou améliorer. A(iii) et A(iv).
+- **Le « défi énergie » est retiré** : il n'est pas demandé dans le défi. La chaîne d'énergie reste vue en séance 3 (programme de technologie). Le compteur d'énergie du simulateur reste, sans séance dédiée.
+
+## Mise à jour du 3 décembre (suite) : plan v3
+
+- **Le cours suit un défi d'entraînement guidé** : « Mission rover : sauver la base martienne » (champ de roches au hasard avec ultrasons, échantillon ramené avec une pelle 3D à la télécommande, signal lumineux et sonore en rythme, habillage du rover). **Le vrai défi (règlement, terrains, vidéo) n'est découvert qu'au projet** (séance 6).
+- **Deux types de robots** pour élargir la Mission MacGyver (second robot à préciser par Pat).
+- Simulateur : ajouter les terrains rover pour la page du cours ; garder les terrains du vrai défi pour la page Projet seulement.
+- Plan complet : `plan/unite3-pei3-robots.md` (v3).
+
+## 3 décembre : temps d'impression (demande de Pat)
+
+L'impression 3D se fait hors cours et n'est pas comptée dans les 22 h. Réalisation : 5 h 30 → 4 h. Temps libéré : séance 7 passe à 2 h 30 (+30 min d'essais au simulateur) et une « Répétition générale » de 1 h avant le tournoi.
+
+## 3 décembre : lecture des règlements (demande de Pat)
+
+« Ma mission, c'est quoi exactement ? » passe à 2 h (lecture des 4 règlements en équipes d'experts) et le lancement du projet à 2 h 30. Pris sur : lancement rover 30 min, séance 7 2 h, répétition générale 30 min, marge 30 min.
+
+## 3 décembre (soir) : pages du cours réécrites (feu vert de Pat sur le plan)
+
+9 cours sur la mission rover (fr/pei3/robots/01 à 09, générés par outils/generation/pei3/c01…c09) : 1 lancement, 2 règles à la loupe, 3 Mission MacGyver (mBot2 + ELEGOO, fiche ELEGOO à vérifier à l'achat), 4 simulateur (champ de roches), 5 vrai robot, 6 télécommande + signal, 7 besoin et interacteurs, 8 tableau des contraintes, 9 objet utile à un autre. Projet : vrai défi, 14 h, lien simulateur.html?defi (terrains du vrai défi). Aperçus : /mnt/project-files/pei3-defi-robotique/apercu-cours/. Rien sur main.
