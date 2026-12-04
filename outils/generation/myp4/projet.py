@@ -1,7 +1,7 @@
 """Génère project.html du MYP 4 (traduction de projet.html du PEI 4). Depuis en/myp4/database-game : python3 ../../../outils/generation/myp4/projet.py"""
 import re, sys
 
-src = open("conceptual-activity.html", encoding="utf-8").read()
+src = open("course.html", encoding="utf-8").read()
 integre = re.search(r"<script>/\* Dans une iframe.*?</script>", src, re.S).group(0)
 
 style = """
