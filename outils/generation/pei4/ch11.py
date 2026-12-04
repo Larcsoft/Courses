@@ -11,7 +11,7 @@ COCHON = '''<figure class="pion"><svg viewBox="0 0 640 300" role="img" aria-labe
 <ellipse cx="200" cy="150" rx="95" ry="50"/><circle cx="305" cy="125" r="38"/><rect x="335" y="112" width="26" height="26" rx="8"/>
 <path d="M285 92 L292 62 L308 90z"/><path d="M310 90 L326 64 L330 96z"/></g>
 <circle cx="315" cy="118" r="4" fill="#222"/>
-<g font-size="13" fill="#A35405" font-weight="700"><text x="10" y="85">corps : sphère étirée</text><text x="350" y="70">oreilles : 2 cônes</text><text x="370" y="130">groin : cylindre</text><text x="290" y="215">pattes : 4 cylindres</text></g>
+<g font-size="13" fill="#0B6E99" font-weight="700"><text x="10" y="85">corps : sphère étirée</text><text x="350" y="70">oreilles : 2 cônes</text><text x="370" y="130">groin : cylindre</text><text x="290" y="215">pattes : 4 cylindres</text></g>
 <g transform="translate(470 150)"><circle r="70" fill="#D9DEE8" stroke="#204394" stroke-width="2"/><text y="12" text-anchor="middle" font-size="40" font-weight="800" fill="#204394" font-family="Roboto Mono, monospace">P1</text><text y="100" text-anchor="middle" font-size="13">dessous du socle : la clé gravée</text></g>
 </svg><figcaption>Napoléon (P1) en formes simples. Sous le socle, sa clé de la table Personnage.</figcaption></figure>'''
 

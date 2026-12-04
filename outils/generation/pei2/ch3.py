@@ -19,7 +19,7 @@ DEPART = '''
     text-align: center;
   }
   h2 {
-    color: #E07B12;
+    color: #1479AD;
   }
   /* À toi : change les couleurs,
      agrandis les paragraphes (font-size: 20px;),

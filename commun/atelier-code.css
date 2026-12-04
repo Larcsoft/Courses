@@ -2,7 +2,7 @@
 .atelier{background:var(--surface,#fff);border-radius:var(--r,14px);box-shadow:var(--ombre,0 2px 8px rgba(0,0,0,.1));padding:12px;display:grid;gap:10px}
 .at-barre{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .at-titre{margin-right:auto;font-family:var(--f-display,system-ui);font-size:1.05rem}
-.at-titre::before{content:"</> ";color:var(--accent,#E07B12);font-family:var(--f-mono,monospace)}
+.at-titre::before{content:"</> ";color:var(--accent,#25AAE2);font-family:var(--f-mono,monospace)}
 .at-barre button{border:0;background:#EEF1F7;color:var(--ink,#1B1F2E);border-radius:8px;padding:.4rem .85rem;font-weight:600;font-size:.9rem}
 .at-barre button:hover{background:#E0E6F2}
 .at-zones{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px}

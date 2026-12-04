@@ -11,7 +11,7 @@ COCHON = '''<figure class="pion"><svg viewBox="0 0 640 300" role="img" aria-labe
 <ellipse cx="200" cy="150" rx="95" ry="50"/><circle cx="305" cy="125" r="38"/><rect x="335" y="112" width="26" height="26" rx="8"/>
 <path d="M285 92 L292 62 L308 90z"/><path d="M310 90 L326 64 L330 96z"/></g>
 <circle cx="315" cy="118" r="4" fill="#222"/>
-<g font-size="13" fill="#A35405" font-weight="700"><text x="10" y="85">body: stretched sphere</text><text x="350" y="70">ears: 2 cones</text><text x="370" y="130">snout: cylinder</text><text x="290" y="215">legs: 4 cylinders</text></g>
+<g font-size="13" fill="#0B6E99" font-weight="700"><text x="10" y="85">body: stretched sphere</text><text x="350" y="70">ears: 2 cones</text><text x="370" y="130">snout: cylinder</text><text x="290" y="215">legs: 4 cylinders</text></g>
 <g transform="translate(470 150)"><circle r="70" fill="#D9DEE8" stroke="#204394" stroke-width="2"/><text y="12" text-anchor="middle" font-size="40" font-weight="800" fill="#204394" font-family="Roboto Mono, monospace">P1</text><text y="100" text-anchor="middle" font-size="13">under the base: the engraved key</text></g>
 </svg><figcaption>Napoleon (P1) in simple shapes. Under the base, his key from the Character table.</figcaption></figure>'''
 

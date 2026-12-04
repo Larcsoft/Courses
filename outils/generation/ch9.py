@@ -4,7 +4,7 @@ from gabarit import page, bilan
 style = """
 .demarche{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:d}
 .demarche li{counter-increment:d;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px 12px 54px;position:relative;border-top:5px solid var(--accent)}
-.demarche li:nth-child(2){border-top-color:#0E87B5}.demarche li:nth-child(3){border-top-color:#F2B705}.demarche li:nth-child(4){border-top-color:#2E8B57}
+.demarche li:nth-child(2){border-top-color:#0E87B5}.demarche li:nth-child(3){border-top-color:#25AAE2}.demarche li:nth-child(4){border-top-color:#2E8B57}
 .demarche li::before{content:counter(d);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
 .demarche strong{display:block}
 .mission{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
@@ -16,7 +16,7 @@ table.deduire th,table.deduire td{padding:10px 12px;text-align:left;border-botto
 table.deduire thead th{color:#fff;font-weight:600}
 table.deduire thead th:nth-child(1){background:#204394}
 table.deduire thead th:nth-child(2){background:#0E87B5}
-table.deduire thead th:nth-child(3){background:#E07B12}
+table.deduire thead th:nth-child(3){background:#1479AD}
 table.deduire td:first-child{font-weight:700;white-space:nowrap}
 @media (max-width:600px){table.deduire td:first-child{white-space:normal}}
 table.deduire td:last-child{font-style:italic}

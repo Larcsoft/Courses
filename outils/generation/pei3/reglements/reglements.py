@@ -9,8 +9,8 @@ body{font-family:Roboto,Arial,sans-serif;color:#1B2440;font-size:10.5pt;line-hei
 header{background:#204394;color:#fff;border-radius:10px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
 header .sur{font-size:9pt;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
 header h1{margin:2px 0 0;font-size:20pt}
-header .num{background:#E07B12;border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-size:22pt;font-weight:700}
-.resume{background:#F4F6FA;border-left:5px solid #E07B12;padding:9px 14px;margin:12px 0;border-radius:0 8px 8px 0}
+header .num{background:#25AAE2;border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-size:22pt;font-weight:700}
+.resume{background:#F4F6FA;border-left:5px solid #25AAE2;padding:9px 14px;margin:12px 0;border-radius:0 8px 8px 0}
 h2{color:#204394;font-size:12.5pt;margin:14px 0 4px;border-bottom:2px solid #25AAE2;padding-bottom:2px}
 ul,ol{margin:4px 0;padding-left:20px}li{margin:2px 0}
 table{width:100%;border-collapse:collapse;margin:6px 0}
@@ -18,7 +18,7 @@ th,td{border:1px solid #C9D0DE;padding:5px 8px;text-align:left;vertical-align:to
 th{background:#204394;color:#fff}td.pts{text-align:center;font-weight:700;width:70px}
 tr.total td{background:#FFF4E5;font-weight:700}
 .plan{text-align:center;margin:6px 0}.plan svg{width:100%;max-height:78mm}
-.att{background:#FFF4E5;border:1px solid #E07B12;border-radius:8px;padding:7px 12px;margin:8px 0}
+.att{background:#FFF4E5;border:1px solid #25AAE2;border-radius:8px;padding:7px 12px;margin:8px 0}
 footer{margin-top:12px;font-size:8.5pt;color:#5A6275;border-top:1px solid #C9D0DE;padding-top:5px}
 .saut{page-break-before:always}
 """
@@ -64,7 +64,7 @@ def plan_echantillon():
     s += f'<rect x="0" y="0" width="{W}" height="{H}" fill="{SABLE}" stroke="#7a4a2e" stroke-width="20"/>'
     # base en bas à gauche (repère y vers le bas)
     s += f'<rect x="0" y="{H-420}" width="420" height="420" fill="#0a84ff"/><text x="210" y="{H-190}" font-size="70" fill="#fff" text-anchor="middle" font-weight="700">BASE</text>'
-    s += f'<rect x="1100" y="{H-1200}" width="650" height="700" fill="none" stroke="#E07B12" stroke-width="8" stroke-dasharray="24 14"/><text x="1425" y="{H-1240}" font-size="52" text-anchor="middle" fill="#A35405">zone de l\'échantillon</text>'
+    s += f'<rect x="1100" y="{H-1200}" width="650" height="700" fill="none" stroke="#25AAE2" stroke-width="8" stroke-dasharray="24 14"/><text x="1425" y="{H-1240}" font-size="52" text-anchor="middle" fill="#0B6E99">zone de l\'échantillon</text>'
     s += f'<rect x="1400" y="{H-880}" width="80" height="80" fill="#c8a47a" stroke="#7a5a36" stroke-width="6"/>'
     for x, y, r in [(800, 700, 110), (1350, 300, 90), (500, 1100, 80)]:
         s += roche(x, H - y, r)

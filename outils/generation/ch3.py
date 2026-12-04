@@ -78,7 +78,7 @@ contenu = """
     <h3>Les couleurs et les émotions</h3>
     <div class="emos">
       <div style="background:#D7261E"><b>Rouge</b>énergie, amour, colère, danger</div>
-      <div style="background:#E07B12"><b>Orange</b>joie, chaleur, enthousiasme</div>
+      <div style="background:#25AAE2"><b>Orange</b>joie, chaleur, enthousiasme</div>
       <div class="clair" style="background:#F2C705"><b>Jaune</b>soleil, gaieté, attention</div>
       <div style="background:#2E8B57"><b>Vert</b>nature, santé, calme</div>
       <div style="background:#1F6FC5"><b>Bleu</b>calme, confiance, parfois tristesse</div>
@@ -98,7 +98,7 @@ contenu = """
     <div class="testeur" id="testeur">
       <p><strong>🧪 Le testeur de contraste</strong> : choisis une couleur de texte et une couleur de fond.</p>
       <div class="reglages">
-        <label>Texte <input type="color" id="c-texte" value="#E07B12"></label>
+        <label>Texte <input type="color" id="c-texte" value="#25AAE2"></label>
         <label>Fond <input type="color" id="c-fond" value="#FFFFFF"></label>
       </div>
       <div class="apercu" id="c-apercu">Sauvons l'eau !</div>

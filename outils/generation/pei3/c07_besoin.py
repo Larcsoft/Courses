@@ -5,7 +5,7 @@ from commun import STYLE
 STYLE5 = STYLE + """
 .diag{margin:8px 0;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px}
 .diag svg{width:100%;max-width:620px;height:auto;display:block;margin:auto;font-family:inherit}
-.phrase{background:#fff;border:2px dashed #E07B12;border-radius:var(--r);padding:12px 16px;font-size:1.08rem}
+.phrase{background:#fff;border:2px dashed #25AAE2;border-radius:var(--r);padding:12px 16px;font-size:1.08rem}
 .phrase b{color:#204394}
 """
 
@@ -16,7 +16,7 @@ SVG = """<svg viewBox="0 0 620 380" role="img" aria-label="Diagramme des interac
     .pr{fill:#204394}
     .tx{font-size:15px;fill:#1B2440;text-anchor:middle}
     .tw{font-size:16px;fill:#fff;font-weight:700;text-anchor:middle}
-    .fp{stroke:#E07B12;stroke-width:4;fill:none}
+    .fp{stroke:#25AAE2;stroke-width:4;fill:none}
     .fc{stroke:#204394;stroke-width:2.5;fill:none}
     .lb{font-size:14px;font-weight:700;text-anchor:middle}
   </style></defs>
@@ -33,7 +33,7 @@ SVG = """<svg viewBox="0 0 620 380" role="img" aria-label="Diagramme des interac
   <ellipse class="el" cx="310" cy="345" rx="70" ry="26"/><text class="tx" x="310" y="350">Le bureau</text>
   <ellipse class="el" cx="510" cy="320" rx="80" ry="28"/><text class="tx" x="510" y="325">La chambre</text>
   <ellipse class="el" cx="560" cy="190" rx="55" ry="26"/><text class="tx" x="560" y="195">La main</text>
-  <rect x="168" y="118" width="44" height="24" rx="12" fill="#E07B12"/><text class="lb" x="190" y="135" fill="#fff">FP</text>
+  <rect x="168" y="118" width="44" height="24" rx="12" fill="#25AAE2"/><text class="lb" x="190" y="135" fill="#fff">FP</text>
   <text class="lb" x="190" y="255" fill="#204394">FC1</text>
   <text class="lb" x="335" y="275" fill="#204394">FC2</text>
   <text class="lb" x="430" y="255" fill="#204394">FC3</text>

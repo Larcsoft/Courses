@@ -4,14 +4,14 @@ from commun import STYLE
 
 STYLE8 = STYLE + """
 .epreuves{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.epreuves div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px;border-top:6px solid #E07B12}
+.epreuves div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px;border-top:6px solid #25AAE2}
 .epreuves b{display:block;color:#204394;font-size:1.05rem}
 .epreuves small{display:block;margin-top:4px;color:#5A6275}
 .tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .tri div{border-radius:var(--r);padding:12px 14px;color:#fff;font-weight:600}
 .tri small{display:block;font-weight:400;opacity:.92;margin-top:4px}
 .revele{background:#204394;color:#fff;border-radius:var(--r);padding:16px 18px;font-size:1.08rem;line-height:1.5}
-.revele b{color:#FFC98A}
+.revele b{color:#8FD3F4}
 """
 
 contenu = """
@@ -48,7 +48,7 @@ contenu = """
     <p>Pendant 5 minutes, chacun écrit <strong>toutes</strong> les questions qui lui viennent, sans trier. Pour t'aider, pense à ces familles :</p>
     <div class="familles">
       <div style="--c:#204394"><b>Règles et épreuves</b>Combien de temps ? Combien de points ? Qu'est-ce qui est interdit ?</div>
-      <div style="--c:#E07B12"><b>Terrain</b>Quelle taille ? Quelles couleurs ? Combien de roches, de quelle taille ?</div>
+      <div style="--c:#25AAE2"><b>Terrain</b>Quelle taille ? Quelles couleurs ? Combien de roches, de quelle taille ?</div>
       <div style="--c:#2E8B57"><b>Robot et ses limites</b>Que voit le capteur ? Quelle vitesse ? Combien dure la batterie ?</div>
       <div style="--c:#7A4DB3"><b>Temps et matériel</b>Combien de séances ? Combien de robots pour la classe ? Quand imprimer ?</div>
       <div style="--c:#C0392B"><b>Ce sur quoi j'agis</b>Le programme ? Un instrument ? Les réglages ? Le pilotage ?</div>
@@ -58,7 +58,7 @@ contenu = """
     <h3>3 · Étape 2 : je trie</h3>
     <div class="tri">
       <div style="background:#204394">Indispensable<small>Sans la réponse, je ne peux pas participer. Je la cherche en premier.</small></div>
-      <div style="background:#E07B12">Utile<small>La réponse m'aide à mieux réussir.</small></div>
+      <div style="background:#25AAE2">Utile<small>La réponse m'aide à mieux réussir.</small></div>
       <div style="background:#7F8A9E">Bonus<small>Pour aller plus loin si j'ai le temps.</small></div>
     </div>
 

@@ -15,8 +15,21 @@ nav.unite ol li a,nav.unite a[aria-current]{border-radius:0!important}
 /* 2. mot du titre en bleu clair du logo */
 .board h1 span{color:var(--bleu-clair)!important}
 
-/* 3. sous le bandeau : une seule ligne orange au lieu des 4 bandes (bleu, orange, jaune, noir) */
-.board::after{background:var(--accent,#E07B12)!important}
+/* 3. sous le bandeau : une seule ligne (bleu clair du logo) au lieu des 4 bandes (bleu, orange, jaune, noir) */
+.board::after{background:var(--bleu-clair)!important}
 
 /* 4. repère « Chapitre X sur N » : petits carrés, le chapitre en cours en bleu clair */
 .progression li.ici{background:var(--bleu-clair)!important;border-color:var(--bleu-clair)!important}
+
+/* 5. tout en bleu clair (variante 3) : l'orange est remplacé par les bleus du logo (outils/style/adoucir.py).
+      Texte blanc : toujours sur le bleu soutenu #1479AD (contraste suffisant au vidéoprojecteur). */
+:root{--bleu-soutenu:#1479AD}
+#essentiel>.etiquette{background:var(--bleu-soutenu)!important;color:#fff!important}
+#a-ecrire>.etiquette{background:#2E56AD!important;color:#fff!important}
+nav.sections li.ici>a{border-left-color:var(--bleu-clair)!important}
+nav.sections li.ici>a::before,.parcours a[aria-current="page"] b{background:var(--bleu-soutenu)!important;border-color:var(--bleu-soutenu)!important;color:#fff!important}
+.suite a{background:var(--bleu-clair)!important;color:#0E1A33!important}
+.suite .dans-sites{background:transparent!important;color:var(--bleu-clair)!important;border-color:var(--bleu-clair)!important}
+.bilan input{accent-color:var(--bleu-clair)!important}
+/* encadrés « Piège » : restent une alerte, mais douce (crème et sable, sans orange vif) */
+.piege{background:#FBF6EA!important;border-left-color:#C9AE6E!important}
