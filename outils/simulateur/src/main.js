@@ -3,7 +3,7 @@ import * as Blockly from 'blockly/core';
 import 'blockly/blocks';
 import * as Fr from 'blockly/msg/fr';
 import * as En from 'blockly/msg/en';
-import { t, coul, EN } from './langue.js';
+import { t as tr, coul, EN } from './langue.js';
 import { definirBlocs, genererScripts, TOOLBOX } from './blocs.js';
 import { EPREUVES as TOUTES } from './monde.js';
 import { Simulation, PAS_SIMULATION } from './simulation.js';
@@ -19,42 +19,42 @@ definirBlocs();
 const racine = document.getElementById('simulateur');
 racine.innerHTML = `
 <div class="sim-barre">
-  <label>${t('Épreuve', 'Challenge')} <select id="sim-epreuve">${EPREUVES.map(e => `<option value="${e.id}">${e.titre}</option>`).join('')}</select></label>
-  <label>${t('Terrain', 'Field')} <select id="sim-variante"></select></label>
+  <label>${tr('Épreuve', 'Challenge')} <select id="sim-epreuve">${EPREUVES.map(e => `<option value="${e.id}">${e.titre}</option>`).join('')}</select></label>
+  <label>${tr('Terrain', 'Field')} <select id="sim-variante"></select></label>
   <span class="sim-sep"></span>
-  <button id="sim-lancer" class="sim-btn sim-go" type="button">▶ ${t('Lancer', 'Run')}</button>
-  <button id="sim-arreter" class="sim-btn sim-stop" type="button">■ ${t('Arrêter', 'Stop')}</button>
-  <button id="sim-replacer" class="sim-btn" type="button">↺ ${t('Replacer', 'Reset')}</button>
-  <label>${t('Vitesse', 'Speed')} <select id="sim-vitesse"><option value="1">× 1</option><option value="2">× 2</option><option value="4">× 4</option></select></label>
+  <button id="sim-lancer" class="sim-btn sim-go" type="button">▶ ${tr('Lancer', 'Run')}</button>
+  <button id="sim-arreter" class="sim-btn sim-stop" type="button">■ ${tr('Arrêter', 'Stop')}</button>
+  <button id="sim-replacer" class="sim-btn" type="button">↺ ${tr('Replacer', 'Reset')}</button>
+  <label>${tr('Vitesse', 'Speed')} <select id="sim-vitesse"><option value="1">× 1</option><option value="2">× 2</option><option value="4">× 4</option></select></label>
   <span class="sim-sep"></span>
-  <button id="sim-exemple" class="sim-btn" type="button">${t('Programme de départ', 'Starter program')}</button>
-  <button id="sim-enregistrer" class="sim-btn" type="button">${t('Enregistrer', 'Save')}</button>
-  <label class="sim-btn sim-fichier">${t('Ouvrir', 'Open')}<input id="sim-ouvrir" type="file" accept=".json,application/json"></label>
+  <button id="sim-exemple" class="sim-btn" type="button">${tr('Programme de départ', 'Starter program')}</button>
+  <button id="sim-enregistrer" class="sim-btn" type="button">${tr('Enregistrer', 'Save')}</button>
+  <label class="sim-btn sim-fichier">${tr('Ouvrir', 'Open')}<input id="sim-ouvrir" type="file" accept=".json,application/json"></label>
 </div>
 <p id="sim-consigne" class="sim-consigne"></p>
 <div class="sim-zone">
-  <div id="sim-blocs" class="sim-blocs" aria-label="${t('Espace de programmation par blocs', 'Block programming area')}"></div>
+  <div id="sim-blocs" class="sim-blocs" aria-label="${tr('Espace de programmation par blocs', 'Block programming area')}"></div>
   <div class="sim-droite">
-    <div class="sim-scene"><canvas id="sim-canvas" aria-label="${t('Terrain vu de dessus', 'Field seen from above')}"></canvas>
+    <div class="sim-scene"><canvas id="sim-canvas" aria-label="${tr('Terrain vu de dessus', 'Field seen from above')}"></canvas>
       <div id="sim-message" class="sim-message" hidden></div></div>
     <div class="sim-infos">
       <div class="sim-chrono"><span id="sim-temps">0${EN ? '.' : ','}0 s</span><span id="sim-score"></span></div>
-      <div class="sim-ecran"><span>${t('Écran du CyberPi', 'CyberPi screen')}</span><output id="sim-ecran"></output></div>
+      <div class="sim-ecran"><span>${tr('Écran du CyberPi', 'CyberPi screen')}</span><output id="sim-ecran"></output></div>
       <dl class="sim-capteurs">
-        <div><dt>${t('Ultrasons', 'Ultrasonic')}</dt><dd id="sim-dist">–</dd></div>
-        <div><dt>${t('Ligne', 'Line')} L2 L1 R1 R2</dt><dd id="sim-sondes"></dd></div>
-        <div><dt>${t('Écart à la ligne', 'Line deviation')}</dt><dd id="sim-ecart">–</dd></div>
-        <div class="sim-energie"><dt>${t('Énergie', 'Energy')}</dt><dd id="sim-energie">–</dd></div>
+        <div><dt>${tr('Ultrasons', 'Ultrasonic')}</dt><dd id="sim-dist">–</dd></div>
+        <div><dt>${tr('Ligne', 'Line')} L2 L1 R1 R2</dt><dd id="sim-sondes"></dd></div>
+        <div><dt>${tr('Écart à la ligne', 'Line deviation')}</dt><dd id="sim-ecart">–</dd></div>
+        <div class="sim-energie"><dt>${tr('Énergie', 'Energy')}</dt><dd id="sim-energie">–</dd></div>
       </dl>
-      <div class="sim-options"><label><input id="sim-trace" type="checkbox" checked> ${t('trace du parcours', 'show the path')}</label>
-        <label><input id="sim-voir" type="checkbox" checked> ${t('montrer les capteurs', 'show the sensors')}</label></div>
+      <div class="sim-options"><label><input id="sim-trace" type="checkbox" checked> ${tr('trace du parcours', 'show the path')}</label>
+        <label><input id="sim-voir" type="checkbox" checked> ${tr('montrer les capteurs', 'show the sensors')}</label></div>
       <div id="sim-tele" class="sim-tele" hidden>
-        <p>${t('Télécommande', 'Remote control')} <small>(${t('flèches du clavier ou boutons', 'arrow keys or buttons')})</small></p>
+        <p>${tr('Télécommande', 'Remote control')} <small>(${tr('flèches du clavier ou boutons', 'arrow keys or buttons')})</small></p>
         <div class="sim-croix">
-          <button data-dir="haut" type="button" aria-label="${t('Avancer', 'Forward')}">▲</button>
-          <button data-dir="gauche" type="button" aria-label="${t('Tourner à gauche', 'Turn left')}">◀</button>
-          <button data-dir="droite" type="button" aria-label="${t('Tourner à droite', 'Turn right')}">▶</button>
-          <button data-dir="bas" type="button" aria-label="${t('Reculer', 'Backward')}">▼</button>
+          <button data-dir="haut" type="button" aria-label="${tr('Avancer', 'Forward')}">▲</button>
+          <button data-dir="gauche" type="button" aria-label="${tr('Tourner à gauche', 'Turn left')}">◀</button>
+          <button data-dir="droite" type="button" aria-label="${tr('Tourner à droite', 'Turn right')}">▶</button>
+          <button data-dir="bas" type="button" aria-label="${tr('Reculer', 'Backward')}">▼</button>
         </div>
         <div class="sim-touches">${[1, 2, 3, 4].map(n => `<button data-touche="${n}" type="button">${n}</button>`).join('')}</div>
       </div>
@@ -115,7 +115,7 @@ function nouvelleSimulation() {
 function erreur(e) {
   const p = $('sim-erreur');
   if (!e) { p.hidden = true; return; }
-  p.hidden = false; p.textContent = t(`Le programme s'est arrêté sur une erreur : ${e.message || e}`, `The program stopped with an error: ${e.message || e}`);
+  p.hidden = false; p.textContent = tr(`Le programme s'est arrêté sur une erreur : ${e.message || e}`, `The program stopped with an error: ${e.message || e}`);
   console.error(e);
 }
 function etatBoutons() { $('sim-lancer').disabled = sim.enMarche; $('sim-arreter').disabled = !sim.enMarche; }
@@ -125,7 +125,7 @@ function lancer() {
   if (sim.enMarche || sim.temps > 0) sim.remettre();
   $('sim-message').hidden = true; erreur(null);
   const { src, nb } = genererScripts(ws);
-  if (!nb) { erreur(new Error(t('aucun bloc « quand on clique sur ▶ Lancer » ou « quand la touche… » : accroche ton programme sous un bloc Événements.', 'no “when ▶ Run is clicked” or “when remote control key…” block: attach your program under an Events block.'))); }
+  if (!nb) { erreur(new Error(tr('aucun bloc « quand on clique sur ▶ Lancer » ou « quand la touche… » : accroche ton programme sous un bloc Événements.', 'no “when ▶ Run is clicked” or “when remote control key…” block: attach your program under an Events block.'))); }
   sim.lancer(src, e => { erreur(e); arreter(); });
   sim.tempsFin = null; etatBoutons();
 }
@@ -141,11 +141,11 @@ $('sim-exemple').onclick = () => {
   const vide = ws.getAllBlocks(false).length === 0;
   if (!vide && !window.confirmerRemplacement) {
     window.confirmerRemplacement = true;
-    $('sim-exemple').textContent = t('Remplacer mon programme ? Cliquer encore', 'Replace my program? Click again');
-    setTimeout(() => { window.confirmerRemplacement = false; $('sim-exemple').textContent = t('Programme de départ', 'Starter program'); }, 4000);
+    $('sim-exemple').textContent = tr('Remplacer mon programme ? Cliquer encore', 'Replace my program? Click again');
+    setTimeout(() => { window.confirmerRemplacement = false; $('sim-exemple').textContent = tr('Programme de départ', 'Starter program'); }, 4000);
     return;
   }
-  window.confirmerRemplacement = false; $('sim-exemple').textContent = t('Programme de départ', 'Starter program');
+  window.confirmerRemplacement = false; $('sim-exemple').textContent = tr('Programme de départ', 'Starter program');
   ws.clear(); Blockly.serialization.workspaces.load(EXEMPLES[epreuve.id], ws); sauver();
 };
 $('sim-enregistrer').onclick = () => {
@@ -160,7 +160,7 @@ $('sim-ouvrir').onchange = async e => {
     const data = JSON.parse(await f.text());
     if (data.epreuve && data.epreuve !== epreuve.id) choisirEpreuve(data.epreuve, 0);
     ws.clear(); Blockly.serialization.workspaces.load(data.blocs || data, ws); sauver();
-  } catch (err) { erreur(new Error(t('ce fichier n\'est pas un programme du simulateur.', 'this file is not a simulator program.'))); }
+  } catch (err) { erreur(new Error(tr('ce fichier n\'est pas un programme du simulateur.', 'this file is not a simulator program.'))); }
   e.target.value = '';
 };
 ws.addChangeListener(ev => { if (!ev.isUiEvent) sauver(); });
@@ -214,7 +214,7 @@ async function image(t) {
   $('sim-sondes').innerHTML = ['L2', 'L1', 'R1', 'R2'].map(id => { const c = sim.couleurSonde(r, id); return `<span class="sim-sonde c-${c}" title="${id}: ${coul(c)}"></span>`; }).join('');
   $('sim-ecart').textContent = String(sim.ecart(r));
   const J = sim.robots.reduce((t, x) => t + x.joules, 0);
-  $('sim-energie').textContent = `${fmt(J)} J · ${t('batterie', 'battery')} ${EN ? sim.batterie(r) : String(sim.batterie(r)).replace('.', ',')} %`;
+  $('sim-energie').textContent = `${fmt(J)} J · ${tr('batterie', 'battery')} ${EN ? sim.batterie(r) : String(sim.batterie(r)).replace('.', ',')} %`;
   if (sim.message && $('sim-message').hidden) { $('sim-message').textContent = sim.message; $('sim-message').hidden = false; }
   requestAnimationFrame(image);
 }

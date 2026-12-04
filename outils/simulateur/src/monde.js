@@ -117,7 +117,7 @@ function epreuveDanse(variante) {
     departs, musique: true, telecommande: false,
     consigne: t(`${n} robots dansent ensemble sur la musique (100 battements par minute). Ils suivent tous le même programme : utilise « numéro de ce robot » pour leur donner des gestes différents, et « attendre le prochain temps » pour rester en rythme.`, `${n} robots dance together to the music (100 beats per minute). They all follow the same program: use “number of this robot” to give them different moves, and “wait for the next beat” to stay in rhythm.`),
     verifier: () => null,
-    score: etat => `Temps de la musique : ${Math.floor(etat.temps * 100 / 60) + 1}`,
+    score: etat => `${t("Temps de la musique : ", "Beat: ")}${Math.floor(etat.temps * 100 / 60) + 1}`,
   };
 }
 
@@ -205,7 +205,7 @@ function epreuveSignal() {
     departs: [{ x: W / 2, y: H / 2, a: Math.PI / 2 }], musique: true, telecommande: false,
     consigne: t('Le rover est arrivé sur la base. Il envoie un signal en rythme (100 battements par minute) : une suite de couleurs, de sons et de petits mouvements que la base doit reconnaître. Utilise « attendre le prochain temps ».', 'The rover has arrived at the base. It sends a signal in rhythm (100 beats per minute): a sequence of colours, sounds and small movements that the base must recognise. Use “wait for the next beat”.'),
     verifier: () => null,
-    score: etat => `Temps de la musique : ${Math.floor(etat.temps * 100 / 60) + 1}`,
+    score: etat => `${t("Temps de la musique : ", "Beat: ")}${Math.floor(etat.temps * 100 / 60) + 1}`,
   };
 }
 

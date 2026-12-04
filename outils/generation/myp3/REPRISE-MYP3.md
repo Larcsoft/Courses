@@ -15,11 +15,15 @@
 - Simulateur bilingue : `outils/simulateur/src/langue.js` (anglais si `<html lang="en">`) ; `npm run build` réécrit `commun/simulateur-mbot2.js` (FR et EN).
 - Projet : demande de Pat (2026-12-04) : page « The project » + une page par critère A, B, C, D (modèle des pages Projet U3&4 de la branche `claude/project-thread-0whil8`, `outils/generation/projet_criteres.py`).
 
-## État (2026-12-04)
-- [x] Simulateur bilingue
-- [x] 9 cours traduits (01-rover-mission … 09-useful-object)
-- [ ] unite.js, chapitres.js, course.html
-- [ ] Projet : project.html + project-a/b/c/d.html
-- [ ] Règlements PDF anglais (rules/), page 3D reverse-engineering.html, simulator.html, files/ (STEP)
-- [ ] Présentation (index.html) et conceptual-activity.html
-- [ ] Aperçus PNG dans /mnt/project-files/myp3-cinema-heroes/ et iframe dans /mnt/project-files/iframes/
+## Fichiers du site (en/myp3/robots)
+- index.html (présentation : texte anglais de Pat ; seules « Final task » et « Unit content » suivent le tournoi de robots, comme la version FR), conceptual-activity.html (`ac_import_en.py` + `ac_tete_en.html` depuis la fiche élève anglaise de Pat).
+- course.html, 01-rover-mission … 09-useful-object.html (c01…c09), chapitres.js, unite.js.
+- project.html + project-a/b/c/d.html (`projet.py`, module `projet_criteres_en.py` = version anglaise de `outils/generation/projet_criteres.py` de la branche claude/project-thread-0whil8). Fil rouge : l'équipe d'Edem, robot porte-gobelets de la kermesse (autre contexte).
+- simulator.html (simulateur bilingue ; `?defi` = terrains du vrai défi), reverse-engineering.html (page 3D, textes traduits), files/*.step, rules/rules-1…4.pdf (`rules/rules.py` puis impression PDF avec Chromium), images/.
+- Aperçus : /mnt/project-files/myp3-cinema-heroes/apercus/ ; iframe : /mnt/project-files/iframes/myp3-cinema-heroes-iframe.txt (index.html?complet).
+
+## État (2026-12-04, fin d'après-midi)
+- [x] Simulateur bilingue (corrigé : `t` masqué dans main.js → import renommé `tr`) ; FR et EN testés (programme qui roule, aucune erreur).
+- [x] 9 cours, sommaire, menus, projet A-D, règlements PDF, page 3D, présentation, activité conceptuelle.
+- [ ] Relecture de Pat, puis feu vert pour publier sur main (avec la branche PEI-3 4yiqeu, qu'elle contient).
+- [ ] Le FR PEI-3 n'a pas encore son projet « mission rover » découpé par critère : le même découpage peut être porté en français si Pat le veut.

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presentation · Cinema and heroes · Design MYP 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+/* Présentation de l'unité : tableau de bord en tuiles */
+.pres{max-width:1120px;margin:0 auto;padding:28px 16px 56px;display:grid;gap:18px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tuile{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;align-content:start}
+.tuile h2{font-size:1.25rem;display:flex;align-items:center;gap:10px}
+.tuile h2 i{font-style:normal;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);font-size:1rem}
+.t-enonce{grid-column:span 4;background:var(--pcb);color:var(--pcb-ink);border:0;padding:24px}
+.t-enonce .k{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--silk)}
+.t-enonce blockquote{margin:0;font-family:var(--f-display);font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:700;line-height:1.25}
+.t-enonce blockquote::before{content:"“";color:var(--jaune)}.t-enonce blockquote::after{content:"”";color:var(--jaune)}
+.concepts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.concepts div{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px}
+.concepts div.large{grid-column:1/-1}
+.concepts b{display:block;font-size:1.1rem}
+.concepts span{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--silk)}
+.t-tache{grid-column:span 2;background:var(--accent);color:#fff;border:0}
+.t-tache h2 i{background:rgba(255,255,255,.25)}
+.t-tache p{font-size:1.1rem}
+/* parcours de l'unité */
+.t-parcours{grid-column:1/-1}
+.etapes-u{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:e}
+.etapes-u li{counter-increment:e}
+.etapes-u a,.etapes-u .bientot{height:100%;display:grid;gap:6px;align-content:start;padding:14px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--paper);color:inherit;text-decoration:none;position:relative}
+.etapes-u a:hover{border-color:var(--accent)}
+.etapes-u b{font-family:var(--f-display);font-size:1.15rem}
+.etapes-u b::before{content:counter(e) ". ";color:var(--accent-ink)}
+.etapes-u .duree{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.etapes-u .go{font-weight:700;color:var(--accent-ink)}
+.etapes-u .bientot{opacity:.6;border-style:dashed}
+.t-questions{grid-column:span 3}
+.t-questions ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:q}
+.t-questions li{counter-increment:q;display:grid;grid-template-columns:2rem 1fr;gap:10px}
+.t-questions li::before{content:counter(q);width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:var(--pcb);color:#fff;font-weight:700}
+.t-cycle{grid-column:span 3}
+.cycle{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cycle li{display:grid;grid-template-columns:2.2rem 1fr;gap:10px;align-items:start}
+.cycle li > span{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--pcb);color:#fff;font-weight:800;font-family:var(--f-display)}
+.cycle b{display:block}
+.cycle small{color:var(--muted)}
+.cycle em{display:inline-block;font-style:normal;font-size:.8rem;background:var(--accent-soft);color:var(--accent-ink);border-radius:99px;padding:0 .6rem;margin-top:2px}
+.t-contenu{grid-column:span 2}
+.t-contenu ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.t-contenu li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.t-ac{grid-column:span 4;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+.t-ac img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.groupes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.groupes span{background:var(--paper);border-radius:8px;padding:6px 10px;font-weight:700}
+.groupes span b{color:var(--accent-ink);margin-right:4px}
+.t-comm{grid-column:1/-1;border-left:6px solid var(--cyan)}
+.lien-btn{justify-self:start;display:inline-block;background:var(--pcb);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.45rem 1.1rem}
+.lien-btn.a-venir{opacity:.5;pointer-events:none}
+@media (max-width:900px){
+  .pres{grid-template-columns:1fr}
+  .pres > *{grid-column:1/-1!important}
+  .etapes-u{grid-template-columns:1fr 1fr}
+  .t-ac{grid-template-columns:1fr}
+}
+@media (max-width:480px){.etapes-u{grid-template-columns:1fr}.concepts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="presentation"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design MYP 3 · Units 3 and 4 · Unit presentation</p>
+      <h1>Cinema and <span>heroes</span></h1>
+    </div>
+  </div>
+</header>
+
+<main class="pres">
+
+  <section class="tuile t-enonce" aria-label="Statement of inquiry and concepts">
+    <p class="k">Statement of inquiry</p>
+    <blockquote>Innovations influence production methods.</blockquote>
+    <div class="concepts">
+      <div><span>Key concept</span><b>Development</b></div>
+      <div><span>Related concept</span><b>Innovation</b></div>
+      <div class="large"><span>Global context</span><b>Scientific and technical innovation</b></div>
+    </div>
+  </section>
+
+  <section class="tuile t-tache" aria-labelledby="t-tache">
+    <h2 id="t-tache"><i>🏁</i> Final task</h2>
+    <p>Our class is organising a <strong>robot tournament</strong>, and nothing is ready: your team <strong>programs</strong> an mBot2 and <strong>equips</strong> it with tools.</p>
+    <p>Assessed on criteria <strong>A, B, C and D</strong>, in your portfolio.</p>
+  </section>
+
+  <section class="tuile t-parcours" aria-labelledby="t-parcours">
+    <h2 id="t-parcours"><i>🧭</i> The unit route</h2>
+    <ol class="etapes-u" id="etapes-u"></ol>
+  </section>
+
+  <section class="tuile t-questions" aria-labelledby="t-questions">
+    <h2 id="t-questions"><i>💭</i> Conceptual activity questions</h2>
+    <ol>
+      <li><span><strong>Identify</strong> the innovation presented in your source and the method of producing (or distributing) films that it changed.</span></li>
+      <li><span><strong>Describe</strong> how films were made or distributed before this innovation, then after.</span></li>
+      <li><span><strong>Explain</strong>, with two arguments taken from your source, why this innovation changed the way films are produced (cost, time, equipment, people…).</span></li>
+      <li><span><strong>Evaluate</strong> whether this change was positive for everyone (give one argument for and one argument against, each with an example from your source).</span></li>
+    </ol>
+  </section>
+
+  <section class="tuile t-cycle" aria-labelledby="t-cycle">
+    <h2 id="t-cycle"><i>🔁</i> Design cycle</h2>
+    <ol class="cycle">
+      <li><span>A</span><div><b>Inquiring and analysing</b><small>Understand the problem and the need, research.</small><br><em>Starts with the conceptual activity</em></div></li>
+      <li><span>B</span><div><b>Developing ideas</b><small>Design specification, ideas, justified choice.</small></div></li>
+      <li><span>C</span><div><b>Creating the solution</b><small>Plan, make, adjust.</small></div></li>
+      <li><span>D</span><div><b>Evaluating</b><small>Test, measure the impact, improve.</small><br><em>The class tournament results are your data</em></div></li>
+    </ol>
+  </section>
+
+  <section class="tuile t-ac" aria-labelledby="t-ac">
+    <img src="images/U3-document1-two-methods.png" alt="Document 1: two methods for making a film, a film shoot around 1960 and a video shot on a smartphone in 2026" width="1400" height="470">
+    <div style="display:grid;gap:12px">
+      <h2 id="t-ac"><i>🔎</i> Conceptual activity</h2>
+      <p class="mono" style="color:var(--muted);font-size:.85rem">2 × 45 min · 4 expert groups</p>
+      <div class="groupes">
+        <span><b>G1</b>Talking pictures</span><span><b>G2</b>The smartphone</span>
+        <span><b>G3</b>Nollywood</span><span><b>G4</b>Digital editing</span>
+      </div>
+      <a class="lien-btn" id="lien-activite" href="conceptual-activity.html">Activity →</a>
+    </div>
+  </section>
+
+  <section class="tuile t-contenu" aria-labelledby="t-contenu">
+    <h2 id="t-contenu"><i>📚</i> Unit content</h2>
+    <ul>
+      <li>The mBot2, a technical object: who does what</li>
+      <li>Programming with mBlock, in the simulator then on the robot</li>
+      <li>Driving with a remote control</li>
+      <li>The design specification: need, interactors, constraints</li>
+      <li>Designing an object useful to another, dimensioned drawing</li>
+      <li>Preparing your research before a challenge</li>
+    </ul>
+  </section>
+
+  <section class="tuile t-comm" aria-labelledby="t-comm">
+    <h2 id="t-comm"><i>🤝</i> Community project</h2>
+    <p>Show a youth association in Lomé a simple way to film its actions, with its advantages and limits.</p>
+  </section>
+
+</main>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script>
+/* The route follows the list in unite.js (same order as the horizontal menu) */
+(function(){
+  var infos = {
+    activite:   ["2 × 45 min", "Discover, in expert groups, how innovations changed the way films are made."],
+    cours:      ["7 h 30", "9 guided lessons: the rover mission on Mars (rules, robots, programming, design specification)."],
+    simulateur: ["in class and at home", "Program the mBot2 on the rover mission fields, without a robot."],
+    projet:     ["14 h", "Discover the real challenge and prepare your robot for the class tournament, from A to D."]
+  };
+  var h = "";
+  (window.UNITE ? UNITE.parties : []).forEach(function(p){
+    if(p.id === "presentation") return;
+    var i = infos[p.id] || ["", ""];
+    h += p.pret
+      ? '<li><a href="' + p.fichier + '"><b>' + p.titre + '</b><span class="duree">' + i[0] + '</span><span>' + i[1] + '</span><span class="go">Open →</span></a></li>'
+      : '<li><span class="bientot"><b>' + p.titre + '</b><span class="duree">' + i[0] + '</span><span>' + i[1] + '</span><span>Coming soon</span></span></li>';
+  });
+  h += '<li><span class="bientot" style="opacity:1;border-style:solid"><b>Assessments</b><span class="duree">2 × 1 h</span><span>One formative after 3 weeks, one summative at the end of the project, on paper.</span></span></li>';
+  document.getElementById("etapes-u").innerHTML = h;
+  var act = (window.UNITE ? UNITE.parties : []).filter(function(p){ return p.id === "activite"; })[0];
+  if(act && !act.pret){ var l = document.getElementById("lien-activite"); l.classList.add("a-venir"); l.textContent = "Activity: online soon"; l.removeAttribute("href"); }
+})();
+</script>
+</body>
+</html>
