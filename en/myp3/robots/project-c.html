@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project · C. Creating the solution · Cinema and heroes · Design MYP 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.rail li{position:relative;padding:44px 10px 8px 10px;font-size:.92rem;border-radius:10px;background:var(--paper)}
+.rail li b.n{position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.rail li[aria-current]{outline:3px solid var(--accent);background:var(--accent-soft)}
+.rail a,.rail span.dans-sites{font-weight:700;color:inherit;text-decoration:none;display:block}
+.rail small{display:block;color:var(--muted);font-weight:400}
+.objectifs{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden;font-size:.96rem}
+.objectifs th,.objectifs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.objectifs th{background:#204394;color:#fff}
+.objectifs td:first-child{font-family:"Roboto Mono",monospace;font-weight:700;white-space:nowrap}
+.pas{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
+.pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.pas h3{margin:0}
+.pas p{margin:0}
+.modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
+.modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.modele table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+.modele th,.modele td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.modele th{background:#EEF1F8}
+.modele td.v{height:1.8em}
+.piege{font-size:.95rem;background:#FFF4E0;border-left:5px solid #E07B12;border-radius:8px;padding:8px 12px}
+.ailleurs{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;border-top:6px solid #0E87B5}
+.ailleurs .contexte{background:#E6F4FA;border-radius:10px;padding:8px 12px;font-size:.95rem}
+.ailleurs h3{margin:.4rem 0 0}
+.ailleurs table{border-collapse:collapse;width:100%;font-size:.92rem}
+.ailleurs th,.ailleurs td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ailleurs th{background:#EEF1F8}
+.ailleurs summary{cursor:pointer;font-weight:700;color:#0E5F80}
+details.ailleurs{border-top:0;border-left:6px solid #0E87B5}
+details.ailleurs[open] summary{margin-bottom:6px}
+.officiel{font-size:.92rem;color:var(--muted);font-style:italic;margin:0}
+.lettre{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px 20px;border-left:6px solid #204394;display:grid;gap:8px}
+.lettre p{margin:0}
+.lettre .de{font-size:.9rem;color:var(--muted)}
+.tache{display:grid;gap:12px}
+.arret{display:grid;gap:12px;background:#EAF0FB;border-radius:var(--r);padding:16px 18px;border:2px solid #204394}
+.arret>p{margin:0}
+.tache>p{margin:0}
+.ailleurs pre{background:var(--paper);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.88rem;margin:0}
+.diapos,.liste-ctrl,.etapes-projet li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
+.diapos h3,.liste-ctrl h3{margin:0 0 6px}
+.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
+.diapos{border-left:5px solid #F2B705}
+.liste-ctrl{display:grid;gap:8px}
+.liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
+.liste-ctrl .prog{font-family:"Roboto Mono",monospace;font-size:.85rem;color:var(--muted)}
+.liste-ctrl.fini{background:#E5F4EA}
+.rappel{font-size:.95rem;color:var(--muted)}
+.rappel a{font-weight:600}
+.sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
+.sommative h3{margin:0 0 4px;color:#fff}
+.etapes-projet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.etapes-projet li{display:grid;gap:6px;border-top:6px solid #204394}
+.etapes-projet li:nth-child(2){border-top-color:#0E87B5}.etapes-projet li:nth-child(3){border-top-color:#E07B12}.etapes-projet li:nth-child(4){border-top-color:#B88700}
+.etapes-projet h3{margin:0}
+.etapes-projet ul{margin:0;padding-left:1.2rem;font-size:.95rem}
+.etapes-projet a,.etapes-projet .dans-sites{font-weight:700}
+#intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+#intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
+#intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
+.suite-projet{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.suite-projet a,.suite-projet .dans-sites{background:#204394;color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;text-decoration:none}
+.suite-projet .dans-sites{background:transparent;color:#204394;border:2px solid #204394}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="projet"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design MYP 3 · Cinema and heroes · Project</p>
+      <h1>C. <span>Creating the solution</span></h1>
+    </div>
+  </div>
+</header>
+<div class="avec-sections">
+<nav class="sections"></nav>
+<main class="chapitre projet">
+<nav class="rail" aria-label="The project pages"><ol><li><b class="n">★</b><a class="hors-sites" href="project.html">The project</a><span class="dans-sites">page “Project · Home”</span><small>the letter, the steps</small></li><li><b class="n">A</b><a class="hors-sites" href="project-a.html">Inquiring and analysing</a><span class="dans-sites">page “Project · A”</span><small>2 h 30</small></li><li><b class="n">B</b><a class="hors-sites" href="project-b.html">Developing ideas</a><span class="dans-sites">page “Project · B”</span><small>4 h</small></li><li aria-current="page"><b class="n">C</b><a class="hors-sites" href="project-c.html">Creating the solution</a><span class="dans-sites">page “Project · C”</span><small>4 h 30</small></li><li><b class="n">D</b><a class="hors-sites" href="project-d.html">Tournament and evaluating</a><span class="dans-sites">page “Project · D”</span><small>2 h + 1 h</small></li></ol></nav>
+
+  <p class="lead">The robots rotate between the teams: without a plan, you miss your turn. You organise, you make, you adjust, and you write down what changes.</p>
+
+  <section id="c-i" data-menu="C.i · The team's plan" class="bloc tache" aria-labelledby="t-c-i">
+    <p class="etiquette"><i>🛠️</i> C. Creating the solution · 4 h 30</p>
+    <h2 id="t-c-i">C.i · The team's plan</h2>
+    <p class="officiel">Strand C.i of the design cycle: Construct a logical plan, which outlines the efficient use of time and resources, sufficient for peers to be able to follow to create the solution.</p>
+    <p>List the tasks in order, with <strong>who</strong> does them, <strong>how long</strong> and <strong>with what</strong>: program, printing, accessory, tests, design, schedule of turns on the robot. Another team must be able to follow it.</p>
+    <div class="modele"><span class="ct">✍️ Template to copy into my portfolio</span><table><thead><tr><th>Task</th><th>Who</th><th>Planned time</th><th>Resource (robot, printer, tool)</th><th>Done?</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
+    <details class="ailleurs"><summary>💡 Edem's team example</summary><p>“Lesson 1: Edem sends the cup-holder file for printing (outside lessons, 1 h 40); Afi and Kodjo adjust the line following during our turn on the robot (20 min); Mawuena makes the fabric tablecloth (accessory).”</p></details>
+  </section>
+  <section id="c-ii" data-menu="C.ii · I make and fine-tune" class="bloc tache" aria-labelledby="t-c-ii">
+    <p class="etiquette"><i>🛠️</i> C. Creating the solution · 4 h 30</p>
+    <h2 id="t-c-ii">C.ii · I make and fine-tune</h2>
+    <p class="officiel">Strand C.ii of the design cycle: Demonstrate excellent technical skills when making the solution.</p>
+    <p>Two jobs at the same time:</p>
+<ul><li><strong>The instrument</strong>: 3D printed outside lessons (2 h at most, otherwise a hand-made version), fitted without damaging the robot, and one hand-made accessory.</li>
+<li><strong>The program</strong>: uploaded to the real robot, then adjusted with the method from <a class="hors-sites" href="05-real-robot.html">lesson 5</a><span class="dans-sites">lesson 5 · The real robot</span>: same start, battery charged, <strong>only one value changed at a time</strong>, 3 tests, a test log.</li></ul>
+    <div class="modele"><span class="ct">✍️ Template to copy into my portfolio</span><table><thead><tr><th>Test</th><th>What I changed</th><th>Measured result</th><th>Keep it?</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
+    
+  </section>
+  <section id="c-iii" data-menu="C.iii · I follow the plan" class="bloc tache" aria-labelledby="t-c-iii">
+    <p class="etiquette"><i>🛠️</i> C. Creating the solution · 4 h 30</p>
+    <h2 id="t-c-iii">C.iii · I follow the plan</h2>
+    <p class="officiel">Strand C.iii of the design cycle: Follow the plan to create the solution, which functions as intended.</p>
+    <p>At each lesson, tick what is done in the plan and adjust what comes next. At the end, the equipped robot must be <strong>ready for the tournament</strong>: battery charged, program uploaded, instrument fixed.</p>
+    
+    
+    
+  </section>
+  <section id="c-iv" data-menu="C.iv · My changes explained" class="bloc tache" aria-labelledby="t-c-iv">
+    <p class="etiquette"><i>🛠️</i> C. Creating the solution · 4 h 30</p>
+    <h2 id="t-c-iv">C.iv · My changes explained</h2>
+    <p class="officiel">Strand C.iv of the design cycle: Explain changes made to the chosen design and plan when making the solution.</p>
+    <p>Compare what you did with your B: each change to the <strong>design</strong> or the <strong>plan</strong>, with its reason (a measurement, a failed test, a time problem).</p>
+    
+    
+    <details class="ailleurs"><summary>💡 Edem's team example</summary><p>“On the real table, the robot turned too short: we changed the angle from 90° to 97° (3 tests out of 3). The cup holder touched the sensor: we moved it back by 8 mm. Printing took 2 h 10: we reduced the infill.”</p></details>
+  </section>
+
+  <section id="arret" data-menu="Checkpoint" class="bloc arret" aria-labelledby="t-arret">
+    <p class="etiquette"><i>🛑</i> Checkpoint · end of criterion C</p>
+    <h2 id="t-arret">Before you move on</h2>
+    <p>Check your C with this short quiz, then your checklist.</p>
+    <div class="exo" data-type="vraifaux"><p class="q">Good method or not?</p><ol><li data-reponse="faux" data-explication="One value at a time, otherwise you do not know which one mattered.">I change the speed and the angle at the same time to save time.</li><li data-reponse="vrai" data-explication="A single test can be misleading.">I repeat each test 3 times.</li><li data-reponse="vrai" data-explication="Otherwise nobody does it.">Each task in the plan has someone in charge.</li><li data-reponse="faux" data-explication="Failed tests explain your changes.">I only write down the tests that worked.</li></ol></div>
+    <div class="diapos">
+      <h3>🖼️ In my portfolio (one slide per aspect)</h3>
+      <ul>
+        <li>Slide “Our plan” (tasks and names)</li>
+        <li>Slide “Our instrument” (photos: printed and hand-made)</li>
+        <li>Slide “My test log”</li>
+        <li>Slide “My changes explained”</li>
+      </ul>
+    </div>
+    <div class="liste-ctrl">
+      <h3>✅ My checklist <span class="prog"></span></h3>
+      <label><input type="checkbox"> <span>Each task in the plan has <strong>someone in charge</strong> and a planned time.</span></label>
+      <label><input type="checkbox"> <span>Printing takes <strong>2 h at most</strong>.</span></label>
+      <label><input type="checkbox"> <span>I changed <strong>only one value</strong> at a time during the tests.</span></label>
+      <label><input type="checkbox"> <span>I explained at least <strong>2 changes</strong>.</span></label>
+      <label><input type="checkbox"> <span>The equipped robot is <strong>ready</strong> (battery charged, program uploaded).</span></label>
+    </div>
+    <p class="rappel">🔁 Need a reminder? <a class="hors-sites" href="05-real-robot.html">chapter 5</a><span class="dans-sites">chapter 5 · The real robot</span>, <a class="hors-sites" href="06-remote-control-signal.html">chapter 6</a><span class="dans-sites">chapter 6 · Remote control and signal</span>, <a class="hors-sites" href="09-useful-object.html">chapter 9</a><span class="dans-sites">chapter 9 · An object useful to another</span>.</p>
+  </section>
+<nav class="suite-projet" aria-label="Next page"><a class="hors-sites" href="project-b.html">← Developing ideas</a><span class="dans-sites">← page “Project · B”</span><a class="hors-sites" href="project-d.html">Tournament and evaluating →</a><span class="dans-sites">page “Project · D” →</span></nav>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/exercices.js"></script>
+
+<script>
+/* Les checklists comptent les cases cochées (rien n'est enregistré) */
+document.querySelectorAll(".liste-ctrl").forEach(function(l){
+  var c = l.querySelectorAll("input"), p = l.querySelector(".prog");
+  function maj(){ var n = [].filter.call(c, function(x){ return x.checked; }).length;
+    p.textContent = n + " / " + c.length; l.classList.toggle("fini", n === c.length); }
+  l.addEventListener("change", maj); maj();
+});
+</script>
+</body>
+</html>

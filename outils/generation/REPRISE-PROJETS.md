@@ -23,7 +23,8 @@
 | PEI-4 | fr/pei4/jeu-base-de-donnees | `python3 ../../../outils/generation/pei4/projet.py` | Séna et Komi, quiz sur le tri des déchets (CM2) | en ligne |
 | MYP-1 | en/myp1/graphic-design | `python3 ../../../outils/generation/myp1/project.py` | Ama | en ligne (2026-12-04) |
 | MYP-4 | en/myp4/database-game | `python3 ../../../outils/generation/myp4/projet.py` | Sena and Komi | en ligne (2026-12-04) |
-| MYP-2, MYP-3 | — | faits par d'autres sessions (sites MYP) | — | voir outils/traduction-myp/REPRISE-MYP.md |
+| MYP-3 | en/myp3/robots | `python3 ../../../outils/generation/myp3/project.py` | Edem's team, fun-fair cup-carrying robot | en ligne (2026-12-04) |
+| MYP-2 | — | fait par une autre session | — | — |
 
 Fichiers produits : `projet.html` + `projet-a/b/c/d.html` (FR), `project.html` + `project-a/b/c/d.html` (EN). Supprimer `__pycache__` avant de committer.
 

@@ -1,3 +1,4 @@
+import { couleur } from './langue.js';
 // Moteur de simulation du mBot2 vu de dessus. Unités : mm, secondes, radians.
 import { TEINTES } from './monde.js';
 
@@ -209,6 +210,7 @@ export class Simulation {
       async ouvrirPince() { verif(); r.pinceFermee = false; if (r.porte) { r.porte.porte = false; r.porte = null; } await attendre(0.4); },
       couleurColis: () => (sim.colisDevant(r) || {}).c || 'aucun',
       couleurPorte: () => (r.porte || {}).c || 'aucun',
+      nomCouleur: c => couleur(c),
       porte: () => !!r.porte,
       energie: () => Math.round(r.joules * 10) / 10,
       minuteur: () => Math.round((sim.temps - r.t0) * 100) / 100,
