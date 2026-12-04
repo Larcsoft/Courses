@@ -10,6 +10,7 @@ commun/                    styles partagés (modifier ici = modifier partout)
   themes/circuit-imprime.css   thème des sites Arduino & ESP32
   sommaire.css             pages d'accueil et sommaires
   parcours.css             fil qui relie les pages d'un même site
+  serein.css               style commun chargé EN DERNIER (angles droits, bleus du logo) : voir outils/style/REPRISE-STYLE.md
 fr/<niveau>/<site>/        une page HTML par widget Google Sites
   index.html               sommaire du site
   brouillon/               jamais publié

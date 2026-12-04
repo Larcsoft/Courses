@@ -35,7 +35,7 @@ Objectif : bien distinguer deux objectifs, avec une démarche logique, déduite 
 ## Règles de l'enseignant·e
 - Français simple (élèves de 11-12 ans), liens donnés en clair, pas de longues listes de questions : décider et le signaler.
 - Dépôt public : aucune adresse de l'école, ni fiche enseignant, ni corrigé, ni donnée d'élève (la publication est bloquée sinon).
-- Couleurs : bleu école #204394, orange #E07B12, pas de rose. Canva en priorité, Word en alternative, Paint.net pour les images.
+- Couleurs (mise à jour 2026-12-04) : bleu école #204394 et bleu clair du logo #25AAE2, angles droits, plus d'orange, pas de rose. Voir `outils/style/REPRISE-STYLE.md`. Canva en priorité, Word en alternative, Paint.net pour les images.
 - Sommatives : 2 × 1 h 30, à part des 10 h de cours et des 10 h de projet.
 - Photos : licence libre (Wikimedia Commons), crédit sous la photo et dans images/CREDITS.md.
 - Facultatif ensuite : modèle de portfolio Google Slides, photos des autres chapitres, fiche sources/G4-pictogrammes.html au nouveau style.
