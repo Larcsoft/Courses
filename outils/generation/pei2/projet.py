@@ -43,7 +43,7 @@ OFF = {"A.i":"Expliquer et justifier la nécessité d'une solution à un problè
  "D.iii":"Décrire comment la solution pourrait être améliorée.",
  "D.iv":"Décrire l'impact de la solution sur le client ou le public cible."}
 MOTS = {"A.i":"choisir ma passion créative, décrire le problème qui me pousse à agir, décrire mon client, puis expliquer et justifier son besoin.",
- "A.ii":"faire la carte mentale de mon site, chercher les contenus de chaque page (textes, images, vidéos), numéroter mon tableau et présenter tous mes résultats en dessous.",
+ "A.ii":"faire la carte mentale de mon site, chercher les contenus de chaque page (textes, images, vidéos), numéroter mon tableau, classer mes recherches par ordre de priorité et présenter tous mes résultats en dessous.",
  "A.iii":"analyser un site ou une application qui protège ses utilisateurs.",
  "A.iv":"résumer mon site en 2 ou 3 phrases : quoi, pour qui, pourquoi.",
  "B.i":"écrire ce que mon site doit respecter, avec des contraintes que je pourrai vérifier.",
@@ -108,7 +108,7 @@ A = dict(fichier="projet-a.html", lettre="A", titre="Recherche et analyse", icon
 <p><strong>Mon client :</strong> la première personne qui a vécu ce problème, c'est moi. En arrivant en 6e, j'ai posté ma première planche et personne n'a répondu. D'autres le vivent comme moi : les nouveaux élèves de 6e (11 ans) qui dessinent. Ils ne connaissent encore personne au collège, et le groupe est leur premier contact avec le club. Après une moquerie, ils n'osent plus montrer leurs dessins.</p>
 <p><strong>Le besoin :</strong> ils ont besoin d'un endroit où partager leurs planches, recevoir des commentaires bienveillants et savoir à qui parler. C'est important, parce que si rien ne change, ils arrêteront de dessiner et resteront seuls. Un site avec des règles claires peut renforcer les liens entre anciens et nouveaux.</p>"""),
   T("A.ii","Mon plan de recherche",
-    f"""<p class="question-cle">❓ <strong>Pour faire un site simple en HTML, que dois-je rechercher ?</strong> Reprends la démarche du {ch(10)} et suis les 4 étapes dans l'ordre.</p>
+    f"""<p class="question-cle">❓ <strong>Pour faire un site simple en HTML, que dois-je rechercher ?</strong> Reprends la démarche du {ch(10)} et suis les 5 étapes dans l'ordre.</p>
 <ol class="consigne">
 <li><strong>La structure : la carte mentale de mon site.</strong> Commence par le début. Au centre, le nom de ton site. Autour, une branche par page : 🏠 Accueil, 🎨 Ma passion, 🤝 Nos règles, 💛 Messages, et l'encadré 🆘 « Besoin d'aide ? ». Au bout de chaque branche, <strong>énumère</strong> ce que la page doit contenir ({ch(1)}, {ch(6)}).</li>
 <li><strong>Les contenus à rechercher, page par page.</strong> Pour chaque page de ta carte mentale, demande-toi ce qu'il te faut :
@@ -116,14 +116,19 @@ A = dict(fichier="projet-a.html", lettre="A", titre="Recherche et analyse", icon
 <li>🖼️ des <strong>images</strong> : les tiennes, ou libres de droits avec leur auteur ;</li>
 <li>🎬 des <strong>vidéos</strong> : un lien, avec le nom de la chaîne et l'autorisation de l'utiliser.</li></ul>
 N'oublie pas ta <strong>petite enquête</strong> (3 questions posées à 5 membres de ta communauté) et les <strong>sites qui existent</strong> (A.iii).</li>
-<li><strong>Mon plan de recherche : le tableau.</strong> <strong>Numérote</strong> chaque ligne : une ligne = une question. <strong>Classe</strong> chaque recherche : principale ou secondaire.</li>
-<li><strong>Mes résultats, sous le tableau.</strong> Pour chaque numéro du tableau, <strong>présente</strong> ce que tu as trouvé : le texte résumé avec tes mots, l'image collée, le lien de la vidéo, et <strong>la source</strong>. Puis <strong>justifie</strong> quelle recherche compte le plus pour ton site, et laquelle compte le moins.</li></ol>""",
-    modele=tableau(["N°","Ma question","Pour quelle page","Texte, image ou vidéo ?","Principale ou secondaire","Où chercher"], 4)
-      + "<p><strong>Sous le tableau :</strong></p><p>Résultat n° 1 : … Source : …</p><p>Résultat n° 2 : … Source : …</p><p>…</p><p>La recherche la plus importante est la n° …, parce que … La moins importante est la n° …, parce que …</p>",
-    attendu="<p>Dans ton fascicule : la carte mentale de ton site, le tableau numéroté, puis <strong>tous les résultats</strong> de tes recherches, numérotés comme le tableau, avec leurs sources, et le classement justifié.</p>",
+<li><strong>Mon plan de recherche : le tableau.</strong> <strong>Numérote</strong> chaque ligne : une ligne = une question.</li>
+<li><strong>La hiérarchie : je classe mes recherches par ordre de priorité.</strong>
+<ul><li><strong>Identifie</strong> pour chaque recherche si elle est <strong>principale</strong> (sans elle, mon site ne peut pas exister ou ne protège pas) ou <strong>secondaire</strong> (elle améliore mon site).</li>
+<li><strong>Classe</strong> toutes tes recherches de la plus importante (rang 1) à la moins importante : les principales d'abord, puis les secondaires. Écris le rang dans le tableau.</li>
+<li><strong>Justifie</strong> le rang 1 et le dernier rang : « Cette recherche passe en premier, parce que sans elle… ».</li></ul></li>
+<li><strong>Mes résultats, sous le tableau.</strong> Pour chaque numéro du tableau, dans l'ordre des rangs, <strong>présente</strong> ce que tu as trouvé : le texte résumé avec tes mots, l'image collée, le lien de la vidéo, et <strong>la source</strong>.</li></ol>""",
+    modele=tableau(["N°","Ma question","Pour quelle page","Texte, image ou vidéo ?","Principale ou secondaire","Rang (1 = la plus importante)","Où chercher"], 4)
+      + "<p><strong>Sous le tableau :</strong></p><p>Résultat n° 1 : … Source : …</p><p>Résultat n° 2 : … Source : …</p><p>…</p><p><strong>Ma hiérarchie :</strong> la recherche n° … est au rang 1, parce que sans elle … La recherche n° … est au dernier rang, parce que …</p>",
+    attendu="<p>Dans ton fascicule : la carte mentale de ton site, le tableau numéroté, puis <strong>tous les résultats</strong> de tes recherches, numérotés comme le tableau, avec leurs sources, et ta hiérarchie justifiée.</p>",
     piege="<strong>Le tableau ne suffit pas.</strong> Un plan sans résultats n'est pas une recherche. Chaque ligne du tableau doit avoir son résultat, avec le même numéro, sous le tableau et dans ton fascicule. Et pas de noms dans les réponses de ton enquête.",
     exemple="""<p><strong>Carte mentale :</strong> au centre « Le coin des nouveaux dessinateurs ». Branche « Ma passion » : 3 planches, les étapes d'une BD, une vidéo de technique. Branche « Nos règles » : 3 règles, le bouton signaler. Branche « Besoin d'aide ? » : à qui parler au collège.</p>
-<p><strong>Ligne 2 du tableau :</strong> « Quelles sont les étapes pour faire une planche de BD ? » · Ma passion · texte et vidéo · secondaire · une vidéo de tutoriel, le CDI.</p>
+<p><strong>Ligne 2 du tableau :</strong> « Quelles sont les étapes pour faire une planche de BD ? » · Ma passion · texte et vidéo · secondaire · rang 4 · une vidéo de tutoriel, le CDI.</p>
+<p><strong>Ma hiérarchie :</strong> « La recherche n° 1 (que vivent les nouveaux quand ils postent ?) est au rang 1 : sans elle, je ne sais pas de quoi protéger mes clients. La recherche n° 5 (les couleurs du site) est au dernier rang : elle rend le site agréable, mais ne protège personne. »</p>
 <p><strong>Résultat n° 2 :</strong> « 1. le scénario, 2. le crayonné, 3. l'encrage, 4. la couleur. » Vidéo : lien de la chaîne, autorisée pour un usage scolaire. Source : la chaîne, 2024.</p>"""),
   T("A.iii","J'analyse un site qui existe",
     """<p>Choisis un site ou une application que des jeunes utilisent. Réponds à trois questions :</p>
@@ -143,7 +148,7 @@ N'oublie pas ta <strong>petite enquête</strong> (3 questions posées à 5 membr
    ("J'écris le prénom des élèves qui ont répondu à mon enquête.", "faux", "Pas de noms : on garde les réponses seulement."),
    ("Mon énoncé dit pour qui est mon site.", "vrai", "Quoi, pour qui, pourquoi.")]),
  diapos=["Diapo « Mon problème et ma communauté »","Diapo « Ma recherche » (enquête, sources)","Diapo « Mon analyse d'un site existant »","Diapo « Mon énoncé de projet »"],
- check=["Ma passion est <strong>créative</strong> : je crée quelque chose.","Mon problème dit <strong>quoi et où</strong>, avec <strong>un fait ou un chiffre</strong>.","J'ai trouvé <strong>la première personne</strong> qui vit le problème, puis les autres qui le vivent comme elle.","Mon <strong>client</strong> est décrit : qui, ce qu'il crée, comment le problème le touche.","Le <strong>besoin</strong> est <strong>expliqué</strong> (« a besoin de… ») et <strong>justifié</strong> (« si rien ne change… »).","J'ai fait la <strong>carte mentale</strong> de mon site : une branche par page.","J'ai cherché les <strong>textes, images et vidéos</strong> de chaque page.","Chaque ligne de mon tableau est <strong>numérotée</strong> et a son <strong>résultat</strong> sous le tableau, avec sa source.","Tous mes résultats sont <strong>dans mon fascicule</strong>, et mon classement est justifié.","J'ai analysé <strong>un site existant</strong>.","Mon énoncé dit <strong>quoi, pour qui, pourquoi</strong>."],
+ check=["Ma passion est <strong>créative</strong> : je crée quelque chose.","Mon problème dit <strong>quoi et où</strong>, avec <strong>un fait ou un chiffre</strong>.","J'ai trouvé <strong>la première personne</strong> qui vit le problème, puis les autres qui le vivent comme elle.","Mon <strong>client</strong> est décrit : qui, ce qu'il crée, comment le problème le touche.","Le <strong>besoin</strong> est <strong>expliqué</strong> (« a besoin de… ») et <strong>justifié</strong> (« si rien ne change… »).","J'ai fait la <strong>carte mentale</strong> de mon site : une branche par page.","J'ai cherché les <strong>textes, images et vidéos</strong> de chaque page.","Chaque ligne de mon tableau est <strong>numérotée</strong> et a son <strong>résultat</strong> sous le tableau, avec sa source.","Mes recherches sont <strong>hiérarchisées</strong> : principales ou secondaires, avec un <strong>rang</strong>, et le rang 1 et le dernier sont justifiés.","Tous mes résultats sont <strong>dans mon fascicule</strong>.","J'ai analysé <strong>un site existant</strong>.","Mon énoncé dit <strong>quoi, pour qui, pourquoi</strong>."],
  rappels=(10, 7))
 
 B = dict(fichier="projet-b.html", lettre="B", titre="Développement des idées", icone="✏️", etiquette="B. Développement des idées",
