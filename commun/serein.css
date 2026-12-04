@@ -121,3 +121,10 @@ code,kbd{background:var(--bleu-voile)}
 .etapes a:hover{border-color:var(--bleu)!important}
 .sommaire h2{color:var(--bleu)}
 figure.photo{box-shadow:none!important}
+
+/* ---------- angles presque droits, comme les tableaux du planning (Yao, 2026-12-04 : les arrondis agressent) ---------- */
+:root{--r:2px}
+body *:not(.progression li):not(input):not(svg *){border-radius:2px!important}
+body *::before,body *::after{border-radius:2px!important}
+nav.unite ol li a,nav.unite a[aria-current]{border-radius:2px 2px 0 0!important}
+.consigne,.piege{border-radius:0 2px 2px 0!important}
