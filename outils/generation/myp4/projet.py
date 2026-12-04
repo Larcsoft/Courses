@@ -71,7 +71,7 @@ def etape(n, titre, critere, produire, diapos, exemple, check, rappels, extra=""
   </section>'''
 
 e1 = etape(1, "Inquire", "criterion A",
-    ["<strong>My precise problem</strong>: I start again from my project 4.1 in the conceptual activity (a difficulty in understanding the message of the novel) and I say for whom, and why a quiz can help (A i).",
+    ["<strong>My precise problem</strong>: I start again from my project 4.1 in the conceptual activity (a difficulty in understanding the message of the novel), backed by a fact. I describe <strong>my client</strong>: who exactly (age, class, habits) and how the difficulty affects them. I <strong>explain</strong> the need (“My audience needs…”) and <strong>justify</strong> it (“This matters because, if nothing changes…”), and why a quiz can help (A i).",
      "<strong>My research plan</strong>: questions ranked by priority, with primary sources (a short survey) and secondary sources (A ii).",
      "<strong>The analysis of an existing quiz</strong>: audience, mechanics, interface, what I keep.",
      "<strong>My user stories</strong>: 4 needs of my audience, with their acceptance criterion.",
