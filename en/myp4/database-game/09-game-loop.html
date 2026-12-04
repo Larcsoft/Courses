@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9. The game loop · Design MYP 4 · Legacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.jeu-demo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;max-width:980px}
+@media (max-width:800px){.jeu-demo{grid-template-columns:1fr}}
+.jd-ecran{background:#204394;color:#fff;border-radius:16px;padding:20px;display:grid;gap:12px;align-content:start}
+.jd-q{font-size:1.25rem;font-weight:700;margin:0}
+.jd-choix{display:grid;gap:8px}.jd-choix button,.jd-go,.jd-suite{font:inherit;border:0;border-radius:10px;padding:12px;background:#fff;color:#204394;font-weight:700;cursor:pointer;min-height:48px}
+.jd-choix button.ok{background:#1E7F46;color:#fff}.jd-choix button.ok::before{content:"✓ "}.jd-choix button.ko{background:#B3261E;color:#fff}.jd-choix button.ko::before{content:"✗ "}
+.jd-go{background:#E07B12;color:#fff;justify-self:start;padding:12px 20px}.jd-suite{margin-top:8px;background:#E07B12;color:#fff}
+.jd-msg{margin:0;min-height:1.5em}
+.jd-vars{background:#fff;box-shadow:var(--ombre);border-radius:16px;padding:16px 18px}
+.jd-vars h4{margin:0 0 8px}.jd-vars dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-family:var(--f-mono)}
+.jd-vars dt{color:var(--muted)}.jd-vars dd{margin:0;font-weight:700;color:#A35405}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design MYP 4 · Legacy · about 2 h</p>
+      <h1>The game algorithm: <span>the game loop</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="9"></nav>
+<main class="chapitre">
+
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-commencer">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-commencer">What the game does, step by step</h2>
+
+    <p class="lead">Play a game below and watch the panel on the right: these are the program's <strong>variables</strong>. Each click moves the <strong>algorithm</strong> forward, the recipe the computer follows.</p>
+    <div class="jeu-demo" id="jeu-demo">
+  <div class="jd-ecran">
+    <p class="jd-q" id="jd-q">Click “New game”.</p>
+    <div class="jd-choix" id="jd-choix"></div>
+    <p class="jd-msg" id="jd-msg" aria-live="polite"></p>
+    <button type="button" class="jd-go" id="jd-go">New game</button>
+  </div>
+  <div class="jd-vars" aria-label="The program variables">
+    <h4>The variables, live</h4>
+    <dl><dt>score</dt><dd id="v-score">–</dd><dt>lives</dt><dd id="v-vies">–</dd><dt>question no.</dt><dd id="v-num">–</dd><dt>right answer</dt><dd id="v-bonne">–</dd></dl>
+    <h4>Algorithm line</h4>
+    <p id="v-ligne" class="mono">–</p>
+  </div>
+</div>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">The 4 building blocks of every game</h2>
+    <ol class="mode-emploi">
+      <li><b>Variables</b>Named boxes that keep a value that changes: score, lives, question number.</li>
+      <li><b>The loop</b>We repeat the same series of actions for each question, as long as the game is not over.</li>
+      <li><b>The condition</b>IF the answer is right THEN +1 to the score ELSE −1 life.</li>
+      <li><b>Chance</b>A randomly drawn number shuffles the questions and the order of the answers: every game is different.</li>
+    </ol>
+  </section>
+
+  <section id="algorithme" data-menu="The algorithm" data-niveau="2" class="bloc" aria-labelledby="t-algorithme">
+    <h3 id="t-algorithme" style="font-size:1.35rem">1 · The algorithm in pseudocode</h3>
+<pre class="code"><code>score ← 0
+lives ← 3
+shuffle the list of questions
+FOR EACH question in the list
+    IF lives = 0 THEN stop
+    display the question and the 3 answers in a random order
+    wait for the player&#x27;s answer
+    IF answer = right answer THEN
+        score ← score + 1
+    ELSE
+        lives ← lives − 1
+    display the explanation
+END FOR
+display the score</code></pre><p class="prose">💡 This is the <strong>game loop</strong> of your paper prototype (chapter 6), written for a computer. Also draw it as a <strong>flowchart</strong>: a diamond for a condition, a rectangle for an action, an arrow going back up for the loop.</p>
+  </section>
+
+  <section id="python" data-menu="In Python" data-niveau="2" class="bloc" aria-labelledby="t-python">
+    <h3 id="t-python" style="font-size:1.35rem">2 · The same algorithm in Python</h3>
+<pre class="code"><code>import random
+
+questions = [
+    {&quot;question&quot;: &quot;Who changes the rules on the wall at night?&quot;, &quot;right&quot;: &quot;Squealer&quot;, &quot;wrong&quot;: [&quot;Boxer&quot;, &quot;Moses&quot;]},
+    {&quot;question&quot;: &quot;Which historical figure does Napoleon represent?&quot;, &quot;right&quot;: &quot;Stalin&quot;, &quot;wrong&quot;: [&quot;Lenin&quot;, &quot;Napoleon Bonaparte&quot;]},
+]   # in chapter 10, this list will come from the online database
+
+score = 0
+lives = 3
+random.shuffle(questions)                       # chance: the order of the questions
+
+for q in questions:
+    if lives == 0:
+        break
+    print(q[&quot;question&quot;])
+    choices = [q[&quot;right&quot;]] + q[&quot;wrong&quot;]
+    random.shuffle(choices)                     # chance: the order of the answers
+    for number, text in enumerate(choices, start=1):
+        print(number, &quot;-&quot;, text)
+    answer = input(&quot;Your answer (1, 2 or 3): &quot;)
+    if choices[int(answer) - 1] == q[&quot;right&quot;]:  # condition
+        score = score + 1
+        print(&quot;Well done!&quot;)
+    else:
+        lives = lives - 1
+        print(&quot;Missed, it was:&quot;, q[&quot;right&quot;])
+
+print(&quot;Final score:&quot;, score)</code></pre><p class="prose">This program works on a computer (Thonny, IDLE) and on an iPhone or iPad with <strong>Pyto</strong>. Find the 4 building blocks: <code>score</code> and <code>lives</code> (variables), <code>for</code> (loop), <code>if … else</code> (condition), <code>random.shuffle</code> (chance).</p>
+  </section>
+
+  <section id="thunkable" data-menu="In Thunkable" data-niveau="2" class="bloc" aria-labelledby="t-thunkable">
+    <h3 id="t-thunkable" style="font-size:1.35rem">3 · The same building blocks in Thunkable</h3>
+<table class="journal"><thead><tr><th>Building block</th><th>Python</th><th>Thunkable blocks</th></tr></thead><tbody><tr><td>Variable</td><td><code>score = 0</code></td><td>“initialize app variable score to 0”</td></tr><tr><td>Change</td><td><code>score = score + 1</code></td><td>“set app variable score to … + 1”</td></tr><tr><td>Condition</td><td><code>if … else</code></td><td>“if … do … else” block</td></tr><tr><td>Chance</td><td><code>random.randint(1, 8)</code></td><td>“random integer from 1 to 8”</td></tr><tr><td>Loop</td><td><code>for q in questions</code></td><td>no loop: one screen per question, and the “Next” button refreshes the display</td></tr></tbody></table><p class="prose">On a phone, the loop is often made by <strong>events</strong>: “when the button is clicked” replaces “wait for the answer”.</p>
+  </section>
+
+  <section id="a-ecrire" data-menu="Notebook" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> Write in your notebook</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">The game loop</h3>
+      <ul>
+        <li>An <strong>algorithm</strong> is a series of precise instructions; a <strong>program</strong> writes it in a language (Python, blocks).</li>
+        <li><strong>Variable</strong>: a named box whose value changes (score, lives).</li>
+        <li><strong>Loop</strong>: repeat; <strong>condition</strong>: IF … THEN … ELSE; <strong>chance</strong>: random draw.</li>
+        <li>The <strong>logical plan</strong> of my game = its algorithm or flowchart (criterion C ii).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Online exercises" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Online exercises</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="Variable|Loop|Condition|Chance" data-explication="">
+        <p class="q">Which building block?</p>
+        <ol>
+          <li data-reponse="Variable">lives ← 3</li>
+          <li data-reponse="Loop">FOR EACH question</li>
+          <li data-reponse="Condition">IF answer = right answer</li>
+          <li data-reponse="Chance">shuffle the list</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="lives ← lives − 1: 1 − 1 = 0, and the game stops.">
+        <p class="q">The player has 1 life and gets it wrong. What is <code>lives</code> afterwards?</p>
+        <div class="choix"><button>1</button><button data-ok>0</button><button>−1</button></div>
+      </div>
+      <div class="exo" data-type="ordre" data-explication="">
+        <p class="q">Put one turn of the game in order.</p>
+        <ol>
+          <li>Display the question and the answers</li>
+          <li>Wait for the player's answer</li>
+          <li>Compare with the right answer</li>
+          <li>Update the score or the lives</li>
+          <li>Display the explanation</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">True or false?</p>
+        <ol>
+          <li data-reponse="vrai" data-explication="Chance makes every game different.">Without chance, all games look the same.</li>
+          <li data-reponse="faux" data-explication="They come from the database: we change them without touching the code.">The questions must be written in the program.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Notebook exercise" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Notebook exercise</p>
+    <h2 id="t-cahier">The logical plan of my game</h2>
+    <div class="consigne">
+      <ol>
+        <li>List the <strong>variables</strong> of your game, with their starting value.</li>
+        <li>Write your game's algorithm in <strong>pseudocode</strong>, then draw it as a <strong>flowchart</strong>.</li>
+        <li>Find the 4 building blocks in your algorithm (variable, loop, condition, chance).</li>
+        <li>Write your <strong>plan</strong>: the steps in order, with the time planned for each one (criterion C ii).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Going further</p>
+    <details class="loin">
+      <summary id="t-loin">When the player types “hello”</summary>
+      <div class="dedans"><p>In the Python program, <code>int(answer)</code> crashes if the player types anything other than a number. Add a condition: <code>if answer not in ("1", "2", "3"):</code> to ask again.</p></div>
+    </details>
+    <details class="loin">
+      <summary>A speed bonus</summary>
+      <div class="dedans"><p>Add a variable <code>start = time.time()</code> before the question, and give +2 instead of +1 if the player answers in less than 5 seconds.</p></div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> recognise variables, the loop, the condition and chance;</label>
+    <label><input type="checkbox"> write my game's algorithm in pseudocode and as a flowchart;</label>
+    <label><input type="checkbox"> read the same algorithm in Python and in Thunkable blocks.</label>
+    <p><em>Remember: a game is a loop: show, wait, compare, update, start again.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+<script>window.QUIZ_DEMO = [{"e": "Who changes the rules on the barn wall at night?", "b": "Squealer", "m": ["Boxer", "Moses"], "x": "Squealer represents the regime's propaganda."}, {"e": "Which slogan do the sheep repeat?", "b": "Four legs good, two legs bad!", "m": ["Everyone to the windmill!", "Long live Jones!"], "x": "The sheep represents the crowd that repeats without thinking."}, {"e": "Who is blamed for every misfortune after being driven out?", "b": "Snowball", "m": ["Napoleon", "Benjamin"], "x": "Snowball represents Trotsky."}, {"e": "What is Boxer's motto?", "b": "I will work harder", "m": ["Every animal for himself", "Never on Sundays"], "x": "Boxer represents the workers."}, {"e": "Which historical figure does Napoleon represent?", "b": "Stalin", "m": ["Lenin", "Napoleon Bonaparte"], "x": "Napoleon represents Stalin."}, {"e": "What does Moses promise the animals?", "b": "A paradise after death", "m": ["A new windmill", "More food tomorrow"], "x": "Moses represents religion used by those in power."}, {"e": "Who tells the dream of a farm without humans?", "b": "Old Major", "m": ["Napoleon", "Mr Jones"], "x": "Old Major represents Karl Marx."}, {"e": "Who is driven off the farm at the start of the novel?", "b": "Mr Jones", "m": ["Snowball", "Boxer"], "x": "Mr Jones represents Tsar Nicholas II."}];
+(function(){
+  var Q = window.QUIZ_DEMO, liste = [], i = 0, score = 0, vies = 3;
+  var $ = function(id){ return document.getElementById(id); };
+  function melanger(t){ for(var k = t.length - 1; k > 0; k--){ var j = Math.floor(Math.random() * (k + 1)), x = t[k]; t[k] = t[j]; t[j] = x; } return t; }
+  function vars(ligne){ $("v-score").textContent = score; $("v-vies").textContent = vies; $("v-num").textContent = (i + 1) + " / " + liste.length; $("v-bonne").textContent = liste[i] ? liste[i].b : "–"; $("v-ligne").textContent = ligne; }
+  function fin(){ $("jd-q").textContent = "Game over!"; $("jd-choix").innerHTML = ""; $("jd-msg").textContent = "Final score: " + score + (vies === 0 ? " (no lives left)" : ""); $("v-ligne").textContent = "display the score"; $("jd-go").hidden = false; }
+  function montrer(){
+    if(vies === 0 || i >= liste.length){ fin(); return; }
+    var q = liste[i], choix = melanger([q.b].concat(q.m));
+    $("jd-q").textContent = q.e; $("jd-msg").textContent = "";
+    $("jd-choix").innerHTML = "";
+    choix.forEach(function(c){
+      var b = document.createElement("button"); b.type = "button"; b.textContent = c;
+      b.onclick = function(){
+        var ok = c === q.b;
+        if(ok){ score++; } else { vies--; }
+        [].forEach.call($("jd-choix").children, function(x){ x.disabled = true; if(x.textContent === q.b) x.classList.add("ok"); else if(x === b) x.classList.add("ko"); });
+        $("jd-msg").textContent = (ok ? "✓ Well done! " : "✗ Missed. ") + q.x;
+        vars(ok ? "score ← score + 1" : "lives ← lives − 1");
+        var s = document.createElement("button"); s.type = "button"; s.className = "jd-suite"; s.textContent = "Next question →";
+        s.onclick = function(){ i++; montrer(); }; $("jd-msg").appendChild(document.createElement("br")); $("jd-msg").appendChild(s);
+      };
+      $("jd-choix").appendChild(b);
+    });
+    vars("display the question and the 3 answers");
+  }
+  $("jd-go").onclick = function(){ liste = melanger(Q.slice()).slice(0, 6); i = 0; score = 0; vies = 3; $("jd-go").hidden = true; vars("shuffle the list of questions"); montrer(); };
+})();
+</script>
+</body>
+</html>

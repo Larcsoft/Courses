@@ -4,15 +4,16 @@
                        (data-niveau="2" pour un sous-niveau, ex. les groupes G1 à G4). */
 (function(){
   "use strict";
+  var EN = /^en/i.test(document.documentElement.lang); function T(fr, en){ return EN ? en : fr; }  /* textes en anglais sur les sites MYP (lang="en") */
   function esc(t){ var d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
 
   /* ---- menu horizontal ---- */
   var u = document.querySelector("nav.unite"), U = window.UNITE;
   if(u && U){
     var ici = u.dataset.partie;
-    u.setAttribute("aria-label", "Parties de l'unité");
+    u.setAttribute("aria-label", T("Parties de l'unité", "Parts of the unit"));
     u.innerHTML = "<ol>" + U.parties.map(function(p){
-      if(!p.pret) return '<li><a class="a-venir" aria-disabled="true" title="Bientôt">' + esc(p.titre) + "</a></li>";
+      if(!p.pret) return '<li><a class="a-venir" aria-disabled="true" title="' + T("Bientôt", "Coming soon") + '">' + esc(p.titre) + "</a></li>";
       return '<li><a href="' + p.fichier + '"' + (p.id === ici ? ' aria-current="page"' : "") + ">" + esc(p.titre) + "</a></li>";
     }).join("") + "</ol>";
   }
@@ -33,17 +34,17 @@
     if(ouvert) h += "</ol></li>";
     return h;
   }
-  var titre = "Dans cette page", corps;
+  var titre = T("Dans cette page", "On this page"), corps;
   if(nav.hasAttribute("data-chapitre") && window.CHAPITRES){
     /* Dans le cours : le menu vertical liste les chapitres ; le chapitre ouvert déplie ses parties */
-    titre = "Le cours";
+    titre = T("Le cours", "The course");
     var n = +nav.dataset.chapitre, integre = document.documentElement.classList.contains("integre");
-    corps = '<li class="som"><a href="' + (window.SOMMAIRE_COURS || "index.html") + '"' + (n === 0 ? ' aria-current="page"' : "") + '>Sommaire du cours</a></li>';
+    corps = '<li class="som"><a href="' + (window.SOMMAIRE_COURS || "index.html") + '"' + (n === 0 ? ' aria-current="page"' : "") + '>' + T('Sommaire du cours', 'Course contents') + '</a></li>';
     CHAPITRES.forEach(function(c, i){
       var num = i + 1, cur = num === n;
       if(cur) corps += '<li class="ici"><a href="#" aria-current="page">' + esc(c.titre) + "</a>" + (cibles.length ? "<ol>" + listeSections() + "</ol>" : "") + "</li>";
       else if(!c.pret) corps += '<li><span class="a-venir">' + esc(c.titre) + "</span></li>";
-      else if(integre) corps += '<li><span title="Ouvre ce chapitre dans le menu du site">' + esc(c.titre) + "</span></li>";
+      else if(integre) corps += '<li><span title="' + T("Ouvre ce chapitre dans le menu du site", "Open this chapter from the site menu") + '">' + esc(c.titre) + "</span></li>";
       else corps += '<li><a href="' + c.fichier + '">' + esc(c.titre) + "</a></li>";
     });
   } else corps = listeSections();

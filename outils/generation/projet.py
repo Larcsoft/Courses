@@ -42,7 +42,7 @@ OFF = {"A.i":"Expliquer et justifier la nécessité d'une solution à un problè
  "C.iii":"Suivre le plan pour créer la solution, qui fonctionne comme prévu.",
  "D.i":"Concevoir des méthodes de test pour mesurer le degré de réussite de la solution.",
  "D.ii":"Expliquer le degré de réussite de la solution."}
-MOTS = {"A.i":"dire mon problème précis, pour quel public, et pourquoi il faut agir.",
+MOTS = {"A.i":"décrire mon problème précis et mon client, expliquer et justifier son besoin, et choisir l'émotion.",
  "A.ii":"faire mon plan de recherche, avec 2 sources fiables, et dire quelle question compte le plus.",
  "A.iii":"analyser une infographie qui existe avec la grille du cours.",
  "A.iv":"écrire mon énoncé de projet : quoi, pour qui, pourquoi, avec quel outil.",
@@ -89,9 +89,17 @@ A = dict(fichier="projet-a.html", lettre="A", titre="Rechercher", icone="🔎", 
  intro="Tu choisis ton défi, tu cherches des faits, tu regardes une vraie infographie. À la fin, tu sais ce que tu vas créer.",
  taches=[
   T("A.i","Mon problème, mon public, mon émotion",
-    f"""<p>Dans ton défi mondial, choisis <strong>un problème précis</strong> : quoi, qui, où. Choisis <strong>un seul public</strong> et <strong>l'émotion</strong> que tu veux provoquer. Dis pourquoi il faut agir.</p>""",
-    modele="<p>Le problème : … Mon public : … L'émotion : … Il faut agir, parce que …</p>",
-    exemple="<p>« Beaucoup d'élèves de 6e se couchent après 23 h avec leur téléphone. Le matin, ils s'endorment en classe. Je veux leur donner envie d'agir. »</p>"),
+    """<p>Écris un texte en <strong>quatre parties</strong>.</p>
+<ol><li><strong>Le problème.</strong> Dans ton défi mondial, choisis <strong>un problème précis</strong> : que se passe-t-il, où ? Appuie-toi sur <strong>un fait, un chiffre ou une observation</strong>.</li>
+<li><strong>Mon client.</strong> Décris <strong>un seul public précis</strong> : qui (âge, classe), ses habitudes, et <strong>comment le problème le touche</strong>.</li>
+<li><strong>Le besoin, expliqué et justifié.</strong> <em>Expliquer</em> : « Mon public a besoin de… ». <em>Justifier</em> : « C'est important, parce que si rien ne change… ».</li>
+<li><strong>L'émotion.</strong> Quelle émotion veux-tu provoquer (inquiétude, espoir, envie d'agir), et pourquoi elle peut faire agir ton public. Fais le lien avec l'énoncé de recherche : <em>pour une communication efficace, la forme est aussi importante que le message</em>.</li></ol>""",
+    modele="<p><strong>Le problème :</strong> … (fait, chiffre ou observation). <strong>Mon client :</strong> … Le problème le touche, parce que … <strong>Le besoin :</strong> Mon public a besoin de … C'est important, parce que si rien ne change, … <strong>L'émotion :</strong> … parce que …</p>",
+    piege="Le problème seul ne suffit pas. Sans <strong>client décrit</strong> et sans <strong>besoin expliqué et justifié</strong>, A.i n'est pas complet.",
+    exemple="""<p><strong>Le problème :</strong> beaucoup d'élèves de 6e se couchent après 23 h avec leur téléphone. Dans ma classe, 18 élèves sur 25 disent regarder un écran au lit.</p>
+<p><strong>Mon client :</strong> les élèves de 6e du collège (11 ans). Le matin, ils s'endorment en classe et oublient leurs leçons.</p>
+<p><strong>Le besoin :</strong> ils ont besoin de comprendre pourquoi le sommeil compte et de connaître 3 gestes simples. C'est important, parce que si rien ne change, leurs notes et leur santé vont baisser.</p>
+<p><strong>L'émotion :</strong> l'envie d'agir, parce qu'un geste facile à faire dès ce soir donne envie d'essayer.</p>"""),
   T("A.ii","Mon plan de recherche",
     f"""<p>Écris <strong>une question par partie</strong> de ton infographie : les causes, les conséquences, un chiffre, des gestes. Trouve <strong>2 sources fiables</strong> (nom, titre, année). Puis dis quelle question compte le plus. Le générateur du {ch(9)} t'aide.</p>""",
     modele=tableau(["Ma question","Où chercher","Ce que j'ai trouvé","Source (nom, année)"], 4),
@@ -109,7 +117,7 @@ A = dict(fichier="projet-a.html", lettre="A", titre="Rechercher", icone="🔎", 
    ("Mon problème : « la pollution ».", "faux", "Trop large : quoi, qui, où ?"),
    ("Mon énoncé dit avec quel outil je vais travailler.", "vrai", "Quoi, pour qui, pourquoi, avec quel outil.")]),
  diapos=["Diapo « Mon problème et mon public »","Diapo « Ma recherche » (faits, chiffres, sources)","Diapo « Mon analyse d'un exemple »","Diapo « Mon énoncé de projet »"],
- check=["J'ai un <strong>problème précis</strong>, pour <strong>un seul public</strong>.","Mes questions cherchent les <strong>causes</strong>, les <strong>conséquences</strong>, un <strong>chiffre</strong> et des <strong>gestes</strong>.","J'ai noté <strong>2 sources fiables</strong> avec leur année.","J'ai rempli la grille pour <strong>une infographie existante</strong>.","Mon énoncé dit <strong>quoi, pour qui, pourquoi, avec quel outil</strong>."],
+ check=["J'ai un <strong>problème précis</strong>, avec un fait ou un chiffre.","Mon <strong>client</strong> est décrit : qui, comment le problème le touche.","Le <strong>besoin</strong> est <strong>expliqué</strong> et <strong>justifié</strong> (« si rien ne change… »).","Mes questions cherchent les <strong>causes</strong>, les <strong>conséquences</strong>, un <strong>chiffre</strong> et des <strong>gestes</strong>.","J'ai noté <strong>2 sources fiables</strong> avec leur année.","J'ai rempli la grille pour <strong>une infographie existante</strong>.","Mon énoncé dit <strong>quoi, pour qui, pourquoi, avec quel outil</strong>."],
  rappels=(8, 9))
 
 B = dict(fichier="projet-b.html", lettre="B", titre="Concevoir", icone="✏️", etiquette="Étape 2 · 2 h · critère B",

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4. Composition · Design MYP 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Styles communs : à modifier une seule fois pour toutes les pages -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<!-- Intégrée dans Google Sites : le menu de Sites remplace le menu horizontal -->
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+
+.carte svg .ko{fill:#B83A33;font:700 12px Roboto,sans-serif}
+.carte svg .ok{fill:#1E7F46;font:700 12px Roboto,sans-serif}
+.repare{display:grid;gap:14px}
+.interrupteurs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.interrupteurs button{font:inherit;font-weight:600;border:2px solid #204394;color:#204394;background:#fff;border-radius:999px;padding:.4rem 1rem;cursor:pointer}
+.interrupteurs button[aria-pressed=true]{background:#204394;color:#fff}
+.affiche{position:relative;background:#fff;border-radius:var(--r);box-shadow:var(--ombre);padding:26px;width:100%;max-width:440px;min-height:500px;margin:0 auto;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.affiche,.affiche *{transition:all .6s ease}
+.affiche h4{margin:0;font-family:var(--f-display);font-size:1rem;font-weight:400;color:#1B1F2E;margin-left:30%}
+.affiche .a-sous{margin:0;font-weight:700;font-size:1.05rem;margin-left:6%}
+.affiche ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.affiche li{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.affiche li span{max-width:58%}
+.affiche li:nth-child(1){margin-left:14%}.affiche li:nth-child(3){margin-left:22%}
+.affiche .ic{flex:none;width:26px;height:26px;display:block}
+.affiche li:nth-child(1) .ic{background:#D7261E;border-radius:50%}
+.affiche li:nth-child(2) .ic{background:#2E8B57;border-radius:0}
+.affiche li:nth-child(3) .ic{background:#7B4BB0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.affiche li:nth-child(2) span{font-family:Georgia,serif;font-style:italic}
+.affiche li:nth-child(3) span{text-transform:uppercase;font-size:.85rem}
+.affiche .a-source{margin:0;font-size:.85rem;color:var(--muted);margin-left:40%}
+.affiche .a-goutte{position:absolute;width:150px;left:24px;top:calc(100% - 190px)}
+.affiche.hi h4{font-size:2.1rem;font-weight:800;color:#204394;line-height:1.1}
+.affiche.hi .a-sous{font-weight:400;color:var(--muted)}
+.affiche.al h4,.affiche.al .a-sous,.affiche.al li,.affiche.al .a-source{margin-left:0!important}
+.affiche.pr li{justify-content:flex-start}
+.affiche.pr ul{margin:22px 0;gap:18px}
+.affiche.pr li span{max-width:none}
+.affiche.re li .ic{background:#0E87B5!important;border-radius:50%!important;clip-path:none!important}
+.affiche.re li span{font-family:inherit!important;font-style:normal!important;text-transform:none!important;font-size:1rem!important}
+.affiche.eq .a-goutte{width:96px;left:calc(100% - 120px);top:24px}
+.affiche.eq h4,.affiche.eq .a-sous{padding-right:100px}
+.affiche.eq .a-source{margin-top:auto}
+.repare-msg{text-align:center;font-weight:700}
+@media(max-width:600px){.affiche{min-height:600px;padding:20px}.affiche .a-goutte{width:96px;top:calc(100% - 124px)}.affiche.eq .a-goutte{width:60px;left:calc(100% - 80px);top:20px}.affiche.eq h4,.affiche.eq .a-sous{padding-right:64px}.affiche.hi h4{font-size:1.7rem}}
+
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design MYP 1 · Expression of emotions · about 1 h</p>
+      <h1><span>Composition</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="4"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">Which one do you read faster?</h2>
+    <div class="accroche">
+      <figure>
+        <svg viewBox="0 0 200 150" role="img" aria-label="Messy poster: scattered texts, tiny title, all-different pictograms">
+          <rect width="200" height="150" fill="#fff"/>
+          <g font-family="Roboto, sans-serif" fill="#1B1F2E">
+            <text x="112" y="22" font-size="10">Save water</text>
+            <circle cx="28" cy="48" r="6" fill="#D7261E"/><text x="108" y="58" font-size="9">Turn off the tap</text>
+            <rect x="150" y="76" width="12" height="12" fill="#2E8B57"/><text x="14" y="98" font-size="9" font-style="italic" font-family="Georgia, serif">Short shower</text>
+            <path d="M40 112 L48 126 H32 Z" fill="#7B4BB0"/><text x="92" y="134" font-size="8">FIX LEAKS</text>
+          </g>
+        </svg>
+        <figcaption>Poster A</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 150" role="img" aria-label="Tidy poster: big title, three tips aligned with the same pictogram">
+          <rect width="200" height="150" fill="#E3F2FA"/>
+          <g font-family="Roboto, sans-serif">
+            <text x="16" y="34" font-size="20" font-weight="800" fill="#204394">Save water</text>
+            <rect x="16" y="42" width="40" height="3" fill="#E07B12"/>
+            <circle cx="24" cy="70" r="8" fill="#0E87B5"/><text x="40" y="74" font-size="11" fill="#1B1F2E">Turn off the tap</text>
+            <circle cx="24" cy="96" r="8" fill="#0E87B5"/><text x="40" y="100" font-size="11" fill="#1B1F2E">Short shower</text>
+            <circle cx="24" cy="122" r="8" fill="#0E87B5"/><text x="40" y="126" font-size="11" fill="#1B1F2E">Fix leaks</text>
+          </g>
+        </svg>
+        <figcaption>Poster B</figcaption>
+      </figure>
+      <p class="question">Both posters say <strong>exactly the same thing</strong>, with the same words. Yet B can be read in two seconds and A gives you a headache. The difference is the <strong>composition</strong>: the way the elements are placed on the page.</p>
+    </div>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">The 5 principles of composition</h2>
+    <p>For each principle: on the left what to avoid ✗, on the right what to do ✓.</p>
+    <div class="cartes">
+      <article class="carte">
+        <h3><b>1</b> Balance</h3>
+        <svg viewBox="0 0 240 90" aria-hidden="true">
+          <line x1="120" y1="8" x2="120" y2="82" stroke="#D7DCE6" stroke-width="2"/>
+          <text x="8" y="16" class="ko">✗</text><text x="228" y="16" class="ok">✓</text>
+          <path d="M60 70 L50 86 H70 Z" fill="#1B1F2E"/><line x1="14" y1="80" x2="106" y2="60" stroke="#1B1F2E" stroke-width="3"/><rect x="16" y="50" width="28" height="28" fill="#E07B12"/><rect x="92" y="50" width="10" height="10" fill="#0E87B5"/><path d="M180 70 L170 86 H190 Z" fill="#1B1F2E"/><line x1="134" y1="70" x2="226" y2="70" stroke="#1B1F2E" stroke-width="3"/><rect x="140" y="48" width="22" height="22" fill="#E07B12"/><rect x="198" y="48" width="22" height="22" fill="#0E87B5"/>
+        </svg>
+        <p>Spread the visual “weight” (big elements, dark colours) so that the poster does not lean to one side.</p>
+        <p class="emo">Symmetrical = <strong>calm, serious</strong> · asymmetrical = <strong>movement</strong></p>
+      </article>
+      <article class="carte">
+        <h3><b>2</b> Alignment</h3>
+        <svg viewBox="0 0 240 90" aria-hidden="true">
+          <line x1="120" y1="8" x2="120" y2="82" stroke="#D7DCE6" stroke-width="2"/>
+          <text x="8" y="16" class="ko">✗</text><text x="228" y="16" class="ok">✓</text>
+          <rect x="30" y="24" width="60" height="8" rx="3" fill="#204394"/><rect x="14" y="40" width="70" height="6" rx="3" fill="#8A90A6"/><rect x="40" y="54" width="56" height="6" rx="3" fill="#8A90A6"/><rect x="22" y="68" width="64" height="6" rx="3" fill="#8A90A6"/><line x1="137" y1="20" x2="137" y2="80" stroke="#E07B12" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="138" y="24" width="60" height="8" rx="3" fill="#204394"/><rect x="138" y="40" width="70" height="6" rx="3" fill="#8A90A6"/><rect x="138" y="54" width="56" height="6" rx="3" fill="#8A90A6"/><rect x="138" y="68" width="64" height="6" rx="3" fill="#8A90A6"/>
+        </svg>
+        <p>Place the elements on shared invisible lines. Nothing is placed at random.</p>
+        <p class="emo">Effect: <strong>order, neatness, trust</strong></p>
+      </article>
+      <article class="carte">
+        <h3><b>3</b> Hierarchy</h3>
+        <svg viewBox="0 0 240 90" aria-hidden="true">
+          <line x1="120" y1="8" x2="120" y2="82" stroke="#D7DCE6" stroke-width="2"/>
+          <text x="8" y="16" class="ko">✗</text><text x="228" y="16" class="ok">✓</text>
+          <rect x="16" y="30" width="80" height="10" rx="3" fill="#8A90A6"/><rect x="16" y="48" width="80" height="10" rx="3" fill="#8A90A6"/><rect x="16" y="66" width="80" height="10" rx="3" fill="#8A90A6"/><rect x="136" y="24" width="90" height="22" rx="4" fill="#204394"/><rect x="136" y="54" width="70" height="10" rx="3" fill="#E07B12"/><rect x="136" y="72" width="54" height="5" rx="2" fill="#8A90A6"/>
+        </svg>
+        <p>The most important thing is the biggest, boldest or most colourful: we read it first.</p>
+        <p class="emo">Effect: we understand the message <strong>straight away</strong></p>
+      </article>
+      <article class="carte">
+        <h3><b>4</b> Proximity</h3>
+        <svg viewBox="0 0 240 90" aria-hidden="true">
+          <line x1="120" y1="8" x2="120" y2="82" stroke="#D7DCE6" stroke-width="2"/>
+          <text x="8" y="16" class="ko">✗</text><text x="228" y="16" class="ok">✓</text>
+          <circle cx="22" cy="36" r="6" fill="#0E87B5"/><circle cx="22" cy="64" r="6" fill="#0E87B5"/><circle cx="38" cy="36" r="6" fill="#0E87B5"/><circle cx="38" cy="64" r="6" fill="#0E87B5"/><circle cx="54" cy="36" r="6" fill="#0E87B5"/><circle cx="54" cy="64" r="6" fill="#0E87B5"/><circle cx="70" cy="36" r="6" fill="#0E87B5"/><circle cx="70" cy="64" r="6" fill="#0E87B5"/><circle cx="86" cy="36" r="6" fill="#0E87B5"/><circle cx="86" cy="64" r="6" fill="#0E87B5"/><circle cx="102" cy="36" r="6" fill="#0E87B5"/><circle cx="102" cy="64" r="6" fill="#0E87B5"/><circle cx="140" cy="36" r="6" fill="#0E87B5"/><circle cx="154" cy="36" r="6" fill="#0E87B5"/><circle cx="168" cy="36" r="6" fill="#0E87B5"/><circle cx="140" cy="50" r="6" fill="#0E87B5"/><circle cx="154" cy="50" r="6" fill="#0E87B5"/><circle cx="168" cy="50" r="6" fill="#0E87B5"/><circle cx="190" cy="50" r="6" fill="#E07B12"/><circle cx="204" cy="50" r="6" fill="#E07B12"/><circle cx="218" cy="50" r="6" fill="#E07B12"/><circle cx="190" cy="64" r="6" fill="#E07B12"/><circle cx="204" cy="64" r="6" fill="#E07B12"/><circle cx="218" cy="64" r="6" fill="#E07B12"/>
+        </svg>
+        <p>Put together what belongs together, keep apart what is different. A pictogram stays next to its text.</p>
+        <p class="emo">Effect: the eye sees <strong>groups</strong> of information</p>
+      </article>
+      <article class="carte">
+        <h3><b>5</b> Repetition</h3>
+        <svg viewBox="0 0 240 90" aria-hidden="true">
+          <line x1="120" y1="8" x2="120" y2="82" stroke="#D7DCE6" stroke-width="2"/>
+          <text x="8" y="16" class="ko">✗</text><text x="228" y="16" class="ok">✓</text>
+          <circle cx="26" cy="40" r="9" fill="#D7261E"/><rect x="46" y="31" width="18" height="18" fill="#2E8B57"/><path d="M84 31 L94 49 H74 Z" fill="#7B4BB0"/><rect x="14" y="60" width="24" height="5" fill="#8A90A6"/><rect x="46" y="60" width="18" height="9" fill="#1B1F2E"/><rect x="74" y="60" width="24" height="3" fill="#E07B12"/><circle cx="146" cy="40" r="9" fill="#0E87B5"/><circle cx="178" cy="40" r="9" fill="#0E87B5"/><circle cx="210" cy="40" r="9" fill="#0E87B5"/><rect x="134" y="60" width="24" height="5" fill="#8A90A6"/><rect x="166" y="60" width="24" height="5" fill="#8A90A6"/><rect x="198" y="60" width="24" height="5" fill="#8A90A6"/>
+        </svg>
+        <p>Reuse the same colours, fonts and shapes from one end of the document to the other.</p>
+        <p class="emo">Effect: <strong>unity</strong>, everything seems to belong together</p>
+      </article>
+    </div>
+    <p>Don't forget <strong>empty space</strong>: it is not a waste. It lets the message breathe and helps the eye see the groups.</p>
+  </section>
+
+  <section id="a-ecrire" data-menu="Notebook" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>✏️</i> Write in your notebook</p>
+    <div class="cahier">
+      <h3 id="t-cahier">Chapter 4 · Composition</h3>
+      <p><strong>Composition</strong> is the way the elements are placed on the page. Five principles:</p>
+      <p>1. <strong>Balance</strong>: the visual weight is well spread. 2. <strong>Alignment</strong>: the elements follow invisible lines. 3. <strong>Hierarchy</strong>: the most important is the most visible. 4. <strong>Proximity</strong>: what belongs together is close together. 5. <strong>Repetition</strong>: the same colours, fonts and shapes everywhere.</p>
+      <p>Empty space helps us read.</p>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercises" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Online exercises</p>
+    <h2 id="t-exos">Your turn</h2>
+
+    <div class="exo repare">
+      <p class="q">1. Fix the poster! Click each principle and see what changes.</p>
+      <div class="interrupteurs" role="group" aria-label="Principles to apply">
+        <button type="button" data-p="eq" aria-pressed="false">⚖️ Balance</button>
+        <button type="button" data-p="al" aria-pressed="false">📏 Align</button>
+        <button type="button" data-p="hi" aria-pressed="false">🔠 Create hierarchy</button>
+        <button type="button" data-p="pr" aria-pressed="false">🧲 Group</button>
+        <button type="button" data-p="re" aria-pressed="false">🔁 Repeat</button>
+      </div>
+      <div class="affiche" id="affiche">
+        <svg class="a-goutte" viewBox="0 0 100 130" aria-hidden="true"><path d="M50 4 C 30 40, 8 62, 8 86 a42 42 0 0 0 84 0 C 92 62, 70 40, 50 4 Z" fill="#25AAE2"/><path d="M28 86 a22 22 0 0 0 22 22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+        <h4>Save water</h4>
+        <p class="a-sous">3 simple actions, every day</p>
+        <ul>
+          <li><i class="ic"></i><span>Turn off the tap while brushing your teeth</span></li>
+          <li><i class="ic"></i><span>Take a short shower rather than a bath</span></li>
+          <li><i class="ic"></i><span>Report water leaks to an adult</span></li>
+        </ul>
+        <p class="a-source">School Environment Club</p>
+      </div>
+      <p class="repare-msg" id="repare-msg" aria-live="polite"></p>
+    </div>
+
+    <p><span class="score"></span></p>
+
+    <div class="exo" data-type="associer" data-options="Balance|Alignment|Hierarchy|Proximity|Repetition" data-explication="Each principle fixes a different problem: together, they make the poster clear.">
+      <p class="q">2. Which principle is used?</p>
+      <ol>
+        <li data-reponse="Hierarchy">The title is written bigger and bolder than the rest.</li>
+        <li data-reponse="Proximity">Each pictogram is right next to its text.</li>
+        <li data-reponse="Alignment">All the texts start on the same invisible line on the left.</li>
+        <li data-reponse="Repetition">All the icons have the same shape and the same colour.</li>
+        <li data-reponse="Balance">The big elements are not all on the same side of the poster.</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="qcm" data-explication="If everything is the same size, nothing stands out: you need a hierarchy.">
+      <p class="q">3. On Lea's poster, the title, the text and the source are all the same size. Which principle is missing?</p>
+      <div class="choix">
+        <button data-indice="The problem is not where the elements are, but how important they are.">Alignment</button>
+        <button data-ok>Hierarchy</button>
+        <button data-indice="Repeating the same size everywhere is exactly the problem here!">Repetition</button>
+      </div>
+    </div>
+
+    <div class="exo" data-type="vraifaux">
+      <p class="q">4. True or false?</p>
+      <ol>
+        <li data-reponse="vrai" data-explication="Symmetry gives a feeling of stability and calm.">A symmetrical poster gives a feeling of calm.</li>
+        <li data-reponse="faux" data-explication="All-different pictograms break the unity: we repeat the same shape and the same colour.">To be original, each pictogram must have a different colour.</li>
+        <li data-reponse="vrai" data-explication="Empty space separates the groups and lets the message breathe.">Leaving empty space between groups of information helps us read.</li>
+        <li data-reponse="faux" data-explication="Placing texts at random gives a feeling of mess, not of energy.">Placing texts at random makes the poster more dynamic.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Notebook exercise" class="bloc" aria-labelledby="t-cahier2">
+    <p class="etiquette"><i>📓</i> Notebook exercise</p>
+    <h2 id="t-cahier2">The plan of my poster</h2>
+    <div class="consigne">
+      <ol>
+        <li>Draw a 10 cm × 14 cm frame. Draw the plan of a “Save water” poster with <strong>rectangles only</strong>: the title, an image, three tips, the source.</li>
+        <li><strong>Number</strong> the areas in the order the eye should read them: 1, 2, 3…</li>
+        <li>Draw your <strong>alignment lines</strong> as dotted lines.</li>
+        <li>Next to the plan, write which principle you used for each choice (for example: “title at the top and very big → hierarchy”).</li>
+      </ol>
+      <p><strong>Challenge:</strong> draw a second, <strong>asymmetrical</strong> version that is still balanced.</p>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc">
+    <details class="loin">
+      <summary><span>🚀</span> Going further</summary>
+      <div class="dedans">
+        <p><strong>The rule of thirds</strong>: divide your page into 3 × 3 equal boxes. Place the most important element on one of the 4 points where the lines cross rather than in the centre: the picture comes alive. Many cameras show this grid.</p>
+        <p><strong>Z-pattern reading</strong>: on a poster, the eye starts at the top left, moves to the right, goes down diagonally, then moves right again. Put the title at the start of the Z and the action to take (“Act!”) at the end.</p>
+        <p><strong>The grid</strong>: graphic designers draw invisible columns before placing anything. In Canva, turn on rulers and guides (File menu); in Word, use tables with no borders.</p>
+        <p><strong>Size contrast</strong>: a very big number next to a small text catches the eye immediately. It is the favourite trick of infographics!</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> name and explain the 5 principles of composition;</label>
+    <label><input type="checkbox"> spot what is wrong in a badly composed poster;</label>
+    <label><input type="checkbox"> put the most important thing first using hierarchy;</label>
+    <label><input type="checkbox"> draw the plan of a poster with a reading order.</label>
+    <p><em>Remember: the message is the same, it is where the elements are placed that makes it clear.</em></p>
+    <div class="suite"></div>
+  </section>
+<script>
+/* Répare l'affiche : chaque bouton applique un principe */
+(function(){
+  var aff = document.getElementById("affiche"), msg = document.getElementById("repare-msg");
+  var btns = document.querySelectorAll(".interrupteurs button");
+  function maj(){
+    var n = aff.classList.length - 1;
+    msg.textContent = n === 5 ? "🎉 Well done! All 5 principles are applied: the poster can be read at a glance." : n + " principle" + (n > 1 ? "s" : "") + " out of 5 applied.";
+  }
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var on = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", on);
+      aff.classList.toggle(b.dataset.p, on);
+      maj();
+    });
+  });
+  maj();
+})();
+</script>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+</body>
+</html>

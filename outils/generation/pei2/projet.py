@@ -42,7 +42,7 @@ OFF = {"A.i":"Expliquer et justifier la nécessité d'une solution à un problè
  "D.ii":"Expliquer la réussite de la solution par rapport au cahier des charges.",
  "D.iii":"Décrire comment la solution pourrait être améliorée.",
  "D.iv":"Décrire l'impact de la solution sur le client ou le public cible."}
-MOTS = {"A.i":"dire quel élève est blessé ou mis à l'écart en ligne, où, et pourquoi un site peut aider.",
+MOTS = {"A.i":"choisir ma passion créative, décrire le problème qui me pousse à agir, décrire mon client, puis expliquer et justifier son besoin.",
  "A.ii":"faire mes recherches (une question par page, une petite enquête) et dire laquelle compte le plus.",
  "A.iii":"analyser un site ou une application qui protège ses utilisateurs.",
  "A.iv":"résumer mon site en 2 ou 3 phrases : quoi, pour qui, pourquoi.",
@@ -66,7 +66,7 @@ accueil = dict(
  lettre="""<p class="de">De : le conseil des élèves · À : les designers de la classe</p>
 <p>Bonjour,</p>
 <p>Dans nos groupes en ligne, certains élèves sont blessés par des moqueries ou mis à l'écart. Nous voulons des <strong>sites où chacun se sent respecté et en sécurité</strong>.</p>
-<p>Chaque site parle d'une <strong>passion</strong> et a <strong>4 pages</strong> :</p>
+<p>Chaque site parle d'une <strong>passion créative</strong>, une activité où l'on <strong>crée quelque chose</strong> (dessin, musique, cuisine, couture, photo, danse, BD…), et a <strong>4 pages</strong> :</p>
 <ul><li>🏠 <strong>Accueil</strong></li><li>🎨 <strong>Ma passion</strong></li><li>🤝 <strong>Nos règles</strong>, avec un encadré « Besoin d'aide ? »</li><li>💛 <strong>Messages</strong> bienveillants</li></ul>
 <p>Pas de nom de famille, pas d'adresse, pas de photo de visage. À la fin, venez nous proposer vos idées pour que nos groupes en ligne rapprochent tous les élèves. Merci !</p>""",
  defis="<p><strong>Énoncé de recherche :</strong> Internet permet de renforcer les liens communautaires.</p><div class=\"sommative\"><h3>🎯 Temps fort</h3><p>Présentation au ministère de l'Économie numérique. Ton enseignant te donnera la date.</p></div>",
@@ -84,7 +84,7 @@ accueil = dict(
  evaluation="<p>Chaque élève est évalué <strong>seul</strong>, sur son site et son portfolio. Chaque page se termine par un <strong>point d'arrêt</strong> : tu vérifies ta checklist avant de passer à la suite.</p>",
  portfolio="""<p>Ton <strong>portfolio</strong> est un document de présentation avec <strong>une diapositive par aspect</strong>. Tu en remplis quelques-unes à chaque point d'arrêt. Ton enseignant te donne le modèle.</p>
 <p>Ce site <strong>n'enregistre rien</strong> : les cases à cocher servent seulement à te guider.</p>""",
- fil_rouge=("Kossi et le site des nouveaux", """<p>Chaque tâche montre un exemple <strong>dans un autre contexte</strong>. Kossi fait un site pour les <strong>nouveaux élèves</strong> du collège, qui se sentent seuls les premières semaines. Son site présente le collège, les clubs, et dit à qui parler.</p>
+ fil_rouge=("Kossi et le site des nouveaux", """<p>Chaque tâche montre un exemple <strong>dans un autre contexte</strong>. Kossi fait un site pour les <strong>nouveaux élèves</strong> du collège, qui se sentent seuls les premières semaines. Kossi dessine des <strong>BD</strong> : c'est sa passion créative. Son site présente le collège, les clubs, et dit à qui parler.</p>
 <p>Son sujet n'est pas le tien : regarde <strong>comment</strong> il fait, puis fais-le pour ta passion et ta communauté.</p>"""),
 )
 
@@ -92,9 +92,17 @@ A = dict(fichier="projet-a.html", lettre="A", titre="Recherche et analyse", icon
  intro="Tu comprends le problème, tu cherches, tu regardes ce qui existe. Puis tu résumes ton site en quelques phrases.",
  taches=[
   T("A.i","Mon problème précis",
-    """<p>Repars de ton projet 4.1 de l'activité conceptuelle : une situation où un élève est blessé ou mis à l'écart en ligne. Vérifie quatre choses :</p>
-<ul><li><strong>Quoi</strong> : que se passe-t-il ?</li><li><strong>Qui</strong> : qui est touché ?</li><li><strong>Où</strong> : sur quel groupe, quelle application ?</li><li><strong>Pourquoi un site</strong> peut-il aider ?</li></ul>""",
-    exemple="<p>« Les nouveaux élèves de 6e ne connaissent personne. Dans le groupe de classe, on ne leur répond pas. Un site peut leur montrer les clubs et leur dire à qui parler. »</p>"),
+    """<p>Tu écris un texte en <strong>quatre parties</strong>. Repars de ton projet 4.1 de l'activité conceptuelle.</p>
+<ol><li><strong>Ma passion créative.</strong> Choisis une activité où tu <strong>crées quelque chose</strong> : dessin, musique, cuisine, couture, photo, danse, BD, code… Regarder des séries ou jouer à un jeu ne compte pas : tu ne crées rien.</li>
+<li><strong>Le problème qui me pousse à agir.</strong> Dans le groupe en ligne de cette passion, que se passe-t-il ? Où (quel groupe, quelle application) ? Appuie-toi sur <strong>un fait, un chiffre ou une observation</strong>.</li>
+<li><strong>Mon client.</strong> Décris <strong>une seule personne ou un seul groupe précis</strong> : qui (âge, classe), ce qu'il crée, comment il utilise le groupe en ligne, et <strong>comment le problème le touche</strong>.</li>
+<li><strong>Le besoin, expliqué et justifié.</strong> <em>Expliquer</em> : « Mon client a besoin d'une solution pour… ». <em>Justifier</em> : « C'est important, parce que si rien ne change… ». Fais le lien avec l'énoncé de recherche : <em>Internet permet de renforcer les liens communautaires</em>.</li></ol>""",
+    modele="<p><strong>1. Ma passion créative :</strong> … Je crée …</p><p><strong>2. Le problème qui me pousse à agir :</strong> Dans … (groupe, application), … (fait, chiffre ou observation).</p><p><strong>3. Mon client :</strong> … (qui, âge, ce qu'il crée). Le problème le touche, parce que …</p><p><strong>4. Le besoin :</strong> Mon client a besoin d'une solution pour … C'est important, parce que si rien ne change, … Un site peut renforcer les liens de notre communauté, parce que …</p>",
+    piege="Le problème seul ne suffit pas. Sans <strong>client décrit</strong> et sans <strong>besoin expliqué et justifié</strong>, l'aspect A.i n'est pas complet.",
+    exemple="""<p><strong>Ma passion créative :</strong> je dessine des BD. Je crée des planches de 4 cases.</p>
+<p><strong>Le problème qui me pousse à agir :</strong> dans le groupe WhatsApp du club BD, les nouveaux de 6e qui postent leurs premières planches ne reçoivent aucune réponse, ou des moqueries. Ce trimestre, 3 nouveaux sur 5 ont quitté le groupe.</p>
+<p><strong>Mon client :</strong> les nouveaux élèves de 6e (11 ans) qui dessinent. Ils ne connaissent encore personne au collège, et le groupe est leur premier contact avec le club. Après une moquerie, ils n'osent plus montrer leurs dessins.</p>
+<p><strong>Le besoin :</strong> ils ont besoin d'un endroit où partager leurs planches, recevoir des commentaires bienveillants et savoir à qui parler. C'est important, parce que si rien ne change, ils arrêteront de dessiner et resteront seuls. Un site avec des règles claires peut renforcer les liens entre anciens et nouveaux.</p>"""),
   T("A.ii","Mon plan de recherche",
     f"""<p>Écris <strong>une question par page</strong> de ton site, avec où chercher. Ajoute une <strong>petite enquête</strong> : 3 questions posées à quelques élèves. Puis classe : quelle recherche compte le plus ? ({ch(10)})</p>""",
     modele=tableau(["Ma question","Pour quelle page","Où chercher","Ce que j'ai trouvé + source"], 4),
@@ -109,12 +117,14 @@ A = dict(fichier="projet-a.html", lettre="A", titre="Recherche et analyse", icon
  ],
  exo_titre="Petit test, puis ta checklist.",
  exo=vf("Bonne pratique ou pas ?", [
-   ("Mon problème : « Internet, c'est dangereux ».", "faux", "Trop vague : dis quoi, qui et où."),
+   ("Ma passion : regarder des séries.", "faux", "Choisis une passion où tu crées quelque chose."),
+   ("Mon problème : « Internet, c'est dangereux ».", "faux", "Trop vague : dis quoi, où, avec un fait."),
+   ("Mon client : « tout le monde ».", "faux", "Décris une seule personne ou un seul groupe précis."),
    ("J'ai une question pour chaque page de mon site.", "vrai", "Chaque page a besoin d'informations."),
    ("J'écris le prénom des élèves qui ont répondu à mon enquête.", "faux", "Pas de noms : on garde les réponses seulement."),
    ("Mon énoncé dit pour qui est mon site.", "vrai", "Quoi, pour qui, pourquoi.")]),
  diapos=["Diapo « Mon problème et ma communauté »","Diapo « Ma recherche » (enquête, sources)","Diapo « Mon analyse d'un site existant »","Diapo « Mon énoncé de projet »"],
- check=["Mon problème dit <strong>quoi, qui et où</strong>.","J'ai une question pour <strong>chaque page</strong> de mon site.","J'ai noté <strong>2 sources</strong> et les réponses de mon enquête, <strong>sans noms</strong>.","J'ai analysé <strong>un site existant</strong>.","Mon énoncé dit <strong>quoi, pour qui, pourquoi</strong>."],
+ check=["Ma passion est <strong>créative</strong> : je crée quelque chose.","Mon problème dit <strong>quoi et où</strong>, avec <strong>un fait ou un chiffre</strong>.","Mon <strong>client</strong> est décrit : qui, ce qu'il crée, comment le problème le touche.","Le <strong>besoin</strong> est <strong>expliqué</strong> (« a besoin de… ») et <strong>justifié</strong> (« si rien ne change… »).","J'ai une question pour <strong>chaque page</strong> de mon site.","J'ai noté <strong>2 sources</strong> et les réponses de mon enquête, <strong>sans noms</strong>.","J'ai analysé <strong>un site existant</strong>.","Mon énoncé dit <strong>quoi, pour qui, pourquoi</strong>."],
  rappels=(10, 7))
 
 B = dict(fichier="projet-b.html", lettre="B", titre="Développement des idées", icone="✏️", etiquette="B. Développement des idées",

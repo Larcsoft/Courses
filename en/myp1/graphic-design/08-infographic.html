@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8. What is an infographic? · Design MYP 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Styles communs : à modifier une seule fois pour toutes les pages -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<!-- Intégrée dans Google Sites : le menu de Sites remplace le menu horizontal -->
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+
+.exemple{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px;max-width:460px;margin:0 auto}
+.exemple svg{width:100%;height:auto;display:block}
+.types svg{width:100%;height:auto;border-radius:8px;background:var(--paper)}
+.parties{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.parties li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px;display:grid;grid-template-columns:2rem 1fr;gap:10px;align-items:start}
+.parties b.n{width:2rem;height:2rem;border-radius:50%;background:#E07B12;color:#fff;display:grid;place-items:center}
+.parties strong{display:block}
+.emotions{display:flex;flex-wrap:wrap;gap:10px}
+.emotions span{border-radius:999px;padding:.35rem 1rem;color:#fff;font-weight:700}
+.grille-analyse{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden}
+.grille-analyse th,.grille-analyse td{padding:10px 12px;border-bottom:1px solid #E6E9F0;text-align:left;vertical-align:top}
+.grille-analyse th{background:#204394;color:#fff;font-weight:600}
+.grille-analyse td:first-child{font-weight:700;width:36%}
+.tableau-wrap{overflow-x:auto}
+.deux-barres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design MYP 1 · Expression of emotions · about 1 h</p>
+      <h1>What is an <span>infographic</span>?</h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="8"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">A table of figures… or an infographic?</h2>
+    <p class="question" style="margin:0">Imagine a ten-line paragraph that says: “One person in four has no safe drinking water at home. To save water, you must turn off the tap, take short showers and fix leaks.” Would you read all of it?</p>
+    <p>Now look at the same information in the example in the next part. In <strong>five seconds</strong>, you have understood the problem, the three actions to take and where the information comes from. That is the power of an <strong>infographic</strong>.</p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">What is an infographic?</h2>
+    <p>An <strong>infographic</strong> explains information with <strong>images</strong> (drawings, pictograms, charts), <strong>figures</strong> and very <strong>little text</strong>. Its goal: to make people understand something quickly and want to react.</p>
+
+    <h3>The 4 parts of an infographic</h3>
+    <div class="exemple"><svg viewBox="0 0 320 440" role="img" aria-label="Example of an infographic about water: a title at the top, a big figure, three pictograms of actions and a source at the bottom, with four numbered markers">
+  <rect width="320" height="440" rx="10" fill="#E3F2FA"/>
+  <g font-family="Roboto,sans-serif">
+    <text x="24" y="52" font-size="28" font-weight="800" fill="#204394">Save water!</text>
+    <rect x="24" y="62" width="60" height="4" fill="#E07B12"/>
+    <text x="24" y="136" font-size="62" font-weight="800" fill="#0E87B5">1 in 4</text>
+    <text x="24" y="160" font-size="14" fill="#1B1F2E">has no safe drinking water at home</text>
+    <g transform="translate(24 195)">
+      <circle cx="22" cy="22" r="22" fill="#0E87B5"/><path d="M22 8 C16 18 12 22 12 28 a10 10 0 0 0 20 0 C32 22 28 18 22 8Z" fill="#fff"/>
+      <text x="56" y="20" font-size="14" font-weight="700" fill="#1B1F2E">Turn off the tap</text><text x="56" y="38" font-size="12" fill="#5B6275">while brushing your teeth</text>
+    </g>
+    <g transform="translate(24 255)">
+      <circle cx="22" cy="22" r="22" fill="#0E87B5"/><rect x="12" y="12" width="20" height="20" rx="3" fill="#fff"/><rect x="16" y="16" width="12" height="4" fill="#0E87B5"/>
+      <text x="56" y="20" font-size="14" font-weight="700" fill="#1B1F2E">Short shower</text><text x="56" y="38" font-size="12" fill="#5B6275">5 minutes is enough</text>
+    </g>
+    <g transform="translate(24 315)">
+      <circle cx="22" cy="22" r="22" fill="#0E87B5"/><circle cx="22" cy="22" r="10" fill="none" stroke="#fff" stroke-width="4"/><rect x="20" y="8" width="4" height="28" fill="#fff"/>
+      <text x="56" y="20" font-size="14" font-weight="700" fill="#1B1F2E">Fix leaks</text><text x="56" y="38" font-size="12" fill="#5B6275">one drop, litres lost</text>
+    </g>
+    <text x="24" y="418" font-size="10" fill="#5B6275">Source: WHO / UNICEF, 2023 (rounded figures)</text>
+  </g>
+  <g font-family="Roboto,sans-serif" font-weight="700" font-size="13" text-anchor="middle" fill="#fff">
+    <circle cx="296" cy="40" r="13" fill="#E07B12"/><text x="296" y="45">1</text>
+    <circle cx="296" cy="108" r="13" fill="#E07B12"/><text x="296" y="113">2</text>
+    <circle cx="296" cy="236" r="13" fill="#E07B12"/><text x="296" y="241">3</text>
+    <circle cx="296" cy="414" r="13" fill="#E07B12"/><text x="296" y="419">4</text>
+  </g>
+</svg></div>
+    <ol class="parties">
+      <li><b class="n">1</b><span><strong>The title</strong>Short and clear: it says what it is about.</span></li>
+      <li><b class="n">2</b><span><strong>The key figure</strong>The most important figure or fact, in large print.</span></li>
+      <li><b class="n">3</b><span><strong>Visuals and pictograms</strong>Images that replace words and guide the eye.</span></li>
+      <li><b class="n">4</b><span><strong>The source</strong>Where the information comes from: it proves it is true.</span></li>
+    </ol>
+
+    <h3>The 5 main types</h3>
+    <div class="cartes types">
+      <article class="carte">
+        <h3><b>1</b> Key figures</h3>
+        <svg viewBox="0 0 240 90" aria-hidden="true"><text x="12" y="62" font-family="Roboto,sans-serif" font-weight="800" font-size="46" fill="#0E87B5">70 %</text><text x="118" y="42" font-family="Roboto,sans-serif" font-size="12" fill="#1B1F2E">of the planet</text><text x="118" y="60" font-family="Roboto,sans-serif" font-size="12" fill="#1B1F2E">is covered in water</text></svg>
+        <p>One or two very big figures, with a short sentence.</p>
+        <p class="emo">Example: <strong>“1 person in 4”</strong></p>
+      </article>
+      <article class="carte">
+        <h3><b>2</b> Steps</h3>
+        <svg viewBox="0 0 240 90" aria-hidden="true"><g fill="#0E87B5"><circle cx="40" cy="45" r="18"/><circle cx="120" cy="45" r="18"/><circle cx="200" cy="45" r="18"/></g><g stroke="#E07B12" stroke-width="3"><line x1="60" y1="45" x2="100" y2="45"/><line x1="140" y1="45" x2="180" y2="45"/></g><g font-family="Roboto,sans-serif" font-weight="700" font-size="16" fill="#fff" text-anchor="middle"><text x="40" y="51">1</text><text x="120" y="51">2</text><text x="200" y="51">3</text></g></svg>
+        <p>A numbered series of actions to do in order.</p>
+        <p class="emo">Example: <strong>how to sort your waste</strong></p>
+      </article>
+      <article class="carte">
+        <h3><b>3</b> Comparison</h3>
+        <svg viewBox="0 0 240 90" aria-hidden="true"><rect x="40" y="20" width="60" height="60" fill="#0E87B5"/><rect x="140" y="50" width="60" height="30" fill="#E07B12"/><g font-family="Roboto,sans-serif" font-size="12" font-weight="700" fill="#1B1F2E" text-anchor="middle"><text x="70" y="15">before</text><text x="170" y="45">after</text></g></svg>
+        <p>Two things side by side to see the difference.</p>
+        <p class="emo">Example: <strong>a bath versus a shower</strong></p>
+      </article>
+      <article class="carte">
+        <h3><b>4</b> Timeline</h3>
+        <svg viewBox="0 0 240 90" aria-hidden="true"><line x1="20" y1="45" x2="220" y2="45" stroke="#1B1F2E" stroke-width="3"/><g fill="#E07B12"><circle cx="40" cy="45" r="8"/><circle cx="110" cy="45" r="8"/><circle cx="190" cy="45" r="8"/></g><g font-family="Roboto,sans-serif" font-size="11" fill="#1B1F2E" text-anchor="middle"><text x="40" y="72">1990</text><text x="110" y="72">2005</text><text x="190" y="72">2025</text></g></svg>
+        <p>Events arranged in time order.</p>
+        <p class="emo">Example: <strong>the history of solar energy</strong></p>
+      </article>
+      <article class="carte">
+        <h3><b>5</b> Map</h3>
+        <svg viewBox="0 0 240 90" aria-hidden="true"><path d="M30 60 C20 30 60 10 100 20 C130 5 180 15 200 40 C215 60 170 80 130 75 C90 85 45 80 30 60Z" fill="#9FD3E8"/><g fill="#E07B12"><circle cx="80" cy="42" r="6"/><circle cx="130" cy="38" r="6"/><circle cx="165" cy="55" r="6"/></g></svg>
+        <p>A place with markers or colours that show where something happens.</p>
+        <p class="emo">Example: <strong>where safe drinking water is lacking</strong></p>
+      </article>
+    </div>
+
+    <h3>The target emotion</h3>
+    <p>Like a poster, an infographic wants to make people <strong>feel</strong> something so that they want to act. You choose the emotion before choosing the colours and images:</p>
+    <div class="emotions">
+      <span style="background:#7B4BB0">😟 Worry: “we must react”</span>
+      <span style="background:#2E8B57">🌱 Hope: “we can do it”</span>
+      <span style="background:#E07B12">💪 The wish to act: “I can do it too”</span>
+    </div>
+    <p>In your project, you will choose <strong>only one</strong> emotion and use it to decide on your colours, fonts and images.</p>
+  </section>
+
+  <section id="a-ecrire" data-menu="Notebook" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>✏️</i> Write in your notebook</p>
+    <div class="cahier">
+      <h3 id="t-cahier">Chapter 8 · What is an infographic?</h3>
+      <p>An <strong>infographic</strong> explains information with images, figures and little text.</p>
+      <p>Its 4 parts: <strong>title</strong>, <strong>key figure</strong>, <strong>visuals and pictograms</strong>, <strong>source</strong>.</p>
+      <p>Its 5 types: <strong>figures</strong>, <strong>steps</strong>, <strong>comparison</strong>, <strong>timeline</strong>, <strong>map</strong>. We choose an <strong>emotion</strong>: worry, hope or the wish to act.</p>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercises" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Online exercises</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+
+    <div class="exo" data-type="associer" data-options="Title|Key figure|Pictograms|Source" data-explication="Look at the example in the “Key ideas” part: the orange markers 1, 2, 3 and 4 show the parts.">
+      <p class="q">1. In the “Save water!” example, what is each part called?</p>
+      <ol>
+        <li data-reponse="Title">“Save water!” (marker 1)</li>
+        <li data-reponse="Key figure">“1 in 4” in very big print (marker 2)</li>
+        <li data-reponse="Pictograms">the three blue circles with the drawings (marker 3)</li>
+        <li data-reponse="Source">“WHO / UNICEF, 2023” at the bottom (marker 4)</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="qcm" data-explication="To compare two things side by side, we choose a comparison infographic.">
+      <p class="q">2. You want to show the difference in water use between a bath and a shower. Which type should you choose?</p>
+      <div class="choix">
+        <button data-indice="A timeline arranges events in time: that is not the topic here.">Timeline</button>
+        <button data-ok>Comparison</button>
+        <button data-indice="A map shows places: there are none here.">Map</button>
+      </div>
+    </div>
+
+    <div class="exo" data-type="associer" data-options="Key figures|Steps|Timeline|Map" data-explication="The type depends on what you want to show: a figure, a procedure, time or a place.">
+      <p class="q">3. Which type of infographic for…</p>
+      <ol>
+        <li data-reponse="Steps">explaining how to sort your waste in 4 actions</li>
+        <li data-reponse="Timeline">telling the history of the telephone from 1900 to today</li>
+        <li data-reponse="Map">showing the countries where it rains least</li>
+        <li data-reponse="Key figures">announcing that 8 million tonnes of plastic end up in the sea every year</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="vraifaux">
+      <p class="q">4. Infographic or not? True or false?</p>
+      <ol>
+        <li data-reponse="faux" data-explication="A page of text with no image is not an infographic.">A whole page of text with a title is an infographic.</li>
+        <li data-reponse="vrai" data-explication="Pictograms replace words and guide the eye.">Pictograms help us understand faster.</li>
+        <li data-reponse="faux" data-explication="The source is compulsory: without it, we cannot check that the information is true.">You can forget the source if the infographic looks nice.</li>
+        <li data-reponse="vrai" data-explication="The goal is to make people understand quickly and want to react.">An infographic is there to make people understand quickly and want to act.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Notebook exercise" class="bloc" aria-labelledby="t-cahier2">
+    <p class="etiquette"><i>📓</i> Notebook exercise</p>
+    <h2 id="t-cahier2">I analyse an infographic</h2>
+    <div class="consigne">
+      <p>Your teacher gives you (or you find, with an adult) <strong>an infographic about a global challenge</strong>. Copy the grid below into your notebook and fill it in.</p>
+    </div>
+    <div class="tableau-wrap">
+      <table class="grille-analyse">
+        <thead><tr><th>Question</th><th>My answer</th></tr></thead>
+        <tbody>
+          <tr><td>What is the topic?</td><td>…</td></tr>
+          <tr><td>What is its type?</td><td>figures, steps, comparison, timeline or map</td></tr>
+          <tr><td>What is the title?</td><td>… Is it short and clear?</td></tr>
+          <tr><td>What is the key figure?</td><td>…</td></tr>
+          <tr><td>Which colours, and how many?</td><td>… (3 at most?)</td></tr>
+          <tr><td>What emotion do you feel?</td><td>worry, hope, the wish to act or other</td></tr>
+          <tr><td>Is there a source?</td><td>yes / no, which one?</td></tr>
+          <tr><td>One strong point, one point to improve</td><td>…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc">
+    <details class="loin">
+      <summary><span>🚀</span> Going further</summary>
+      <div class="dedans">
+        <p><strong>Misleading infographics</strong>: you can lie with a nice chart. Look at these two bars: they show <em>exactly the same figures</em> (96 and 100), but with a completely different effect.</p>
+        <div class="deux-barres">
+          <svg viewBox="0 0 240 130" role="img" aria-label="Bar chart whose axis starts at zero: the two bars are almost the same height"><rect x="50" y="20" width="50" height="96" fill="#0E87B5"/><rect x="140" y="16" width="50" height="100" fill="#E07B12"/><line x1="20" y1="116" x2="220" y2="116" stroke="#1B1F2E"/><text x="75" y="130" font-size="11" text-anchor="middle" font-family="Roboto,sans-serif">96</text><text x="165" y="130" font-size="11" text-anchor="middle" font-family="Roboto,sans-serif">100</text></svg>
+          <svg viewBox="0 0 240 130" role="img" aria-label="The same chart whose axis starts at 95: the second bar looks five times taller"><rect x="50" y="100" width="50" height="16" fill="#0E87B5"/><rect x="140" y="16" width="50" height="100" fill="#E07B12"/><line x1="20" y1="116" x2="220" y2="116" stroke="#1B1F2E"/><text x="75" y="130" font-size="11" text-anchor="middle" font-family="Roboto,sans-serif">96</text><text x="165" y="130" font-size="11" text-anchor="middle" font-family="Roboto,sans-serif">100</text></svg>
+        </div>
+        <p>On the left, the axis starts at <strong>zero</strong>: the bars are almost equal. On the right, the axis starts at 95: one looks huge! To be honest, a bar chart must always start at zero.</p>
+        <p><strong>Other traps</strong>: figures with no source, colours that scare for no reason, oversized images that exaggerate. Always ask yourself: “Who made this infographic, and why?”</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> say what an infographic is;</label>
+    <label><input type="checkbox"> name its 4 parts: title, key figure, visuals, source;</label>
+    <label><input type="checkbox"> recognise the 5 types of infographic;</label>
+    <label><input type="checkbox"> choose the emotion I want people to feel.</label>
+    <p><em>Remember: an infographic says what matters with images, figures and a source, to make people want to act.</em></p>
+    <div class="suite"></div>
+  </section>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+</body>
+</html>

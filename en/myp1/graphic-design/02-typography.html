@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2. Typography · Design MYP 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Caveat:wght@600&family=Creepster&family=Fredoka:wght@600&family=Atkinson+Hyperlegible&display=swap">
+<!-- Styles communs : à modifier une seule fois pour toutes les pages -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<!-- Intégrée dans Google Sites : le menu de Sites remplace le menu horizontal -->
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+
+.f-serif{font-family:"Playfair Display",Georgia,serif}
+.f-sans{font-family:"Roboto",Arial,sans-serif}
+.f-atk{font-family:"Atkinson Hyperlegible",sans-serif}
+.f-script{font-family:"Caveat",cursive}
+.f-peur{font-family:"Creepster",fantasy}
+.f-fete{font-family:"Fredoka",sans-serif}
+.f-mono{font-family:"Roboto Mono",monospace}
+.invit{display:grid;place-items:center;text-align:center;min-height:170px;border-radius:12px;padding:16px;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.1}
+.invit.a{background:#1a1a1a;color:#9b1c1c}
+.invit.b{background:#FFF3C4;color:#E07B12}
+.invit.b span{color:#0E87B5}
+.famille .ech{font-size:2.6rem;line-height:1.1;background:var(--paper);border-radius:8px;padding:10px 12px;display:block}
+.hier{background:var(--paper);border-radius:12px;padding:18px;display:grid;gap:6px;max-width:520px}
+.hier .h1{font-family:var(--f-display);font-weight:800;font-size:2rem;line-height:1.05}
+.hier .h2{font-weight:700;font-size:1.25rem;color:var(--accent-ink)}
+.hier .h3{font-size:1rem}
+.hier .h4{font-size:.75rem;color:var(--muted)}
+.regles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.regles div{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:14px}
+.regles b{display:block;font-family:var(--f-display);font-size:1.05rem;margin-bottom:4px}
+.exo li .ech{font-size:1.6rem;margin-right:6px}
+.exo .choix button .ech{font-size:1.25rem;line-height:1.2;display:block;padding:6px 0}
+.demo-espace{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.demo-espace p{background:var(--paper);border-radius:8px;padding:10px;font-size:.95rem}
+@media (max-width:640px){.demo-espace{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design MYP 1 · Expression of emotions · about 1 h</p>
+      <h1><span>Typography</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="2"></nav>
+<main class="chapitre">
+  <figure class="photo">
+    <img src="images/photo-caracteres-bois.jpg" alt="Old wooden printing letters, letters of all sizes lying in a jumble" width="960" height="720">
+    <figcaption>Before computers, every letter was a small object made of wood or metal. Originally, a “font” was the complete set of letters in one style.
+      <span class="credit">Photo: Michellecornelison, “<a href="https://commons.wikimedia.org/wiki/File:Wood_letterpress_type.jpg">Wood letterpress type</a>”, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>, via Wikimedia Commons (cropped).</span></figcaption>
+  </figure>
+
+  <!-- 1. Accroche émotion -->
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">The same words, two very different parties</h2>
+    <div class="accroche">
+      <figure>
+        <div class="invit a f-peur" role="img" aria-label="Happy birthday Lea, written in a dripping font, dark red on a black background">Happy birthday Lea!</div>
+        <figcaption>Invitation A</figcaption>
+      </figure>
+      <figure>
+        <div class="invit b f-fete" role="img" aria-label="Happy birthday Lea, written in a round font, orange and blue on a yellow background">Happy <span>birthday</span> Lea!</div>
+        <figcaption>Invitation B</figcaption>
+      </figure>
+      <p class="question">Which party would you like to go to? The words are <strong>exactly the same</strong>. Only the <strong>font</strong> (the shape of the letters) has changed… and yet invitation A is almost scary! Typography is the art of choosing and arranging letters.</p>
+    </div>
+  </section>
+
+  <!-- 2. L'essentiel -->
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">The 4 font families</h2>
+    <p class="lead">There are thousands of fonts, but almost all of them fit into <strong>4 families</strong>. Each family makes us feel something.</p>
+    <div class="cartes">
+      <article class="carte famille">
+        <h3><b>1</b> Serif</h3>
+        <span class="ech f-serif">Hello</span>
+        <p>The letters have little “feet” at the end of their strokes. You find them in books and newspapers.</p>
+        <p class="emo">Feeling: <strong>serious, tradition, elegance</strong></p>
+      </article>
+      <article class="carte famille">
+        <h3><b>2</b> Sans serif</h3>
+        <span class="ech f-sans">Hello</span>
+        <p>Simple letters, with no feet. Very easy to read, especially on a screen. It is the font of this website!</p>
+        <p class="emo">Feeling: <strong>modern, clear, neutral</strong></p>
+      </article>
+      <article class="carte famille">
+        <h3><b>3</b> Script</h3>
+        <span class="ech f-script">Hello</span>
+        <p>It imitates handwriting. Keep it for a short title or a signature.</p>
+        <p class="emo">Feeling: <strong>softness, closeness, personal emotion</strong></p>
+      </article>
+      <article class="carte famille">
+        <h3><b>4</b> Decorative</h3>
+        <span class="ech"><span class="f-fete">Hello</span> <span class="f-peur">Hello</span></span>
+        <p>Original shapes, sometimes very surprising. Only for one word or a title.</p>
+        <p class="emo">Feeling: <strong>very strong</strong> (party, fear, childhood…)</p>
+      </article>
+    </div>
+
+    <h3>Hierarchy: what we read first</h3>
+    <p>To guide the reader, we play with <strong>size</strong> and <strong>weight</strong> (how thick the letters are). The eye first reads what is biggest and boldest.</p>
+    <div class="hier" aria-label="Example of hierarchy: a title, a subtitle, a text, a source">
+      <span class="h1">Save water</span>
+      <span class="h2">1 person in 4 has no safe drinking water</span>
+      <span class="h3">Turning off the tap while brushing your teeth saves up to 12 litres of water.</span>
+      <span class="h4">Source: to be given in your infographic</span>
+    </div>
+
+    <h3>3 rules to be readable</h3>
+    <div class="regles">
+      <div><b>2 fonts at most</b>One for titles, one for text. More than that, and the poster looks messy.</div>
+      <div><b>No long difficult texts</b>CAPITALS, <em>italics</em> and decorative fonts tire the eyes in a long text.</div>
+      <div><b>Big enough, enough contrast</b>Remember group 1 of the conceptual activity: on a poster, at least 72 points for a title, 36 for the text.</div>
+    </div>
+  </section>
+
+  <!-- 3. À écrire dans le cahier -->
+  <section id="a-ecrire" data-menu="Notebook" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>✏️</i> Write in your notebook</p>
+    <div class="cahier">
+      <h3 id="t-cahier">Chapter 2 · Typography</h3>
+      <p>There are 4 font families: <strong>serif, sans serif, script and decorative</strong>. Each one makes us feel something (seriousness, modernity, softness, party…).</p>
+      <p>To create a <strong>hierarchy</strong>, I play with size and weight: the most important is the biggest and boldest.</p>
+      <p>Golden rule: <strong>2 fonts at most</strong>, and a readable font for the text.</p>
+    </div>
+  </section>
+
+  <!-- 4. Exercices sur le site -->
+  <section id="exercices" data-menu="Exercises" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Online exercises</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+
+    <div class="exo" data-type="associer" data-options="Serif|Sans serif|Script|Decorative" data-explication="You can recognise the 4 families.">
+      <p class="q">1. Which family does each font belong to?</p>
+      <ol>
+        <li data-reponse="Script"><span class="ech f-script">Thank you so much</span></li>
+        <li data-reponse="Serif"><span class="ech f-serif">Thank you so much</span></li>
+        <li data-reponse="Decorative"><span class="ech f-peur">Thank you so much</span></li>
+        <li data-reponse="Sans serif"><span class="ech f-sans">Thank you so much</span></li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="qcm" data-explication="A safety message must be read quickly and from far away: a bold sans serif font, nothing fancy.">
+      <p class="q">2. For a “Caution: slippery floor” sign in a corridor, which font should you choose?</p>
+      <div class="choix">
+        <button data-indice="It catches the eye, but it looks like a horror film and is hard to read from far away."><span class="ech f-peur">Caution: slippery floor</span>A</button>
+        <button data-indice="Pretty, but handwriting is slow to read. Here, people must understand in one second."><span class="ech f-script">Caution: slippery floor</span>B</button>
+        <button data-ok><span class="ech f-sans" style="font-weight:700">Caution: slippery floor</span>C</button>
+      </div>
+    </div>
+
+    <div class="exo" data-type="qcm" data-explication="Handwriting gives the feeling of a personal message, written from the heart.">
+      <p class="q">3. A card to say thank you to your grandmother: which font feels the softest?</p>
+      <div class="choix">
+        <button data-indice="This technical font feels cold, like a computer message."><span class="ech f-mono">Thank you Grandma</span>A</button>
+        <button data-ok><span class="ech f-script" style="font-size:1.7rem">Thank you Grandma</span>B</button>
+        <button data-indice="It is rather scary! That is not the emotion we want."><span class="ech f-peur">Thank you Grandma</span>C</button>
+      </div>
+    </div>
+
+    <div class="exo" data-type="ordre" data-explication="From most to least important: that is the hierarchy.">
+      <p class="q">4. Put the texts of an infographic in order of hierarchy: from the biggest (read first) to the smallest.</p>
+      <ol>
+        <li>The title: “Save water”</li>
+        <li>The key figure: “1 person in 4 has no safe drinking water”</li>
+        <li>The explanation text</li>
+        <li>The source</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="vraifaux">
+      <p class="q">5. True or false?</p>
+      <ol>
+        <li data-reponse="faux" data-explication="With more than 2 fonts, the poster looks messy and is hard to read.">The more different fonts you use, the better the poster.</li>
+        <li data-reponse="vrai" data-explication="In capitals, all words have the same rectangle shape: the eye recognises them more slowly.">A long text in CAPITALS is harder to read.</li>
+        <li data-reponse="faux" data-explication="Script is for short titles only: in a long text, it tires the eyes.">A script font is ideal for a long paragraph.</li>
+        <li data-reponse="vrai" data-explication="Bold creates a hierarchy: it draws the eye to what matters.">Bold is used to make important words stand out.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Exercice dans le cahier -->
+  <section id="exercice-cahier" data-menu="Notebook exercise" class="bloc" aria-labelledby="t-cahier2">
+    <p class="etiquette"><i>📓</i> Notebook exercise</p>
+    <h2 id="t-cahier2">My first name in three emotions</h2>
+    <div class="consigne">
+      <ol>
+        <li>Write your first name <strong>3 times</strong>, large, on three lines.</li>
+        <li>Line 1: a <strong>happy</strong> first name. Line 2: an <strong>angry</strong> first name. Line 3: a <strong>scared</strong> first name.</li>
+        <li>Invent the shape of the letters: thick or thin, round or sharp, straight or slanted, close together or spaced out…</li>
+        <li>Next to each line, write the closest <strong>family</strong> and explain your choice in one sentence.</li>
+      </ol>
+      <p><strong>Test:</strong> hide the words “happy”, “angry” and “scared”, then show your names to a classmate. Can they find the three emotions?</p>
+    </div>
+  </section>
+
+  <!-- 6. Pour aller plus loin -->
+  <section id="plus-loin" data-menu="Going further" class="bloc">
+    <details class="loin">
+      <summary><span>🚀</span> Going further</summary>
+      <div class="dedans">
+        <p><strong>Line spacing and letter spacing</strong>: the space between lines and between letters also changes how we read.</p>
+        <div class="demo-espace">
+          <p style="line-height:1.05;letter-spacing:-.03em">Tight text: the lines almost touch, we feel crowded and it is hard to read.</p>
+          <p style="line-height:1.9;letter-spacing:.03em">Airy text: the lines breathe, it is easy to read and we feel calm.</p>
+        </div>
+        <p><strong>Font rights</strong>: a font is a creation, it has an author. For your projects, choose <strong>free</strong> fonts (for example on Google Fonts) or those already in Canva and Word.</p>
+        <p><strong>A font for better reading</strong>: the <em class="f-atk">Atkinson Hyperlegible</em> font was designed for people with low vision. Compare its letters <span class="f-atk" style="font-size:1.3rem">I l 1</span>: they do not look alike, so they are never confused.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> name and recognise the 4 font families;</label>
+    <label><input type="checkbox"> choose a font according to the emotion to convey;</label>
+    <label><input type="checkbox"> create a hierarchy with size and weight;</label>
+    <label><input type="checkbox"> apply the rule of 2 fonts at most.</label>
+    <p><em>Remember: a font is read… and felt.</em></p>
+    <div class="suite"></div>
+  </section>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+</body>
+</html>

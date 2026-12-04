@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2. Cross-referenced tables · Design MYP 4 · Legacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.croise h4{margin:0 0 6px}.croise tr.allume td{background:#FFF3D6;font-weight:600}.croise .t-quest tr:hover td{background:#EEF3FB}
+mark{background:#FFE08A;padding:0 .2em;border-radius:3px}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design MYP 4 · Legacy · about 1 h 30</p>
+      <h1>Organising data: <span>cross-referenced tables</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="2"></nav>
+<main class="chapitre">
+
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-commencer">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-commencer">One big table is simple… until when?</h2>
+
+    <p class="lead">For your quiz, you will write down dozens of questions about the characters in the novel. The easiest way seems to be <strong>one big table</strong>: one row per question, with everything we know about the character. Look what happens after a few rows:</p>
+    <table class="journal"><thead><tr><th>Question</th><th>Right answer</th><th>Character</th><th>Species</th><th>Represents</th></tr></thead><tbody><tr><td>Who changes the rules on the wall at night?</td><td>Squealer</td><td>Squealer</td><td>pig</td><td>propaganda</td></tr><tr><td>Who talks to the animals to convince them?</td><td>Squealer</td><td><mark>Squeeler</mark></td><td>pig</td><td>propaganda</td></tr><tr><td>Which figure does Squealer read out?</td><td>…</td><td>Squealer</td><td><mark>horse</mark></td><td><mark>Stalin</mark></td></tr></tbody></table>
+    <p class="consigne large">Find the <strong>three mistakes</strong> highlighted. Why did they appear? What would you have to correct if you learned something new about Squealer?</p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">One piece of information, one place only</h2>
+    <ol class="mode-emploi">
+      <li><b>One table per “thing”</b>A Characters sheet, a Questions sheet: each one describes only one kind of thing.</li>
+      <li><b>One key per row</b>Each row has a unique identifier (P1, Q1…) that never changes: this is the key.</li>
+      <li><b>Link with the key</b>The question does not copy the character: it only stores its identifier (P3).</li>
+      <li><b>Cross-reference</b>A formula fetches the information from the other table using the key.</li>
+    </ol>
+  </section>
+
+  <section id="deux-tableaux" data-menu="Two linked tables" data-niveau="2" class="bloc" aria-labelledby="t-deux-tableaux">
+    <h3 id="t-deux-tableaux" style="font-size:1.35rem">1 · Two tables linked by a key</h3>
+
+    <p>Click a row in the <strong>Questions</strong> table: the matching character's row lights up in the <strong>Characters</strong> table. This is exactly what the <code>XLOOKUP</code> formula does.</p>
+    <div class="duo croise">
+      <div><h4>“Questions” sheet</h4><table class="journal t-quest"><thead><tr><th>QuestionID</th><th>Question</th><th>Right answer</th><th>CharacterID</th></tr></thead><tbody><tr><td>Q1</td><td>Who changes the rules on the barn wall at night?</td><td>Squealer</td><td>P3</td></tr><tr><td>Q2</td><td>Which slogan do the sheep repeat?</td><td>Four legs good, two legs bad!</td><td>P6</td></tr><tr><td>Q3</td><td>Who is blamed for every misfortune after being driven out?</td><td>Snowball</td><td>P2</td></tr><tr><td>Q4</td><td>What is Boxer's motto?</td><td>I will work harder</td><td>P5</td></tr><tr><td>Q5</td><td>Which historical figure does Napoleon represent?</td><td>Stalin</td><td>P1</td></tr></tbody></table></div>
+      <div><h4>“Characters” sheet</h4><table class="journal t-perso"><thead><tr><th>CharacterID</th><th>Name</th><th>Species</th><th>Represents</th></tr></thead><tbody><tr><td>P1</td><td>Napoleon</td><td>pig</td><td>Stalin</td></tr><tr><td>P2</td><td>Snowball</td><td>pig</td><td>Trotsky</td></tr><tr><td>P3</td><td>Squealer</td><td>pig</td><td>the regime's propaganda</td></tr><tr><td>P4</td><td>Old Major</td><td>pig</td><td>Karl Marx</td></tr><tr><td>P5</td><td>Boxer</td><td>horse</td><td>the workers</td></tr></tbody></table></div>
+    </div>
+    <p class="prose" id="explique-croise" aria-live="polite">👆 Choose a question.</p>
+  </section>
+
+  <section id="formule" data-menu="The XLOOKUP formula" data-niveau="2" class="bloc" aria-labelledby="t-formule">
+    <h3 id="t-formule" style="font-size:1.35rem">2 · The formula that cross-references the tables</h3>
+
+    <p>In the Questions sheet, in column E, we want to show the character's name without copying it:</p>
+    <pre class="code"><code>=XLOOKUP(D2,Characters!A:A,Characters!B:B)</code></pre>
+    <table class="journal"><thead><tr><th>Part</th><th>What it means</th></tr></thead><tbody><tr><td><code>D2</code></td><td>the key I am looking for (for example P3)</td></tr><tr><td><code>Characters!A:A</code></td><td>where to look for it: the identifier column of the Characters sheet</td></tr><tr><td><code>Characters!B:B</code></td><td>what I want to get back: the name column</td></tr></tbody></table>
+    <p class="prose">💡 If we correct “Squealer” just once in the Characters sheet, <strong>all</strong> the questions are up to date. On an older version of Excel, use <code>VLOOKUP(D2,Characters!A:D,2,FALSE)</code>. (On a computer set to French, Excel uses semicolons: <code>;</code>.)</p>
+  </section>
+
+  <section id="fichier" data-menu="The starter file" data-niveau="2" class="bloc" aria-labelledby="t-fichier">
+    <h3 id="t-fichier" style="font-size:1.35rem">3 · The starter file</h3>
+
+    <p>Download the workbook <a href="files/animal-farm-starter.xlsx" download>animal-farm-starter.xlsx</a>. The “All-in-one” sheet is badly organised on purpose: it is up to you to split it into two linked sheets.</p>
+  </section>
+
+  <section id="a-ecrire" data-menu="Notebook" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> Write in your notebook</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">Cross-referenced tables</h3>
+      <ul>
+        <li>One single big table creates <strong>duplicates</strong> and <strong>contradictions</strong>.</li>
+        <li>Rule: <strong>one table per kind of thing</strong>, <strong>each piece of information in one place only</strong>.</li>
+        <li>The <strong>key</strong> (identifier) is unique for each row and never changes.</li>
+        <li><code>XLOOKUP(key, column to search, column to return)</code> cross-references two tables.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Online exercises" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Online exercises</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="qcm" data-explication="For the computer, two different texts = two different characters.">
+        <p class="q">Why is “Squeeler” (misspelt) a problem?</p>
+        <div class="choix"><button>It is an unimportant spelling mistake</button><button data-ok>The computer thinks it is another character</button><button>Excel refuses to write it</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">True or false?</p>
+        <ol>
+          <li data-reponse="faux" data-explication="The key is unique: that is what lets you find a row without any doubt.">Two characters can have the same key.</li>
+          <li data-reponse="faux" data-explication="A name can be misspelt or change; we prefer an identifier (P1, P2…).">A character's name can safely be used as a key.</li>
+          <li data-reponse="vrai" data-explication="That is the whole point.">With two linked tables, a correction is made in one place only.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="associer" data-options="Characters|Questions" data-explication="">
+        <p class="q">Which sheet does each piece of information belong in?</p>
+        <ol>
+          <li data-reponse="Characters">Boxer's species</li>
+          <li data-reponse="Questions">The right answer to Q4</li>
+          <li data-reponse="Characters">What Napoleon represents</li>
+          <li data-reponse="Questions">The wording of a question</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="We search using the key.">
+        <p class="q">In <code>=XLOOKUP(D2,Characters!A:A,Characters!B:B)</code>, what does D2 contain?</p>
+        <div class="choix"><button>The character's name</button><button data-ok>The character's key (P3…)</button><button>The right answer</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Notebook exercise" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Notebook exercise</p>
+    <h2 id="t-cahier">Splitting the badly organised table</h2>
+    <div class="consigne">
+      <ol>
+        <li>Open the starter file and find <strong>all</strong> the repeated information.</li>
+        <li>Create a <strong>Characters</strong> sheet (one row per character, with its key P1, P2…) and a <strong>Questions</strong> sheet (with the CharacterID column).</li>
+        <li>In Questions, add a “Character name” column calculated with <code>XLOOKUP</code>.</li>
+        <li>Correct a name in Characters and check that all the questions change. Write down what you observe.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Going further</p>
+    <details class="loin">
+      <summary id="t-loin">What if a question is about two characters?</summary>
+      <div class="dedans"><p>“Who drives Snowball away?” is about Napoleon <em>and</em> Snowball. One CharacterID column is no longer enough. Keep this question in mind: chapter 3 gives the solution (the link table).</p></div>
+    </details>
+    <details class="loin">
+      <summary>Pivot tables</summary>
+      <div class="dedans"><p>Insert &gt; PivotTable counts the questions by theme or by character in a few clicks: useful to check that your quiz is balanced.</p></div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> explain why one single table creates mistakes;</label>
+    <label><input type="checkbox"> organise data in two tables linked by a key;</label>
+    <label><input type="checkbox"> use XLOOKUP to cross-reference two tables.</label>
+    <p><em>Remember: each piece of information in one place, and keys to link the tables.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+<script>
+(function(){
+  var q = document.querySelectorAll('.t-quest tbody tr'), p = document.querySelectorAll('.t-perso tbody tr'), out = document.getElementById('explique-croise');
+  q.forEach(function(tr){
+    tr.tabIndex = 0; tr.style.cursor = 'pointer';
+    function choisir(){
+      var cle = tr.cells[3].textContent.trim(), trouve = null;
+      q.forEach(function(x){ x.classList.toggle('allume', x === tr); });
+      p.forEach(function(x){ var ok = x.cells[0].textContent.trim() === cle; x.classList.toggle('allume', ok); if(ok) trouve = x; });
+      out.innerHTML = trouve ? 'Question <b>' + tr.cells[0].textContent + '</b> contains the key <b>' + cle + '</b>. In Characters, key ' + cle + ' gives <b>' + trouve.cells[1].textContent + '</b> (' + trouve.cells[2].textContent + ', represents ' + trouve.cells[3].textContent + ').'
+                         : 'Key <b>' + cle + '</b> is not in this part of the Characters table.';
+    }
+    tr.addEventListener('click', choisir);
+    tr.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); choisir(); } });
+  });
+})();
+</script>
+</body>
+</html>

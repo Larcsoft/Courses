@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project · C. Creating the solution · Legacy · Design MYP 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.rail li{position:relative;padding:44px 10px 8px 10px;font-size:.92rem;border-radius:10px;background:var(--paper)}
+.rail li b.n{position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.rail li[aria-current]{outline:3px solid var(--accent);background:var(--accent-soft)}
+.rail a,.rail span.dans-sites{font-weight:700;color:inherit;text-decoration:none;display:block}
+.rail small{display:block;color:var(--muted);font-weight:400}
+.objectifs{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden;font-size:.96rem}
+.objectifs th,.objectifs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.objectifs th{background:#204394;color:#fff}
+.objectifs td:first-child{font-family:"Roboto Mono",monospace;font-weight:700;white-space:nowrap}
+.pas{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
+.pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.pas h3{margin:0}
+.pas p{margin:0}
+.modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
+.modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.modele table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+.modele th,.modele td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.modele th{background:#EEF1F8}
+.modele td.v{height:1.8em}
+.piege{font-size:.95rem;background:#FFF4E0;border-left:5px solid #E07B12;border-radius:8px;padding:8px 12px}
+.ailleurs{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;border-top:6px solid #0E87B5}
+.ailleurs .contexte{background:#E6F4FA;border-radius:10px;padding:8px 12px;font-size:.95rem}
+.ailleurs h3{margin:.4rem 0 0}
+.ailleurs table{border-collapse:collapse;width:100%;font-size:.92rem}
+.ailleurs th,.ailleurs td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ailleurs th{background:#EEF1F8}
+.ailleurs summary{cursor:pointer;font-weight:700;color:#0E5F80}
+details.ailleurs{border-top:0;border-left:6px solid #0E87B5}
+details.ailleurs[open] summary{margin-bottom:6px}
+.officiel{font-size:.92rem;color:var(--muted);font-style:italic;margin:0}
+.lettre{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px 20px;border-left:6px solid #204394;display:grid;gap:8px}
+.lettre p{margin:0}
+.lettre .de{font-size:.9rem;color:var(--muted)}
+.tache{display:grid;gap:12px}
+.arret{display:grid;gap:12px;background:#EAF0FB;border-radius:var(--r);padding:16px 18px;border:2px solid #204394}
+.arret>p{margin:0}
+.tache>p{margin:0}
+.ailleurs pre{background:var(--paper);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.88rem;margin:0}
+.diapos,.liste-ctrl,.etapes-projet li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
+.diapos h3,.liste-ctrl h3{margin:0 0 6px}
+.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
+.diapos{border-left:5px solid #F2B705}
+.liste-ctrl{display:grid;gap:8px}
+.liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
+.liste-ctrl .prog{font-family:"Roboto Mono",monospace;font-size:.85rem;color:var(--muted)}
+.liste-ctrl.fini{background:#E5F4EA}
+.rappel{font-size:.95rem;color:var(--muted)}
+.rappel a{font-weight:600}
+.sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
+.sommative h3{margin:0 0 4px;color:#fff}
+.etapes-projet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.etapes-projet li{display:grid;gap:6px;border-top:6px solid #204394}
+.etapes-projet li:nth-child(2){border-top-color:#0E87B5}.etapes-projet li:nth-child(3){border-top-color:#E07B12}.etapes-projet li:nth-child(4){border-top-color:#B88700}
+.etapes-projet h3{margin:0}
+.etapes-projet ul{margin:0;padding-left:1.2rem;font-size:.95rem}
+.etapes-projet a,.etapes-projet .dans-sites{font-weight:700}
+#intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+#intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
+#intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
+.suite-projet{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.suite-projet a,.suite-projet .dans-sites{background:#204394;color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;text-decoration:none}
+.suite-projet .dans-sites{background:transparent;color:#204394;border:2px solid #204394}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="projet"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design MYP 4 · Legacy · Project</p>
+      <h1>C. <span>Creating the solution</span></h1>
+    </div>
+  </div>
+</header>
+<div class="avec-sections">
+<nav class="sections"></nav>
+<main class="chapitre projet">
+<nav class="rail" aria-label="The project pages"><ol><li><b class="n">★</b><a class="hors-sites" href="project.html">The project</a><span class="dans-sites">page “Project · Home”</span><small>the letter, the steps</small></li><li><b class="n">A</b><a class="hors-sites" href="project-a.html">Inquiring and analysing</a><span class="dans-sites">page “Project · A”</span><small>problem, research, brief</small></li><li><b class="n">B</b><a class="hors-sites" href="project-b.html">Developing ideas</a><span class="dans-sites">page “Project · B”</span><small>specification, ideas, choice</small></li><li aria-current="page"><b class="n">C</b><a class="hors-sites" href="project-c.html">Creating the solution</a><span class="dans-sites">page “Project · C”</span><small>plan, database, game</small></li><li><b class="n">D</b><a class="hors-sites" href="project-d.html">Evaluating</a><span class="dans-sites">page “Project · D”</span><small>tests, success, reading club</small></li></ol></nav>
+
+  <p class="lead">You build your database, then your game, <strong>following your plan</strong>. When reality forces you to change something, you write it down: an explained change counts as much as a successful game.</p>
+
+  <section id="c-i" data-menu="C.i · My logical plan" class="bloc tache" aria-labelledby="t-c-i">
+    <p class="etiquette"><i>🛠️</i> C. Creating the solution</p>
+    <h2 id="t-c-i">C.i · My logical plan</h2>
+    <p class="officiel">Strand C.i of the design cycle: Construct a logical plan, which describes the efficient use of time and resources, sufficient for peers to be able to follow to create the solution.</p>
+    <p>Two parts, to write <strong>before</strong> programming:</p>
+<ol><li><strong>Your game's algorithm</strong>, as pseudo-code or a flowchart: variables, loop, condition, randomness (<a class="hors-sites" href="09-game-loop.html">chapter 9</a><span class="dans-sites">chapter 9 · Game loop</span>).</li>
+<li><strong>The production plan</strong>: the steps in order, the tool, the planned time. Someone else must be able to follow it.</li></ol>
+    <div class="modele"><span class="ct">✍️ Template to copy into my portfolio</span><table><thead><tr><th>Step</th><th>Tool</th><th>Planned time</th><th>Done on</th><th>Actual time</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
+    <details class="ailleurs"><summary>💡 Sena and Komi's example</summary><pre>score ← 0
+repeat 10 times
+    item ← a random waste item from the database
+    show the photo of the item
+    wait for the bin tapped
+    if bin tapped = right bin
+        score ← score + 1
+    show the explanation
+show the score</pre></details>
+  </section>
+  <section id="c-ii" data-menu="C.ii · I build my database and my game" class="bloc tache" aria-labelledby="t-c-ii">
+    <p class="etiquette"><i>🛠️</i> C. Creating the solution</p>
+    <h2 id="t-c-ii">C.ii · I build my database and my game</h2>
+    <p class="officiel">Strand C.ii of the design cycle: Demonstrate excellent technical skills when making the solution.</p>
+    <p>Work in this order: the database first, then the game. A game without a database does not meet the client's request.</p>
+<table class="objectifs"><thead><tr><th>Part</th><th>What is expected</th></tr></thead><tbody>
+<tr><td>The database</td><td>Tables, keys, relationships in Access; at least <strong>12 questions</strong> with their source, marked as checked; a query that selects the questions (<a class="hors-sites" href="04-access.html">chapter 4</a><span class="dans-sites">chapter 4 · Access</span>).</td></tr>
+<tr><td>The game</td><td>Access quiz, Thunkable app, Python program or board game with cards printed from Access; the questions come <strong>from the database</strong> (<a class="hors-sites" href="10-online-database.html">chapter 10</a><span class="dans-sites">chapter 10 · Online database</span>).</td></tr>
+<tr><td>3D (if your game has some)</td><td>A character pawn with its key engraved, or the wheel of chance (<a class="hors-sites" href="11-animals-3d.html">chapter 11</a><span class="dans-sites">chapter 11 · Animals in 3D</span>).</td></tr></tbody></table>
+    
+    <p class="piege">⚠️ Personal data has no place in your game: nicknames only, free or own images, with their author.</p>
+    
+  </section>
+  <section id="c-iii" data-menu="C.iii · I follow my plan" class="bloc tache" aria-labelledby="t-c-iii">
+    <p class="etiquette"><i>🛠️</i> C. Creating the solution</p>
+    <h2 id="t-c-iii">C.iii · I follow my plan</h2>
+    <p class="officiel">Strand C.iii of the design cycle: Follow the plan to create the solution, which functions as intended.</p>
+    <p>At the end of each lesson, compare what you did with your plan and record each <strong>difference from your design</strong>: what changed and why. Your game must work <strong>from the start to the end of a game</strong>.</p>
+    <div class="modele"><span class="ct">✍️ Template to copy into my portfolio</span><table><thead><tr><th>Date</th><th>What changed</th><th>Why</th><th>Constraint concerned</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
+    <details class="ailleurs"><summary>💡 Sena and Komi's example</summary><p>“I replaced typing the bin name with four coloured buttons: the pupils typed “plastik” and the quiz said “Wrong” (audience constraint).”</p></details>
+  </section>
+
+  <section id="arret" data-menu="Checkpoint" class="bloc arret" aria-labelledby="t-arret">
+    <p class="etiquette"><i>🛑</i> Checkpoint · end of criterion C</p>
+    <h2 id="t-arret">Before you move on</h2>
+    <p>Check your C with this quick test, then your checklist.</p>
+    <div class="exo" data-type="vraifaux"><p class="q">Good practice or not?</p><ol><li data-reponse="faux" data-explication="The questions must come from your database.">I write my questions directly in the program, it's faster.</li><li data-reponse="vrai" data-explication="That is what lets you follow and adjust the plan.">My plan says how much time I plan for each step.</li><li data-reponse="vrai" data-explication="A justified change is evidence for C.">I changed the button colours and wrote down why.</li><li data-reponse="faux" data-explication="Nicknames only.">My leaderboard shows the players' first and last names.</li></ol></div>
+    <div class="diapos">
+      <h3>🖼️ In my portfolio (one slide per aspect)</h3>
+      <ul>
+        <li>Slide “My logical plan” (algorithm + production plan)</li>
+        <li>Slide “My database” (screenshots of tables, relationships, query)</li>
+        <li>Slide “My game” (screenshots at 2 or 3 moments)</li>
+        <li>Slide “My justified changes”</li>
+      </ul>
+    </div>
+    <div class="liste-ctrl">
+      <h3>✅ My checklist <span class="prog"></span></h3>
+      <label><input type="checkbox"> <span>My logical plan is <strong>written before</strong> programming, with planned times.</span></label>
+      <label><input type="checkbox"> <span>My database has at least <strong>12 questions</strong> with a source, and the game's questions come <strong>from the database</strong>.</span></label>
+      <label><input type="checkbox"> <span>My game <strong>works</strong> from the start to the end of a game.</span></label>
+      <label><input type="checkbox"> <span>No <strong>personal data</strong>; free or own images.</span></label>
+      <label><input type="checkbox"> <span>I recorded at least <strong>two changes</strong> with their reason.</span></label>
+    </div>
+    <p class="rappel">🔁 Need a reminder? <a class="hors-sites" href="04-access.html">chapter 4</a><span class="dans-sites">chapter 4 · Access</span>, <a class="hors-sites" href="09-game-loop.html">chapter 9</a><span class="dans-sites">chapter 9 · Game loop</span>, <a class="hors-sites" href="10-online-database.html">chapter 10</a><span class="dans-sites">chapter 10 · Online database</span>, <a class="hors-sites" href="11-animals-3d.html">chapter 11</a><span class="dans-sites">chapter 11 · Animals in 3D</span>.</p>
+  </section>
+<nav class="suite-projet" aria-label="Next page"><a class="hors-sites" href="project-b.html">← Developing ideas</a><span class="dans-sites">← page “Project · B”</span><a class="hors-sites" href="project-d.html">Evaluating →</a><span class="dans-sites">page “Project · D” →</span></nav>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/exercices.js"></script>
+
+<script>
+/* Les checklists comptent les cases cochées (rien n'est enregistré) */
+document.querySelectorAll(".liste-ctrl").forEach(function(l){
+  var c = l.querySelectorAll("input"), p = l.querySelector(".prog");
+  function maj(){ var n = [].filter.call(c, function(x){ return x.checked; }).length;
+    p.textContent = n + " / " + c.length; l.classList.toggle("fini", n === c.length); }
+  l.addEventListener("change", maj); maj();
+});
+</script>
+</body>
+</html>
