@@ -14,9 +14,12 @@ avec les termes habituels de l'IB. On traduit ; on ne change pas le contenu.
 | MYP-3 « Cinema and heroes » | — | autre fil (à partir de la branche PEI-3 `claude/project-thread-4yiqeu`, version « mission rover ») | en cours ailleurs |
 | MYP-4 « Legacy » | en/myp4/database-game/ | **en ligne** (main) | cours 1-11, présentation, activité conceptuelle, projet (ancienne page unique) |
 
-En cours (2026-12-04) : remplacer la page Projet unique des MYP-1, 2 et 4 par **une page d'accueil + une page par critère A, B, C, D**,
-traduites des nouvelles pages PEI (branche `claude/project-thread-0whil8`, module `outils/generation/projet_criteres.py`).
-Pages anglaises : project.html, project-a.html … project-d.html.
+Pages Projet « accueil + une page par critère » (project.html, project-a.html … project-d.html), traduites des pages PEI
+(générateur `outils/generation/projet_criteres.py`) avec `outils/traduction-myp/projet/tp.py` :
+- MYP-2 : fait (liste `projet/myp2.py`, source fr/pei2/sites-web/projet*.html de main), sur la branche, pas sur main.
+- MYP-1 et MYP-4 : confiés à un autre fil (« Enrichir les pages Projet U3&4 »). Une traduction MYP-1 existe déjà : `projet/myp1.py`
+  (faite sur les pages PEI-1 de la branche 0whil8 ; à revérifier si les pages FR ont changé) ; résultat dans /mnt/project-files/myp-reprise/projet-myp1-traduit/.
+- Quand une page FR change : `python3 tp.py x myp2 <dossier des 5 pages FR>` montre la liste ; corriger `myp2.py` (même ordre), puis `tp.py a`.
 
 ## Règles de Pat (à respecter)
 - Rien sur `main` sans l'accord explicite de Pat. Le workflow « Publier le site » publie main sur GitHub Pages.
