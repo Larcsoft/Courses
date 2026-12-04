@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3. Colour · Design MYP 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Styles communs : à modifier une seule fois pour toutes les pages -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<!-- Intégrée dans Google Sites : le menu de Sites remplace le menu horizontal -->
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+
+.roue{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:center}
+.roue svg{width:100%;height:auto}
+.emos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.emos div{border-radius:12px;padding:12px;color:#fff;font-weight:500;line-height:1.35}
+.emos b{display:block;font-family:var(--f-display);font-size:1.1rem}
+.emos .clair{color:#1B1F2E}
+.nuance{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:0 var(--r) var(--r) 0;padding:12px 16px}
+.contraste{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.contraste div{border-radius:12px;padding:16px;font-weight:700;font-size:1.1rem;box-shadow:var(--ombre)}
+.contraste small{display:block;font-weight:500;font-size:.85rem;margin-top:4px}
+.testeur{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px;display:grid;gap:12px}
+.testeur .reglages{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.testeur label{display:flex;gap:8px;align-items:center;font-weight:500}
+.testeur input[type=color]{width:48px;height:36px;border:0;padding:0;background:none;cursor:pointer}
+.testeur .apercu{border-radius:12px;padding:20px;font-size:1.3rem;font-weight:700;text-align:center}
+.testeur .verdict{font-weight:700}
+.palette{display:flex;gap:6px;justify-content:center}
+.palette i{width:34px;height:34px;border-radius:8px;display:block}
+
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design MYP 1 · Expression of emotions · about 1 h</p>
+      <h1><span>Colour</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="3"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">Which one makes you want to go in?</h2>
+    <div class="accroche">
+      <figure>
+        <svg viewBox="0 0 200 150" role="img" aria-label="School nurse poster in bright red and black">
+          <rect width="200" height="150" fill="#111"/><rect x="0" y="110" width="200" height="40" fill="#D7261E"/>
+          <rect x="88" y="28" width="24" height="64" fill="#D7261E"/><rect x="68" y="48" width="64" height="24" fill="#D7261E"/>
+          <text x="100" y="137" text-anchor="middle" font-family="Roboto, sans-serif" font-weight="700" font-size="18" fill="#111">NURSE</text>
+        </svg>
+        <figcaption>Poster A</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 150" role="img" aria-label="School nurse poster in light blue and soft green">
+          <rect width="200" height="150" fill="#E3F2FA"/><rect x="0" y="110" width="200" height="40" fill="#5DB98A"/>
+          <rect x="88" y="28" width="24" height="64" rx="6" fill="#5DB98A"/><rect x="68" y="48" width="64" height="24" rx="6" fill="#5DB98A"/>
+          <text x="100" y="137" text-anchor="middle" font-family="Roboto, sans-serif" font-weight="700" font-size="18" fill="#fff">NURSE</text>
+        </svg>
+        <figcaption>Poster B</figcaption>
+      </figure>
+      <p class="question">Same drawing, same words… but poster A makes us think of an emergency, almost a danger, and poster B is <strong>reassuring</strong>. Only the <strong>colours</strong> have changed. Colour is often the first thing the eye notices, even before shapes and words.</p>
+    </div>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">The colour wheel</h2>
+    <div class="roue">
+      <svg viewBox="-110 -110 220 220" role="img" aria-label="Colour wheel: red, orange, yellow, green, blue, purple">
+        <g stroke="#fff" stroke-width="3">
+          <path d="M0 0 L0 -100 A100 100 0 0 1 86.6 -50 Z" fill="#E4412B"/>
+          <path d="M0 0 L86.6 -50 A100 100 0 0 1 86.6 50 Z" fill="#F28C1E"/>
+          <path d="M0 0 L86.6 50 A100 100 0 0 1 0 100 Z" fill="#F2C705"/>
+          <path d="M0 0 L0 100 A100 100 0 0 1 -86.6 50 Z" fill="#3BA55C"/>
+          <path d="M0 0 L-86.6 50 A100 100 0 0 1 -86.6 -50 Z" fill="#1F6FC5"/>
+          <path d="M0 0 L-86.6 -50 A100 100 0 0 1 0 -100 Z" fill="#7B4BB0"/>
+        </g>
+        <circle r="30" fill="#fff"/>
+        <g font-family="Roboto, sans-serif" font-weight="700" font-size="11" text-anchor="middle" fill="#fff">
+          <text x="38" y="-62">red</text><text x="72" y="4">orange</text><text x="36" y="70" fill="#1B1F2E">yellow</text>
+          <text x="-38" y="70">green</text><text x="-70" y="4">blue</text><text x="-38" y="-62">purple</text>
+        </g>
+      </svg>
+      <div style="display:grid;gap:10px">
+        <p>The <strong>primary colours</strong> are <strong>red</strong>, <strong>yellow</strong> and <strong>blue</strong>.</p>
+        <p>By mixing them two by two, we get the <strong>secondary colours</strong>: red + yellow = <strong>orange</strong>, yellow + blue = <strong>green</strong>, blue + red = <strong>purple</strong>.</p>
+        <p>On one side of the wheel are the <strong>warm colours</strong> (red, orange, yellow); on the other, the <strong>cool colours</strong> (green, blue, purple).</p>
+      </div>
+    </div>
+
+    <h3>Colours and emotions</h3>
+    <div class="emos">
+      <div style="background:#D7261E"><b>Red</b>energy, love, anger, danger</div>
+      <div style="background:#E07B12"><b>Orange</b>joy, warmth, enthusiasm</div>
+      <div class="clair" style="background:#F2C705"><b>Yellow</b>sun, cheerfulness, attention</div>
+      <div style="background:#2E8B57"><b>Green</b>nature, health, calm</div>
+      <div style="background:#1F6FC5"><b>Blue</b>calm, trust, sometimes sadness</div>
+      <div style="background:#7B4BB0"><b>Purple</b>mystery, dreams, imagination</div>
+    </div>
+    <p class="nuance"><strong>Be careful:</strong> the meaning of a colour depends on the culture. White is the colour of weddings in many European countries, but the colour of mourning in several Asian countries. Always think about your <strong>audience</strong>.</p>
+
+    <h3>Contrast: so that people can read</h3>
+    <div class="contraste">
+      <div style="background:#fff;color:#F2D24B">Yellow on white<small style="color:#B83A33">Unreadable</small></div>
+      <div style="background:#3BA55C;color:#E4412B">Red on green<small style="color:#fff">Tiring, and invisible for colour-blind people</small></div>
+      <div style="background:#fff;color:#204394">Dark blue on white<small style="color:#1E7F46">Very readable</small></div>
+      <div style="background:#204394;color:#fff">White on dark blue<small style="color:#F2C705">Very readable</small></div>
+    </div>
+    <p>Simple rule: <strong>dark text on a light background</strong>, or light text on a dark background. And <strong>3 colours at most</strong>: a main one, a secondary one, one to catch the eye.</p>
+
+    <div class="testeur" id="testeur">
+      <p><strong>🧪 The contrast tester</strong>: choose a text colour and a background colour.</p>
+      <div class="reglages">
+        <label>Text <input type="color" id="c-texte" value="#E07B12"></label>
+        <label>Background <input type="color" id="c-fond" value="#FFFFFF"></label>
+      </div>
+      <div class="apercu" id="c-apercu">Save water!</div>
+      <p class="verdict" id="c-verdict" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="a-ecrire" data-menu="Notebook" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>✏️</i> Write in your notebook</p>
+    <div class="cahier">
+      <h3 id="t-cahier">Chapter 3 · Colour</h3>
+      <p>The <strong>primary colours</strong> are red, yellow and blue. By mixing them, we get the <strong>secondary</strong> colours: orange, green, purple.</p>
+      <p><strong>Warm</strong> colours (red, orange, yellow) give energy; <strong>cool</strong> colours (blue, green, purple) calm us down. The meaning of a colour can change from one culture to another.</p>
+      <p>To be readable: <strong>dark text on a light background</strong> (or the opposite), and <strong>3 colours at most</strong>.</p>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercises" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Online exercises</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+
+    <div class="exo" data-type="qcm" data-explication="A few soft blues and greens: it is a cool, calming palette.">
+      <p class="q">1. You are making a “Breathe, it's break time” poster for the rest room. Which palette should you choose?</p>
+      <div class="choix">
+        <button data-indice="Red, black and bright yellow: it is an alarm palette, it is rather stressful."><span class="palette"><i style="background:#D7261E"></i><i style="background:#111"></i><i style="background:#F2C705"></i></span>A</button>
+        <button data-ok><span class="palette"><i style="background:#9FD3E8"></i><i style="background:#5DB98A"></i><i style="background:#F4F6FA"></i></span>B</button>
+        <button data-indice="Six bright colours: it is a party, not a break! And it is more than 3 colours."><span class="palette"><i style="background:#E4412B"></i><i style="background:#F28C1E"></i><i style="background:#F2C705"></i><i style="background:#3BA55C"></i><i style="background:#1F6FC5"></i><i style="background:#7B4BB0"></i></span>C</button>
+      </div>
+    </div>
+
+    <div class="exo" data-type="associer" data-options="Red|Green|Blue|Yellow" data-explication="These are the most common associations: don't forget to check that they work for your audience.">
+      <p class="q">2. Which main colour would you choose for…</p>
+      <ol>
+        <li data-reponse="Red">a “Danger: electric current” sign</li>
+        <li data-reponse="Green">a campaign to protect forests</li>
+        <li data-reponse="Blue">a poster that must calm people before an exam</li>
+        <li data-reponse="Yellow">an invitation to a sunny summer party</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="qcm" data-explication="Dark text on a light background gives the best contrast.">
+      <p class="q">3. Which text is easiest to read from far away?</p>
+      <div class="choix">
+        <button data-indice="Yellow on white has almost no contrast: you can't see anything from far away."><span style="display:block;background:#fff;color:#F2D24B;font-weight:700;padding:10px;border-radius:8px">Wash your hands</span>A</button>
+        <button data-ok><span style="display:block;background:#fff;color:#204394;font-weight:700;padding:10px;border-radius:8px">Wash your hands</span>B</button>
+        <button data-indice="Red on green vibrates and tires the eyes; colour-blind people cannot see it."><span style="display:block;background:#3BA55C;color:#E4412B;font-weight:700;padding:10px;border-radius:8px">Wash your hands</span>C</button>
+      </div>
+    </div>
+
+    <div class="exo" data-type="vraifaux">
+      <p class="q">4. True or false?</p>
+      <ol>
+        <li data-reponse="vrai" data-explication="Yellow + blue = green: it is a secondary colour.">Green is made by mixing yellow and blue.</li>
+        <li data-reponse="faux" data-explication="The meaning of a colour depends on the culture: think of white, happy or sad depending on the country.">A colour has the same meaning everywhere in the world.</li>
+        <li data-reponse="faux" data-explication="Too many colours blur the message: 3 colours at most.">The more colours there are, the clearer the message.</li>
+        <li data-reponse="vrai" data-explication="Blue is one of the cool colours, like green and purple.">Blue is a cool colour.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Notebook exercise" class="bloc" aria-labelledby="t-cahier2">
+    <p class="etiquette"><i>📓</i> Notebook exercise</p>
+    <h2 id="t-cahier2">One drawing, two moods</h2>
+    <div class="consigne">
+      <ol>
+        <li>Draw the <strong>same</strong> small landscape twice (a house, a tree, the sky) in two 8 cm frames.</li>
+        <li>Colour the first one only with <strong>warm colours</strong>, the second one only with <strong>cool colours</strong>.</li>
+        <li>Under each drawing, write the emotion it makes you feel and the time of day it suggests.</li>
+      </ol>
+      <p><strong>Challenge:</strong> draw it again with only <strong>3 colours</strong> of your choice. Is it clearer or less clear?</p>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc">
+    <details class="loin">
+      <summary><span>🚀</span> Going further</summary>
+      <div class="dedans">
+        <p><strong>Complementary colours</strong> are opposite each other on the wheel (blue and orange, red and green, yellow and purple). Together, they create a strong contrast. Look at this website: blue and orange!</p>
+        <p><strong>Analogous colours</strong> are next to each other on the wheel (blue, blue-green, green). Together, they create a soft harmony.</p>
+        <p><strong>Colour codes</strong>: on a computer, each colour has a code. Your school blue is <code>#204394</code>. In Canva or Word, you can type this code to get exactly the same colour.</p>
+        <p><strong>Colour blindness</strong>: about 1 boy in 12 confuses some colours, often red and green. So never give information <em>only</em> with colour: add a word or a pictogram.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> name the primary and secondary colours;</label>
+    <label><input type="checkbox"> tell warm and cool colours apart and the emotions they convey;</label>
+    <label><input type="checkbox"> choose colours with good contrast so that text is readable;</label>
+    <label><input type="checkbox"> limit my design to 3 colours.</label>
+    <p><em>Remember: colour speaks before words, but it does not say the same thing to everyone.</em></p>
+    <div class="suite"></div>
+  </section>
+<script>
+/* Testeur de contraste (formule officielle de lisibilité du web, WCAG) */
+(function(){
+  var t = document.getElementById("c-texte"), f = document.getElementById("c-fond"), a = document.getElementById("c-apercu"), v = document.getElementById("c-verdict");
+  function lum(hex){ var c = [1,3,5].map(function(i){ var x = parseInt(hex.substr(i,2),16)/255; return x <= .03928 ? x/12.92 : Math.pow((x+.055)/1.055, 2.4); }); return .2126*c[0] + .7152*c[1] + .0722*c[2]; }
+  function maj(){
+    a.style.color = t.value; a.style.background = f.value;
+    var l1 = lum(t.value), l2 = lum(f.value), r = (Math.max(l1,l2) + .05) / (Math.min(l1,l2) + .05);
+    var txt = r >= 7 ? "✅ Very readable" : r >= 4.5 ? "👍 Readable" : r >= 3 ? "⚠️ Only for a big title" : "❌ Hard to read";
+    v.textContent = txt + " (contrast " + r.toFixed(1) + " out of 21)";
+  }
+  t.addEventListener("input", maj); f.addEventListener("input", maj); maj();
+})();
+</script>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+</body>
+</html>
