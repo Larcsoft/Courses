@@ -98,8 +98,7 @@ A = dict(fichier="projet-a.html", lettre="A", titre="Recherche et analyse", icon
  intro="Tu comprends le problème, tu cherches, tu regardes ce qui existe. Puis tu résumes ton site en quelques phrases.",
  taches=[
   T("A.i","Mon problème précis",
-    f"""<p class="methode">📘 <strong>La méthode est dans le cours :</strong> {page("methodologie.html", "méthodologie", "Méthodologie")}, étapes 1 à 4 (passions créatives, liste de problèmes, client, besoin).</p>
-<p>Tu écris un texte en <strong>quatre parties</strong>. Repars de ton projet 4.1 de l'activité conceptuelle.</p>
+    f"""<p>Tu écris un texte en <strong>quatre parties</strong>. Repars de ton projet 4.1 de l'activité conceptuelle.</p>
 <ol><li><strong>Ma passion créative.</strong> Choisis une activité où tu <strong>crées quelque chose</strong> : dessin, musique, cuisine, couture, photo, danse, BD, code… Regarder des séries ou jouer à un jeu ne compte pas : tu ne crées rien.</li>
 <li><strong>Le problème qui me pousse à agir.</strong> Dans le groupe en ligne de cette passion, que se passe-t-il ? Où (quel groupe, quelle application) ? Appuie-toi sur <strong>un fait, un chiffre ou une observation</strong>.</li>
 <li><strong>Mon client.</strong> Relis le problème que tu as choisi, puis réponds dans l'ordre :
@@ -115,7 +114,7 @@ A = dict(fichier="projet-a.html", lettre="A", titre="Recherche et analyse", icon
 <p><strong>Le besoin :</strong> ils ont besoin d'un endroit où partager leurs planches, recevoir des commentaires bienveillants et savoir à qui parler. C'est important, parce que si rien ne change, ils arrêteront de dessiner et resteront seuls. Un site avec des règles claires peut renforcer les liens entre anciens et nouveaux.</p>"""),
   T("A.ii","Mon plan de recherche",
     f"""<p class="question-cle">❓ <strong>Pour faire un site simple en HTML, que dois-je rechercher ?</strong> Reprends la démarche du {ch(10)} et suis les 5 étapes dans l'ordre.</p>
-<p class="methode">📘 <strong>La méthode est dans le cours :</strong> {page("methodologie.html", "méthodologie", "Méthodologie")}, étapes 5 à 9.</p>
+<p class="methode">📘 <strong>La méthode est dans le cours :</strong> {page("methodologie.html", "méthodologie", "Méthodologie")}, étapes 1 à 5.</p>
 <ol class="consigne">
 <li><strong>La structure : la carte mentale de mon site.</strong> Commence par le début. Au centre, le nom de ton site. Autour, une branche par page : 🏠 Accueil, 🎨 Ma passion, 🤝 Nos règles, 💛 Messages, et l'encadré 🆘 « Besoin d'aide ? ». Au bout de chaque branche, <strong>énumère</strong> ce que la page doit contenir ({ch(1)}, {ch(6)}).</li>
 <li><strong>Les contenus à rechercher, page par page.</strong> Pour chaque page de ta carte mentale, demande-toi ce qu'il te faut :
@@ -138,8 +137,7 @@ N'oublie pas ta <strong>petite enquête</strong> (3 questions posées à 5 membr
 <p><strong>Ma hiérarchie :</strong> « La recherche n° 1 (que vivent les nouveaux quand ils postent ?) est au rang 1 : sans elle, je ne sais pas de quoi protéger mes clients. La recherche n° 5 (les couleurs du site) est au dernier rang : elle rend le site agréable, mais ne protège personne. »</p>
 <p><strong>Résultat n° 2 :</strong> « 1. le scénario, 2. le crayonné, 3. l'encrage, 4. la couleur. » Vidéo : lien de la chaîne, autorisée pour un usage scolaire. Source : la chaîne, 2024.</p>"""),
   T("A.iii","J'analyse un site qui existe",
-    f"""<p class="methode">📘 <strong>La méthode est dans le cours :</strong> {page("methodologie.html", "méthodologie", "Méthodologie")}, étape 10.</p>
-<p><strong>Sélectionne</strong> <strong>2 ou 3</strong> sites ou applications que des jeunes utilisent pour partager leurs créations (forum, galerie, application de dessin, de musique…). Pour chacun, <strong>analyse</strong> :</p>
+    f"""<p><strong>Sélectionne</strong> <strong>2 ou 3</strong> sites ou applications que des jeunes utilisent pour partager leurs créations (forum, galerie, application de dessin, de musique…). Pour chacun, <strong>analyse</strong> :</p>
 <ol class="consigne">
 <li><strong>Qui</strong> l'utilise, et pour créer quoi ?</li>
 <li>Comment il <strong>protège</strong> ses utilisateurs : règles, bouton signaler, bloquer, modération, aide ?</li>
@@ -150,8 +148,7 @@ N'oublie pas ta <strong>petite enquête</strong> (3 questions posées à 5 membr
     attendu="<p>Une grille d'analyse de 2 ou 3 sites, et une conclusion : ce que je reprends, ce que j'évite.</p>",
     exemple="<p>« Sur la galerie en ligne que j'ai analysée, chaque dessin a un bouton « signaler » et les commentaires sont relus avant d'être publiés. Je reprends l'idée des règles affichées à côté des commentaires. J'évite le menu caché derrière une icône : mes nouveaux de 6e ne le trouveraient pas. »</p>"),
   T("A.iv","Mon énoncé de projet",
-    f"""<p class="methode">📘 <strong>La méthode est dans le cours :</strong> {page("methodologie.html", "méthodologie", "Méthodologie")}, étape 11.</p>
-<p>C'est ton <strong>dossier de conception</strong> : il <strong>résume</strong> tes recherches sur une seule fiche. Il te servira de point de départ en B.</p>
+    f"""<p>C'est ton <strong>dossier de conception</strong> : il <strong>résume</strong> tes recherches sur une seule fiche. Il te servira de point de départ en B.</p>
 <ol class="consigne">
 <li>Ma passion créative et mon client.</li>
 <li>Le problème et le besoin, avec le chiffre le plus fort de mes recherches.</li>
