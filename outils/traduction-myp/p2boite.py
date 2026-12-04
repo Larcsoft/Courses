@@ -1,0 +1,20 @@
+exec(open('/tmp/claude-0/tr/p2ren.py').read())
+EN = [
+'The component box · Design MYP 2 · Interactions',
+'<span class="balise-deco" aria-hidden="true">&lt;/&gt;</span>',
+'Design MYP 2 · Interactions · Choose, change, copy',
+'The component <span>box</span>',
+'Build your page',
+'<i>🧰</i> Build your page',
+'Your page in 3 steps',
+'Here, you try a ready-made page. To <strong>add, move or remove components</strong>, open <a href="editeur.html">the component editor</a>.',
+'Choose the page you are making',
+'Choose your colours',
+"In the yellow frame 🎨: the whole site changes at once.",
+'Change the texts, then copy your page',
+"Change the texts in the code on the left: the result changes on the right. When it is right, click on <strong>📋 Copy my whole page</strong>, then paste it into an empty file or into Google Sites.",
+'All the components',
+'<i>📦</i> All the components',
+'The 8 components of your site',
+"Each page uses the header, the menu and the footer, plus a component of its own. You can also add a component from another page, for example the video player.",
+]
