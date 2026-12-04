@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8. The design specification · Design MYP 4 · Legacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design MYP 4 · Legacy · about 2 h</p>
+      <h1>The design specification and <span>ideas</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="8"></nav>
+<main class="chapitre">
+
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-commencer">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-commencer">A list you can check</h2>
+
+    <p class="lead">Your final task includes a <strong>design specification</strong>. It is the list of what your game must do and respect, written <strong>before</strong> you make it. At the end, you will go back over each line to say “yes, it is met” or “no” (criterion D).</p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">From the design specification to the choice</h2>
+    <ol class="mode-emploi">
+      <li><b>The main function</b>One sentence: “My game must help [audience] understand [message] by [playing how].”</li>
+      <li><b>The requirements</b>One per category, always checkable with yes or no.</li>
+      <li><b>The ideas</b>At least three really different ideas, that someone else can understand.</li>
+      <li><b>The justified choice</b>I compare the ideas with the design specification and explain my choice.</li>
+    </ol>
+  </section>
+
+  <section id="cdc" data-menu="Design specification" data-niveau="2" class="bloc" aria-labelledby="t-cdc">
+    <h3 id="t-cdc" style="font-size:1.35rem">1 · The design specification (B i)</h3>
+<table class="journal"><thead><tr><th>Category</th><th>Example of a requirement that can be checked</th><th>Where it comes from</th></tr></thead><tbody><tr><td>👥 Audience</td><td>No question is longer than 20 words.</td><td>user story “student who doesn't like reading”</td></tr><tr><td>📖 Content</td><td>At least 12 questions on 3 themes, each with a checked source.</td><td>chapters 1 and 4</td></tr><tr><td>🗄️ Data</td><td>All the questions come from my database (none written in the program).</td><td>chapters 3 and 4</td></tr><tr><td>🎮 Rules</td><td>A game lasts less than 5 minutes.</td><td>paper prototype, chapter 6</td></tr><tr><td>📱 Interface</td><td>Buttons are at least 48 px and at the bottom of the screen.</td><td>chapter 7</td></tr><tr><td>💡 Message</td><td>Each answer shows what the character represents.</td><td>design brief</td></tr><tr><td>🔒 Safety</td><td>The leaderboard only shows usernames.</td><td>online database, chapter 10</td></tr></tbody></table><p class="prose">A requirement you <strong>can check</strong>: “less than 5 minutes” ✅. A requirement you <strong>cannot check</strong>: “fun” ❌ (but “4 testers out of 5 want to play again” ✅).</p>
+  </section>
+
+  <section id="idees" data-menu="Ideas" data-niveau="2" class="bloc" aria-labelledby="t-idees">
+    <h3 id="t-idees" style="font-size:1.35rem">2 · Three really different ideas (B ii)</h3>
+<table class="journal"><thead><tr><th>Idea</th><th>Medium</th><th>Mechanics</th><th>Interface</th></tr></thead><tbody><tr><td>A · The changing wall</td><td>phone</td><td>answer + lives</td><td>the rules on the wall fade with each mistake</td></tr><tr><td>B · The race to the windmill</td><td>board + Access cards</td><td>die + move + answer</td><td>printed board, 3D animal game pieces</td></tr><tr><td>C · The farm's big screen</td><td>computer + phones</td><td>answer fast + compete</td><td>the question on the board, the answers on the phones</td></tr></tbody></table><p class="prose">Each idea is presented with an <strong>annotated sketch</strong> and one sentence. Someone else must be able to understand it without you.</p>
+  </section>
+
+  <section id="choix" data-menu="Justified choice" data-niveau="2" class="bloc" aria-labelledby="t-choix">
+    <h3 id="t-choix" style="font-size:1.35rem">3 · Choose and justify (B iii)</h3>
+<table class="journal"><thead><tr><th>Requirement</th><th>Idea A</th><th>Idea B</th><th>Idea C</th></tr></thead><tbody><tr><td>Game &lt; 5 min</td><td>✅</td><td>❌ (15 min)</td><td>✅</td></tr><tr><td>Questions from the database</td><td>✅</td><td>✅ (cards)</td><td>✅</td></tr><tr><td>Explained answer</td><td>✅</td><td>⚠️ on the back</td><td>✅</td></tr><tr><td>Feasible in 6 h</td><td>✅</td><td>✅</td><td>⚠️ two devices</td></tr></tbody></table><div class="consigne large"><p><strong>Example:</strong> “I choose idea A: it meets all my requirements. Testers liked idea C more, but connecting two devices may take too long: I am keeping it as an improvement.”</p></div>
+  </section>
+
+  <section id="a-ecrire" data-menu="Notebook" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> Write in your notebook</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">The design specification</h3>
+      <ul>
+        <li>Main function: <strong>“My game must help … understand … by …”</strong>.</li>
+        <li>One requirement per category: <strong>audience, content, data, rules, interface, message, safety</strong>.</li>
+        <li>A requirement is checked with <strong>yes or no</strong>.</li>
+        <li>Three <strong>different</strong> ideas, a comparison table, a choice <strong>justified</strong> by the design specification.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Online exercises" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Online exercises</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="vraifaux">
+        <p class="q">Can this requirement be checked?</p>
+        <ol>
+          <li data-reponse="faux" data-explication="Impossible to check with yes or no.">The game is beautiful.</li>
+          <li data-reponse="vrai" data-explication="We count: yes or no.">Each game has 10 questions.</li>
+          <li data-reponse="vrai" data-explication="We look at the screen: yes or no.">The leaderboard only shows usernames.</li>
+          <li data-reponse="faux" data-explication="Make it precise: “4 players out of 5 find who represents Stalin after one game”.">Players learn a lot.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="associer" data-options="Audience|Data|Interface|Safety" data-explication="">
+        <p class="q">Which category?</p>
+        <ol>
+          <li data-reponse="Audience">Questions are shorter than 20 words</li>
+          <li data-reponse="Data">Questions come from the Question table</li>
+          <li data-reponse="Interface">Buttons are in the thumb zone</li>
+          <li data-reponse="Safety">No real name is stored</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="We justify using the design specification.">
+        <p class="q">What is the best justification for a choice?</p>
+        <div class="choix"><button>I like it best.</button><button data-ok>It meets 4 out of 4 requirements in my design specification, against 2 for the others.</button><button>It is the easiest.</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Notebook exercise" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Notebook exercise</p>
+    <h2 id="t-cahier">My design specification and my ideas</h2>
+    <div class="consigne">
+      <ol>
+        <li>Write your <strong>main function</strong>.</li>
+        <li>Write <strong>7 requirements that can be checked</strong>, one per category, linking each one to your research (user stories, prototype tests).</li>
+        <li>Draw <strong>3 different ideas</strong>, with annotated sketches.</li>
+        <li>Make the comparison table and write your <strong>justified choice</strong>, with its limits.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Going further</p>
+    <details class="loin">
+      <summary id="t-loin">School constraints</summary>
+      <div class="dedans"><p>Add the making constraints: time available, school tools (Access, Thunkable, Python, 3D printer), copyright-free images. A brilliant idea that cannot be made in the time available is not a good choice.</p></div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> write a main function and requirements that can be checked;</label>
+    <label><input type="checkbox"> present three different ideas that others can understand;</label>
+    <label><input type="checkbox"> choose an idea and justify it using the design specification.</label>
+    <p><em>Remember: the design specification is written before, and it acts as the judge at the end.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4. Access · Design MYP 4 · Legacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.etapes-access{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:a;max-width:var(--prose)}
+.etapes-access li{counter-increment:a;display:grid;grid-template-columns:2.2rem 1fr;gap:4px 12px;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px}
+.etapes-access li::before{content:counter(a);grid-row:span 2;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--pcb);color:#fff;font-weight:700}
+.etapes-access b{font-family:var(--f-mono);font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design MYP 4 · Legacy · about 2 h</p>
+      <h1>Building the database in <span>Access</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="4"></nav>
+<main class="chapitre">
+
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-commencer">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-commencer">From the plan to the real database</h2>
+
+    <p class="lead">In chapter 3, you drew the plan of your database. Today, you <strong>build</strong> it in Microsoft Access, then you use it twice: for an <strong>on-screen quiz</strong> and to print <strong>question cards</strong> (useful for a board game).</p>
+    <p class="prose">📥 Your teacher gives you a <strong>model database</strong> that already contains the Theme and Character tables. You add Question and IsAbout, the relationships, the query and the quiz.</p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">The 4 Access objects</h2>
+    <ol class="mode-emploi">
+      <li><b>Tables</b>They keep the data. One table = one entity from your plan.</li>
+      <li><b>Relationships</b>They link the tables through the keys and prevent mistakes (referential integrity).</li>
+      <li><b>Queries</b>They ask the database a question: “all the questions in the propaganda theme”.</li>
+      <li><b>Forms and reports</b>A form is used to play or enter data on screen; a report is used to print.</li>
+    </ol>
+  </section>
+
+  <section id="tables" data-menu="1 · Tables" data-niveau="2" class="bloc" aria-labelledby="t-tables">
+    <h3 id="t-tables" style="font-size:1.35rem">1 · Create the tables</h3>
+<ol class="etapes-access"><li><b>Create &gt; Table Design</b><span>Type the name of each field in your plan and choose its type, using the formats from Merise step 4: <strong>AutoNumber</strong> for primary keys, <strong>Short Text</strong> (Varchar), <strong>Long Text</strong> (Text), <strong>Number</strong> (Integer), <strong>Yes/No</strong> (Boolean).</span></li><li><b>Primary key</b><span>Select the IdQuestion field and click <strong>Primary Key</strong> (the little key).</span></li><li><b>Foreign key</b><span>Ref_IdTheme in Question is a <strong>Number (Long Integer)</strong>, like the AutoNumber IdTheme it points to.</span></li><li><b>Link table</b><span>IsAbout has two fields, Ref_IdQuestion and Ref_IdCharacter; select both, then click Primary Key.</span></li><li><b>Save</b><span>Name the tables as in your plan: Question, IsAbout.</span></li></ol>
+  </section>
+
+  <section id="relations" data-menu="2 · Relationships" data-niveau="2" class="bloc" aria-labelledby="t-relations">
+    <h3 id="t-relations" style="font-size:1.35rem">2 · Link the tables</h3>
+<ol class="etapes-access"><li><b>Database Tools &gt; Relationships</b><span>Add the 4 tables.</span></li><li><b>Drag one key onto the other</b><span>Drag IdTheme from Theme onto Ref_IdTheme in Question.</span></li><li><b>Referential integrity</b><span>Tick <strong>Enforce Referential Integrity</strong>: Access will refuse a question with a theme that does not exist.</span></li><li><b>Check</b><span>The links show “1” and “∞”: this is how the cardinalities of your CDM are shown.</span></li></ol>
+  </section>
+
+  <section id="saisie" data-menu="3 · Enter and import" data-niveau="2" class="bloc" aria-labelledby="t-saisie">
+    <h3 id="t-saisie" style="font-size:1.35rem">3 · Fill the database</h3>
+
+    <p>You can type directly in the datasheet (double-click the table), or <strong>import</strong> your Excel sheet from chapter 2: <em>External Data &gt; New Data Source &gt; From File &gt; Excel</em>, then “Append a copy of the records to the table”.</p>
+    <p class="prose">✅ Check every question: is the right answer correct and sourced? Are the two wrong answers believable? A question written with the help of AI must be <strong>checked</strong> in the novel or in a reliable source (chapter 1).</p>
+  </section>
+
+  <section id="requete" data-menu="4 · A query" data-niveau="2" class="bloc" aria-labelledby="t-requete">
+    <h3 id="t-requete" style="font-size:1.35rem">4 · Asking the database a question: the query</h3>
+
+    <p><em>Create &gt; Query Design</em>, add Question and Theme, double-click the fields to display, then type a <strong>criterion</strong> under ThemeName: <code>"propaganda"</code>. Click <strong>Run</strong>.</p>
+    <p>In <em>SQL View</em>, Access shows the same query written in the language of databases:</p>
+    <pre class="code"><code>SELECT Question.Wording, Question.RightAnswer
+FROM Theme INNER JOIN Question ON Theme.IdTheme = Question.Ref_IdTheme
+WHERE Theme.ThemeName = &quot;propaganda&quot;;</code></pre>
+    <p class="prose">💡 This language, <strong>SQL</strong>, is the same everywhere: Access, SQLite, or the online database in chapter 10.</p>
+  </section>
+
+  <section id="quiz" data-menu="5 · The Access quiz" data-niveau="2" class="bloc" aria-labelledby="t-quiz">
+    <h3 id="t-quiz" style="font-size:1.35rem">5 · A quiz in Access</h3>
+<ol class="etapes-access"><li><b>Create &gt; Form</b><span>Select your query, then create a form: it shows one question at a time.</span></li><li><b>An answer box</b><span>In Design View, add a <strong>text box</strong> named <code>txtAnswer</code> and a “Check” <strong>button</strong>.</span></li><li><b>The button's macro</b><span>Button properties &gt; On Click &gt; Macro Builder. Add an <strong>If</strong> block: <code>[txtAnswer]=[RightAnswer]</code> → <strong>MessageBox</strong> “Well done!”; Else → MessageBox “Missed”. Then <strong>GoToRecord</strong> Next.</span></li><li><b>Test</b><span>Switch to Form View and play. Write down what does not work: capital letters, spaces, accents…</span></li></ol>
+  </section>
+
+  <section id="cartes" data-menu="6 · Cards" data-niveau="2" class="bloc" aria-labelledby="t-cartes">
+    <h3 id="t-cartes" style="font-size:1.35rem">6 · Print question cards (board game)</h3>
+
+    <p><em>Create &gt; Labels</em>: choose a format (for example 2 × 4 per page), put the wording at the top and the theme at the bottom. For the back, create a second report with the right answer. You get a set of cards <strong>printed from your database</strong>: if you correct a question, you print again.</p>
+  </section>
+
+  <section id="a-ecrire" data-menu="Notebook" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> Write in your notebook</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">Access</h3>
+      <ul>
+        <li><strong>Table</strong> = keeps the data; <strong>relationship</strong> = links through keys; <strong>query</strong> = asks a question; <strong>form</strong> = screen; <strong>report</strong> = printing.</li>
+        <li>A foreign key (Ref_…) is a <strong>Number</strong> when the primary key it points to is an AutoNumber.</li>
+        <li><strong>Referential integrity</strong> stops you linking to something that does not exist.</li>
+        <li><strong>SQL</strong> (SELECT … FROM … WHERE …) is the common language of databases.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Online exercises" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Online exercises</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="Table|Query|Form|Report" data-explication="">
+        <p class="q">Which Access object should you use?</p>
+        <ol>
+          <li data-reponse="Table">Keep the list of characters</li>
+          <li data-reponse="Query">Show the questions in the “history” theme</li>
+          <li data-reponse="Form">Play the quiz on screen</li>
+          <li data-reponse="Report">Print the cards</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="That is exactly the role of referential integrity.">
+        <p class="q">Access refuses to save a question with Ref_IdTheme = 9. Why?</p>
+        <div class="choix"><button>The table is full</button><button data-ok>Theme 9 does not exist and referential integrity is enforced</button><button>Keys must be written in capital letters</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">True or false?</p>
+        <ol>
+          <li data-reponse="vrai" data-explication="The pair (Ref_IdQuestion, Ref_IdCharacter) is unique.">In IsAbout, the primary key is made of two fields.</li>
+          <li data-reponse="faux" data-explication="It is the common language of databases (SQLite, PostgreSQL…).">SQL only works in Access.</li>
+          <li data-reponse="faux" data-explication="We always check in the novel or a reliable source.">A question found with AI can go straight into the database.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="ordre" data-explication="">
+        <p class="q">Put the construction steps in order.</p>
+        <ol>
+          <li>Create the tables and primary keys</li>
+          <li>Link the tables</li>
+          <li>Enter or import the data</li>
+          <li>Create the query, then the form</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Notebook exercise" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Notebook exercise</p>
+    <h2 id="t-cahier">My Access database</h2>
+    <div class="consigne">
+      <ol>
+        <li>Build the tables from your plan (chapter 3) and take a <strong>screenshot of the relationships</strong>.</li>
+        <li>Enter at least <strong>12 checked questions</strong> (3 themes, at least 4 characters).</li>
+        <li>Create a query with a criterion and paste its <strong>SQL</strong> into your portfolio.</li>
+        <li>Create the quiz or the cards, test it with a classmate and write down <strong>two problems</strong> you met and how you solved them (criterion C).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Going further</p>
+    <details class="loin">
+      <summary id="t-loin">A random order</summary>
+      <div class="dedans"><p>In the query, add a calculated field <code>Random: Rnd([IdQuestion])</code> and sort on it. Access's randomness has its limits: in chapter 9, you will program a real random draw.</p></div>
+    </details>
+    <details class="loin">
+      <summary>Accepting capital letters and spaces</summary>
+      <div class="dedans"><p>Replace the condition with <code>Trim(LCase([txtAnswer]))=Trim(LCase([RightAnswer]))</code>: we compare in lower case, with no spaces at the start or end.</p></div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> create tables with primary and foreign keys;</label>
+    <label><input type="checkbox"> link the tables with referential integrity;</label>
+    <label><input type="checkbox"> write a query and read its SQL;</label>
+    <label><input type="checkbox"> make a quiz or cards from my database.</label>
+    <p><em>Remember: a well-built database serves several products: an on-screen quiz, printed cards, and soon a game on a phone.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

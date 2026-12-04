@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7. Interfaces · Design MYP 4 · Legacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.ecrans{margin:0;max-width:920px}.ecrans svg{width:100%;height:auto;background:#fff;border-radius:12px;box-shadow:var(--ombre)}.ecrans figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design MYP 4 · Legacy · about 1 h</p>
+      <h1>Interfaces: <span>computer and phone</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="7"></nav>
+<main class="chapitre">
+
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-commencer">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-commencer">The same quiz, two screens</h2>
+
+    <p class="lead">On a computer, you have a precise mouse, a big horizontal screen and a keyboard. On a phone, you have a thumb, a small vertical screen, and often only one free hand. The <strong>interface</strong> (UI, <em>user interface</em>) must adapt.</p>
+    <figure class="ecrans"><svg viewBox="0 0 900 380" role="img" aria-label="On the left, a wide computer screen: question at the top, three answers side by side, score on the right. On the right, a vertical phone: question at the top, three big buttons stacked at the bottom in the thumb zone." font-family="Roboto, sans-serif">
+<rect x="20" y="20" width="520" height="320" rx="14" fill="#fff" stroke="#204394" stroke-width="3"/><rect x="230" y="340" width="100" height="24" fill="#204394"/>
+<rect x="40" y="40" width="480" height="34" rx="6" fill="#204394"/><text x="56" y="63" fill="#fff" font-size="15" font-weight="700">Animal Farm · Quiz</text><text x="420" y="63" fill="#fff" font-size="14">Score 7 · ❤❤❤</text>
+<text x="280" y="125" text-anchor="middle" font-size="18" font-weight="700">Who changes the rules on the wall?</text>
+<g font-size="15"><rect x="50" y="170" width="140" height="56" rx="8" fill="#EEF3FB" stroke="#204394"/><text x="120" y="203" text-anchor="middle">Boxer</text>
+<rect x="210" y="170" width="140" height="56" rx="8" fill="#EEF3FB" stroke="#204394"/><text x="280" y="203" text-anchor="middle">Squealer</text>
+<rect x="370" y="170" width="140" height="56" rx="8" fill="#EEF3FB" stroke="#204394"/><text x="440" y="203" text-anchor="middle">Moses</text></g>
+<text x="280" y="290" text-anchor="middle" font-size="13" fill="#555">mouse · hover · keyboard (keys 1, 2, 3)</text>
+<rect x="640" y="20" width="200" height="350" rx="26" fill="#fff" stroke="#204394" stroke-width="3"/>
+<rect x="650" y="190" width="180" height="170" rx="10" fill="#E5F4EA"/><text x="740" y="352" text-anchor="middle" font-size="11" fill="#1E7F46">thumb zone</text>
+<text x="740" y="60" text-anchor="middle" font-size="12">Score 7 · ❤❤❤</text>
+<text x="740" y="100" text-anchor="middle" font-size="15" font-weight="700">Who changes the</text><text x="740" y="120" text-anchor="middle" font-size="15" font-weight="700">rules on the wall?</text>
+<g font-size="15"><rect x="660" y="200" width="160" height="40" rx="8" fill="#204394"/><text x="740" y="226" text-anchor="middle" fill="#fff">Boxer</text>
+<rect x="660" y="248" width="160" height="40" rx="8" fill="#204394"/><text x="740" y="274" text-anchor="middle" fill="#fff">Squealer</text>
+<rect x="660" y="296" width="160" height="40" rx="8" fill="#204394"/><text x="740" y="322" text-anchor="middle" fill="#fff">Moses</text></g>
+</svg><figcaption>The same quiz screen, on a computer and on a phone.</figcaption></figure>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">5 rules of a good interface</h2>
+    <ol class="mode-emploi">
+      <li><b>One important thing at a time</b>The question is what you see first: the biggest, at the top.</li>
+      <li><b>Targets that are easy to tap</b>On a phone, a button is at least 48 pixels wide (about 1 cm), with space around it.</li>
+      <li><b>Readable</b>Text big enough, strong contrast between text and background, 2 fonts at most.</li>
+      <li><b>Consistent</b>The same colours always mean the same thing (green = right).</li>
+      <li><b>Responsive</b>Every action gets a visible response: the button changes, a sound, an explanation.</li>
+    </ol>
+  </section>
+
+  <section id="comparer" data-menu="Computer or phone" data-niveau="2" class="bloc" aria-labelledby="t-comparer">
+    <h3 id="t-comparer" style="font-size:1.35rem">1 · Computer or phone: what changes</h3>
+<table class="journal"><thead><tr><th></th><th>🖥️ Computer</th><th>📱 Phone</th></tr></thead><tbody><tr><td>Screen</td><td>wide, horizontal</td><td>small, vertical</td></tr><tr><td>Pointing</td><td>precise mouse, hover possible</td><td>finger, no hover</td></tr><tr><td>Buttons</td><td>can be side by side</td><td>stacked, at the bottom, in the thumb zone</td></tr><tr><td>Menu</td><td>visible at the top or on the side</td><td>bar at the bottom, or hidden behind ☰</td></tr><tr><td>Shortcuts</td><td>keyboard (1, 2, 3, Enter)</td><td>gestures (swipe, tap)</td></tr><tr><td>Situation</td><td>sitting, in class</td><td>standing, at break, one hand</td></tr></tbody></table>
+  </section>
+
+  <section id="ferme" data-menu="The style of my quiz" data-niveau="2" class="bloc" aria-labelledby="t-ferme">
+    <h3 id="t-ferme" style="font-size:1.35rem">2 · A style that speaks of the novel</h3>
+
+    <p>The interface can also <strong>tell a story</strong>: the colours of the barn wall (red, white), a font that recalls the painted wall for the titles, an animal pictogram for each theme. But <strong>readability</strong> always comes before decoration.</p>
+    <p class="prose">♿ Think of players who have trouble seeing colours: a right answer is green <strong>and</strong> marked ✓.</p>
+  </section>
+
+  <section id="maquette" data-menu="Wireframing" data-niveau="2" class="bloc" aria-labelledby="t-maquette">
+    <h3 id="t-maquette" style="font-size:1.35rem">3 · Wireframing a screen</h3>
+    <ol class="mode-emploi">
+      <li><b>List the screens</b>Home, question, explained answer, end of game, leaderboard.</li>
+      <li><b>Draw a wireframe</b>Grey rectangles and words, no colour: place things first.</li>
+      <li><b>Annotate</b>Button sizes, colours, what happens when you tap.</li>
+      <li><b>Check at real size</b>Draw the phone at real size: can your thumb reach the buttons?</li>
+    </ol>
+  </section>
+
+  <section id="a-ecrire" data-menu="Notebook" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> Write in your notebook</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">Interfaces</h3>
+      <ul>
+        <li>The <strong>UI</strong> is what the player sees and touches; it adapts to the device.</li>
+        <li>Computer: wide screen, mouse, keyboard. Phone: vertical screen, thumb, <strong>buttons at the bottom</strong> and at least <strong>48 px</strong>.</li>
+        <li>5 rules: <strong>one important thing at a time, easy targets, readable, consistent, responsive</strong>.</li>
+        <li>We first draw a <strong>wireframe</strong>, then annotate it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Online exercises" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Online exercises</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="Computer|Phone" data-explication="">
+        <p class="q">Computer or phone?</p>
+        <ol>
+          <li data-reponse="Computer">A menu that opens when the mouse hovers</li>
+          <li data-reponse="Phone">Three big buttons stacked at the bottom of the screen</li>
+          <li data-reponse="Computer">Answering with keys 1, 2, 3</li>
+          <li data-reponse="Phone">Swiping to go to the next question</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="The thumb easily reaches the bottom of the screen.">
+        <p class="q">On a phone, where should the answer buttons go?</p>
+        <div class="choix"><button>At the top, near the title</button><button data-ok>At the bottom, in the thumb zone</button><button>Very small, to save space</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">True or false?</p>
+        <ol>
+          <li data-reponse="faux" data-explication="Add a sign (✓) for people who have trouble telling colours apart.">Colour alone is enough to show that an answer is right.</li>
+          <li data-reponse="vrai" data-explication="Place things first, decorate afterwards.">A wireframe has no colours.</li>
+          <li data-reponse="faux" data-explication="There is no mouse: no hover.">On a phone, you can rely on hover.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Notebook exercise" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Notebook exercise</p>
+    <h2 id="t-cahier">My screens</h2>
+    <div class="consigne">
+      <ol>
+        <li>List the screens of your game (at least 4).</li>
+        <li>Draw a wireframe of the “question” screen <strong>twice</strong>: computer version and phone version.</li>
+        <li>Annotate: button sizes, colours, what happens when you tap.</li>
+        <li>Check each wireframe against the <strong>5 rules</strong> and correct what is wrong.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Going further</p>
+    <details class="loin">
+      <summary id="t-loin">A game on two devices</summary>
+      <div class="dedans"><p>What if the computer showed the question in large print for the whole class, while each player answered on their phone? Each device then has <strong>its own</strong> interface. Chapter 10 shows how to connect them.</p></div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> say what changes between a computer interface and a phone interface;</label>
+    <label><input type="checkbox"> apply the 5 rules of a good interface;</label>
+    <label><input type="checkbox"> draw and annotate a wireframe of a screen.</label>
+    <p><em>Remember: a successful interface goes unnoticed: the player thinks about the novel, not the buttons.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>

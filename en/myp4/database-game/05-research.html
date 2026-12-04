@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5. Research and user stories · Design MYP 4 · Legacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Styles communs : atelier-graphique (style Material sobre), puis atelier-web (pleine largeur, code) -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<link rel="stylesheet" href="../../../commun/atelier-code.css">
+<link rel="stylesheet" href="../../../commun/boite-composants.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+table.plan-vide td{height:2.4em;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <span class="balise-deco" aria-hidden="true">▦</span>
+    <div>
+      <p class="silk">Design MYP 4 · Legacy · about 1 h 30</p>
+      <h1>Research and <span>user stories</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="5"></nav>
+<main class="chapitre">
+
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-commencer">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-commencer">Who are you making this quiz for?</h2>
+
+    <p class="lead">Your final task: <strong>a design specification and a quiz linked to <em>Animal Farm</em></strong>. At the end of the conceptual activity (project 4.1), you listed three difficulties a student your age may have in understanding the message of the novel, and you chose one: this is your <strong>problem</strong>.</p>
+    <p class="consigne large"><strong>What do I need to know about my audience and about quizzes so that my game really helps them understand?</strong></p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">From the difficulty to the design brief</h2>
+    <ol class="mode-emploi">
+      <li><b>My precise problem</b>Which difficulty? For whom? In which situation?</li>
+      <li><b>My research plan</b>Questions ranked by priority, primary sources (survey) and secondary sources (documents).</li>
+      <li><b>My user stories</b>The needs of my audience, written from their point of view.</li>
+      <li><b>My design brief</b>What I am going to create, for whom, why, and what my research taught me.</li>
+    </ol>
+  </section>
+
+  <section id="probleme" data-menu="A precise problem" data-niveau="2" class="bloc" aria-labelledby="t-probleme">
+    <h3 id="t-probleme" style="font-size:1.35rem">1 · A precise problem (A i)</h3>
+<table class="journal"><thead><tr><th>Too vague</th><th>Precise</th></tr></thead><tbody><tr><td>The novel is difficult.</td><td>Grade 8 students in the reading club don't know that Napoleon represents Stalin: they read it as a simple story about animals.</td></tr><tr><td>Students don't read.</td><td>Students who have only read the summary don't notice Squealer's propaganda techniques.</td></tr></tbody></table><p class="prose">Your problem says <strong>which difficulty</strong>, <strong>for whom</strong>, and why a <strong>quiz</strong> can help. Justify it with a fact (a survey answer, an observation).</p>
+  </section>
+
+  <section id="recherche" data-menu="Primary and secondary" data-niveau="2" class="bloc" aria-labelledby="t-recherche">
+    <h3 id="t-recherche" style="font-size:1.35rem">2 · Primary and secondary research (A ii)</h3>
+<table class="journal"><thead><tr><th>Type</th><th>What it is</th><th>Examples for your quiz</th></tr></thead><tbody><tr><td>🗣️ <strong>Primary</strong></td><td>information you collect yourself</td><td>a short survey of 5 students; watching a classmate play a quiz; interviewing the English teacher</td></tr><tr><td>📚 <strong>Secondary</strong></td><td>information others have already published</td><td>book summary (source 1 of the conceptual activity); articles about the Russian Revolution; analysis of a well-known quiz</td></tr></tbody></table>
+    <p>Rank your questions by <strong>priority</strong> (1 = essential): without the answer, can you still start your quiz?</p>
+    <table class="journal plan-vide"><thead><tr><th>My question</th><th>Why (part of the quiz)</th><th>Where to look?</th><th>What I found + source</th></tr></thead><tbody><tr><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td></tr></tbody></table>
+  </section>
+
+  <section id="analyse" data-menu="Analysing a quiz" data-niveau="2" class="bloc" aria-labelledby="t-analyse">
+    <h3 id="t-analyse" style="font-size:1.35rem">3 · Analysing an existing quiz</h3>
+    <ol class="mode-emploi">
+      <li><b>The audience</b>Who is it for? How do we know?</li>
+      <li><b>The mechanics</b>How you answer, how you score points, the time, the lives.</li>
+      <li><b>The interface</b>What you see straight away, the size of the buttons, the colours.</li>
+      <li><b>What I keep, what I avoid</b>Two ideas to reuse, one mistake not to make.</li>
+    </ol>
+  </section>
+
+  <section id="user-stories" data-menu="User stories" data-niveau="2" class="bloc" aria-labelledby="t-user-stories">
+    <h3 id="t-user-stories" style="font-size:1.35rem">4 · User stories: needs seen by the player</h3>
+
+    <p>A <strong>user story</strong> describes a need in one sentence, from the point of view of the person who will play: <strong>“As a… I want… so that…”</strong>. We add an <strong>acceptance criterion</strong>: how will we know the need is met?</p>
+    <table class="journal"><thead><tr><th>As a…</th><th>I want…</th><th>so that…</th><th>I will know it works if…</th></tr></thead><tbody><tr><td>student who doesn't know the history of the Russian Revolution</td><td>to see who represents whom after my answer</td><td>I understand that the novel is about real events</td><td>each answer shows an explanation of 2 lines at most</td></tr><tr><td>student in a hurry</td><td>to play a game in less than 5 minutes</td><td>I can play during break</td><td>a game has 10 questions at most</td></tr><tr><td>student who doesn't like reading</td><td>short questions with pictures</td><td>I don't lose interest</td><td>no question is longer than 20 words</td></tr><tr><td>member of the reading club</td><td>to compare my score with others</td><td>I want to play again</td><td>a top 5 of usernames is displayed</td></tr></tbody></table>
+    <p class="prose">💡 Each user story comes from your research (a survey answer, an observation). The acceptance criteria will become lines in your <strong>design specification</strong> (chapter 8) and in your <strong>tests</strong> (criterion D).</p>
+  </section>
+
+  <section id="enonce" data-menu="The design brief" data-niveau="2" class="bloc" aria-labelledby="t-enonce">
+    <h3 id="t-enonce" style="font-size:1.35rem">5 · The design brief (A iii)</h3>
+
+    <div class="consigne large"><p><strong>Example:</strong> “I am going to create a phone quiz for Grade 8 students in the reading club, who don't see that the novel is about the Russian Revolution. My survey shows that 4 students out of 5 don't know who Stalin was. Each answer will show who represents whom, in less than 5 minutes of play. The questions will come from my database.”</p></div>
+  </section>
+
+  <section id="a-ecrire" data-menu="Notebook" class="bloc" aria-labelledby="t-ecrire">
+    <p class="etiquette"><i>✏️</i> Write in your notebook</p>
+    <div class="cahier">
+      <h3 id="t-ecrire">Research and user stories</h3>
+      <ul>
+        <li>A precise problem says <strong>which difficulty</strong>, <strong>for whom</strong>, and why a quiz can help.</li>
+        <li><strong>Primary</strong> research (I collect it myself) and <strong>secondary</strong> research (already published), ranked by priority.</li>
+        <li>User story: <strong>As a… I want… so that…</strong> + an acceptance criterion that can be checked.</li>
+        <li>The design brief sums up <strong>what, for whom, why</strong> and what my research showed.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Online exercises" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Online exercises</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+    <div class="exos-grille">
+      <div class="exo" data-type="associer" data-options="Primary|Secondary" data-explication="">
+        <p class="q">Primary or secondary?</p>
+        <ol>
+          <li data-reponse="Primary">Interviewing 5 students in the reading club</li>
+          <li data-reponse="Secondary">Reading a book summary online</li>
+          <li data-reponse="Primary">Watching a classmate play my prototype</li>
+          <li data-reponse="Secondary">Reading an article about Stalin</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="qcm" data-explication="Who, what, why: and it can be checked.">
+        <p class="q">Which user story is well written?</p>
+        <div class="choix"><button>The quiz must be good</button><button data-ok>As a student in a hurry, I want a game of 5 minutes at most so that I can play during break</button><button>I want to make a quiz in Access</button></div>
+      </div>
+      <div class="exo" data-type="vraifaux">
+        <p class="q">True or false?</p>
+        <ol>
+          <li data-reponse="faux" data-explication="It cannot be checked with a yes or a no.">“The quiz must look nice” is a good acceptance criterion.</li>
+          <li data-reponse="vrai" data-explication="“As a…”: the player is speaking.">A user story is written from the player's point of view.</li>
+          <li data-reponse="vrai" data-explication="They become tests in criterion D.">Acceptance criteria are also used to test the game.</li>
+        </ol>
+      </div>
+      <div class="exo" data-type="ordre" data-explication="">
+        <p class="q">Put the process in order.</p>
+        <ol>
+          <li>Define the problem precisely</li>
+          <li>Make the research plan</li>
+          <li>Write the user stories</li>
+          <li>Write the design brief</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Notebook exercise" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>📓</i> Notebook exercise</p>
+    <h2 id="t-cahier">My research</h2>
+    <div class="consigne">
+      <ol>
+        <li>Write your precise problem and justify it with a fact (A i).</li>
+        <li>Fill in your research plan: at least <strong>6 questions</strong> ranked by priority, including 2 primary ones (A ii).</li>
+        <li>Analyse an existing quiz using the 4 headings.</li>
+        <li>Write <strong>4 user stories</strong> with their acceptance criterion, then your <strong>design brief</strong> (A iii).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc" aria-labelledby="t-loin">
+    <p class="etiquette"><i>🚀</i> Going further</p>
+    <details class="loin">
+      <summary id="t-loin">The persona</summary>
+      <div class="dedans"><p>Invent a typical player based on your survey: a first name, an age, what they know about the novel, what bores them. All your user stories must help this player.</p></div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> write a precise problem and justify it;</label>
+    <label><input type="checkbox"> make a primary and secondary research plan ranked by priority;</label>
+    <label><input type="checkbox"> write user stories with acceptance criteria;</label>
+    <label><input type="checkbox"> write a design brief.</label>
+    <p><em>Remember: a good quiz starts from the needs of its audience, written from their point of view.</em></p>
+    <div class="suite"></div>
+  </section>
+
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/atelier-code.js"></script>
+</body>
+</html>
