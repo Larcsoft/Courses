@@ -4,13 +4,13 @@
    2. le mot mis en valeur dans le titre du bandeau passe du jaune/orange au bleu clair du logo de l'école.
    Ce fichier se charge EN DERNIER sur chaque page (voir outils/style/adoucir.py) ; il ne change jamais les textes.
    La version « douce » complète (bandeau clair, style du planning) est gardée dans commun/serein-doux.css. */
-:root{--r:2px; --bleu-clair:#25AAE2}
+:root{--r:0; --bleu-clair:#25AAE2}
 
-/* 1. angles presque droits (2 px) ; seuls les points de progression restent ronds */
-body *:not(.progression li):not(input):not(svg *){border-radius:2px!important}
-body *::before,body *::after{border-radius:2px!important}
-nav.unite ol li a,nav.unite a[aria-current]{border-radius:2px 2px 0 0!important}
-.consigne,.piege{border-radius:0 2px 2px 0!important}
+/* 1. angles droits (0 px) ; seuls les points de progression restent ronds */
+body *:not(.progression li):not(input):not(svg *){border-radius:0!important}
+body *::before,body *::after{border-radius:0!important}
+nav.unite ol li a,nav.unite a[aria-current]{border-radius:0!important}
+.consigne,.piege{border-radius:0!important}
 
 /* 2. mot du titre en bleu clair du logo */
 .board h1 span{color:var(--bleu-clair)!important}
