@@ -91,7 +91,7 @@ accueil = dict(
 A = dict(fichier="projet-a.html", lettre="A", titre="Recherche et analyse", icone="🔎", etiquette="A. Recherche et analyse",
  intro="Tu comprends le problème, tu cherches, tu regardes ce qui existe. Puis tu résumes ton site en quelques phrases.",
  taches=[
-  T("A.i","Ma passion, le problème, le client, le besoin",
+  T("A.i","Mon problème précis",
     """<p>Tu écris un texte en <strong>quatre parties</strong>. Repars de ton projet 4.1 de l'activité conceptuelle.</p>
 <ol><li><strong>Ma passion créative.</strong> Choisis une activité où tu <strong>crées quelque chose</strong> : dessin, musique, cuisine, couture, photo, danse, BD, code… Regarder des séries ou jouer à un jeu ne compte pas : tu ne crées rien.</li>
 <li><strong>Le problème qui me pousse à agir.</strong> Dans le groupe en ligne de cette passion, que se passe-t-il ? Où (quel groupe, quelle application) ? Appuie-toi sur <strong>un fait, un chiffre ou une observation</strong>.</li>
