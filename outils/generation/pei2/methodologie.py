@@ -37,11 +37,11 @@ CHAINE = """<ol class="mode-emploi">
 E = []
 E.append(etape(1, "idee", "Mon idée", "Mon idée en une phrase",
   "De quoi veux-tu parler, et qu'est-ce que tu crées ?",
-  "<p><strong>Écris</strong> ton idée en une phrase : « Je veux faire un site sur … ». Vérifie que c'est une <strong>passion créative</strong> : une activité où tu <strong>crées quelque chose</strong> (musique, sport précis, peinture, bricolage, couture, cuisine, dessin, photo…).</p><p>Une idée n'est pas encore un projet : on ne sait pas encore <em>pour qui</em>, ni <em>pourquoi</em>.</p>",
+  "<p><strong>Écris</strong> ton idée en une phrase : « Je veux faire un site sur … ». Vérifie que c'est une <strong>passion créative</strong> : une activité où tu <strong>crées quelque chose</strong>. Par exemple :</p><ul class='passions'><li>🎵 la création musicale</li><li>🎤 le chant, le slam, le rap</li><li>⚽ un sport précis : freestyle, skate, gymnastique</li><li>💃 la danse</li><li>🎨 la peinture</li><li>✏️ le dessin, le manga, la BD</li><li>🔨 le bricolage</li><li>🧵 la couture, la mode</li><li>💇 les tresses, la coiffure</li><li>🍰 la cuisine, la pâtisserie</li><li>📷 la photo</li><li>🎬 la vidéo, le montage</li><li>✍️ l'écriture, les contes</li><li>🌱 le jardinage</li><li>🎲 inventer des jeux</li><li>💻 coder un jeu</li></ul><p>Regarder des séries ou jouer à un jeu ne compte pas : tu ne crées rien.</p><p>Une idée n'est pas encore un projet : on ne sait pas encore <em>pour qui</em>, ni <em>pourquoi</em>.</p>",
   "<p>« Je veux faire un site sur la pâtisserie. Je crée des gâteaux et des biscuits. »</p>"))
 E.append(etape(2, "probleme", "Le problème", "De l'idée au problème",
   "Quel problème peut m'amener à créer un site internet sur ma passion créative ?",
-  "<p><strong>Relis</strong> la liste des problèmes de la page Projet A (avant A.i) et <strong>note</strong> ceux que tu as déjà vécus ou vus. Puis <strong>décris</strong> le problème choisi :</p><ul><li><strong>quoi</strong> : qu'est-ce qui ne va pas ?</li><li><strong>où</strong> : dans quel groupe, quelle application ?</li><li><strong>un fait</strong> : un chiffre, une observation, une réponse d'élève.</li></ul>",
+  "<p>Voici 22 problèmes, rangés en 5 familles. Ouvre chaque famille. Lis chaque problème et demande-toi : <em>est-ce que je l'ai déjà vécu, ou vu chez quelqu'un ?</em></p><div class='familles'><details><summary>😶 Je suis seul(e) avec ma passion</summary><ul><li>Personne autour de moi ne pratique ma passion.</li><li>Je ne sais pas où trouver d'autres jeunes qui ont la même passion.</li><li>Les nouveaux du club ne connaissent personne et restent dans leur coin.</li><li>Ma famille ou mes amis ne comprennent pas ma passion.</li></ul></details><details><summary>🙈 Je n'ose pas montrer mes créations</summary><ul><li>Quand je poste une création, personne ne répond.</li><li>J'ai peur d'être jugé(e), alors je garde mes créations pour moi.</li><li>Mes créations sont copiées ou reprises sans mon nom.</li><li>Les commentaires parlent de moi, pas de ma création.</li></ul></details><details><summary>😠 On se moque, on m'exclut</summary><ul><li>On se moque de moi à cause de ma passion.</li><li>Des préjugés : « la couture, c'est pour les filles », « la danse, ce n'est pas pour les garçons ».</li><li>Je reçois des messages méchants en privé.</li><li>On m'a retiré(e) du groupe, ou on ne m'invite pas.</li><li>On se moque de mon physique dans mes vidéos de danse ou de sport.</li></ul></details><details><summary>📚 J'ai du mal à apprendre et à progresser</summary><ul><li>Les tutoriels sont en anglais ou trop difficiles pour moi.</li><li>Sur Internet, les conseils sont faux ou se contredisent.</li><li>Je ne sais pas par où commencer.</li><li>Le matériel est cher, et je ne sais pas comment faire avec ce que j'ai.</li><li>Personne ne me dit ce que je peux améliorer.</li></ul></details><details><summary>⚠️ Le groupe en ligne n'est pas sûr</summary><ul><li>Le groupe n'a pas de règles, chacun fait ce qu'il veut.</li><li>Quand quelqu'un est blessé, personne ne sait à qui parler.</li><li>Des inconnus demandent des photos, une adresse ou un numéro.</li><li>On partage des défis dangereux (figures risquées, outils mal utilisés).</li></ul></details></div><p><strong>Note</strong> les 1 à 3 problèmes qui te parlent le plus (ou ton propre problème), puis <strong>sélectionne</strong> celui que tu veux résoudre avec ton site. <strong>Décris</strong>-le :</p><ul><li><strong>quoi</strong> : qu'est-ce qui ne va pas ?</li><li><strong>où</strong> : dans quel groupe, quelle application ?</li><li><strong>un fait</strong> : un chiffre, une observation, une réponse d'élève.</li></ul>",
   "<p>« Quand je poste la photo d'un gâteau raté dans le groupe de la classe, on se moque. Le mois dernier, 2 élèves ont quitté le groupe après des moqueries sur leurs recettes. »</p>",
   piege="Ici, c'est un <strong>problème</strong> (ce qui ne va pas), pas encore un besoin."))
 E.append(etape(3, "client", "Le client", "Qui vit ce problème ?",
@@ -91,7 +91,7 @@ contenu = f'''
     <p class="etiquette"><i>🧭</i> Méthodologie</p>
     <h2 id="t-accroche">J'ai l'idée d'un site à faire sur un sujet</h2>
     <p class="consigne large"><strong>Quelles recherches faire pour transformer cette idée en projet clair et spécifiable ?</strong></p>
-    <p class="lead">Une idée, c'est un début. Un projet, c'est une idée dont on connaît le problème, le client, le besoin, le contenu, et les critères pour vérifier qu'on a réussi. Suis les 11 étapes dans l'ordre. Chaque étape t'aide pour une tâche de la page Projet (A.i, A.ii, A.iii, A.iv, puis B.i).</p>
+    <p class="lead">Une idée, c'est un début. Un projet, c'est une idée dont on connaît le problème, le client, le besoin, le contenu, et les critères pour vérifier qu'on a réussi. Suis les 11 étapes dans l'ordre : à la fin, tu sais exactement quoi faire pour ton projet.</p>
   </section>
 
   <section id="essentiel" data-menu="L'essentiel" class="bloc" aria-labelledby="t-essentiel">
@@ -106,10 +106,10 @@ contenu = f'''
     <p class="etiquette"><i>📦</i> Dans mon fascicule</p>
     <h2 id="t-ecrire">Ce que je garde</h2>
     <ul>
-      <li>Mon idée, mon problème, mon client, mon besoin (A.i).</li>
-      <li>La carte mentale de mon site, le tableau numéroté et hiérarchisé, et <strong>tous mes résultats</strong> avec leurs sources (A.ii).</li>
-      <li>Mon analyse de 2 ou 3 sites (A.iii).</li>
-      <li>Mon énoncé de projet (A.iv) et mes premiers critères vérifiables (B.i).</li>
+      <li>Mon idée, mon problème, mon client, mon besoin.</li>
+      <li>La carte mentale de mon site, le tableau numéroté et hiérarchisé, et <strong>tous mes résultats</strong> avec leurs sources.</li>
+      <li>Mon analyse de 2 ou 3 sites.</li>
+      <li>Mon énoncé de projet et mes premiers critères vérifiables.</li>
     </ul>
   </section>
 {bilan([
@@ -123,4 +123,10 @@ contenu = f'''
 
 ecrire("methodologie.html", page("Méthodologie · De l'idée au projet", "Méthodologie : <span>de l'idée au projet</span>",
     "méthodologie", contenu, partie="cours", css_extra=("boite-composants.css",),
-    style="table.plan-vide td{height:2.4em;color:var(--muted)}"))
+    style="""table.plan-vide td{height:2.4em;color:var(--muted)}
+.passions{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.passions li{background:var(--paper);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.familles{display:grid;gap:8px;margin:8px 0}
+.familles details{background:#fff;box-shadow:var(--ombre);border-radius:10px;padding:8px 14px}
+.familles summary{cursor:pointer;font-weight:700}
+.familles ul{margin:6px 0 2px}"""))
