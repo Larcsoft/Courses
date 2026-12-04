@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6. Paint.net workshop · Design MYP 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Styles communs : à modifier une seule fois pour toutes les pages -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<!-- Intégrée dans Google Sites : le menu de Sites remplace le menu horizontal -->
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+
+.interface{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px}
+.interface svg{width:100%;height:auto;display:block}
+.gestes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.geste{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 16px;display:grid;gap:6px;align-content:start;border-top:5px solid var(--accent)}
+.geste:nth-child(3n+2){border-top-color:#0E87B5}.geste:nth-child(3n){border-top-color:#F2B705}
+.geste h3{margin:0;display:flex;gap:8px;align-items:center}
+.geste .chemin{font-family:"Roboto Mono",monospace;font-size:.85rem;background:#F4F6FA;border-radius:8px;padding:6px 8px}
+kbd{font-family:"Roboto Mono",monospace;font-size:.8rem;background:#fff;border:1px solid #C9CFDB;border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.defi{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:8px}
+.defi h3{margin:0}
+.defi label{display:flex;gap:8px;align-items:flex-start}
+
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design MYP 1 · Expression of emotions · about 1 h 30</p>
+      <h1><span>Paint.net</span> workshop</h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="6"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">Your photo-editing workshop</h2>
+    <p class="question" style="margin:0"><strong>Paint.net</strong> is free software for Windows. It works on <strong>raster images</strong>, made of pixels (remember chapter 5). In your project, you will use it to prepare your images: crop them, make them lighter, remove their background, before placing them in your infographic with Canva or Word.</p>
+    <p>Today is a <strong>workshop</strong>: you read about one action, then you try it straight away in Paint.net. Keep your notebook open to write down your settings.</p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">The Paint.net window</h2>
+    <div class="interface"><svg viewBox="0 0 640 360" role="img" aria-label="Diagram of the Paint.net window: menus at the top, toolbar below, tools on the left, canvas in the centre, Layers and History windows on the right">
+  <rect width="640" height="360" rx="10" fill="#F4F6FA"/>
+  <rect x="10" y="10" width="620" height="26" rx="5" fill="#204394"/>
+  <text x="20" y="28" fill="#fff" font-family="Roboto,sans-serif" font-size="12">File   Edit   View   Image   Layers   Adjustments   Effects</text>
+  <rect x="10" y="42" width="620" height="22" rx="5" fill="#D9E2F2"/>
+  <text x="20" y="57" fill="#1B1F2E" font-family="Roboto,sans-serif" font-size="11">Toolbar: options for the chosen tool (size, tolerance, font…)</text>
+  <rect x="10" y="72" width="54" height="278" rx="6" fill="#fff" stroke="#C9CFDB"/>
+  <g fill="#0E87B5"><rect x="18" y="82" width="16" height="16" rx="3"/><rect x="40" y="82" width="16" height="16" rx="3"/><rect x="18" y="104" width="16" height="16" rx="3"/><rect x="40" y="104" width="16" height="16" rx="3"/><rect x="18" y="126" width="16" height="16" rx="3"/><rect x="40" y="126" width="16" height="16" rx="3"/><rect x="18" y="148" width="16" height="16" rx="3"/><rect x="40" y="148" width="16" height="16" rx="3"/><rect x="18" y="170" width="16" height="16" rx="3"/><rect x="40" y="170" width="16" height="16" rx="3"/><rect x="18" y="192" width="16" height="16" rx="3"/><rect x="40" y="192" width="16" height="16" rx="3"/><rect x="18" y="214" width="16" height="16" rx="3"/><rect x="40" y="214" width="16" height="16" rx="3"/><rect x="18" y="236" width="16" height="16" rx="3"/><rect x="40" y="236" width="16" height="16" rx="3"/></g>
+  <rect x="74" y="72" width="390" height="278" rx="6" fill="#fff" stroke="#C9CFDB"/>
+  <g opacity=".5"><rect x="84" y="82" width="370" height="258" fill="url(#damier)"/></g>
+  <defs><pattern id="damier" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#E3E6EC"/><rect x="8" y="8" width="8" height="8" fill="#E3E6EC"/></pattern></defs>
+  <rect x="474" y="72" width="156" height="150" rx="6" fill="#fff" stroke="#C9CFDB"/>
+  <rect x="482" y="98" width="140" height="26" rx="4" fill="#FDEBD6"/><rect x="482" y="128" width="140" height="26" rx="4" fill="#F4F6FA"/><rect x="482" y="158" width="140" height="26" rx="4" fill="#F4F6FA"/>
+  <rect x="474" y="230" width="156" height="120" rx="6" fill="#fff" stroke="#C9CFDB"/>
+  <g font-family="Roboto,sans-serif" font-weight="700" fill="#1B1F2E">
+    <text x="37" y="345" font-size="11" text-anchor="middle">Tools</text>
+    <text x="269" y="215" font-size="16" text-anchor="middle">Canvas</text>
+    <text x="269" y="235" font-size="11" font-weight="400" text-anchor="middle">(checkerboard = transparent)</text>
+    <text x="552" y="90" font-size="12" text-anchor="middle">Layers (F7)</text>
+    <text x="552" y="250" font-size="12" text-anchor="middle">History (F8)</text>
+  </g>
+  <text x="552" y="296" font-family="Roboto,sans-serif" font-size="10.5" fill="#5B6275" text-anchor="middle">to go back,</text>
+  <text x="552" y="311" font-family="Roboto,sans-serif" font-size="10.5" fill="#5B6275" text-anchor="middle">like Ctrl+Z</text>
+</svg></div>
+    <p>A golden rule: <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes the last action. So you can try anything without fear.</p>
+    <h3>The 6 actions to know</h3>
+    <div class="gestes">
+      <article class="geste">
+        <h3><span>✂️</span> Crop</h3>
+        <p class="chemin">Rectangle Select, then Image › Crop to Selection · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd></p>
+        <p>Keep only the useful part of the photo. Cropping is already composing: think about hierarchy and balance.</p>
+      </article>
+      <article class="geste">
+        <h3><span>📐</span> Resize</h3>
+        <p class="chemin">Image › Resize · <kbd>Ctrl</kbd>+<kbd>R</kbd></p>
+        <p>Change the size in pixels. Tick “Maintain aspect ratio” so as not to distort the image. Making it smaller, yes; making it much bigger, no (the image becomes blurry).</p>
+      </article>
+      <article class="geste">
+        <h3><span>🗂️</span> Layers</h3>
+        <p class="chemin">Layers › Add New Layer · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></p>
+        <p>Layers are transparent sheets placed on top of each other. You work on one layer without damaging the others. The Layers window opens with <kbd>F7</kbd>.</p>
+      </article>
+      <article class="geste">
+        <h3><span>🪄</span> Cut out</h3>
+        <p class="chemin">Magic Wand tool, click on the background, then <kbd>Delete</kbd></p>
+        <p>Remove the background around an object. The grey and white checkerboard that appears means “transparent”. Adjust the <strong>tolerance</strong> if the wand selects too much or not enough.</p>
+      </article>
+      <article class="geste">
+        <h3><span>🔤</span> Add text</h3>
+        <p class="chemin">Text tool · <kbd>T</kbd></p>
+        <p>Choose the font, size and colour <strong>before</strong> typing. Put the text on a separate layer: you can move it without touching the image.</p>
+      </article>
+      <article class="geste">
+        <h3><span>💾</span> Save</h3>
+        <p class="chemin">File › Save As · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></p>
+        <p><strong>.pdn</strong> keeps the layers so you can continue later. <strong>.png</strong> keeps transparency for Canva or Word. <strong>.jpg</strong> for a photo with no transparency.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="a-ecrire" data-menu="Notebook" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>✏️</i> Write in your notebook</p>
+    <div class="cahier">
+      <h3 id="t-cahier">Chapter 6 · Paint.net workshop</h3>
+      <p>Paint.net edits <strong>raster</strong> images. The key actions: <strong>crop</strong> (Ctrl+Shift+X), <strong>resize</strong> (Ctrl+R), work in <strong>layers</strong>, <strong>cut out</strong> with the magic wand, add <strong>text</strong>.</p>
+      <p>I save as <strong>.pdn</strong> to keep the layers, as <strong>.png</strong> to keep transparency, as <strong>.jpg</strong> for a photo. <strong>Ctrl+Z</strong> undoes.</p>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercises" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Online exercises</p>
+    <h2 id="t-exos">Which tool?</h2>
+    <p><span class="score"></span></p>
+
+    <div class="exo" data-type="associer" data-options="Rectangle Select|Magic Wand|Text|Paint Bucket|Color Picker" data-explication="Each tool has its job: that is the reflex to learn.">
+      <p class="q">1. Which tool should you use to…</p>
+      <ol>
+        <li data-reponse="Magic Wand">select the whole white background behind an object in one click</li>
+        <li data-reponse="Rectangle Select">choose the area to keep before cropping</li>
+        <li data-reponse="Text">write the title “Save water”</li>
+        <li data-reponse="Paint Bucket">fill a large area with a single colour</li>
+        <li data-reponse="Color Picker">pick up exactly the colour of part of the image</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="ordre" data-explication="Open, cut out, crop closely, then save as PNG to keep transparency.">
+      <p class="q">2. Put in order the steps to get a pictogram with no background, ready for Canva.</p>
+      <ol>
+        <li>Open the image in Paint.net</li>
+        <li>Click on the background with the magic wand</li>
+        <li>Press Delete to erase the background</li>
+        <li>Crop as close as possible to the pictogram</li>
+        <li>Save As… in PNG format</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="qcm" data-explication="The .pdn format is Paint.net's own: it keeps all the layers separate.">
+      <p class="q">3. Your work is not finished and you want to keep your layers for next lesson. Which format should you choose?</p>
+      <div class="choix">
+        <button data-indice="JPG merges all the layers into one image, and it loses transparency.">.jpg</button>
+        <button data-indice="PNG keeps transparency, but it merges the layers.">.png</button>
+        <button data-ok>.pdn</button>
+      </div>
+    </div>
+
+    <div class="exo" data-type="vraifaux">
+      <p class="q">4. True or false?</p>
+      <ol>
+        <li data-reponse="vrai" data-explication="The checkerboard means there is nothing there: it is transparent.">In Paint.net, the grey and white checkerboard represents transparency.</li>
+        <li data-reponse="faux" data-explication="Enlarging does not invent pixels: the image becomes blurry.">Resizing a small image to a very large size makes it sharper.</li>
+        <li data-reponse="vrai" data-explication="Ctrl+Z undoes; the History window lets you go back several steps.">You can undo a mistake with Ctrl+Z.</li>
+        <li data-reponse="faux" data-explication="Without “Maintain aspect ratio”, the image is squashed or stretched.">To resize, you must untick “Maintain aspect ratio”.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Paint.net challenges" class="bloc" aria-labelledby="t-cahier2">
+    <p class="etiquette"><i>📓</i> Challenges on the computer and in your notebook</p>
+    <h2 id="t-cahier2">Three guided challenges</h2>
+    <p>Do the challenges in order in Paint.net. Tick each step you complete. In your notebook, <strong>write down your settings</strong>: size in pixels, magic wand tolerance, font and text size, save format.</p>
+    <div class="defi">
+      <h3>Challenge 1 · The square thumbnail</h3>
+      <label><input type="checkbox"> <span>Open a photo of your choice (landscape, object, animal).</span></label><label><input type="checkbox"> <span>Select a square around the subject (hold <kbd>Shift</kbd> for a perfect square) and crop.</span></label><label><input type="checkbox"> <span>Resize to <strong>1080 × 1080 pixels</strong>, aspect ratio maintained.</span></label><label><input type="checkbox"> <span>Save as <strong>.jpg</strong>. Write down the file size before and after.</span></label>
+    </div>
+    <div class="defi">
+      <h3>Challenge 2 · The pictogram with no background</h3>
+      <label><input type="checkbox"> <span>Open an image of a simple object on a plain background.</span></label><label><input type="checkbox"> <span>With the magic wand, select the background. Try a tolerance of 20 %, then 50 %: what changes?</span></label><label><input type="checkbox"> <span>Delete the background: the checkerboard appears.</span></label><label><input type="checkbox"> <span>Save as <strong>.png</strong>.</span></label>
+    </div>
+    <div class="defi">
+      <h3>Challenge 3 · One image, one emotion</h3>
+      <label><input type="checkbox"> <span>Open the thumbnail from challenge 1 and add a <strong>new layer</strong>.</span></label><label><input type="checkbox"> <span>On this layer, write a word that expresses an emotion (joy, fear, calm…), with a font and a colour that match it (chapters 2 and 3).</span></label><label><input type="checkbox"> <span>Save as <strong>.pdn</strong> (to keep the layers) <strong>and</strong> as <strong>.png</strong> (to use it elsewhere).</span></label>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc">
+    <details class="loin">
+      <summary><span>🚀</span> Going further</summary>
+      <div class="dedans">
+        <p><strong>Effects</strong>: the Effects menu offers blur, artistic effects (pencil sketch, oil painting), distortions… Try Effects › Blurs › Gaussian Blur on a background to make the subject stand out.</p>
+        <p><strong>Layer transparency</strong>: double-click a layer to open its properties. Lower the <strong>opacity</strong> to make it half transparent: ideal for text placed on a photo.</p>
+        <p><strong>Adjustments</strong>: the Adjustments menu changes brightness, contrast or colours. Adjustments › Black and White, then keep just one element in colour: a very strong effect to catch the eye.</p>
+        <p><strong>Blend modes</strong>: in a layer's properties, try “Multiply” or “Screen” to mix two images in a surprising way.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> crop and resize an image without distorting it;</label>
+    <label><input type="checkbox"> work with layers;</label>
+    <label><input type="checkbox"> cut out an object with the magic wand;</label>
+    <label><input type="checkbox"> save in the right format: .pdn, .png or .jpg.</label>
+    <p><em>Remember: I prepare my images in Paint.net, then I put them together in Canva or Word.</em></p>
+    <div class="suite"></div>
+  </section>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+</body>
+</html>
