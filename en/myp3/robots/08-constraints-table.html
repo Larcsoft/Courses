@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8. The table of constraints · Design MYP 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Styles communs : à modifier une seule fois pour toutes les pages -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<!-- Intégrée dans Google Sites : le menu de Sites remplace le menu horizontal -->
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+
+.fil-rouge{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px;font-weight:700;font-size:1.1rem;line-height:1.45;margin:0}
+.outil{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:8px 0}
+.outil a,.outil div{display:block;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 16px;text-decoration:none;color:inherit;border-left:5px solid #E07B12}
+.outil b{display:block;color:#204394;font-size:1.05rem;margin-bottom:4px}
+.familles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.familles div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 12px;border-top:6px solid var(--c)}
+.familles b{display:block;color:var(--c)}
+.trois{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.trois>div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px;min-width:0}
+.trois>div>b{display:block;color:#204394;font-size:1.05rem;margin-bottom:4px}
+.prog{margin:10px 0 0;padding:8px 10px;background:#F4F6FA;border-radius:8px;font-family:var(--f-mono,Consolas,monospace);font-size:.84rem;line-height:1.5;list-style:none;overflow-x:auto}
+.prog li{white-space:pre}
+.prog li:first-child{color:#9A6B00;font-weight:700}
+.piege{background:#FFF4E5;border-left:5px solid #E07B12;border-radius:0 var(--r) var(--r) 0;padding:12px 16px}
+.algo{margin:8px 0;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px}
+.algo svg{width:100%;max-width:560px;height:auto;display:block;margin:auto;font-family:inherit}
+.etapes-test{display:grid;gap:6px;padding-left:1.3rem}
+.questions3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.questions3 div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px}
+.questions3 b{display:block;color:#E07B12;font-size:1.05rem}
+.tableau-wrap{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden}
+table.t th,table.t td{padding:9px 12px;text-align:left;border-bottom:1px solid #E6E9F0;vertical-align:top}
+table.t thead th{background:#204394;color:#fff;font-weight:600}
+table.t td:first-child{font-weight:700}
+
+.niveaux{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.niveaux div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 12px;border-top:5px solid #204394}
+.niveaux b{display:block;color:#204394}
+.chemin{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;counter-reset:c}
+.chemin div{background:#204394;color:#fff;border-radius:var(--r);padding:10px 12px;font-weight:600}
+.chemin div small{display:block;font-weight:400;opacity:.9}
+
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design MYP 3 · Cinema and heroes · about 30 min</p>
+      <h1>The table <span>of constraints</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="8"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">“My lamp gives good light.” Good how?</h2>
+    <p class="question" style="margin:0">Two students test the same lamp. One says: “it gives good light”. The other: “it does not give enough light”. Who is right?</p>
+    <p>Nobody can decide, because nothing has been <strong>measured</strong>. A designer turns each function into something that can be <strong>checked</strong>: a <strong>criterion</strong> and a <strong>level</strong>. This is the <strong>table of constraints and criteria</strong>, the last piece of the design specification.</p>
+    <p class="fil-rouge">What can I change? What I wrote in my table. How will I know if I succeeded? By checking each level.</p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">Functions that can be checked</h2>
+
+    <h3>1 · Review: from the need to the table</h3>
+    <div class="chemin">
+      <div>1. Statement of need<small>Who? What? For what purpose? In one sentence.</small></div>
+      <div>2. Interactor diagram<small>The object in the centre, the elements around it, the MF and the CFs.</small></div>
+      <div>3. Table of constraints<small>Each function gets a criterion and a level.</small></div>
+    </div>
+    <p>Together, the three tools make up the <strong>design specification</strong>. The table uses <strong>the functions from the diagram</strong>, no more, no less.</p>
+
+    <h3>2 · The three words of the table</h3>
+    <div class="trois">
+      <div><b>Function</b>What the object must do, with a verb (it comes from the diagram).<br><em>Not burn the hand.</em></div>
+      <div><b>Criterion</b>What you look at or measure to know whether the function is met.<br><em>The temperature of the lampshade.</em></div>
+      <div><b>Level</b>The value to reach, with a unit, or a yes/no.<br><em>Less than 40 °C after 1 h.</em></div>
+    </div>
+
+    <h3>3 · The desk lamp example</h3>
+    <div class="tableau-wrap">
+      <table class="t">
+        <thead><tr><th>Function</th><th>Criterion</th><th>Level</th></tr></thead>
+        <tbody>
+          <tr><td>MF: let the student light up their sheet of paper</td><td>Light received by the sheet</td><td>The whole A4 sheet is lit, 40 cm under the lamp</td></tr>
+          <tr><td>CF1: plug into the socket</td><td>Length of the cable</td><td>At least 1.5 m</td></tr>
+          <tr><td>CF2: stand steady on the desk</td><td>Tipping over when you push the head</td><td>Does not fall, arm fully extended</td></tr>
+          <tr><td>CF4: not burn the hand</td><td>Temperature of the lampshade</td><td>Less than 40 °C after 1 h</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="piege"><strong>Trap:</strong> “nice”, “strong”, “fast” are not levels. Always ask yourself: <em>how will I check it during the test?</em> If you cannot answer, your level is too vague.</p>
+
+    <h3>4 · Option: flexibility</h3>
+    <p>Some levels can be negotiated, others cannot. You can show this in a fourth column.</p>
+    <div class="niveaux">
+      <div><b>F0</b>Compulsory: no tolerance (safety, rules).</div>
+      <div><b>F1</b>Hardly negotiable.</div>
+      <div><b>F2</b>Negotiable.</div>
+      <div><b>F3</b>Very negotiable: a wish.</div>
+    </div>
+
+    <h3>5 · What about the robot?</h3>
+    <p>In the project, your table will have <strong>4 rows</strong>: the MF and 3 constraints from your diagram. Example row: “CF: respect the time of the challenge · Criterion: time taken for the route · Level: less than 2 min”. <strong>This is the table you will test in D</strong>, during the class tournament: write it so that you can check it.</p>
+  </section>
+
+  <section id="a-ecrire" data-menu="Notebook" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>✏️</i> Write in your notebook</p>
+    <div class="cahier">
+      <h3 id="t-cahier">Lesson 8 · The table of constraints and criteria</h3>
+      <p>The <strong>design specification</strong> brings together three tools: the statement of need, the interactor diagram and the table of constraints and criteria.</p>
+      <p>In the table, each <strong>function</strong> from the diagram gets a <strong>criterion</strong> (what I measure or observe) and a <strong>level</strong> (the value to reach, with a unit).</p>
+      <p>A good level can be <strong>checked during a test</strong>. Option: <strong>flexibility</strong>, from F0 (compulsory) to F3 (wish).</p>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Online exercises" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Online exercises</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+
+    <div class="exo" data-type="ordre" data-explication="You start from the need, spot the environment, then make each function checkable.">
+      <p class="q">1. Put the tools of the design specification in order.</p>
+      <ol>
+        <li>Write the statement of need</li>
+        <li>Draw the interactor diagram</li>
+        <li>Name the main function and the constraints</li>
+        <li>Give each function a criterion and a level</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="associer" data-options="Function|Criterion|Level" data-explication="The function says what to do, the criterion what to measure, the level what value to reach.">
+      <p class="q">2. Cheese-seeking robot: function, criterion or level?</p>
+      <ol>
+        <li data-reponse="Function">Get out of the maze</li>
+        <li data-reponse="Criterion">Time taken to get out</li>
+        <li data-reponse="Level">Less than 90 seconds</li>
+        <li data-reponse="Level">No bump against the walls</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="qcm" data-explication="A level must be checkable during the test: a value and a unit.">
+      <p class="q">3. Which level can be checked for “carry the parcel”?</p>
+      <div class="choix"><button>The robot carries the parcel well.</button><button>The gripper is strong.</button><button data-ok>The parcel does not fall over a 2 m route, 3 tests out of 3.</button></div>
+    </div>
+
+    <div class="exo" data-type="vraifaux">
+      <p class="q">4. True or false?</p>
+      <ol>
+        <li data-reponse="vrai" data-explication="The table uses the functions from the interactor diagram.">The functions in the table come from the interactor diagram.</li>
+        <li data-reponse="faux" data-explication="A constraint from the rules cannot be negotiated: F0.">“Respect the dimensions in the rules” is very negotiable (F3).</li>
+        <li data-reponse="vrai" data-explication="In D, you take each row and compare the measured result with the level.">This table is what you test at the end of the project.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Notebook exercise" class="bloc" aria-labelledby="t-cahier2">
+    <p class="etiquette"><i>📓</i> Notebook exercise</p>
+    <h2 id="t-cahier2">The design specification of my object</h2>
+    <div class="consigne">
+      <ol>
+        <li>Take the object from your bag in lesson 7 (statement of need and diagram). Correct them if needed.</li>
+        <li>Copy the table <strong>Function · Criterion · Level</strong> with 4 rows: the MF and 3 CFs.</li>
+        <li>Under each level, write how you would check it (with what instrument, how many tests).</li>
+      </ol>
+      <p><strong>Challenge:</strong> add the Flexibility column (F0 to F3) and justify one F0.</p>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc">
+    <details class="loin">
+      <summary><span>🚀</span> Going further</summary>
+      <div class="dedans">
+        <p><strong>Putting numbers with the simulator</strong>: run your program three times in the simulator and note the time. You have a realistic basis to set the “time for the route” level.</p>
+        <p><strong>An energy constraint</strong>: a heavy tool makes the motors work harder. You can set a mass level (for example less than 50 g) for the printed tool.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> name the three tools of the design specification;</label>
+    <label><input type="checkbox"> give a function a criterion and a level that can be checked;</label>
+    <label><input type="checkbox"> spot a level that is too vague and correct it;</label>
+    <label><input type="checkbox"> explain why this table is used to evaluate the robot in D.</label>
+    <p><em>Remember: one function, one criterion, one level: if I cannot check it, I rewrite it.</em></p>
+    <div class="suite"></div>
+  </section>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+</body>
+</html>

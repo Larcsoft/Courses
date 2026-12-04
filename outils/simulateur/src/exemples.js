@@ -1,3 +1,4 @@
+import { t } from './langue.js';
 // Programmes de départ (volontairement simples : les élèves les améliorent)
 const N = v => ({ shadow: { type: 'math_number', fields: { NUM: v } } });
 const T = t => ({ shadow: { type: 'text', fields: { TEXT: t } } });
@@ -18,7 +19,7 @@ const toujours = blocs => ({ type: 'ct_toujours', inputs: { DO: { block: suite(b
 
 export const EXEMPLES = {
   roches: espace(pile(30, 30, b('ev_demarrage'), [
-    b('le_afficher', null, { T: T('Cap sur la base !') }),
+    b('le_afficher', null, { T: T(t('Cap sur la base !', "Heading for the base!")) }),
     toujours([
       si(compare('LT', b('cp_distance'), 25),
         [b('mv_arreter'), b('mv_tourner_deg', { D: 'G' }, { A: N(90) })],
@@ -26,12 +27,12 @@ export const EXEMPLES = {
     ]),
   ])),
   echantillon: espace(
-    pile(30, 30, b('ev_demarrage'), [b('le_afficher', null, { T: T('Rover prêt !') }), b('le_led', { C: 'orange' })]),
+    pile(30, 30, b('ev_demarrage'), [b('le_afficher', null, { T: T(t('Rover prêt !', "Rover ready!")) }), b('le_led', { C: 'orange' })]),
     pile(30, 230, b('ev_bouton', { B: '1' }), [b('in_fermer')]),
     pile(30, 380, b('ev_bouton', { B: '2' }), [b('in_ouvrir'), b('mv_avancer_cm', { D: '-1' }, { CM: N(15) })]),
   ),
   signal: espace(pile(30, 30, b('ev_demarrage'), [
-    b('le_afficher', null, { T: T('Base, ici le rover !') }),
+    b('le_afficher', null, { T: T(t('Base, ici le rover !', "Base, this is the rover!")) }),
     { type: 'controls_repeat_ext', inputs: { TIMES: N(3), DO: { block: suite([
       b('le_led', { C: 'rouge' }), b('mu_temps'),
       b('le_led', { C: 'vert' }), b('mu_temps'),
@@ -39,7 +40,7 @@ export const EXEMPLES = {
     b('le_eteindre'),
   ])),
   fromage: espace(pile(30, 30, b('ev_demarrage'), [
-    b('le_afficher', null, { T: T('Je cherche le fromage') }),
+    b('le_afficher', null, { T: T(t('Je cherche le fromage', "Looking for the cheese")) }),
     b('le_led', { C: 'jaune' }),
     toujours([
       si(compare('LT', b('cp_distance'), 20),
@@ -48,7 +49,7 @@ export const EXEMPLES = {
     ]),
   ])),
   facteur: espace(
-    pile(30, 30, b('ev_demarrage'), [b('le_afficher', null, { T: T('Facteur prêt !') }), b('le_led', { C: 'vert' })]),
+    pile(30, 30, b('ev_demarrage'), [b('le_afficher', null, { T: T(t('Facteur prêt !', "Postman ready!")) }), b('le_led', { C: 'vert' })]),
     pile(30, 190, b('ev_bouton', { B: '1' }), [
       b('in_fermer'),
       { type: 'le_afficher', inputs: { T: { shadow: { type: 'text', fields: { TEXT: '' } }, block: b('in_couleur_porte') } } },
@@ -58,7 +59,7 @@ export const EXEMPLES = {
     pile(30, 550, b('ev_bouton', { B: '4' }), [b('mv_tourner_deg', { D: 'D' }, { A: N(90) })]),
   ),
   danse: espace(pile(30, 30, b('ev_demarrage'), [
-    b('le_afficher', null, { T: T('On danse !') }),
+    b('le_afficher', null, { T: T(t('On danse !', "Let's dance!")) }),
     { type: 'controls_repeat_ext', inputs: { TIMES: N(8), DO: { block: suite([
       b('mu_temps'),
       si(compare('EQ', b('cp_numero'), 1),

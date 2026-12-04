@@ -1,6 +1,7 @@
 // Dessin du terrain et des robots vus de dessus
 import { ROBOT } from './simulation.js';
 import { TEINTES } from './monde.js';
+import { EN, coul } from './langue.js';
 
 const LED = { rouge: '#ff3b30', orange: '#ff9500', jaune: '#ffd60a', vert: '#34c759', cyan: '#32d4f5', bleu: '#0a84ff', violet: '#bf5af2', blanc: '#ffffff' };
 
@@ -18,7 +19,7 @@ export function dessiner(canvas, sim, options) {
   c.save(); c.scale(1, -1); c.drawImage(sim.sol, 0, -def.H, def.W, def.H); c.restore();
 
   // maisons : étiquettes
-  for (const h of def.maisons || []) texte(c, h.nom || `Maison ${h.c}`, h.x + h.w / 2, h.y + h.h / 2, 42, h.c === 'jaune' ? '#5b4a00' : '#fff');
+  for (const h of def.maisons || []) texte(c, h.nom || (EN ? `${coul(h.c)} house` : `Maison ${h.c}`), h.x + h.w / 2, h.y + h.h / 2, 42, h.c === 'jaune' ? '#5b4a00' : '#fff');
   // fromage
   if (def.fromage) {
     const f = def.fromage; c.save(); c.translate(f.x, f.y);
