@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7. Canva and Word workshop · Design MYP 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Styles communs : à modifier une seule fois pour toutes les pages -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<!-- Intégrée dans Google Sites : le menu de Sites remplace le menu horizontal -->
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+
+.choix-outil{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.outil{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 16px;display:grid;gap:6px;align-content:start;border-top:5px solid #0E87B5}
+.outil.word{border-top-color:#204394}
+.outil h3{margin:0}
+.outil .badge{display:inline-block;font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:.1rem .6rem;color:#fff;background:#0E87B5;justify-self:start}
+.outil.word .badge{background:#204394}
+.tableau-wrap{overflow-x:auto}
+table.compare{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden}
+table.compare th,table.compare td{padding:10px 12px;text-align:left;border-bottom:1px solid #E6E9F0;vertical-align:top}
+table.compare thead th{color:#fff;font-weight:600}
+table.compare thead th:nth-child(1){background:#5B6275}
+table.compare thead th:nth-child(2){background:#0E87B5}
+table.compare thead th:nth-child(3){background:#204394}
+table.compare td:first-child{font-weight:700}
+kbd{font-family:"Roboto Mono",monospace;font-size:.8rem;background:#fff;border:1px solid #C9CFDB;border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.grille-demo{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px}
+.grille-demo svg{width:100%;height:auto;display:block}
+.defi{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:8px}
+.defi h3{margin:0}
+.defi label{display:flex;gap:8px;align-items:flex-start}
+
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design MYP 1 · Expression of emotions · about 1 h 30</p>
+      <h1><span>Canva and Word</span> workshop</h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="7"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">From materials to poster</h2>
+    <p class="question" style="margin:0">You now know how to choose a font, a palette, a composition, and how to prepare your images. Now you need to <strong>put it all together</strong> on one page. Two tools do this job very well:</p>
+    <div class="choix-outil">
+      <article class="outil">
+        <span class="badge">First choice</span>
+        <h3>Canva</h3>
+        <p>A design website, free for education. You drag elements onto the page. It offers templates, icons and ready-to-use shapes. It is the tool to try first.</p>
+      </article>
+      <article class="outil word">
+        <span class="badge">Alternative</span>
+        <h3>Word</h3>
+        <p>The word processor you already know. You can make an infographic in it very well with shapes, text boxes and icons. Useful if you cannot use Canva.</p>
+      </article>
+    </div>
+    <p>The <strong>ideas</strong> are the same in both tools: a format, a grid, aligned and grouped blocks. Only the buttons change. This chapter is a <strong>workshop</strong>: read, then try in the tool of your choice.</p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">The 6 layout reflexes</h2>
+    <div class="cartes">
+      <article class="carte"><h3><b>1</b> Choose the format</h3><p>Before creating anything, decide on the <strong>format</strong>: a poster (A4 or A3), or a long, narrow infographic for the screen. Changing the format afterwards often means moving everything again, so choose carefully.</p></article>
+      <article class="carte"><h3><b>2</b> Set up a grid</h3><p>A <strong>grid</strong> divides the page into invisible columns. Each block is attached to a column: it is the alignment of chapter 4, put into practice.</p></article>
+      <article class="carte"><h3><b>3</b> Add text boxes</h3><p>One text box per piece of information: title, key figure, explanation, source. Apply your fonts and sizes from chapter 2.</p></article>
+      <article class="carte"><h3><b>4</b> Place shapes and icons</h3><p><strong>Shapes</strong> (rectangles, circles) create areas of colour. <strong>Icons</strong> replace words. Keep the same style everywhere (repetition!).</p></article>
+      <article class="carte"><h3><b>5</b> Layer, align, group</h3><p><strong>Layer</strong>: put one element in front of or behind another. <strong>Align</strong>: put several elements on the same line. <strong>Group</strong>: link them so they move together.</p></article>
+      <article class="carte"><h3><b>6</b> Export</h3><p>As <strong>PDF</strong> to print or hand in your work, as <strong>PNG</strong> to use it as an image. Never hand in only the working file: always export.</p></article>
+    </div>
+
+    <h3>A grid changes everything</h3>
+    <div class="grille-demo"><svg viewBox="0 0 640 250" role="img" aria-label="On the left, blocks placed at random on the page; on the right, the same blocks aligned on a two-column grid">
+  <rect x="10" y="10" width="300" height="230" rx="8" fill="#F4F6FA" stroke="#C9CFDB"/>
+  <rect x="36" y="26" width="150" height="26" rx="4" fill="#204394"/>
+  <rect x="150" y="70" width="110" height="60" rx="4" fill="#0E87B5"/>
+  <rect x="30" y="112" width="90" height="48" rx="4" fill="#E07B12"/>
+  <rect x="96" y="180" width="170" height="38" rx="4" fill="#8A90A6"/>
+  <text x="160" y="240" font-family="Roboto,sans-serif" font-size="12" font-weight="700" fill="#B83A33" text-anchor="middle" transform="translate(0,-4)">Without a grid</text>
+  <rect x="330" y="10" width="300" height="230" rx="8" fill="#F4F6FA" stroke="#C9CFDB"/>
+  <g stroke="#E07B12" stroke-width="1" stroke-dasharray="4 3" opacity=".8">
+    <line x1="350" y1="20" x2="350" y2="230"/><line x1="480" y1="20" x2="480" y2="230"/><line x1="610" y1="20" x2="610" y2="230"/>
+  </g>
+  <rect x="350" y="26" width="260" height="26" rx="4" fill="#204394"/>
+  <rect x="350" y="70" width="125" height="60" rx="4" fill="#0E87B5"/>
+  <rect x="485" y="70" width="125" height="60" rx="4" fill="#E07B12"/>
+  <rect x="350" y="148" width="260" height="38" rx="4" fill="#8A90A6"/>
+  <text x="480" y="232" font-family="Roboto,sans-serif" font-size="12" font-weight="700" fill="#1E7F46" text-anchor="middle" transform="translate(0,-4)">On a grid (dotted columns)</text>
+</svg></div>
+    <p>Both pages contain the <strong>same blocks</strong>. On the right, they follow columns: the page immediately looks more serious and clearer.</p>
+
+    <h3>Where is the button?</h3>
+    <p>The same action, in both tools:</p>
+    <div class="tableau-wrap">
+      <table class="compare">
+        <thead><tr><th>Action</th><th>Canva</th><th>Word</th></tr></thead>
+        <tbody>
+          <tr><td>Choose the format</td><td>Create a design › Infographic or Poster</td><td>Layout › Size and Orientation</td></tr>
+          <tr><td>Show the grid</td><td>File › Settings › Show rulers and guides</td><td>View › tick Gridlines</td></tr>
+          <tr><td>Text box</td><td>Text › Add a text box (or the <kbd>T</kbd> key)</td><td>Insert › Text Box</td></tr>
+          <tr><td>Shapes</td><td>Elements › Shapes (or the <kbd>R</kbd> key for a rectangle)</td><td>Insert › Shapes</td></tr>
+          <tr><td>Icons</td><td>Elements › search “icon” or a word</td><td>Insert › Icons</td></tr>
+          <tr><td>Layer</td><td>Position › Forward or Backward</td><td>Shape Format › Bring Forward or Send Backward</td></tr>
+          <tr><td>Align</td><td>Select several elements, then Position › Align</td><td>Select several shapes, then Shape Format › Align</td></tr>
+          <tr><td>Group</td><td><kbd>Ctrl</kbd>+<kbd>G</kbd></td><td>Shape Format › Group</td></tr>
+          <tr><td>Export</td><td>Share › Download › PDF or PNG</td><td>File › Export › Create PDF/XPS Document</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A tip for Word: to place an image anywhere, click it, then choose Picture Format › Wrap Text › <strong>In Front of Text</strong>.</p>
+  </section>
+
+  <section id="a-ecrire" data-menu="Notebook" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>✏️</i> Write in your notebook</p>
+    <div class="cahier">
+      <h3 id="t-cahier">Chapter 7 · Layout: Canva and Word</h3>
+      <p>The 6 reflexes: <strong>format</strong>, <strong>grid</strong>, <strong>text boxes</strong>, <strong>shapes and icons</strong>, <strong>layer / align / group</strong>, <strong>export</strong>.</p>
+      <p>Canva (first choice) or Word (alternative): the ideas are the same, only the buttons change. I export as <strong>PDF</strong> to hand in or print, as <strong>PNG</strong> for an image.</p>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercises" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Online exercises</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+
+    <div class="exo" data-type="ordre" data-explication="First choose the format, then set up the structure (grid), the content, the arrangement, and finish with the export.">
+      <p class="q">1. Put the steps to build an infographic in order.</p>
+      <ol>
+        <li>Choose the page format</li>
+        <li>Show the grid and guides</li>
+        <li>Add the text boxes and icons</li>
+        <li>Align and group the elements</li>
+        <li>Export as PDF</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="associer" data-options="Position › Align|Ctrl+G|Share › Download|Elements › Shapes|Text › Text box" data-explication="In Canva, almost everything is in the menus on the left or in the top bar when you select an element.">
+      <p class="q">2. In <strong>Canva</strong>, how do you…</p>
+      <ol>
+        <li data-reponse="Position › Align">align three blocks on the same line</li>
+        <li data-reponse="Ctrl+G">group several elements</li>
+        <li data-reponse="Share › Download">save the poster as a PDF</li>
+        <li data-reponse="Elements › Shapes">add a coloured rectangle</li>
+        <li data-reponse="Text › Text box">write a title</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="associer" data-options="Insert › Icons|Insert › Text Box|View › Gridlines|File › Export|Layout › Orientation" data-explication="In Word, the Insert tab contains everything you add to the page.">
+      <p class="q">3. In <strong>Word</strong>, how do you…</p>
+      <ol>
+        <li data-reponse="Insert › Icons">add a pictogram</li>
+        <li data-reponse="Insert › Text Box">write a title anywhere on the page</li>
+        <li data-reponse="View › Gridlines">see the grid</li>
+        <li data-reponse="File › Export">create a PDF</li>
+        <li data-reponse="Layout › Orientation">turn the page to landscape</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="qcm" data-explication="Grouping links the elements: they move and resize as one.">
+      <p class="q">4. You have placed a pictogram and its text next to each other. How do you move them together without shifting them?</p>
+      <div class="choix">
+        <button data-indice="Moving them twice is the best way to shift them.">Move them one after the other</button>
+        <button data-ok>Group them</button>
+        <button data-indice="Layering them hides one behind the other: that is not the goal.">Layer them</button>
+      </div>
+    </div>
+
+    <div class="exo" data-type="vraifaux">
+      <p class="q">5. True or false?</p>
+      <ol>
+        <li data-reponse="vrai" data-explication="Both tools can make shapes, text boxes and icons.">You can make an infographic in Canva as well as in Word.</li>
+        <li data-reponse="faux" data-explication="Guides are for working, they do not appear in the export.">The grid guides appear on the exported poster.</li>
+        <li data-reponse="vrai" data-explication="PDF keeps the layout identical on all computers.">PDF is the best format to hand in a final document.</li>
+        <li data-reponse="faux" data-explication="You must keep the same icon style everywhere: that is repetition.">Each icon must have a different style to be original.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Challenges and memo sheet" class="bloc" aria-labelledby="t-cahier2">
+    <p class="etiquette"><i>📓</i> Challenges on the computer and in your notebook</p>
+    <h2 id="t-cahier2">My first layout</h2>
+    <p>Choose <strong>Canva</strong> (recommended) or <strong>Word</strong>. Tick each step you complete.</p>
+    <div class="defi">
+      <h3>Challenge 1 · The structured page</h3>
+      <label><input type="checkbox"> <span>Create a design in <strong>Infographic</strong> format (Canva) or an <strong>A4 portrait</strong> page (Word).</span></label><label><input type="checkbox"> <span>Show the grid or guides.</span></label><label><input type="checkbox"> <span>Write a title, with a font and a colour chosen from chapters 2 and 3.</span></label><label><input type="checkbox"> <span>Add <strong>three text boxes</strong> aligned on the same column.</span></label>
+    </div>
+    <div class="defi">
+      <h3>Challenge 2 · Icons and shapes</h3>
+      <label><input type="checkbox"> <span>Add <strong>three icons</strong>, one per text box, with the same style and the same colour.</span></label><label><input type="checkbox"> <span>Put a coloured rectangle <strong>behind</strong> the title (Backward / Forward).</span></label><label><input type="checkbox"> <span>Group each icon with its text.</span></label>
+    </div>
+    <div class="defi">
+      <h3>Challenge 3 · The export</h3>
+      <label><input type="checkbox"> <span>Export your page as <strong>PDF</strong>.</span></label><label><input type="checkbox"> <span>Also export it as <strong>PNG</strong> (Canva) or save the shape as a picture (Word: right-click › Save as Picture).</span></label><label><input type="checkbox"> <span>Open the PDF: is the layout identical?</span></label>
+    </div>
+    <div class="consigne">
+      <p><strong>In your notebook: my memo sheet.</strong> Copy the “Where is the button?” table for <strong>the tool you chose</strong>. Add a “My comment” column and write down what surprised you or what was not easy to find.</p>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc">
+    <details class="loin">
+      <summary><span>🚀</span> Going further</summary>
+      <div class="dedans">
+        <p><strong>Canva templates</strong>: Canva offers ready-made infographic templates. You can use them to see how professionals place their blocks, but change the colours, fonts and text: your infographic must be your own.</p>
+        <p><strong>The brand palette</strong>: in Canva, you can save your 3 colours and your 2 fonts. You find them in one click everywhere in your design. It is repetition in action!</p>
+        <p><strong>SmartArt in Word</strong>: Insert › SmartArt creates diagrams in a few clicks (steps, cycles, hierarchies). Useful for an infographic in steps.</p>
+        <p><strong>Copyright</strong>: an image found on the internet is not always free to use. Use Canva elements or other free sources, and always write down the source.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> choose a format and set up a grid;</label>
+    <label><input type="checkbox"> add text, shapes and icons;</label>
+    <label><input type="checkbox"> layer, align and group elements;</label>
+    <label><input type="checkbox"> export as PDF or PNG.</label>
+    <p><em>Remember: the ideas are the same in Canva and Word: a grid, aligned blocks, a clean export.</em></p>
+    <div class="suite"></div>
+  </section>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+</body>
+</html>
