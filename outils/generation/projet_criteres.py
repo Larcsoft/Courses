@@ -85,6 +85,31 @@ details.ailleurs[open] summary{margin-bottom:6px}
 .suite-projet{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .suite-projet a,.suite-projet .dans-sites{background:#204394;color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;text-decoration:none}
 .suite-projet .dans-sites{background:transparent;color:#204394;border:2px solid #204394}
+/* Pages tournées vers le portfolio (aucune interactivité) */
+.mot-consigne{background:#fff;box-shadow:var(--ombre);border-left:6px solid #204394;padding:12px 16px;display:grid;gap:8px}
+.mot-consigne h3,.faire h3,.ecrire-fascicule h3,.exemple-methode h3,.aide h3{margin:0;font-size:1.02rem}
+.mot-consigne dl{margin:0;display:grid;gap:8px}
+.mot-consigne dt{font-weight:700;color:#204394}
+.mot-consigne dd{margin:0 0 0 1rem}
+.mot-consigne dd p{margin:0 0 4px}
+.mot-consigne .methode-mot{font-size:.95rem;color:#1F2937}
+.faire{display:grid;gap:8px}
+.ecrire-fascicule{background:#EEF6EF;border-left:6px solid #2E8B57;padding:10px 14px;display:grid;gap:4px}
+.ecrire-fascicule p{margin:0}
+.exemple-methode{background:#fff;box-shadow:var(--ombre);border-left:6px solid #0E87B5;padding:12px 16px;display:grid;gap:10px}
+.exemple-methode .contexte{background:#E6F4FA;padding:8px 12px;font-size:.95rem;margin:0}
+.exemple-methode .ligne{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start;border-top:1px solid var(--line);padding-top:8px}
+.exemple-methode .ligne p{margin:0}
+.exemple-methode .note{font-size:.88rem;color:#0E5F80;border-left:3px solid #25AAE2;padding-left:8px}
+.exemple-methode .note b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.exemple-methode .regle{margin:0;font-weight:600}
+@media (max-width:640px){.exemple-methode .ligne{grid-template-columns:1fr}}
+.aide{background:#F4F1FA;border:2px dashed #8C7BC0;padding:12px 16px;display:grid;gap:10px}
+.aide .bandeau-aide{margin:0;background:#E6E0F4;padding:6px 10px;font-size:.95rem;color:#3E2F73}
+.aide .familles-ouvertes{display:grid;gap:6px}
+.aide .familles-ouvertes h4{margin:6px 0 0;font-size:.98rem}
+.aide .familles-ouvertes ul{margin:2px 0 0}
+.aide .modele{background:#fff}
 """
 
 SCRIPT = """
@@ -269,6 +294,8 @@ class Unite:
             ex = f'<details class="ailleurs"><summary>💡 {self.fil_nom}</summary>{t["exemple"]}</details>' if t.get("exemple") else ""
             at = f'<div class="attendu"><h3>📦 À mettre dans mon fascicule</h3>{t["attendu"]}</div>' if t.get("attendu") else ""
             ident = t["code"].lower().replace(".", "-")
+            if t.get("mots_consigne"):
+                secs.append(self.tache_portfolio(c, t, ident)); continue
             secs.append(f'''
   <section id="{ident}" data-menu="{t["code"]} · {t["titre"]}" class="bloc tache" aria-labelledby="t-{ident}">
     <p class="etiquette"><i>{c["icone"]}</i> {c["etiquette"]}</p>
@@ -302,6 +329,33 @@ class Unite:
   </section>'''
         h1 = f'{c["lettre"]}. <span>{c["titre"]}</span>'
         return self.html(c["fichier"], f'{T["projet"]} · {c["lettre"]}. {c["titre"]}', h1, contenu, avec_exos=True)
+
+    def tache_portfolio(self, c, t, ident):
+        """Aspect tourné vers le portfolio : mots de la consigne, ce que je fais, ce que j'écris dans mon fascicule,
+        un exemple qui APPLIQUE la méthode (annotée en marge), puis l'aide à part (autre couleur). Aucune case, aucun exercice."""
+        mots = "".join(f'<dt>{m}</dt><dd><p>{d}</p><p class="methode-mot"><strong>Méthode :</strong> {meth}</p></dd>' for m, d, meth in t["mots_consigne"])
+        lignes = "".join(f'<div class="ligne"><p>{txt}</p><p class="note"><b>Méthode appliquée</b>{note}</p></div>' for txt, note in t["exemple_methode"])
+        aide = ""
+        if t.get("aide"):
+            aide = f'''<div class="aide"><h3>🤝 Aide (si tu bloques)</h3>
+    <p class="bandeau-aide">Cette aide est à part. Si tu t'en sers, l'aspect {t["code"]} n'est qu'<strong>à moitié acquis</strong> : tu l'as réussi avec de l'aide. Le but est d'y arriver seul(e) au prochain projet.</p>
+    {t["aide"]}</div>'''
+        return f'''
+  <section id="{ident}" data-menu="{t["code"]} · {t["titre"]}" class="bloc tache" aria-labelledby="t-{ident}">
+    <p class="etiquette"><i>{c["icone"]}</i> {c["etiquette"]}</p>
+    <h2 id="t-{ident}">{t["code"]} · {t["titre"]}</h2>
+    <p class="officiel">{self.t["tache"]} {t["code"]} {self.t["cycle"]} {t["officiel"]}</p>
+    <div class="mot-consigne"><h3>🔤 Les mots de la consigne : ce qu'ils te demandent</h3><dl>{mots}</dl></div>
+    <div class="faire"><h3>🧭 Ce que tu fais</h3>{t["html"]}</div>
+    <div class="ecrire-fascicule"><h3>✍️ Dans ton fascicule</h3>{t["fascicule"]}</div>
+    {f'<p class="piege">⚠️ {t["piege"]}</p>' if t.get("piege") else ""}
+    <div class="exemple-methode"><h3>💡 Un exemple qui applique la méthode</h3>
+    <p class="contexte">{t["exemple_contexte"]}</p>
+    {lignes}
+    <p class="regle">👉 {t["exemple_regle"]}</p></div>
+    {t.get("renvoi", "")}
+    {aide}
+  </section>'''
 
     def ecrire(self, fichier, html):
         assert not re.search(r"(sites|docs|drive|classroom)\.google\.com|arc-en-ciel", html), fichier
