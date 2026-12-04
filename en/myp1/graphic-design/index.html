@@ -1,10 +1,190 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Expression of emotions · Design MYP 1</title>
-<script>location.replace("course.html" + location.search + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=course.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presentation · Expression of emotions · Design MYP 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+/* Présentation de l'unité : tableau de bord en tuiles */
+.pres{max-width:1120px;margin:0 auto;padding:28px 16px 56px;display:grid;gap:18px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tuile{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;align-content:start}
+.tuile h2{font-size:1.25rem;display:flex;align-items:center;gap:10px}
+.tuile h2 i{font-style:normal;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);font-size:1rem}
+.t-enonce{grid-column:span 4;background:var(--pcb);color:var(--pcb-ink);border:0;padding:24px}
+.t-enonce .k{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--silk)}
+.t-enonce blockquote{margin:0;font-family:var(--f-display);font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:700;line-height:1.25}
+.t-enonce blockquote::before{content:"« ";color:var(--jaune)}.t-enonce blockquote::after{content:" »";color:var(--jaune)}
+.concepts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.concepts div{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px}
+.concepts div.large{grid-column:1/-1}
+.concepts b{display:block;font-size:1.1rem}
+.concepts span{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--silk)}
+.t-tache{grid-column:span 2;background:var(--accent);color:#fff;border:0}
+.t-tache h2 i{background:rgba(255,255,255,.25)}
+.t-tache p{font-size:1.1rem}
+/* parcours de l'unité */
+.t-parcours{grid-column:1/-1}
+.etapes-u{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:e}
+.etapes-u li{counter-increment:e}
+.etapes-u a,.etapes-u .bientot{height:100%;display:grid;gap:6px;align-content:start;padding:14px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--paper);color:inherit;text-decoration:none;position:relative}
+.etapes-u a:hover{border-color:var(--accent)}
+.etapes-u b{font-family:var(--f-display);font-size:1.15rem}
+.etapes-u b::before{content:counter(e) ". ";color:var(--accent-ink)}
+.etapes-u .duree{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.etapes-u .go{font-weight:700;color:var(--accent-ink)}
+.etapes-u .bientot{opacity:.6;border-style:dashed}
+.t-questions{grid-column:span 3}
+.t-questions ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:q}
+.t-questions li{counter-increment:q;display:grid;grid-template-columns:2rem 1fr;gap:10px}
+.t-questions li::before{content:counter(q);width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:var(--pcb);color:#fff;font-weight:700}
+.t-cycle{grid-column:span 3}
+.cycle{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cycle li{display:grid;grid-template-columns:2.2rem 1fr;gap:10px;align-items:start}
+.cycle li > span{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--pcb);color:#fff;font-weight:800;font-family:var(--f-display)}
+.cycle b{display:block}
+.cycle small{color:var(--muted)}
+.cycle em{display:inline-block;font-style:normal;font-size:.8rem;background:var(--accent-soft);color:var(--accent-ink);border-radius:99px;padding:0 .6rem;margin-top:2px}
+.t-contenu{grid-column:span 2}
+.t-contenu ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.t-contenu li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.t-ac{grid-column:span 4;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+.t-ac img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.groupes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.groupes span{background:var(--paper);border-radius:8px;padding:6px 10px;font-weight:700}
+.groupes span b{color:var(--accent-ink);margin-right:4px}
+.t-comm{grid-column:1/-1;border-left:6px solid var(--cyan)}
+.lien-btn{justify-self:start;display:inline-block;background:var(--pcb);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.45rem 1.1rem}
+.lien-btn.a-venir{opacity:.5;pointer-events:none}
+@media (max-width:900px){
+  .pres{grid-template-columns:1fr}
+  .pres > *{grid-column:1/-1!important}
+  .etapes-u{grid-template-columns:1fr 1fr}
+  .t-ac{grid-template-columns:1fr}
+}
+@media (max-width:480px){.etapes-u{grid-template-columns:1fr}.concepts{grid-template-columns:1fr}}
+</style>
 </head>
-<body><p><a href="course.html">Course</a></p></body>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="presentation"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design MYP 1 · Units 3 and 4 · Unit presentation</p>
+      <h1>Expression of <span>emotions</span></h1>
+    </div>
+  </div>
+</header>
+
+<main class="pres">
+
+  <figure class="photo" style="grid-column:1/-1">
+    <img src="images/photo-tissus-wax.jpg" alt="A West African shop full of brightly coloured wax fabrics with varied patterns" width="960" height="640">
+    <figcaption>Colours, patterns, shapes: wax fabric tells emotions before a single word. That is what this whole unit is about!
+      <span class="credit">Photo: Alexander Sarlay, “<a href="https://commons.wikimedia.org/wiki/File:Waxprints_in_a_West_African_Shop.jpg">Waxprints in a West African Shop</a>”, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons (cropped).</span></figcaption>
+  </figure>
+
+  <section class="tuile t-enonce" aria-label="Statement of inquiry and concepts">
+    <p class="k">Statement of inquiry</p>
+    <blockquote>For an effective communication, the form is as important as the message.</blockquote>
+    <div class="concepts">
+      <div><span>Key concept</span><b>Communication</b></div>
+      <div><span>Related concept</span><b>Form</b></div>
+      <div class="large"><span>Global context</span><b>Personal and cultural expression</b></div>
+    </div>
+  </section>
+
+  <section class="tuile t-tache" aria-labelledby="t-tache">
+    <h2 id="t-tache"><i>🏁</i> Final task</h2>
+    <p>An <strong>awareness infographic</strong> on a global challenge of your choice.</p>
+    <p>Assessed on criteria <strong>A, B, C and D</strong>, in your portfolio.</p>
+  </section>
+
+  <section class="tuile t-parcours" aria-labelledby="t-parcours">
+    <h2 id="t-parcours"><i>🧭</i> The unit path</h2>
+    <ol class="etapes-u" id="etapes-u"></ol>
+  </section>
+
+  <section class="tuile t-questions" aria-labelledby="t-questions">
+    <h2 id="t-questions"><i>💭</i> Conceptual activity questions</h2>
+    <ol>
+      <li><span><strong>Identify</strong> in your source one element of the form of a message (font, colour, emoji, pictogram…) and what it is used for.</span></li>
+      <li><span><strong>Describe</strong> what this element changes for the person who receives the message: what they notice, understand or feel.</span></li>
+      <li><span><strong>Explain</strong>, with two arguments taken from your source, why a message can fail when its form is badly chosen, even if its words are right.</span></li>
+    </ol>
+  </section>
+
+  <section class="tuile t-cycle" aria-labelledby="t-cycle">
+    <h2 id="t-cycle"><i>🔁</i> Design cycle</h2>
+    <ol class="cycle">
+      <li><span>A</span><div><b>Inquiring and analysing</b><small>Understand the problem and the need, research.</small><br><em>Starts with the conceptual activity</em></div></li>
+      <li><span>B</span><div><b>Developing ideas</b><small>Design specification, ideas, justified choice.</small></div></li>
+      <li><span>C</span><div><b>Creating the solution</b><small>Plan, make, adjust.</small></div></li>
+      <li><span>D</span><div><b>Evaluating</b><small>Test, measure the impact, improve.</small></div></li>
+    </ol>
+  </section>
+
+  <section class="tuile t-ac" aria-labelledby="t-ac">
+    <img src="images/u3-doc1-two-posters.png" alt="Two posters with exactly the same words, but a different form" width="1400" height="900">
+    <div style="display:grid;gap:12px">
+      <h2 id="t-ac"><i>🔎</i> Conceptual activity</h2>
+      <p class="mono" style="color:var(--muted);font-size:.85rem">2 × 45 min · 4 expert groups</p>
+      <div class="groupes">
+        <span><b>G1</b>The font</span><span><b>G2</b>The colour</span>
+        <span><b>G3</b>Emojis</span><span><b>G4</b>Pictograms</span>
+      </div>
+      <a class="lien-btn" id="lien-activite" href="conceptual-activity.html">Open the activity →</a>
+    </div>
+  </section>
+
+  <section class="tuile t-contenu" aria-labelledby="t-contenu">
+    <h2 id="t-contenu"><i>📚</i> Unit content</h2>
+    <ul>
+      <li>The elements of graphic design</li>
+      <li>Typography and colour, and the emotions they make people feel</li>
+      <li>The 5 principles of composition</li>
+      <li>Digital images: types, formats, rights</li>
+      <li>Editing an image with Paint.net</li>
+      <li>Layout with Canva (or Word)</li>
+    </ul>
+  </section>
+
+  <section class="tuile t-comm" aria-labelledby="t-comm">
+    <h2 id="t-comm"><i>🤝</i> Community project</h2>
+    <p>Propose to the neighbourhood health centre in Lomé prevention messages that every patient notices and understands, using the infographic.</p>
+  </section>
+
+</main>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script>
+/* Les étapes du parcours suivent la liste de unite.js (même ordre que le menu horizontal) */
+(function(){
+  var infos = {
+    activite: ["2 × 45 min", "Discover, in expert groups, how the form changes a message."],
+    cours:    ["10 h", "The elements, typography, colour, composition, images, Paint.net, Canva and Word."],
+    projet:   ["10 h", "Design your infographic following the design cycle, from A to D."]
+  };
+  var h = "";
+  (window.UNITE ? UNITE.parties : []).forEach(function(p){
+    if(p.id === "presentation") return;
+    var i = infos[p.id] || ["", ""];
+    h += p.pret
+      ? '<li><a href="' + p.fichier + '"><b>' + p.titre + '</b><span class="duree">' + i[0] + '</span><span>' + i[1] + '</span><span class="go">Open →</span></a></li>'
+      : '<li><span class="bientot"><b>' + p.titre + '</b><span class="duree">' + i[0] + '</span><span>' + i[1] + '</span><span>Coming soon</span></span></li>';
+  });
+  h += '<li><span class="bientot" style="opacity:1;border-style:solid"><b>Assessments</b><span class="duree">2 × 1 h 30</span><span>One summative at the end of the course, one at the end of the project.</span></span></li>';
+  document.getElementById("etapes-u").innerHTML = h;
+  var act = (window.UNITE ? UNITE.parties : []).filter(function(p){ return p.id === "activite"; })[0];
+  if(act && !act.pret){ var l = document.getElementById("lien-activite"); l.classList.add("a-venir"); l.textContent = "Activity: online soon"; l.removeAttribute("href"); }
+})();
+</script>
+</body>
 </html>
