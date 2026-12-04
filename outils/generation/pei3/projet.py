@@ -111,12 +111,15 @@ A = dict(fichier="projet-a.html", lettre="A", titre="Recherche et analyse", icon
  intro="Avant de programmer quoi que ce soit, ton écurie choisit son épreuve et rassemble ce qu'il faut savoir. Les quatre tâches s'enchaînent : chacune se sert de la précédente.",
  taches=[
   T("A.i","Le problème et sa nécessité",
-    """<p>Regarde la vidéo du vrai défi, relis la lettre de l'agence et parcours les 4 règlements. Avec ton écurie, choisis <strong>l'épreuve principale</strong> (fromage ou facteur). Puis explique le problème avec tes mots :</p>
-<ol><li><strong>Ce qui manque</strong> : le programme ? l'instrument ? le design ? les réglages ?</li>
-<li><strong>Pour qui</strong> c'est un problème : l'écurie, la classe, le jury, l'agence.</li>
-<li><strong>Pourquoi il faut agir</strong> : ce qui arrive si rien ne change.</li></ol>""",
-    modele="<p>Notre classe organise un tournoi de robots, et rien n'est prêt : … Nous avons choisi l'épreuve … C'est un problème pour … parce que … Si rien ne change, …</p>",
-    exemple="<p>« La kermesse a lieu dans 3 semaines et notre robot ne sait ni suivre la ligne, ni s'arrêter aux tables, ni porter un gobelet. Les bénévoles ne peuvent pas servir 20 tables à la fois : s'il n'est pas prêt, les invités attendront leur eau en plein soleil. »</p>"),
+    """<p>Regarde la vidéo du vrai défi, relis la lettre de l'agence et parcours les 4 règlements. Avec ton écurie, choisis <strong>l'épreuve principale</strong> (fromage ou facteur). Le sujet est imposé : <em>notre classe organise un tournoi de robots, et rien n'est prêt</em>. Écris ensuite un texte en <strong>trois parties</strong>.</p>
+<ol><li><strong>Le problème.</strong> Ce qui manque pour ton épreuve (le programme, l'instrument, le design, les réglages). Appuie-toi sur <strong>un fait, un chiffre ou une observation</strong> : une règle du règlement, un premier essai dans le simulateur…</li>
+<li><strong>Mon client.</strong> Décris <strong>un client précis</strong> (l'agence de jeux, le jury ou la classe) : qui il est, ce qu'il attend, et <strong>comment le problème le touche</strong>.</li>
+<li><strong>Le besoin, expliqué et justifié.</strong> <em>Expliquer</em> : « Mon client a besoin de… ». <em>Justifier</em> : « C'est important, parce que si rien ne change… ».</li></ol>""",
+    modele="<p><strong>Le problème :</strong> notre classe organise un tournoi de robots, et rien n'est prêt : … (fait, chiffre ou observation). Nous avons choisi l'épreuve … <strong>Mon client :</strong> … Le problème le touche, parce que … <strong>Le besoin :</strong> mon client a besoin de … C'est important, parce que si rien ne change, …</p>",
+    piege="Le problème seul ne suffit pas. Sans <strong>client décrit</strong> et sans <strong>besoin expliqué et justifié</strong>, A.i n'est pas complet.",
+    exemple="""<p><strong>Le problème :</strong> la kermesse a lieu dans 3 semaines et notre robot ne sait ni suivre la ligne, ni s'arrêter aux tables, ni porter un gobelet. Au premier essai dans le simulateur, il est sorti de la ligne au bout de 40 cm.</p>
+<p><strong>Mon client :</strong> les bénévoles de la kermesse, des parents d'élèves. Ils doivent servir 20 tables à la fois et courent toute la journée.</p>
+<p><strong>Le besoin :</strong> ils ont besoin d'un robot qui apporte l'eau aux tables tout seul. C'est important, parce que si rien ne change, les invités attendront leur eau en plein soleil.</p>"""),
   T("A.ii","Ma mission, c'est quoi exactement ?",
     f"""<p>Fais comme pour le rover au {ch(2)} : lis les règlements <strong>à la loupe</strong> et écris tes questions <strong>triées</strong>. Ta liste contient le <strong>socle</strong> et <strong>au moins 2 options</strong>. Pour chaque question : primaire ou secondaire, où chercher, et dans quel ordre.</p>
 <p><strong>Le socle</strong> : les <strong>règles</strong> de l'épreuve (terrain, temps, points) ; le <strong>mBot2</strong> (ce qu'il sait faire, ses limites) ; le <strong>public</strong> (ce qu'attendent l'agence, la classe et le jury).</p>
