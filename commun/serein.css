@@ -6,8 +6,8 @@
    La version « douce » complète (bandeau clair, style du planning) est gardée dans commun/serein-doux.css. */
 :root{--r:0; --bleu-clair:#25AAE2}
 
-/* 1. angles droits (0 px) ; seuls les points de progression restent ronds */
-body *:not(.progression li):not(input):not(svg *){border-radius:0!important}
+/* 1. angles droits (0 px) ; y compris les points de progression, devenus de petits carrés */
+body *:not(input):not(svg *){border-radius:0!important}
 body *::before,body *::after{border-radius:0!important}
 nav.unite ol li a,nav.unite a[aria-current]{border-radius:0!important}
 .consigne,.piege{border-radius:0!important}
@@ -17,3 +17,6 @@ nav.unite ol li a,nav.unite a[aria-current]{border-radius:0!important}
 
 /* 3. sous le bandeau : une seule ligne orange au lieu des 4 bandes (bleu, orange, jaune, noir) */
 .board::after{background:var(--accent,#E07B12)!important}
+
+/* 4. repère « Chapitre X sur N » : petits carrés, le chapitre en cours en bleu clair */
+.progression li.ici{background:var(--bleu-clair)!important;border-color:var(--bleu-clair)!important}
