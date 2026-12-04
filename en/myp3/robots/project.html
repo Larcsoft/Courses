@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project · Cinema and heroes · Design MYP 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.rail li{position:relative;padding:44px 10px 8px 10px;font-size:.92rem;border-radius:10px;background:var(--paper)}
+.rail li b.n{position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.rail li[aria-current]{outline:3px solid var(--accent);background:var(--accent-soft)}
+.rail a,.rail span.dans-sites{font-weight:700;color:inherit;text-decoration:none;display:block}
+.rail small{display:block;color:var(--muted);font-weight:400}
+.objectifs{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden;font-size:.96rem}
+.objectifs th,.objectifs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.objectifs th{background:#204394;color:#fff}
+.objectifs td:first-child{font-family:"Roboto Mono",monospace;font-weight:700;white-space:nowrap}
+.pas{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
+.pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.pas h3{margin:0}
+.pas p{margin:0}
+.modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
+.modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.modele table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+.modele th,.modele td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.modele th{background:#EEF1F8}
+.modele td.v{height:1.8em}
+.piege{font-size:.95rem;background:#FFF4E0;border-left:5px solid #E07B12;border-radius:8px;padding:8px 12px}
+.ailleurs{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;border-top:6px solid #0E87B5}
+.ailleurs .contexte{background:#E6F4FA;border-radius:10px;padding:8px 12px;font-size:.95rem}
+.ailleurs h3{margin:.4rem 0 0}
+.ailleurs table{border-collapse:collapse;width:100%;font-size:.92rem}
+.ailleurs th,.ailleurs td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ailleurs th{background:#EEF1F8}
+.ailleurs summary{cursor:pointer;font-weight:700;color:#0E5F80}
+details.ailleurs{border-top:0;border-left:6px solid #0E87B5}
+details.ailleurs[open] summary{margin-bottom:6px}
+.officiel{font-size:.92rem;color:var(--muted);font-style:italic;margin:0}
+.lettre{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px 20px;border-left:6px solid #204394;display:grid;gap:8px}
+.lettre p{margin:0}
+.lettre .de{font-size:.9rem;color:var(--muted)}
+.tache{display:grid;gap:12px}
+.arret{display:grid;gap:12px;background:#EAF0FB;border-radius:var(--r);padding:16px 18px;border:2px solid #204394}
+.arret>p{margin:0}
+.tache>p{margin:0}
+.ailleurs pre{background:var(--paper);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.88rem;margin:0}
+.diapos,.liste-ctrl,.etapes-projet li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
+.diapos h3,.liste-ctrl h3{margin:0 0 6px}
+.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
+.diapos{border-left:5px solid #F2B705}
+.liste-ctrl{display:grid;gap:8px}
+.liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
+.liste-ctrl .prog{font-family:"Roboto Mono",monospace;font-size:.85rem;color:var(--muted)}
+.liste-ctrl.fini{background:#E5F4EA}
+.rappel{font-size:.95rem;color:var(--muted)}
+.rappel a{font-weight:600}
+.sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
+.sommative h3{margin:0 0 4px;color:#fff}
+.etapes-projet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.etapes-projet li{display:grid;gap:6px;border-top:6px solid #204394}
+.etapes-projet li:nth-child(2){border-top-color:#0E87B5}.etapes-projet li:nth-child(3){border-top-color:#E07B12}.etapes-projet li:nth-child(4){border-top-color:#B88700}
+.etapes-projet h3{margin:0}
+.etapes-projet ul{margin:0;padding-left:1.2rem;font-size:.95rem}
+.etapes-projet a,.etapes-projet .dans-sites{font-weight:700}
+#intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+#intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
+#intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
+.suite-projet{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.suite-projet a,.suite-projet .dans-sites{background:#204394;color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;text-decoration:none}
+.suite-projet .dans-sites{background:transparent;color:#204394;border:2px solid #204394}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="projet"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design MYP 3 · Cinema and heroes · Project</p>
+      <h1>The project: <span>ready for the arena</span></h1>
+    </div>
+  </div>
+</header>
+<div class="avec-sections">
+<nav class="sections"></nav>
+<main class="chapitre projet">
+<nav class="rail" aria-label="The project pages"><ol><li aria-current="page"><b class="n">★</b><a class="hors-sites" href="project.html">The project</a><span class="dans-sites">page “Project · Home”</span><small>the letter, the stages</small></li><li><b class="n">A</b><a class="hors-sites" href="project-a.html">Inquiring and analysing</a><span class="dans-sites">page “Project · A”</span><small>2 h 30</small></li><li><b class="n">B</b><a class="hors-sites" href="project-b.html">Developing ideas</a><span class="dans-sites">page “Project · B”</span><small>4 h</small></li><li><b class="n">C</b><a class="hors-sites" href="project-c.html">Creating the solution</a><span class="dans-sites">page “Project · C”</span><small>4 h 30</small></li><li><b class="n">D</b><a class="hors-sites" href="project-d.html">Evaluating</a><span class="dans-sites">page “Project · D”</span><small>tournament 2 h + 1 h</small></li></ol></nav>
+
+  <p class="lead"><strong>Your mission:</strong> our class is organising a robot tournament, and nothing is ready. With your <strong>team</strong> of 4 or 5, you <strong>program</strong> an mBot2 and <strong>equip</strong> it with a tool to succeed in one challenge, following its rules. In the course, you prepared the Mars base rover step by step: now you do the same method again for the real challenge.</p>
+  <section id="client" data-menu="The client's letter" class="bloc" aria-labelledby="t-client">
+    <p class="etiquette"><i>✉️</i> The challenge</p>
+    <h2 id="t-client">The client's letter</h2>
+    <div class="lettre"><p class="de">From: the games agency · To: the class robot teams</p>
+<p>Hello teams,</p>
+<p>Our agency is looking for the <strong>best programmed and best equipped</strong> robots to conquer its arena. Before choosing, we will watch <strong>your class tournament</strong>, with a jury.</p>
+<p>Each team chooses a <strong>main challenge</strong>:</p>
+<ul><li>🧀 <strong>Cheese-seeking robot</strong>: get out of a maze on its own and find the cheese;</li>
+<li>📦 <strong>Postman robot</strong>: deliver coloured parcels to the house of the same colour, with a remote control and pre-programmed actions.</li></ul>
+<p>The <strong>dance</strong> and the <strong>beautiful robot</strong> are bonuses. Our requirements:</p>
+<ul><li>you do not build the robot: you <strong>program</strong> it (mBlock) and you <strong>equip</strong> it;</li>
+<li>one tool <strong>3D printed</strong> (2 h of printing maximum) and one accessory <strong>made by hand</strong>;</li>
+<li>the tool hides <strong>no sensor</strong> and respects the rules of the challenge;</li>
+<li>the robot must use its energy wisely: the battery must last the whole challenge.</li></ul>
+<p>Tell us also what the simulator and 3D printing changed in the way you work. Good luck with your preparation!</p></div>
+    <p><strong>Statement of inquiry:</strong> Innovations influence production methods.</p><p>Read the 4 rules of the real challenge under the magnifying glass, as you did for the rover (<a class="hors-sites" href="02-rules.html">lesson 2</a><span class="dans-sites">lesson 2 · The rules under the magnifying glass</span>). The challenge fields are in the <a class="hors-sites" href="simulator.html?defi">simulator (challenge version)</a><span class="dans-sites">page “Simulator”</span>. 3D printing is done outside lessons.</p><p>The final tournament takes place <strong>after</strong> the unit: it does not count in the mark. The <strong>class tournament</strong> in stage D gives you your test data.</p>
+  </section>
+  <section id="cours" data-menu="Before you start" class="bloc" aria-labelledby="t-cours">
+    <p class="etiquette"><i>📚</i> Before you start</p>
+    <h2 id="t-cours">The lessons that help you</h2>
+    <p>The lessons are not part of the project: they are your tools. Use them when a task asks you to.</p>
+<ul><li><strong>Understanding the challenge</strong>: <a class="hors-sites" href="01-rover-mission.html">lesson 1</a><span class="dans-sites">lesson 1 · Launching the rover mission</span>, <a class="hors-sites" href="02-rules.html">lesson 2</a><span class="dans-sites">lesson 2 · The rules under the magnifying glass</span>.</li>
+<li><strong>The robot</strong>: <a class="hors-sites" href="03-mission-macgyver.html">lesson 3</a><span class="dans-sites">lesson 3 · Mission MacGyver</span> and the <a class="hors-sites" href="reverse-engineering.html">3D page of the mBot2</a><span class="dans-sites">page “Reverse engineering of the mBot2”</span>.</li>
+<li><strong>Programming</strong>: <a class="hors-sites" href="04-simulator.html">lesson 4</a><span class="dans-sites">lesson 4 · Programming in the simulator</span>, <a class="hors-sites" href="05-real-robot.html">lesson 5</a><span class="dans-sites">lesson 5 · From the simulator to the real robot</span>, <a class="hors-sites" href="06-remote-control-signal.html">lesson 6</a><span class="dans-sites">lesson 6 · The remote control and the signal</span> and the <a class="hors-sites" href="simulator.html?defi">simulator (challenge version)</a><span class="dans-sites">page “Simulator”</span>.</li>
+<li><strong>The design specification</strong>: <a class="hors-sites" href="07-need-interactors.html">lesson 7</a><span class="dans-sites">lesson 7 · Need and interactors</span>, <a class="hors-sites" href="08-constraints-table.html">lesson 8</a><span class="dans-sites">lesson 8 · The table of constraints</span>.</li>
+<li><strong>Designing a tool</strong>: <a class="hors-sites" href="09-useful-object.html">lesson 9</a><span class="dans-sites">lesson 9 · An object useful to another</span>.</li></ul>
+  </section>
+  <section id="etapes" data-menu="The stages" class="bloc" aria-labelledby="t-etapes">
+    <p class="etiquette"><i>🧭</i> The stages</p>
+    <h2 id="t-etapes">Four stages, one page each</h2>
+    <ol class="etapes-projet">
+      <li><h3>A · Inquiring and analysing · 2 h 30</h3><p>The problem, my research plan, the mBot2 and tools analysed, my design brief.</p><a class="hors-sites" href="project-a.html">Open →</a><span class="dans-sites">page “Project · A”</span></li>
+      <li><h3>B · Developing ideas · 4 h</h3><p>My design specification, a strategy and a tool, my choice, the dimensioned drawing.</p><a class="hors-sites" href="project-b.html">Open →</a><span class="dans-sites">page “Project · B”</span></li>
+      <li><h3>C · Creating the solution · 4 h 30</h3><p>The team plan, the printed tool, the fine-tuned program, my changes.</p><a class="hors-sites" href="project-c.html">Open →</a><span class="dans-sites">page “Project · C”</span></li>
+      <li><h3>D · Evaluating · 2 h + 1 h</h3><p>The class tournament, my measurements, my success, my improvements, the impact.</p><a class="hors-sites" href="project-d.html">Open →</a><span class="dans-sites">page “Project · D”</span></li>
+    </ol>
+  </section>
+  <section id="evaluation" data-menu="What will be assessed" class="bloc" aria-labelledby="t-eval">
+    <p class="etiquette"><i>🎯</i> What will be assessed</p>
+    <h2 id="t-eval">What will be assessed</h2>
+    <p>The team works together, but each student is assessed <strong>individually</strong>, on their own portfolio. Each page ends with a <strong>checkpoint</strong>: you check your checklist before moving on to the next criterion.</p>
+<div class="sommative"><h3>🎯 The summative assessment (on paper)</h3><p>At the end of the project, a written test, without a computer, on criteria A and D. Keep your portfolio and your measurements: they will help you prepare.</p></div>
+    <table class="objectifs">
+      <thead><tr><th>Strand</th><th>Official wording</th><th>In my own words: I can…</th></tr></thead>
+      <tbody>
+<tr><td>A.i</td><td>Explain and justify the need for a solution to a problem.</td><td>explain why our robot is not ready, why we must act, and for whom.</td></tr>
+<tr><td>A.ii</td><td>Construct a research plan, which states and prioritizes the primary and secondary research needed to develop a solution to the problem.</td><td>build my research plan (core + options), prioritise it and answer it with my sources.</td></tr>
+<tr><td>A.iii</td><td>Analyse a group of similar products that inspire a solution to the problem.</td><td>analyse the mBot2 (who does what) and tools or robots that already exist.</td></tr>
+<tr><td>A.iv</td><td>Develop a design brief, which presents the analysis of relevant research.</td><td>sum up in a few sentences what we will program and make, for which challenge, for whom.</td></tr>
+<tr><td>B.i</td><td>Develop a design specification, which outlines the success criteria for the design of a solution based on the data collected.</td><td>write the statement of need, the interactor diagram and the table of constraints (4 rows).</td></tr>
+<tr><td>B.ii</td><td>Present a range of feasible design ideas, which can be correctly interpreted by others.</td><td>present at least 2 ideas: a strategy tested in the simulator and a tool as an annotated sketch.</td></tr>
+<tr><td>B.iii</td><td>Present the chosen design and outline the reasons for its selection.</td><td>choose a strategy and a tool, and say why using my table of constraints.</td></tr>
+<tr><td>B.iv</td><td>Develop accurate planning drawings/diagrams and outline requirements for the creation of the chosen solution.</td><td>draw the tool with dimensions in mm and list what is needed to make it.</td></tr>
+<tr><td>C.i</td><td>Construct a logical plan, which outlines the efficient use of time and resources, sufficient for peers to be able to follow to create the solution.</td><td>write the team's making plan: tasks, order, who, how long, with what.</td></tr>
+<tr><td>C.ii</td><td>Demonstrate excellent technical skills when making the solution.</td><td>print and fit the tool, fine-tune the program on the real robot.</td></tr>
+<tr><td>C.iii</td><td>Follow the plan to create the solution, which functions as intended.</td><td>follow the plan and arrive at the tournament with an equipped robot that works.</td></tr>
+<tr><td>C.iv</td><td>Explain changes made to the chosen design and plan when making the solution.</td><td>explain what changed since B, and why.</td></tr>
+<tr><td>D.i</td><td>Describe detailed and relevant testing methods, which generate accurate data, to measure the success of the solution.</td><td>describe my tests during the class tournament: what, how, how many times.</td></tr>
+<tr><td>D.ii</td><td>Explain the success of the solution against the design specification.</td><td>say, with measurements, which rows of the table of constraints are met.</td></tr>
+<tr><td>D.iii</td><td>Describe how the solution could be improved.</td><td>suggest precise improvements for the next tournament.</td></tr>
+<tr><td>D.iv</td><td>Describe the impact of the solution on the client/target audience.</td><td>describe the effect of our robot on the audience, and what the innovations changed in the way we produce.</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="portfolio" data-menu="My portfolio" class="bloc" aria-labelledby="t-port">
+    <p class="etiquette"><i>🗂️</i> My portfolio</p>
+    <h2 id="t-port">One document to keep everything</h2>
+    <p><strong>Everyone keeps their own portfolio</strong>, even if the team works together. It is a presentation (Google Slides recommended, PowerPoint accepted) with <strong>one slide per strand</strong>. You fill in a few at each checkpoint. Your teacher gives you the <strong>template to copy</strong> and where to hand it in.</p>
+<p>This site <strong>saves nothing</strong>: the checkboxes are only there to guide you.</p>
+  </section>
+  <section id="fil-rouge" data-menu="The worked example" class="bloc" aria-labelledby="t-fil">
+    <p class="etiquette"><i>🧵</i> The worked example</p>
+    <h2 id="t-fil">Edem's team and the fun-fair robot</h2>
+    <div class="ailleurs"><p>To help you, each task shows an example <strong>in another context</strong> than yours. Edem's team is preparing an mBot2 for a primary school <strong>fun fair</strong>: the robot follows a line on the floor and brings cups of water to the tables. It stops in front of each table thanks to the ultrasonic sensor. Their tool: a 3D-printed <strong>cup holder</strong>.</p>
+<p>Their challenge is not yours: look at <strong>how</strong> they do it, then do it for your challenge.</p></div>
+  </section>
+<nav class="suite-projet" aria-label="Next page"><span></span><a class="hors-sites" href="project-a.html">Inquiring and analysing →</a><span class="dans-sites">page “Project · A” →</span></nav>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+
+
+<script>
+/* The checklists count the ticked boxes (nothing is saved) */
+document.querySelectorAll(".liste-ctrl").forEach(function(l){
+  var c = l.querySelectorAll("input"), p = l.querySelector(".prog");
+  function maj(){ var n = [].filter.call(c, function(x){ return x.checked; }).length;
+    p.textContent = n + " / " + c.length; l.classList.toggle("fini", n === c.length); }
+  l.addEventListener("change", maj); maj();
+});
+</script>
+</body>
+</html>

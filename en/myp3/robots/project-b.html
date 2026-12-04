@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project · B. Developing ideas · Cinema and heroes · Design MYP 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+.rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.rail li{position:relative;padding:44px 10px 8px 10px;font-size:.92rem;border-radius:10px;background:var(--paper)}
+.rail li b.n{position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.rail li[aria-current]{outline:3px solid var(--accent);background:var(--accent-soft)}
+.rail a,.rail span.dans-sites{font-weight:700;color:inherit;text-decoration:none;display:block}
+.rail small{display:block;color:var(--muted);font-weight:400}
+.objectifs{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden;font-size:.96rem}
+.objectifs th,.objectifs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.objectifs th{background:#204394;color:#fff}
+.objectifs td:first-child{font-family:"Roboto Mono",monospace;font-weight:700;white-space:nowrap}
+.pas{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
+.pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.pas h3{margin:0}
+.pas p{margin:0}
+.modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
+.modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.modele table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+.modele th,.modele td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.modele th{background:#EEF1F8}
+.modele td.v{height:1.8em}
+.piege{font-size:.95rem;background:#FFF4E0;border-left:5px solid #E07B12;border-radius:8px;padding:8px 12px}
+.ailleurs{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;border-top:6px solid #0E87B5}
+.ailleurs .contexte{background:#E6F4FA;border-radius:10px;padding:8px 12px;font-size:.95rem}
+.ailleurs h3{margin:.4rem 0 0}
+.ailleurs table{border-collapse:collapse;width:100%;font-size:.92rem}
+.ailleurs th,.ailleurs td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ailleurs th{background:#EEF1F8}
+.ailleurs summary{cursor:pointer;font-weight:700;color:#0E5F80}
+details.ailleurs{border-top:0;border-left:6px solid #0E87B5}
+details.ailleurs[open] summary{margin-bottom:6px}
+.officiel{font-size:.92rem;color:var(--muted);font-style:italic;margin:0}
+.lettre{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px 20px;border-left:6px solid #204394;display:grid;gap:8px}
+.lettre p{margin:0}
+.lettre .de{font-size:.9rem;color:var(--muted)}
+.tache{display:grid;gap:12px}
+.arret{display:grid;gap:12px;background:#EAF0FB;border-radius:var(--r);padding:16px 18px;border:2px solid #204394}
+.arret>p{margin:0}
+.tache>p{margin:0}
+.ailleurs pre{background:var(--paper);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.88rem;margin:0}
+.diapos,.liste-ctrl,.etapes-projet li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px}
+.diapos h3,.liste-ctrl h3{margin:0 0 6px}
+.diapos ul{margin:0;padding-left:1.3rem;display:grid;gap:6px}
+.diapos{border-left:5px solid #F2B705}
+.liste-ctrl{display:grid;gap:8px}
+.liste-ctrl label{display:flex;gap:8px;align-items:flex-start}
+.liste-ctrl .prog{font-family:"Roboto Mono",monospace;font-size:.85rem;color:var(--muted)}
+.liste-ctrl.fini{background:#E5F4EA}
+.rappel{font-size:.95rem;color:var(--muted)}
+.rappel a{font-weight:600}
+.sommative{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px}
+.sommative h3{margin:0 0 4px;color:#fff}
+.etapes-projet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.etapes-projet li{display:grid;gap:6px;border-top:6px solid #204394}
+.etapes-projet li:nth-child(2){border-top-color:#0E87B5}.etapes-projet li:nth-child(3){border-top-color:#E07B12}.etapes-projet li:nth-child(4){border-top-color:#B88700}
+.etapes-projet h3{margin:0}
+.etapes-projet ul{margin:0;padding-left:1.2rem;font-size:.95rem}
+.etapes-projet a,.etapes-projet .dans-sites{font-weight:700}
+#intro .defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+#intro .defis li{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 14px;font-weight:700;border-top:5px solid var(--accent)}
+#intro .defis li:nth-child(3n+2){border-top-color:#0E87B5}#intro .defis li:nth-child(3n){border-top-color:#F2B705}
+.suite-projet{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.suite-projet a,.suite-projet .dans-sites{background:#204394;color:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;text-decoration:none}
+.suite-projet .dans-sites{background:transparent;color:#204394;border:2px solid #204394}
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="projet"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design MYP 3 · Cinema and heroes · Project</p>
+      <h1>B. <span>Developing ideas</span></h1>
+    </div>
+  </div>
+</header>
+<div class="avec-sections">
+<nav class="sections"></nav>
+<main class="chapitre projet">
+<nav class="rail" aria-label="The project pages"><ol><li><b class="n">★</b><a class="hors-sites" href="project.html">The project</a><span class="dans-sites">page “Project · Home”</span><small>the letter, the stages</small></li><li><b class="n">A</b><a class="hors-sites" href="project-a.html">Inquiring and analysing</a><span class="dans-sites">page “Project · A”</span><small>2 h 30</small></li><li aria-current="page"><b class="n">B</b><a class="hors-sites" href="project-b.html">Developing ideas</a><span class="dans-sites">page “Project · B”</span><small>4 h</small></li><li><b class="n">C</b><a class="hors-sites" href="project-c.html">Creating the solution</a><span class="dans-sites">page “Project · C”</span><small>4 h 30</small></li><li><b class="n">D</b><a class="hors-sites" href="project-d.html">Evaluating</a><span class="dans-sites">page “Project · D”</span><small>tournament 2 h + 1 h</small></li></ol></nav>
+
+  <p class="lead">You write what the equipped robot must achieve, then you look for several ways to get there: in the simulator for the program, on paper for the tool.</p>
+
+  <section id="b-i" data-menu="B.i · My design specification" class="bloc tache" aria-labelledby="t-b-i">
+    <p class="etiquette"><i>✏️</i> B. Developing ideas · 4 h</p>
+    <h2 id="t-b-i">B.i · My design specification</h2>
+    <p class="officiel">Design cycle strand B.i: Develop a design specification, which outlines the success criteria for the design of a solution based on the data collected.</p>
+    <p>Three tools, in this order (<a class="hors-sites" href="07-need-interactors.html">lesson 7</a><span class="dans-sites">lesson 7 · Need and interactors</span>, <a class="hors-sites" href="08-constraints-table.html">lesson 8</a><span class="dans-sites">lesson 8 · The table of constraints</span>):</p>
+<ol><li><strong>The statement of need</strong>: “The equipped robot helps … by acting on … so that …”</li>
+<li><strong>The interactor diagram</strong>: the robot in the centre, at most 4 elements around it (field, parcel or cheese, driver, rules, battery…), the main function and the constraint functions.</li>
+<li><strong>The table of constraints</strong>: 4 rows, the MF and 3 constraints, each with a <strong>criterion</strong> and a <strong>level</strong>. This is the table you will test at the class tournament.</li></ol>
+    <div class="modele"><span class="ct">✍️ Template to copy into my portfolio</span><table><thead><tr><th>Function</th><th>Criterion</th><th>Level</th><th>Flexibility (option)</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    <p class="piege">⚠️ “Fast”, “strong”, “nice” are not levels. Ask yourself: how will I check it during the tournament?</p>
+    <details class="ailleurs"><summary>💡 Example from Edem's team</summary><table><thead><tr><th>Function</th><th>Criterion</th><th>Level</th></tr></thead><tbody>
+<tr><td>MF: bring a cup of water to each table</td><td>Cups delivered without spilling</td><td>9 out of 10</td></tr>
+<tr><td>CF1: follow the line on the floor</td><td>Times off the line</td><td>0 on the route</td></tr>
+<tr><td>CF2: leave the ultrasonic sensor free</td><td>Area in front of the sensor</td><td>yes / no (F0)</td></tr>
+<tr><td>CF3: save the battery</td><td>Battery used for 10 tables</td><td>less than 5 %</td></tr></tbody></table></details>
+  </section>
+  <section id="b-ii" data-menu="B.ii · My ideas: a strategy and a tool" class="bloc tache" aria-labelledby="t-b-ii">
+    <p class="etiquette"><i>✏️</i> B. Developing ideas · 4 h</p>
+    <h2 id="t-b-ii">B.ii · My ideas: a strategy and a tool</h2>
+    <p class="officiel">Design cycle strand B.ii: Present a range of feasible design ideas, which can be correctly interpreted by others.</p>
+    <p>At least <strong>two ideas</strong>, that someone else can understand without you:</p>
+<ul><li>a <strong>strategy</strong> programmed and tried in the <a class="hors-sites" href="simulator.html?defi">simulator (challenge version)</a><span class="dans-sites">page “Simulator”</span> (program saved as .json, screenshot of the blocks);</li>
+<li>a <strong>tool</strong> as an annotated sketch, with the method from <a class="hors-sites" href="09-useful-object.html">lesson 9</a><span class="dans-sites">lesson 9 · An object useful to another</span>: adaptability (how it is fixed), working principle (how it works), harmony (it goes with the robot).</li></ul>
+<p>A very useful option: a second strategy or a second tool, so that you can really compare.</p>
+    
+    
+    
+  </section>
+  <section id="b-iii" data-menu="B.iii · My choice and my reasons" class="bloc tache" aria-labelledby="t-b-iii">
+    <p class="etiquette"><i>✏️</i> B. Developing ideas · 4 h</p>
+    <h2 id="t-b-iii">B.iii · My choice and my reasons</h2>
+    <p class="officiel">Design cycle strand B.iii: Present the chosen design and outline the reasons for its selection.</p>
+    <p>Compare your ideas <strong>row by row</strong> with your table of constraints, then choose. Give at least <strong>two reasons</strong> taken from the table, and measurements from the simulator if you have them.</p>
+    
+    
+    <details class="ailleurs"><summary>💡 Example from Edem's team</summary><p>“We keep stopping with the ultrasonic sensor rather than counting the turns: in the simulator, it stops at the right table 10 times out of 10, against 7 out of 10 (MF). The 2-slot cup holder weighs less than the 4-slot one (CF3).”</p></details>
+  </section>
+  <section id="b-iv" data-menu="B.iv · The dimensioned drawing and what is needed to make it" class="bloc tache" aria-labelledby="t-b-iv">
+    <p class="etiquette"><i>✏️</i> B. Developing ideas · 4 h</p>
+    <h2 id="t-b-iv">B.iv · The dimensioned drawing and what is needed to make it</h2>
+    <p class="officiel">Design cycle strand B.iv: Develop accurate planning drawings/diagrams and outline requirements for the creation of the chosen solution.</p>
+    <p>Draw the chosen tool: 2D orthographic views or a dimensioned perspective, in mm, in FreeCAD (drawing sheet) or by hand. Then list the <strong>requirements</strong> to make it: material, estimated printing time, screws or clips, tools, handmade accessory.</p>
+    <div class="modele"><span class="ct">✍️ Template to copy into my portfolio</span><table><thead><tr><th>What is needed</th><th>Quantity or value</th><th>Where / who</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    <p class="piege">⚠️ Leave a little clearance for 3D printing: a 3.2 mm slot for a 3 mm part.</p>
+    
+  </section>
+
+  <section id="arret" data-menu="Checkpoint" class="bloc arret" aria-labelledby="t-arret">
+    <p class="etiquette"><i>🛑</i> Checkpoint · end of criterion B</p>
+    <h2 id="t-arret">Before you move on</h2>
+    <p>Check your B with this short test, then your checklist.</p>
+    <div class="exo" data-type="vraifaux"><p class="q">Can the level be checked?</p><ol><li data-reponse="faux" data-explication="Give a value: “less than 2 min for the route”.">The robot goes fast.</li><li data-reponse="vrai" data-explication="You count during the run.">At least 3 parcels delivered out of 4.</li><li data-reponse="vrai" data-explication="A yes/no is a level.">The colour sensor stays visible: yes / no.</li><li data-reponse="faux" data-explication="Be precise: “does not come off after 3 runs”.">The tool is strong.</li></ol></div>
+    <div class="diapos">
+      <h3>🖼️ In my portfolio (one slide per strand)</h3>
+      <ul>
+        <li>Slide “My design specification” (need, interactors, table)</li>
+        <li>Slide “My ideas” (screenshot of the program, sketch)</li>
+        <li>Slide “My choice and my reasons”</li>
+        <li>Slide “The dimensioned drawing and the requirements”</li>
+      </ul>
+    </div>
+    <div class="liste-ctrl">
+      <h3>✅ My checklist <span class="prog"></span></h3>
+      <label><input type="checkbox"> <span>My table has <strong>4 rows</strong> with levels that can be checked.</span></label>
+      <label><input type="checkbox"> <span>My program is <strong>saved</strong> (.json) and tested in the simulator.</span></label>
+      <label><input type="checkbox"> <span>My sketch shows how the tool is fixed <strong>without getting in the way of the sensors</strong>.</span></label>
+      <label><input type="checkbox"> <span>My choice gives at least <strong>2 reasons</strong> linked to the table.</span></label>
+      <label><input type="checkbox"> <span>My drawing has <strong>dimensions in mm</strong> and I listed the requirements.</span></label>
+    </div>
+    <p class="rappel">🔁 Need a reminder? <a class="hors-sites" href="07-need-interactors.html">lesson 7</a><span class="dans-sites">lesson 7 · Need and interactors</span>, <a class="hors-sites" href="08-constraints-table.html">lesson 8</a><span class="dans-sites">lesson 8 · The table of constraints</span>, <a class="hors-sites" href="09-useful-object.html">lesson 9</a><span class="dans-sites">lesson 9 · An object useful to another</span>, <a class="hors-sites" href="04-simulator.html">lesson 4</a><span class="dans-sites">lesson 4 · Programming in the simulator</span>.</p>
+  </section>
+<nav class="suite-projet" aria-label="Next page"><a class="hors-sites" href="project-a.html">← Inquiring and analysing</a><span class="dans-sites">← page “Project · A”</span><a class="hors-sites" href="project-c.html">Creating the solution →</a><span class="dans-sites">page “Project · C” →</span></nav>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
+<script src="../../../commun/exercices.js"></script>
+
+<script>
+/* The checklists count the ticked boxes (nothing is saved) */
+document.querySelectorAll(".liste-ctrl").forEach(function(l){
+  var c = l.querySelectorAll("input"), p = l.querySelector(".prog");
+  function maj(){ var n = [].filter.call(c, function(x){ return x.checked; }).length;
+    p.textContent = n + " / " + c.length; l.classList.toggle("fini", n === c.length); }
+  l.addEventListener("change", maj); maj();
+});
+</script>
+</body>
+</html>
