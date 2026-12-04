@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9. The research plan · Design MYP 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Styles communs : à modifier une seule fois pour toutes les pages -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<!-- Intégrée dans Google Sites : le menu de Sites remplace le menu horizontal -->
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+
+.demarche{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:d}
+.demarche li{counter-increment:d;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px 12px 54px;position:relative;border-top:5px solid var(--accent)}
+.demarche li:nth-child(2){border-top-color:#0E87B5}.demarche li:nth-child(3){border-top-color:#F2B705}.demarche li:nth-child(4){border-top-color:#2E8B57}
+.demarche li::before{content:counter(d);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:#204394;color:#fff;display:grid;place-items:center;font-weight:700}
+.demarche strong{display:block}
+.mission{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.mission div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px}
+.mission b{display:block;color:#204394}
+.tableau-wrap{overflow-x:auto}
+table.deduire{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden}
+table.deduire th,table.deduire td{padding:10px 12px;text-align:left;border-bottom:1px solid #E6E9F0;vertical-align:top}
+table.deduire thead th{color:#fff;font-weight:600}
+table.deduire thead th:nth-child(1){background:#204394}
+table.deduire thead th:nth-child(2){background:#0E87B5}
+table.deduire thead th:nth-child(3){background:#E07B12}
+table.deduire td:first-child{font-weight:700;white-space:nowrap}
+@media (max-width:600px){table.deduire td:first-child{white-space:normal}}
+table.deduire td:last-child{font-style:italic}
+.gen{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:16px;display:grid;gap:14px}
+.gen .choix-gen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gen label.champ{display:grid;gap:4px;font-weight:600;min-width:0}
+.gen select{width:100%;max-width:100%;min-width:0;font:inherit;padding:.45rem .6rem;border-radius:8px;border:1.5px solid #C9CFDB;background:#fff}
+.gen .resultat{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:0 var(--r) var(--r) 0;padding:12px 16px;font-weight:700;font-size:1.1rem;line-height:1.4}
+table.plan{width:100%;border-collapse:collapse}
+table.plan th,table.plan td{padding:8px 10px;border:1px solid #D7DCE6;text-align:left;vertical-align:top;font-size:.95rem}
+table.plan th{background:#F4F6FA}
+table.plan td.vide{color:#8A90A6}
+
+.theme-pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.theme-pb div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px;border-top:5px solid #204394}
+.theme-pb b{display:block;font-size:1.05rem;color:#204394;margin-bottom:4px}
+.theme-pb ul{margin:0;padding-left:1.2rem;display:grid;gap:4px}
+.guide{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px;font-weight:700;font-size:1.1rem;line-height:1.45;margin:0}
+.test-pb{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 16px}
+.test-pb ul{margin:6px 0 0;padding-left:1.2rem;display:grid;gap:4px}
+
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design MYP 1 · Expression of emotions · about 45 min</p>
+      <h1>The research <span>plan</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="9"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Getting started" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Getting started</p>
+    <h2 id="t-accroche">What should I look for?</h2>
+    <p class="question" style="margin:0">You have chosen the water challenge. You type “water” into a search engine… and you get millions of pages: tap water, oceans, rain, drought, pollution… Where do you start?</p>
+    <p>The trouble is that <strong>“water” is not a problem</strong>: it is a <strong>theme</strong>. There are many problems linked to water. So before searching, you must choose <strong>one precise problem</strong>, for example: <em>“Families waste a lot of water at home.”</em></p>
+    <p>Then, the question that guides the whole chapter is:</p>
+    <p class="guide">What do I need to find out to turn my problem into an infographic that convinces people and makes them want to act?</p>
+  </section>
+
+  <section id="essentiel" data-menu="Key ideas" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> Key ideas</p>
+    <h2 id="t-essentiel">From the problem to the research plan</h2>
+    <p>The process is <strong>logical</strong>: we start from the problem and from what we want to make, and we work out what we need to know.</p>
+    <ol class="demarche">
+      <li><strong>I choose a precise problem</strong>Not a theme: a situation that causes trouble, for people.</li>
+      <li><strong>I recall the mission</strong>Make people understand this problem, convince them, make them feel something, make them want to act.</li>
+      <li><strong>I work out my questions</strong>From the problem (causes, consequences, figures, audience, actions) and from the parts of the infographic.</li>
+      <li><strong>I plan where to look</strong>For each question, one or two reliable sources.</li>
+    </ol>
+
+    <h3>1 · From the theme to a precise problem</h3>
+    <p>A <strong>theme</strong> is a big topic. A <strong>problem</strong> is a precise situation that causes trouble. One theme contains many problems:</p>
+    <div class="theme-pb">
+      <div><b>💧 Theme: water</b><ul><li>We waste a lot of water at home.</li><li>Some children have no safe drinking water near their home.</li><li>Rivers are polluted by waste.</li></ul></div>
+      <div><b>⚡ Theme: energy</b><ul><li>Devices stay on standby all night.</li><li>We heat empty rooms.</li></ul></div>
+      <div><b>🤝 Theme: bullying</b><ul><li>Some students are repeatedly mocked in the playground.</li><li>Hurtful messages are shared on phones.</li></ul></div>
+    </div>
+    <div class="test-pb">
+      <strong>Is my problem precise enough? I check that it says:</strong>
+      <ul>
+        <li><strong>What?</strong> what is wrong (we waste water);</li>
+        <li><strong>Who? Where?</strong> the people and the place concerned (families, at home);</li>
+        <li><strong>What can be done?</strong> my audience must be able to <strong>act</strong> on it.</li>
+      </ul>
+    </div>
+
+    <h3>2 · The mission of my infographic</h3>
+    <p>My infographic must turn this problem into a message that touches my audience:</p>
+    <div class="mission">
+      <div><b>Make people understand</b>the problem, quickly and clearly</div>
+      <div><b>Convince</b>with true facts and figures</div>
+      <div><b>Make people feel</b>an emotion: worry, hope or the wish to act</div>
+      <div><b>Make people want to act</b>by suggesting possible actions</div>
+      <div><b>Speak to an audience</b>a specific one, with their words and what they know</div>
+    </div>
+
+    <h3>3 · From the problem to my research questions</h3>
+    <p>For each part of the infographic, I ask myself: <em>“What do I need to know about my problem to fill it in?”</em> Example with the problem <strong>“we waste a lot of water at home”</strong>:</p>
+    <div class="tableau-wrap">
+      <table class="deduire">
+        <thead><tr><th>Part of the infographic</th><th>What I need to know about the problem</th><th>My research question</th></tr></thead>
+        <tbody>
+          <tr><td>The title (the message)</td><td>What is happening and <strong>why</strong> (the causes)</td><td>Where and how do we waste water at home?</td></tr>
+          <tr><td>The key figure</td><td>A striking, true and recent <strong>figure</strong></td><td>How many litres of water does a family use per day?</td></tr>
+          <tr><td>The emotion</td><td>The <strong>consequences</strong>: who it is serious for</td><td>What happens when people do not have enough water?</td></tr>
+          <tr><td>The visuals and pictograms</td><td>The possible <strong>actions</strong></td><td>Which simple actions reduce water waste?</td></tr>
+          <tr><td>The audience</td><td>What my audience already <strong>knows</strong> and <strong>does</strong></td><td>Do families know how much water they use?</td></tr>
+          <tr><td>The source</td><td>Who publishes <strong>reliable</strong> information</td><td>Which serious organisations talk about this problem?</td></tr>
+          <tr><td>The form</td><td>How others have presented it</td><td>Which infographics already exist on this problem?</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The last row sends you back to the <strong>analysis grid</strong> in chapter 8: analysing an existing infographic is part of research.</p>
+
+    <h3>4 · My research plan</h3>
+    <p>The <strong>research plan</strong> is a table: one row per question, with <strong>where to look</strong> and a box to write <strong>what I found</strong> and its <strong>source</strong>. Choose your problem, your audience and your emotion: the generator prepares your main question and your plan.</p>
+    <div class="gen" id="gen">
+      <div class="choix-gen">
+        <label class="champ">My precise problem
+          <select id="g-pb">
+            <optgroup label="L'eau">
+              <option value="0">we waste a lot of water at home</option>
+              <option value="1">some children have no safe drinking water</option>
+              <option value="2">rivers are polluted by waste</option>
+            </optgroup>
+            <optgroup label="Les déchets plastiques">
+              <option value="3">we throw away plastic bottles after using them once</option>
+              <option value="4">plastic waste ends up in the sea</option>
+            </optgroup>
+            <optgroup label="Le gaspillage alimentaire">
+              <option value="5">we throw away a lot of food in the canteen</option>
+            </optgroup>
+            <optgroup label="La biodiversité">
+              <option value="6">bees are disappearing</option>
+            </optgroup>
+            <optgroup label="L'énergie">
+              <option value="7">devices stay on standby all night</option>
+            </optgroup>
+            <optgroup label="Le harcèlement">
+              <option value="8">some students are repeatedly mocked in the playground</option>
+              <option value="9">hurtful messages are shared on phones</option>
+            </optgroup>
+          </select></label>
+        <label class="champ">My audience
+          <select id="g-public">
+            <option value="8-year-old children">8-year-old children</option><option value="students at my school">students at my school</option>
+            <option value="families">families</option><option value="readers of all ages">all ages</option>
+          </select></label>
+        <label class="champ">The target emotion
+          <select id="g-emo">
+            <option value="inquiet">worry</option><option value="espoir">hope</option><option value="agir">the wish to act</option>
+          </select></label>
+      </div>
+      <p class="resultat" id="g-question" aria-live="polite"></p>
+      <div class="tableau-wrap">
+        <table class="plan">
+          <thead><tr><th>My question</th><th>For which part?</th><th>Where to look?</th><th>What I found + source</th></tr></thead>
+          <tbody id="g-plan"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="a-ecrire" data-menu="Notebook" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>✏️</i> Write in your notebook</p>
+    <div class="cahier">
+      <h3 id="t-cahier">Chapter 9 · The research plan</h3>
+      <p>A <strong>theme</strong> (water) is not a <strong>problem</strong>. I choose a precise problem: <strong>what</strong>, <strong>who</strong>, <strong>where</strong>, and one my audience can <strong>act</strong> on.</p>
+      <p>I ask myself: <strong>“What do I need to find out to turn my problem into an infographic that convinces people and makes them want to act?”</strong></p>
+      <p>I work out my questions from the problem (<strong>causes, consequences, figures, audience, actions</strong>) and from the parts of the infographic (title, key figure, visuals, source).</p>
+      <p>My <strong>research plan</strong> is a table: question, part concerned, where to look, what I found with the source.</p>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercises" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Online exercises</p>
+    <h2 id="t-exos">Your turn</h2>
+    <p><span class="score"></span></p>
+
+    <div class="exo" data-type="associer" data-options="A theme|A precise problem" data-explication="A precise problem says what is wrong, for whom, and where: then we can search and act.">
+      <p class="q">1. Theme or precise problem?</p>
+      <ol>
+        <li data-reponse="A theme">Water</li>
+        <li data-reponse="A precise problem">We throw away a lot of food in the school canteen.</li>
+        <li data-reponse="A theme">Plastic</li>
+        <li data-reponse="A precise problem">Devices stay on standby all night at home.</li>
+        <li data-reponse="A theme">Biodiversity</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="ordre" data-explication="First choose a precise problem, then work out the questions, and only then search.">
+      <p class="q">2. Put the process in order.</p>
+      <ol>
+        <li>Go from the theme to a precise problem</li>
+        <li>Recall the mission of my infographic</li>
+        <li>Work out a question for each part</li>
+        <li>Plan where to look for each answer</li>
+        <li>Search and write down the answers with their source</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="associer" data-options="The causes|The consequences|The key figure|The actions|The source" data-explication="Each question is used to fill in a precise part of the infographic: that is what makes research effective.">
+      <p class="q">3. Problem: “we throw away a lot of food in the canteen”. What is each question looking for?</p>
+      <ol>
+        <li data-reponse="The key figure">How many kilos of food are thrown away each day in the canteen?</li>
+        <li data-reponse="The causes">Why do students leave food on their plates?</li>
+        <li data-reponse="The consequences">What happens to the food thrown away, and what does it cost?</li>
+        <li data-reponse="The actions">Which simple actions avoid waste in the canteen?</li>
+        <li data-reponse="The source">Which serious organisation publishes figures on this topic?</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="vraifaux">
+      <p class="q">4. True or false?</p>
+      <ol>
+        <li data-reponse="faux" data-explication="“Water” is a theme: it contains many different problems. You must choose one.">“Water” is a precise enough problem to start my research.</li>
+        <li data-reponse="vrai" data-explication="The problem and the parts of the infographic say exactly what information must be found.">My problem and the parts of the infographic help me know what to look for.</li>
+        <li data-reponse="vrai" data-explication="To make people want to act, you need actions the audience can really do.">I look for actions my audience can do.</li>
+        <li data-reponse="vrai" data-explication="Writing down the source lets you check the information and give it at the bottom of the infographic.">I write down the source of each piece of information I find.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Notebook exercise" class="bloc" aria-labelledby="t-cahier2">
+    <p class="etiquette"><i>📓</i> Notebook exercise</p>
+    <h2 id="t-cahier2">My practice research plan</h2>
+    <div class="consigne">
+      <ol>
+        <li>Practice theme: <strong>energy</strong>. Write <strong>two precise problems</strong> linked to this theme, then check them with the three questions: what? who, where? what can be done?</li>
+        <li>Keep this problem: “<strong>devices stay on standby all night at home</strong>”, for <strong>families</strong>, emotion: <strong>the wish to act</strong>.</li>
+        <li>Copy the table “My question · For which part? · Where to look? · What I found + source” and write <strong>5 questions</strong>: causes, consequences, figure, actions, source.</li>
+        <li>For 2 of your questions, look for the answer with an adult or in the library and write down the source (organisation, title, year).</li>
+      </ol>
+      <p><strong>Challenge:</strong> add a question for the “The form” row and analyse an existing infographic with the grid from chapter 8.</p>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Going further" class="bloc">
+    <details class="loin">
+      <summary><span>🚀</span> Going further</summary>
+      <div class="dedans">
+        <p><strong>The problem tree</strong>: write your problem in the middle of a sheet (the trunk). Below, its <strong>causes</strong> (the roots). Above, its <strong>consequences</strong> (the branches). Each root and each branch becomes a research question.</p>
+        <p><strong>Effective keywords</strong>: turn your question into 2 or 3 keywords. “How much water does a family use per day?” becomes <em>family water use per day</em>.</p>
+        <p><strong>Reliable sources</strong>: prefer the websites of recognised organisations (UN, UNICEF, WHO, ministries, museums) to blogs and social media. Always compare <strong>two sources</strong> before believing a figure.</p>
+        <p><strong>Asking your audience</strong>: asking 3 questions to a few people in your audience is also research. It is called a <strong>survey</strong>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="I can…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ I can…</h2>
+    <label><input type="checkbox"> tell the difference between a theme and a precise problem;</label>
+    <label><input type="checkbox"> work out my research questions from my problem and the parts of the infographic;</label>
+    <label><input type="checkbox"> build a research plan as a table;</label>
+    <label><input type="checkbox"> write down the source of each piece of information.</label>
+    <p><em>Remember: I am not searching for a theme, I am searching for what I need to know to turn my problem into an infographic that makes people want to act.</em></p>
+    <div class="suite"></div>
+  </section>
+<script>
+/* Générateur : question principale + plan de recherche déduit du problème */
+(function(){
+  var d = document.getElementById("g-pb"), p = document.getElementById("g-public"), e = document.getElementById("g-emo");
+  var q = document.getElementById("g-question"), plan = document.getElementById("g-plan");
+  /* problème, son sujet court (pour les questions) */
+  var pbs = [
+    ["we waste a lot of water at home", "water waste at home", "do we waste so much water at home"],
+    ["some children have no safe drinking water", "the lack of safe drinking water", "do some children have no safe drinking water"],
+    ["rivers are polluted by waste", "river pollution", "are rivers polluted by waste"],
+    ["we throw away plastic bottles after using them once", "single-use plastic bottles", "do we throw away plastic bottles after using them once"],
+    ["plastic waste ends up in the sea", "plastic waste in the sea", "does plastic waste end up in the sea"],
+    ["we throw away a lot of food in the canteen", "food waste in the canteen", "do we throw away so much food in the canteen"],
+    ["bees are disappearing", "the disappearance of bees", "are bees disappearing"],
+    ["devices stay on standby all night", "devices left on standby", "do devices stay on standby all night"],
+    ["some students are repeatedly mocked in the playground", "repeated mockery in the playground", "are some students repeatedly mocked in the playground"],
+    ["hurtful messages are shared on phones", "cyberbullying", "are hurtful messages shared on phones"]
+  ];
+  function que(x){ return (/^[aeiouéèh]/i.test(x) ? "qu'" : "que ") + x; }
+  var buts = { inquiet: "realise how urgent it is", espoir: "believe that things can change", agir: "take action" };
+  function maj(){
+    var pb = pbs[+d.value], pub = p.value;
+    q.textContent = "My problem: “" + pb[0] + "”. What do I need to find out so that my infographic leads " + pub + " to " + buts[e.value] + "?";
+    var lignes = [
+      ["Why " + pb[2] + "? What are the causes?", "the title", "encyclopedia, website of an organisation (UN, UNICEF…)"],
+      ["Which striking figure shows that it is a real problem?", "the key figure", "reports from official organisations"],
+      ["What are the consequences, and for whom?", "the emotion", "articles, reports, organisations"],
+      ["Which simple actions can " + pub + " take?", "the pictograms", "practical guides, charities"],
+      ["What do " + pub + " already know and do?", "the audience", "short 3-question survey"],
+      ["Which infographics already exist on " + pb[1] + "?", "the form", "image search, grid from chapter 8"]
+    ];
+    plan.innerHTML = lignes.map(function(l){ return "<tr><td>" + l[0] + "</td><td>" + l[1] + "</td><td>" + l[2] + "</td><td class=\"vide\">…</td></tr>"; }).join("");
+  }
+  [d,p,e].forEach(function(x){ x.addEventListener("change", maj); }); maj();
+})();
+</script>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+</body>
+</html>
