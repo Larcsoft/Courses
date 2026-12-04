@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1. Lancement de la mission rover · Design PEI 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Styles communs : à modifier une seule fois pour toutes les pages -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/atelier-graphique.css">
+<link rel="stylesheet" href="../../../commun/exercices.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
+<!-- Intégrée dans Google Sites : le menu de Sites remplace le menu horizontal -->
+<script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
+(function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
+<style>
+
+.fil-rouge{background:#204394;color:#fff;border-radius:var(--r);padding:14px 18px;font-weight:700;font-size:1.1rem;line-height:1.45;margin:0}
+.outil{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:8px 0}
+.outil a,.outil div{display:block;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 16px;text-decoration:none;color:inherit;border-left:5px solid #E07B12}
+.outil b{display:block;color:#204394;font-size:1.05rem;margin-bottom:4px}
+.familles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.familles div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px 12px;border-top:6px solid var(--c)}
+.familles b{display:block;color:var(--c)}
+.trois{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.trois>div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px;min-width:0}
+.trois>div>b{display:block;color:#204394;font-size:1.05rem;margin-bottom:4px}
+.prog{margin:10px 0 0;padding:8px 10px;background:#F4F6FA;border-radius:8px;font-family:var(--f-mono,Consolas,monospace);font-size:.84rem;line-height:1.5;list-style:none;overflow-x:auto}
+.prog li{white-space:pre}
+.prog li:first-child{color:#9A6B00;font-weight:700}
+.piege{background:#FFF4E5;border-left:5px solid #E07B12;border-radius:0 var(--r) var(--r) 0;padding:12px 16px}
+.algo{margin:8px 0;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:10px}
+.algo svg{width:100%;max-width:560px;height:auto;display:block;margin:auto;font-family:inherit}
+.etapes-test{display:grid;gap:6px;padding-left:1.3rem}
+.questions3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.questions3 div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px}
+.questions3 b{display:block;color:#E07B12;font-size:1.05rem}
+.tableau-wrap{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);overflow:hidden}
+table.t th,table.t td{padding:9px 12px;text-align:left;border-bottom:1px solid #E6E9F0;vertical-align:top}
+table.t thead th{background:#204394;color:#fff;font-weight:600}
+table.t td:first-child{font-weight:700}
+
+.message{background:#1B2440;color:#E8ECF5;border-radius:var(--r);padding:16px 18px;font-family:var(--f-mono,Consolas,monospace);font-size:.95rem;line-height:1.6}
+.message b{color:#FFC98A}
+.epreuves{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.epreuves div{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:12px 14px;border-top:6px solid #E07B12}
+.epreuves b{display:block;color:#204394;font-size:1.05rem}
+.epreuves small{display:block;margin-top:4px;color:#5A6275}
+.phrase{background:#fff;border:2px dashed #E07B12;border-radius:var(--r);padding:12px 16px;font-size:1.08rem}
+.phrase b{color:#204394}
+
+</style>
+</head>
+<body>
+<header class="board">
+  <div class="board-in">
+    <nav class="unite" data-partie="cours"></nav>
+    <svg class="calage" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#F7F3EA" stroke-width="1.5"/><path d="M20 2v36M2 20h36" stroke="#F7F3EA" stroke-width="1.5"/></svg>
+    <div>
+      <p class="silk">Design PEI 3 · Cinéma et héros · environ 30 min</p>
+      <h1>Lancement de la <span>mission rover</span></h1>
+    </div>
+    <div class="progression"></div>
+  </div>
+</header>
+
+<div class="avec-sections">
+<nav class="sections" data-chapitre="1"></nav>
+<main class="chapitre">
+
+  <section id="commencer" data-menu="Pour commencer" class="bloc" aria-labelledby="t-accroche">
+    <p class="etiquette"><i>💬</i> Pour commencer</p>
+    <h2 id="t-accroche">La base martienne appelle à l'aide</h2>
+    <p class="message">📡 Message reçu de la base Ares-3, planète Mars.<br>« Ici la base. Notre vieux rover est en panne. Un nouveau rover vient d'arriver, mais <b>rien n'est prêt : il n'a ni programme, ni instrument, ni habillage</b>. Les astronautes ne peuvent pas sortir : la tempête approche. Pouvez-vous le préparer depuis la Terre ? »</p>
+    <p>Le nouveau rover, c'est notre robot. Pendant tout le cours, tu vas le préparer <strong>pas à pas, avec la classe</strong>. Tu apprendras ainsi une démarche que tu réutiliseras seul, plus tard, dans le projet.</p>
+    <p class="fil-rouge">Quel est le problème ? Pour qui est-il important ? Que faudra-t-il faire ?</p>
+  </section>
+
+  <section id="essentiel" data-menu="L'essentiel" class="bloc" aria-labelledby="t-essentiel">
+    <p class="etiquette"><i>💡</i> L'essentiel</p>
+    <h2 id="t-essentiel">Comprendre un problème avant d'agir</h2>
+
+    <h3>1 · La mission : quatre épreuves</h3>
+    <div class="epreuves">
+      <div><b>🪨 La traversée du champ de roches</b>Rejoindre seul la base. Les roches changent de place à chaque essai.<small>Programme autonome, capteur à ultrasons.</small></div>
+      <div><b>🧪 L'échantillon</b>Aller chercher un échantillon et le rapporter à la base.<small>Télécommande, pelle imprimée en 3D.</small></div>
+      <div><b>📡 Le signal</b>À l'arrivée, envoyer un signal de lumières et de sons, en rythme.<small>LED, sons, temps.</small></div>
+      <div><b>🎨 L'habillage</b>Un rover solide, reconnaissable, qui donne envie.<small>Design, fixations, dessin coté.</small></div>
+    </div>
+
+    <h3>2 · Le problème, en une phrase</h3>
+    <p>Un problème de design dit <strong>ce qui ne va pas</strong> aujourd'hui, et <strong>pour qui</strong>. Il ne donne pas encore la solution.</p>
+    <p class="phrase">La base martienne <b>a besoin</b> d'un rover qui traverse seul le champ de roches, rapporte un échantillon et envoie un signal, <b>mais</b> rien n'est prêt : le rover n'a ni programme, ni instrument, ni habillage.</p>
+    <p class="piege"><strong>Piège :</strong> « Je vais fabriquer une super pelle » n'est pas un problème : c'est déjà une solution. On la cherchera plus tard.</p>
+
+    <h3>3 · Pourquoi c'est important, et pour qui ?</h3>
+    <div class="trois">
+      <div><b>Les astronautes</b>Ils ne peuvent pas sortir pendant la tempête : le rover travaille à leur place.</div>
+      <div><b>La base</b>Sans échantillons, la base ne peut pas faire ses recherches.</div>
+      <div><b>Notre équipe</b>Nous devons livrer un rover prêt et fiable, dans le temps donné.</div>
+    </div>
+
+    <h3>4 · Deux façons de produire</h3>
+    <p>Pour préparer le rover, nous comparerons deux <strong>méthodes de production</strong> :</p>
+    <div class="trois">
+      <div><b>Le programme</b>Essayer directement sur le robot, ou tester d'abord dans un <strong>simulateur</strong>.</div>
+      <div><b>L'instrument</b>Le fabriquer à la main (carton, bois), ou le modéliser et l'<strong>imprimer en 3D</strong>.</div>
+    </div>
+    <p>Le simulateur et l'impression 3D sont des <strong>innovations</strong>. Changent-elles notre façon de produire ? C'est la question de toute l'unité.</p>
+  </section>
+
+  <section id="a-ecrire" data-menu="À écrire" class="bloc" aria-labelledby="t-cahier">
+    <p class="etiquette"><i>✏️</i> À écrire dans le cahier</p>
+    <div class="cahier">
+      <h3 id="t-cahier">Cours 1 · Lancement de la mission rover</h3>
+      <p>Un <strong>problème de design</strong> dit ce qui ne va pas aujourd'hui et pour qui. Il ne donne pas la solution.</p>
+      <p>Notre problème : la base martienne a besoin d'un rover pour quatre épreuves, mais <strong>rien n'est prêt</strong> (ni programme, ni instrument, ni habillage).</p>
+      <p>Il est important pour les <strong>astronautes</strong>, la <strong>base</strong> et notre <strong>équipe</strong>.</p>
+      <p>Nous comparerons deux méthodes de production : tester sur le robot ou dans un simulateur ; fabriquer à la main ou imprimer en 3D.</p>
+    </div>
+  </section>
+
+  <section id="exercices" data-menu="Exercices" class="bloc" aria-labelledby="t-exos">
+    <p class="etiquette"><i>🖱️</i> Exercices sur le site</p>
+    <h2 id="t-exos">À toi de jouer</h2>
+    <p><span class="score"></span></p>
+
+    <div class="exo" data-type="qcm" data-explication="Un problème dit ce qui manque et pour qui. Les deux autres phrases sont déjà des solutions.">
+      <p class="q">1. Laquelle de ces phrases est un problème, et pas une solution ?</p>
+      <div class="choix"><button>Je vais imprimer une pelle géante.</button><button data-ok>La base a besoin d'un rover, mais il n'a pas de programme.</button><button>Le rover roulera à pleine vitesse.</button></div>
+    </div>
+
+    <div class="exo" data-type="associer" data-options="Capteur à ultrasons|Télécommande et pelle|LED et sons|Design et fixations" data-explication="Chaque épreuve fait travailler une partie différente du robot.">
+      <p class="q">2. Qu'est-ce qui sert surtout dans chaque épreuve ?</p>
+      <ol>
+        <li data-reponse="Capteur à ultrasons">La traversée du champ de roches</li>
+        <li data-reponse="Télécommande et pelle">L'échantillon</li>
+        <li data-reponse="LED et sons">Le signal</li>
+        <li data-reponse="Design et fixations">L'habillage</li>
+      </ol>
+    </div>
+
+    <div class="exo" data-type="vraifaux">
+      <p class="q">3. Vrai ou faux ?</p>
+      <ol>
+        <li data-reponse="vrai" data-explication="On peut essayer vite et souvent, sans attendre son tour au robot.">Le simulateur est une innovation qui change la façon de programmer.</li>
+        <li data-reponse="faux" data-explication="On comprend d'abord le problème. La solution vient après.">Un designer commence par fabriquer, puis il regarde à quoi ça sert.</li>
+        <li data-reponse="vrai" data-explication="On dessine la pièce sur l'ordinateur, puis l'imprimante la fabrique.">Pour imprimer un instrument en 3D, il faut d'abord le modéliser.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="exercice-cahier" data-menu="Exercice cahier" class="bloc" aria-labelledby="t-cahier2">
+    <p class="etiquette"><i>📓</i> Exercice dans le cahier</p>
+    <h2 id="t-cahier2">Le problème, avec mes mots</h2>
+    <div class="consigne">
+      <ol>
+        <li>Réécris le problème de la base avec tes propres mots, en une ou deux phrases.</li>
+        <li>Donne deux raisons pour lesquelles ce problème est important, et pour qui.</li>
+        <li>Pour chaque épreuve, écris ce qui te semble le plus difficile.</li>
+      </ol>
+      <p><strong>Défi :</strong> à ton avis, laquelle des deux méthodes de production fera gagner le plus de temps à l'équipe ? Écris ta prédiction : on la vérifiera à la fin de l'unité.</p>
+    </div>
+  </section>
+
+  <section id="plus-loin" data-menu="Pour aller plus loin" class="bloc">
+    <details class="loin">
+      <summary><span>🚀</span> Pour aller plus loin</summary>
+      <div class="dedans">
+        <p><strong>Les vrais rovers</strong> : sur Mars, un ordre envoyé depuis la Terre met entre 4 et 24 minutes pour arriver. Impossible de piloter en direct : les rovers doivent savoir avancer seuls entre les roches. Cherche le nom d'un rover martien et ce qu'il transporte comme instruments.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="je-sais" data-menu="Je sais…" class="bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">✅ Je sais…</h2>
+    <label><input type="checkbox"> dire quel est le problème de la mission, sans donner de solution ;</label>
+    <label><input type="checkbox"> expliquer pour qui ce problème est important ;</label>
+    <label><input type="checkbox"> citer les quatre épreuves et ce qu'elles demandent ;</label>
+    <label><input type="checkbox"> nommer deux méthodes de production que nous allons comparer.</label>
+    <p><em>Retiens : avant de chercher une solution, je dis clairement le problème et pour qui il compte.</em></p>
+    <div class="suite"></div>
+  </section>
+</main>
+</div>
+<script src="unite.js"></script>
+<script src="chapitres.js"></script>
+<script src="../../../commun/parcours.js"></script>
+<script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/menus.js"></script>
+</body>
+</html>
