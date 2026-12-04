@@ -66,7 +66,7 @@ nav.sections li.ici>a::before{background:var(--bleu)!important;color:#fff!import
 /* ---------- étiquettes de partie : petites capitales bleues, sans aplat vif ---------- */
 .etiquette{font-family:var(--f-body)!important;letter-spacing:.08em!important;color:var(--bleu)!important}
 .bloc>.etiquette,#essentiel>.etiquette,#a-ecrire>.etiquette,#exercices>.etiquette,#exercice-cahier>.etiquette{
-  background:var(--bleu-voile)!important;color:var(--bleu)!important;font-weight:700!important;font-size:.72rem!important;padding:.25rem .8rem!important;border-radius:6px!important}
+  background:var(--bleu-voile)!important;color:var(--bleu)!important;font-weight:700!important;font-size:.72rem!important;padding:.25rem .8rem!important;border-radius:2px!important}
 
 /* ---------- cartes et encadrés : blanc, filet fin, pas d'ombre, pas de liseré coloré ---------- */
 .carte,.exo,.loin,.accroche figure,.tuile,.bloc-ac,.regles div,.callout,.qcard,
