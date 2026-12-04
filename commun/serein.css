@@ -14,3 +14,6 @@ nav.unite ol li a,nav.unite a[aria-current]{border-radius:2px 2px 0 0!important}
 
 /* 2. mot du titre en bleu clair du logo */
 .board h1 span{color:var(--bleu-clair)!important}
+
+/* 3. sous le bandeau : une seule ligne orange au lieu des 4 bandes (bleu, orange, jaune, noir) */
+.board::after{background:var(--accent,#E07B12)!important}
