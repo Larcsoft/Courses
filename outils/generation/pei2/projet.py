@@ -153,14 +153,34 @@ N'oublie pas ta <strong>petite enquête</strong> (3 questions posées à 5 membr
 <li><strong>Classe</strong> toutes tes recherches de la plus importante (rang 1) à la moins importante : les principales d'abord, puis les secondaires. Écris le rang dans le tableau.</li>
 <li><strong>Justifie</strong> le rang 1 et le dernier rang : « Cette recherche passe en premier, parce que sans elle… ».</li></ul></li>
 <li><strong>Mes résultats, sous le tableau.</strong> Pour chaque numéro du tableau, dans l'ordre des rangs, <strong>présente</strong> ce que tu as trouvé : le texte résumé avec tes mots, l'image collée, le lien de la vidéo, et <strong>la source</strong>.</li></ol>""",
-    modele=tableau(["N°","Ma question","Pour quelle page","Texte, image ou vidéo ?","Principale ou secondaire","Rang (1 = la plus importante)","Où chercher"], 4)
-      + "<p><strong>Sous le tableau :</strong></p><p>Résultat n° 1 : … Source : …</p><p>Résultat n° 2 : … Source : …</p><p>…</p><p><strong>Ma hiérarchie :</strong> la recherche n° … est au rang 1, parce que sans elle … La recherche n° … est au dernier rang, parce que …</p>",
-    attendu="<p>Dans ton fascicule : la carte mentale de ton site, le tableau numéroté, puis <strong>tous les résultats</strong> de tes recherches, numérotés comme le tableau, avec leurs sources, et ta hiérarchie justifiée.</p>",
     piege="<strong>Le tableau ne suffit pas.</strong> Un plan sans résultats n'est pas une recherche. Chaque ligne du tableau doit avoir son résultat, avec le même numéro, sous le tableau et dans ton fascicule. Et pas de noms dans les réponses de ton enquête.",
-    exemple="""<p><strong>Carte mentale :</strong> au centre « Le coin des nouveaux dessinateurs ». Branche « Ma passion » : 3 planches, les étapes d'une BD, une vidéo de technique. Branche « Nos règles » : 3 règles, le bouton signaler. Branche « Besoin d'aide ? » : à qui parler au collège.</p>
-<p><strong>Ligne 2 du tableau :</strong> « Quelles sont les étapes pour faire une planche de BD ? » · Ma passion · texte et vidéo · secondaire · rang 4 · une vidéo de tutoriel, le CDI.</p>
-<p><strong>Ma hiérarchie :</strong> « La recherche n° 1 (que vivent les nouveaux quand ils postent ?) est au rang 1 : sans elle, je ne sais pas de quoi protéger mes clients. La recherche n° 5 (les couleurs du site) est au dernier rang : elle rend le site agréable, mais ne protège personne. »</p>
-<p><strong>Résultat n° 2 :</strong> « 1. le scénario, 2. le crayonné, 3. l'encrage, 4. la couleur. » Vidéo : lien de la chaîne, autorisée pour un usage scolaire. Source : la chaîne, 2024.</p>"""),
+    mots_consigne=[
+     ("Construire", "Présenter des informations sous une forme schématique ou logique.",
+      "d'abord la <strong>structure</strong> (la carte mentale du site), puis le <strong>tableau numéroté</strong>."),
+     ("Énoncer", "Donner une réponse précise et brève, sans explication.",
+      "une seule question par ligne, courte et claire, qui dit ce que tu cherches."),
+     ("Classer par ordre de priorité", "Ranger de la plus importante à la moins importante.",
+      "d'abord <strong>principale</strong> ou <strong>secondaire</strong>, puis un <strong>rang</strong> (1 = la plus importante)."),
+     ("Justifier", "Expliquer, puis donner des preuves de la ou des raisons.",
+      "trouver des <strong>sources pertinentes</strong> qui prouvent tes raisons."),
+     ("Présenter", "Montrer clairement, pour que l'on puisse lire et vérifier.",
+      "chaque résultat porte <strong>le numéro du tableau</strong> et <strong>sa source</strong>.")],
+    fascicule="<p>Dans ton fascicule, page A.ii : la <strong>carte mentale</strong> de ton site, les contenus page par page, le <strong>tableau numéroté</strong>, ton classement justifié, puis <strong>tous les résultats</strong>, numérotés comme le tableau, avec leurs sources. Rien ne s'écrit sur ce site.</p>",
+    exemple_contexte="Kossi ne fait pas le même site que toi : il fait le site d'accueil des nouveaux élèves dessinateurs. Regarde <strong>comment</strong> il applique la méthode, pas <strong>ce qu'il</strong> écrit.",
+    exemple_methode=[
+     ("<strong>Carte mentale :</strong> au centre « Le coin des nouveaux dessinateurs ». Branche « Ma passion » : 3 planches, les étapes d'une BD, une vidéo de technique. Branche « Nos règles » : 3 règles, le bouton signaler. Branche « Besoin d'aide ? » : à qui parler au collège.",
+      "<em>Construire</em> : la structure d'abord, une branche par page, puis ce que chaque page contient."),
+     ("<strong>Ligne 2 du tableau :</strong> « Quelles sont les étapes pour faire une planche de BD ? » · Ma passion · texte et vidéo · secondaire · rang 4 · une vidéo de tutoriel, le CDI.",
+      "<em>Énoncer</em> : une question courte par ligne, numérotée. <em>Classer</em> : secondaire, rang 4."),
+     ("<strong>Ma hiérarchie :</strong> « La recherche n° 1 (que vivent les nouveaux quand ils postent ?) est au rang 1 : sans elle, je ne sais pas de quoi protéger mes clients ; mon enquête le montre, 3 nouveaux sur 5 ont quitté le groupe après leur premier message. La recherche n° 5 (les couleurs du site) est au dernier rang : elle rend le site agréable, mais ne protège personne. »",
+      "<em>Classer</em> puis <em>justifier</em> : le premier et le dernier rang, chacun avec sa raison, et une source (son enquête) qui prouve la raison du rang 1."),
+     ("<strong>Résultat n° 2 :</strong> « 1. le scénario, 2. le crayonné, 3. l'encrage, 4. la couleur. » Vidéo : lien de la chaîne, autorisée pour un usage scolaire. Source : la chaîne, 2024.",
+      "<em>Présenter</em> : le même numéro que dans le tableau, le résultat avec ses mots, et la source."),
+    ],
+    exemple_regle="La méthode ne s'écrit pas dans ta réponse : elle s'<strong>applique</strong>. Kossi n'écrit jamais « je construis » ou « je classe » : il le fait. Les notes en marge sont pour toi, pas pour ton fascicule.",
+    renvoi=f'<p class="rappel">📘 Besoin de revoir ? Dans le cours : la {page("methodologie.html", "méthodologie", "Méthodologie")} (étapes 1 à 5) et le {ch(10)}.</p>',
+    aide='<p>Si tu ne sais pas comment organiser ton tableau ou commencer tes phrases, tu peux t\'appuyer sur ce modèle.</p><div class="modele"><span class="ct">✍️ Modèle de tableau et débuts de phrases</span>'+tableau(["N°","Ma question","Pour quelle page","Texte, image ou vidéo ?","Principale ou secondaire","Rang (1 = la plus importante)","Où chercher"], 4)
+      + "<p><strong>Sous le tableau :</strong></p><p>Résultat n° 1 : … Source : …</p><p>Résultat n° 2 : … Source : …</p><p>…</p><p><strong>Ma hiérarchie :</strong> la recherche n° … est au rang 1, parce que sans elle … La recherche n° … est au dernier rang, parce que …</p>"+'</div>'),
   T("A.iii","J'analyse un site qui existe",
     f"""<p><strong>Sélectionne</strong> <strong>2 ou 3</strong> sites ou applications que des jeunes utilisent pour partager leurs créations (forum, galerie, application de dessin, de musique…). Pour chacun, <strong>analyse</strong> :</p>
 <ol class="consigne">
