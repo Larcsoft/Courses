@@ -106,15 +106,15 @@ A = dict(fichier="projet-a.html", lettre="A", titre="Recherche et analyse", icon
 <ul><li>Qui est la <strong>première personne</strong> qui vit ce problème ? Regarde bien comment ta phrase commence.</li>
 <li>Qui d'autre le vit <strong>comme cette personne</strong> ? (même âge, même passion, même groupe)</li>
 <li><strong>Décris</strong> ton client : qui (âge, classe), ce qu'il crée, comment il utilise le groupe en ligne, et <strong>comment le problème le touche</strong>.</li></ul></li>
-<li><strong>Le besoin, expliqué et justifié.</strong> <em>Expliquer</em> : « Mon client a besoin d'une solution pour… ». <em>Justifier</em> : « C'est important, parce que si rien ne change… ». Fais le lien avec l'énoncé de recherche : <em>Internet permet de renforcer les liens communautaires</em>.</li></ol>""",
+<li><strong>Le besoin, expliqué et justifié.</strong> <em>Expliquer</em> : « Mon client a besoin d'une solution pour… ». <em>Justifier</em> : « C'est important, parce que si rien ne change… », avec des sources qui prouvent tes raisons. Fais le lien avec l'énoncé de recherche : <em>Internet permet de renforcer les liens communautaires</em>.</li></ol>""",
     piege="Le problème seul ne suffit pas. Sans <strong>client décrit</strong> et sans <strong>besoin expliqué et justifié</strong>, l'aspect A.i n'est pas complet.",
     mots_consigne=[
      ("Décrire", "Donner un compte rendu détaillé d'une situation : on doit pouvoir se la représenter.",
       "réponds à <em>qui ? quoi ? où ? quand ? comment ?</em> avec des faits précis, sans donner encore ton avis. Tu décris le problème, puis ton client."),
      ("Expliquer", "Donner un compte rendu détaillé, avec les raisons ou les causes.",
       "a. un <strong>argument</strong> (« mon client a besoin de… ») ; b. la ou les <strong>raisons</strong> (« parce que… ») ; c. un ou des <strong>exemples détaillés</strong> (« par exemple, … »)."),
-     ("Justifier", "Donner des raisons valables ou des preuves qui soutiennent ta réponse.",
-      "appuie-toi sur une <em>preuve</em> (un fait, un chiffre, une observation) et montre ce qui arrive <em>si rien ne change</em>. Fais le lien avec l'énoncé de recherche.")],
+     ("Justifier", "Expliquer, puis donner des preuves de la ou des raisons.",
+      "trouver des <strong>sources pertinentes</strong> qui prouvent tes raisons.<br><strong>Cas particulier, justifier un besoin :</strong> expliquer le besoin, puis trouver des sources pertinentes qui prouvent les raisons <em>et</em> ce qui peut arriver si le besoin n'est pas satisfait.")],
     fascicule="<p>Écris ton texte en <strong>4 parties</strong>, avec tes mots et en phrases complètes, sur la diapositive <strong>« Mon problème et ma communauté »</strong> de ton fascicule. Rien ne s'écrit sur ce site.</p>",
     exemple_contexte="Kossi ne fait pas le même site que toi : il fait le site d'accueil des nouveaux élèves dessinateurs. Regarde <strong>comment</strong> il applique la méthode, pas <strong>ce qu'il</strong> écrit.",
     exemple_methode=[
@@ -128,8 +128,8 @@ A = dict(fichier="projet-a.html", lettre="A", titre="Recherche et analyse", icon
       "<em>Décrire le client</em> : puis ceux qui le vivent comme lui : âge, ce qu'ils créent, comment ils utilisent le groupe, <strong>comment le problème les touche</strong>."),
      ("<strong>Le besoin :</strong> ils ont besoin d'un endroit où partager leurs planches, recevoir des commentaires bienveillants et savoir à qui parler, parce que le groupe actuel n'a ni règles ni adulte vers qui se tourner. Par exemple, quand Malik a reçu « c'est nul, arrête » sous sa première planche, personne n'a réagi et il a quitté le groupe le soir même.",
       "<em>Expliquer</em> : a. l'argument (« ils ont besoin de… ») ; b. la raison (« parce que… ») ; c. un exemple détaillé (Malik)."),
-     ("C'est important, parce que si rien ne change, ils arrêteront de dessiner et resteront seuls. Un site avec des règles claires peut renforcer les liens entre anciens et nouveaux.",
-      "<em>Justifier</em> : ce qui arrive si rien ne change, puis le lien avec l'énoncé de recherche (renforcer les liens)."),
+     ("C'est important, parce que si rien ne change, ils arrêteront de dessiner et resteront seuls. Les 3 nouveaux qui ont quitté le groupe m'ont dit qu'ils ne montraient plus leurs dessins à personne (mon enquête auprès des 5 nouveaux, novembre). La conseillère d'éducation du collège m'a expliqué qu'un élève qui reste seul les premières semaines a plus de mal à s'intégrer toute l'année (entretien, décembre). Un site avec des règles claires peut renforcer les liens entre anciens et nouveaux.",
+      "<em>Justifier un besoin</em> : il explique, puis il prouve la raison et ce qui arrive si rien ne change avec deux sources pertinentes (son enquête, un entretien), et il fait le lien avec l'énoncé de recherche."),
     ],
     exemple_regle="La méthode ne s'écrit pas dans ta réponse : elle s'<strong>applique</strong>. Kossi n'écrit jamais « je décris », « j'explique » ou « je justifie » : il le fait. Les notes en marge sont pour toi, pas pour ton fascicule.",
     renvoi=f'<p class="rappel">📘 Besoin de revoir ? Dans le cours : le {ch(10)} (« Du problème au plan de recherche »). À part, dans l\'activité conceptuelle : ton projet 4.1.</p>',
