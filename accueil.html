@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design · Sites de cours</title>
+<meta name="claude:search" content="Page d accueil bilingue des sites de cours de Design : colonne français (PEI-1 à PEI-5 avec 6e à 2nde) et colonne anglais (MYP 1 à 5 avec Grade 6 à 10). Un sélecteur d unités en haut, bleu foncé et bleu clair, le tout tient sur un écran.">
+<style>
+:root{
+  --fonce:#0E1A33;   /* bleu foncé du logo */
+  --soutenu:#1479AD; /* bleu soutenu (texte blanc lisible) */
+  --clair:#25AAE2;   /* bleu clair du logo */
+  --pale:#EAF6FC;
+  --gris:#9AA3B2;
+  --base:'Segoe UI',Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html,body{height:100%}
+body{font-family:var(--base);background:#fff;color:var(--fonce);
+  height:100dvh;display:grid;grid-template-rows:auto auto 1fr auto;overflow:hidden}
+a{color:inherit;text-decoration:none}
+
+/* Bandeau */
+header{background:var(--fonce);color:#fff;padding:clamp(6px,1.6vh,14px) clamp(10px,3vw,28px);
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:3px solid var(--clair)}
+header h1{font-size:clamp(17px,3.2vh,28px);font-weight:700;letter-spacing:.2px}
+header h1 span{color:var(--clair)}
+header p{font-size:clamp(11px,1.6vh,14px);color:#cfe9f7}
+
+/* Sélecteur d'unités */
+.unites{display:flex;justify-content:center;gap:0;padding:clamp(6px,1.4vh,12px) 8px}
+.unites button{font:inherit;font-size:clamp(12px,1.8vh,15px);font-weight:600;cursor:pointer;
+  border:2px solid var(--soutenu);background:#fff;color:var(--soutenu);
+  padding:clamp(4px,.9vh,8px) clamp(8px,2.4vw,20px);margin-left:-2px}
+.unites button[aria-pressed="true"]{background:var(--soutenu);color:#fff}
+.unites button:disabled{border-color:#D5DAE1;color:var(--gris);background:#F4F6F8;cursor:not-allowed}
+.unites button small{display:block;font-size:.72em;font-weight:400}
+
+/* Deux colonnes : français | anglais */
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(6px,2vw,24px);
+  padding:0 clamp(6px,3vw,28px);min-height:0}
+section{display:grid;grid-template-rows:auto repeat(5,1fr);gap:clamp(3px,.8vh,8px);min-height:0}
+section h2{font-size:clamp(12px,1.9vh,16px);text-transform:uppercase;letter-spacing:1px;
+  color:var(--soutenu);border-bottom:2px solid var(--clair);padding-bottom:3px}
+.niveau{display:flex;align-items:stretch;border:1px solid #D5E6F0;background:var(--pale);min-height:0}
+.etiquette{flex:0 0 auto;width:clamp(62px,13vw,120px);background:var(--fonce);color:#fff;
+  display:flex;flex-direction:column;justify-content:center;padding:2px clamp(4px,1vw,10px);line-height:1.15}
+.etiquette b{font-size:clamp(12px,2vh,17px)}
+.etiquette span{font-size:clamp(10px,1.55vh,13px);color:#cfe9f7}
+.etiquette i{font-style:normal;font-weight:700;color:var(--clair);font-size:clamp(10px,1.5vh,13px)}
+.cours{flex:1;display:flex;flex-direction:column;justify-content:center;padding:2px clamp(5px,1.2vw,12px);min-width:0}
+.cours b{font-size:clamp(14px,2.9vh,24px);line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cours>span{font-size:clamp(10px,1.35vh,12px);color:#46546B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.niveau:hover,a.niveau:focus{border-color:var(--clair);background:#d9eff9;outline:none}
+a.niveau:hover .etiquette{background:var(--soutenu)}
+.niveau.vide{background:#F4F6F8;border-color:#E3E7EC}
+.niveau.vide .etiquette{background:#B8C0CC}
+.niveau.vide .cours b{color:var(--gris);font-weight:400;font-style:italic}
+.cours ul{list-style:none;font-size:clamp(9px,1.3vh,12px);line-height:1.25;color:#46546B}
+.cours li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cours li::before{content:"▪ ";color:var(--clair)}
+.cours li a{color:var(--soutenu);font-weight:700;text-decoration:underline}
+.cours li em{font-style:normal;font-weight:700;color:var(--fonce)}
+.cours>span.ress{font-size:clamp(9px,1.3vh,12px);font-weight:700;color:var(--soutenu)}
+
+footer{font-size:clamp(9px,1.3vh,12px);color:var(--gris);text-align:center;padding:clamp(4px,1vh,8px)}
+@media (max-width:520px){
+  section{grid-template-rows:auto repeat(4,1fr) 1.25fr}
+  .cours .det{display:none}
+  .cours li{white-space:normal;font-size:9px;line-height:1.15}
+  header p{display:none}
+  .unites button{padding:4px 7px;font-size:12px}
+  .etiquette{width:56px}
+  .cours b{white-space:normal;font-size:14px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+  .cours>span{white-space:normal;font-size:9px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Design · <span>Sites de cours</span></h1>
+  <p>Design · Course sites</p>
+</header>
+
+<nav class="unites" aria-label="Unités / Units">
+  <button data-u="12" disabled>Unité 1&amp;2<small>Units 1&amp;2</small></button>
+  <button data-u="34" aria-pressed="true">Unité 3&amp;4<small>Units 3&amp;4</small></button>
+  <button data-u="56" disabled>Unité 5&amp;6<small>Units 5&amp;6</small></button>
+</nav>
+
+<main>
+  <section id="fr" lang="fr"><h2>Français</h2></section>
+  <section id="en" lang="en"><h2>English</h2></section>
+</main>
+
+<footer>Les unités grisées seront ouvertes plus tard · Greyed-out units will open later</footer>
+
+<script>
+/* Base des liens : vide = liens relatifs (page à la racine du site). */
+const BASE = "";
+
+const NIVEAUX = {
+  fr: [["PEI-1","6e"],["PEI-2","5e"],["PEI-3","4e"],["PEI-4","3e"],["PEI-5","2nde"]],
+  en: [["MYP 1","Grade 6"],["MYP 2","Grade 7"],["MYP 3","Grade 8"],["MYP 4","Grade 9"],["MYP 5","Grade 10"]]
+};
+const LANGUE = {fr:"Fr", en:"En"};
+const VIDE = {fr:"Bientôt disponible", en:"Coming soon"};
+
+/* Cours par unité : une entrée par niveau (même ordre que NIVEAUX), null = pas encore de site. */
+const COURS = {
+  "34": {
+    fr: [
+      ["fr/pei1/design-graphique/","Design graphique & infographie","Expression des émotions"],
+      ["fr/pei2/sites-web/","Créer un site web","Interactions"],
+      ["fr/pei3/robots/","Robots mBot2","Cinéma & Héros"],
+      ["fr/pei4/jeu-base-de-donnees/","Base de données et jeu","Héritage (La Ferme des animaux)"],
+      {titre:"Unité certificat", ress:"Ressources complémentaires :", liste:[
+        ["fr/pei5/arduino-esp32/","Arduino & ESP32","système embarqué, cahier des charges"],
+        [null,"Jeu avec Pygame","jeu de plateforme, cahier des charges"],
+        [null,"Thunkable & Supabase","user stories, cahier des charges, design UI"]]}
+    ],
+    en: [
+      ["en/myp1/graphic-design/","Graphic design & infographics","Expression of emotions"],
+      null,
+      ["en/myp3/robots/","mBot2 robots","Cinema & heroes"],
+      ["en/myp4/database-game/","Database and game","Legacy (Animal Farm)"],
+      {titre:"Certificate unit", ress:"Additional resources:", liste:[
+        [null,"Arduino & ESP32","embedded systems, specifications"],
+        [null,"Game with Pygame","platform game, specifications"],
+        [null,"Thunkable & Supabase","user stories, specifications, UI design"]]}
+    ]
+  },
+  "12": {fr:[], en:[]},
+  "56": {fr:[], en:[]}
+};
+
+function afficher(u){
+  for (const lg of ["fr","en"]){
+    const sec = document.getElementById(lg);
+    sec.querySelectorAll(".niveau").forEach(n => n.remove());
+    NIVEAUX[lg].forEach(([niv, eq], i) => {
+      const c = (COURS[u][lg] || [])[i];
+      const lien = c && !c.liste;
+      const el = document.createElement(lien ? "a" : "div");
+      el.className = "niveau" + (c ? "" : " vide");
+      if (lien) el.href = BASE + c[0];
+      el.innerHTML =
+        `<div class="etiquette"><b>${niv}</b><span>${eq} · <i>${LANGUE[lg]}</i></span></div>` +
+        `<div class="cours"><b></b><span></span></div>`;
+      const cours = el.querySelector(".cours");
+      if (c && c.liste){
+        cours.querySelector("b").textContent = c.titre;
+        cours.querySelector("span").className = "ress";
+        cours.querySelector("span").textContent = c.ress;
+        const ul = document.createElement("ul");
+        for (const [href, nom, detail] of c.liste){
+          const li = document.createElement("li");
+          const n = document.createElement(href ? "a" : "em");
+          if (href) n.href = BASE + href;
+          n.textContent = nom;
+          const d = document.createElement("span"); d.className = "det"; d.textContent = " : " + detail;
+          li.append(n, d);
+          ul.appendChild(li);
+        }
+        cours.appendChild(ul);
+      } else {
+        /* titre de l'unité en grand, nature du cours en petit */
+        cours.querySelector("b").textContent = c ? c[2] : VIDE[lg];
+        cours.querySelector("span").textContent = c ? c[1] : "";
+      }
+      sec.appendChild(el);
+    });
+  }
+  document.querySelectorAll(".unites button").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.u === u ? "true" : "false"));
+  try { history.replaceState(null, "", "?u=" + u); } catch (e) {}
+}
+
+document.querySelectorAll(".unites button").forEach(b =>
+  b.addEventListener("click", () => { if (!b.disabled) afficher(b.dataset.u); }));
+
+const demande = new URLSearchParams(location.search).get("u");
+const btn = document.querySelector(`.unites button[data-u="${demande}"]`);
+afficher(btn && !btn.disabled ? demande : "34");
+</script>
+</body>
+</html>
