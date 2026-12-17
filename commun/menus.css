@@ -11,11 +11,15 @@ nav.unite a:hover{opacity:1;background:var(--pcb-2,#2E56AD)}
 nav.unite a[aria-current]{background:var(--paper,#fff);color:var(--ink,#111);opacity:1}
 nav.unite a.a-venir{opacity:.45;cursor:default;background:none}
 .integre nav.unite{display:none}
+/* barre collée en haut : le menu horizontal reste visible quand on descend (créée par menus.js) */
+.barre-unite{position:sticky;top:0;z-index:50;padding-top:10px}
+.barre-unite-in{margin:0 auto}
+.barre-unite + .board .board-in{padding-top:12px}
 
 /* ---------- menu vertical : parties de la page ---------- */
 .avec-sections{max-width:1120px;margin:0 auto;padding:24px 16px 56px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
 .avec-sections > main{min-width:0}
-nav.sections{position:sticky;top:12px;background:var(--surface,#fff);border:1.5px solid var(--line,#ddd);border-radius:var(--r,10px);max-height:calc(100vh - 24px);overflow:auto}
+nav.sections{position:sticky;top:calc(var(--haut-unite,0px) + 12px);background:var(--surface,#fff);border:1.5px solid var(--line,#ddd);border-radius:var(--r,10px);max-height:calc(100vh - var(--haut-unite,0px) - 24px);overflow:auto}
 nav.sections summary{list-style:none;cursor:pointer;padding:12px 14px;font-family:var(--f-mono,monospace);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#666)}
 nav.sections summary::-webkit-details-marker{display:none}
 nav.sections ol{list-style:none;margin:0;padding:0 10px 12px;display:grid;gap:2px;counter-reset:s}
@@ -29,7 +33,7 @@ nav.sections ol ol{padding:2px 0 4px 2.2rem}
 nav.sections ol ol li{counter-increment:none}
 nav.sections ol ol a{padding:.2rem .4rem;font-size:.9rem;color:var(--muted,#666);border-left-width:3px}
 nav.sections ol ol a::before{display:none}
-[data-menu]{scroll-margin-top:16px}
+[data-menu]{scroll-margin-top:calc(var(--haut-unite,0px) + 16px)}
 /* mode « cours » : liste des chapitres */
 nav.sections li.som{counter-increment:none}
 nav.sections li.som a::before{content:"☰";font-family:inherit}
