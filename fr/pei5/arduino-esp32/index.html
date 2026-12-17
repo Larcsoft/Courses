@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../../../commun/base.css">
 <link rel="stylesheet" href="../../../commun/themes/circuit-imprime.css">
 <link rel="stylesheet" href="../../../commun/parcours.css">
+<link rel="stylesheet" href="../../../commun/menus.css">
 <!-- Intégrée dans Google Sites : le menu de Sites remplace le fil de parcours -->
 <script>try{if(self!==top)document.documentElement.classList.add("integre")}catch(e){document.documentElement.classList.add("integre")}</script>
 <style>
@@ -38,15 +39,7 @@
 <body>
 <header class="board">
   <div class="board-in">
-    <nav class="fil" aria-label="Parcours du cours">
-      <ol class="parcours">
-        <li><a class="som" href="index.html" aria-current="page">Sommaire</a></li>
-        <li><a href="Preparer-ton-atelier.html"><b>1</b><span class="t">Prépare ton atelier</span></a></li>
-        <li><a href="Atelier-Arduino-ESP32.html"><b>2</b><span class="t">Atelier Arduino &amp; ESP32</span></a></li>
-        <li><a href="Apprivoiser-un-composant.html"><b>3</b><span class="t">Apprivoiser un composant</span></a></li>
-        <li><a href="Plan-de-recherche.html"><b>4</b><span class="t">Plan de recherche</span></a></li>
-      </ol>
-    </nav>
+    <nav class="unite" data-partie="sommaire"></nav>
     <div class="pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="board-top">
       <div>
@@ -103,5 +96,7 @@
   </ol>
   <p class="tip">Ta progression est gardée sur chaque page : tu peux t'arrêter et reprendre plus tard au même endroit, sur le même ordinateur.</p>
 </main>
+<script src="unite.js"></script>
+<script src="../../../commun/menus.js"></script>
 </body>
 </html>
