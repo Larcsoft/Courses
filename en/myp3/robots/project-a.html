@@ -28,6 +28,19 @@
 .pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
 .pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
 .pas h3{margin:0}
+.passions{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.passions li{background:var(--paper);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.question-cle{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:1.08rem}
+.familles{display:grid;gap:8px}
+.familles details{background:#fff;box-shadow:var(--ombre);border-radius:10px;padding:8px 14px}
+.familles summary{cursor:pointer;font-weight:700}
+.familles ul{margin:6px 0 2px}
+.methode{background:#EEF1F8;border-left:5px solid #204394;border-radius:8px;padding:8px 12px}
+.consigne{display:grid;gap:10px;margin:0;padding-left:1.3em}
+.consigne ul{margin:4px 0 0}
+.attendu{background:#EEF6EF;border-left:5px solid #2E8B57;border-radius:8px;padding:8px 12px}
+.attendu h3{margin:0 0 4px;font-size:1rem}
+.attendu p{margin:0}
 .pas p{margin:0}
 .modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
 .modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -99,6 +112,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 
   <p class="lead">Before programming anything, your team chooses its event and gathers what it needs to know. The four strands follow on from each other: each one uses the one before.</p>
 
+
   <section id="a-i" data-menu="A.i · The problem and why it must be solved" class="bloc tache" aria-labelledby="t-a-i">
     <p class="etiquette"><i>🔎</i> A. Inquiring and analysing · 2 h 30</p>
     <h2 id="t-a-i">A.i · The problem and why it must be solved</h2>
@@ -108,6 +122,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 <li><strong>My client.</strong> Describe <strong>a specific client</strong> (the games agency, the jury or the class): who they are, what they expect, and <strong>how the problem affects them</strong>.</li>
 <li><strong>The need, explained and justified.</strong> <em>Explain</em>: “My client needs…”. <em>Justify</em>: “It is important, because if nothing changes…”.</li></ol>
     <div class="modele"><span class="ct">✍️ Template to copy into my portfolio</span><p><strong>The problem:</strong> our class is organising a robot tournament, and nothing is ready: … (fact, figure or observation). We have chosen the … event. <strong>My client:</strong> … The problem affects them, because … <strong>The need:</strong> my client needs … It is important, because if nothing changes, …</p></div>
+    
     <p class="piege">⚠️ The problem alone is not enough. Without a <strong>described client</strong> and a <strong>need that is explained and justified</strong>, A.i is not complete.</p>
     <details class="ailleurs"><summary>💡 Edem's team example</summary><p><strong>The problem:</strong> the fun fair is in 3 weeks and our robot cannot follow the line, stop at the tables or carry a cup. In the first test in the simulator, it left the line after 40 cm.</p>
 <p><strong>My client:</strong> the fun-fair volunteers, who are pupils' parents. They have to serve 20 tables at once and run around all day.</p>
@@ -121,6 +136,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 <p><strong>The core</strong>: the <strong>rules</strong> of the event (field, time, points); the <strong>mBot2</strong> (what it can do, its limits); the <strong>audience</strong> (what the agency, the class and the jury expect).</p>
 <p><strong>Options</strong>: programming strategies for my event; fixing an instrument without blocking the sensors; using as little energy as possible on a run (P = U × I, energy counter in the <a class="hors-sites" href="simulator.html?defi">simulator (challenge version)</a><span class="dans-sites">“Simulator” page</span>); materials and printing time; making the robot beautiful and recognisable.</p>
     <div class="modele"><span class="ct">✍️ Template to copy into my portfolio</span><table><thead><tr><th>My question</th><th>Primary or secondary</th><th>Where to look</th><th>Order</th><th>What I found + source</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
     <p class="piege">⚠️ “Are we going to win?” has no answer. “How long does our robot take to get out of the maze in the simulator?” has one.</p>
     
   </section>
@@ -133,6 +149,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 <li><strong>Two or three existing instruments or robots</strong> that do a job close to yours (challenge videos, delivery robots, robot-arm grippers…): what I take from them, what I avoid.</li></ol>
     
     
+    
     <details class="ailleurs"><summary>💡 Edem's team example</summary><p>“Restaurant waiter robots have trays with high edges: I take the idea of a rim. But they are heavy and slow: our cup holder must stay light, otherwise the mBot2 drains its battery faster.”</p></details>
   </section>
   <section id="a-iv" data-menu="A.iv · My design brief" class="bloc tache" aria-labelledby="t-a-iv">
@@ -140,6 +157,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <h2 id="t-a-iv">A.iv · My design brief</h2>
     <p class="officiel">Strand A.iv of the design cycle: Develop a design brief, which presents the analysis of relevant research.</p>
     <p>Sum up your research in 3 or 4 sentences: what you are going to <strong>program</strong> and <strong>make</strong>, for <strong>which event</strong>, for <strong>whom</strong>, and the <strong>2 or 3 findings</strong> from your research that guide what comes next.</p>
+    
     
     
     <details class="ailleurs"><summary>💡 Edem's team example</summary><p>“Our team will program the mBot2 so that it follows the line and stops at each table, and make it a printed cup holder, for the fun-fair guests. The fun-fair rules forbid running near the tables: the robot will go at 30 % of its speed. The ultrasonic sensor must stay free. We will test in the simulator first.”</p></details>

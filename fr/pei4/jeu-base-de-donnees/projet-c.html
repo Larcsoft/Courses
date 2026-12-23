@@ -29,6 +29,19 @@
 .pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
 .pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
 .pas h3{margin:0}
+.passions{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.passions li{background:var(--paper);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.question-cle{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:1.08rem}
+.familles{display:grid;gap:8px}
+.familles details{background:#fff;box-shadow:var(--ombre);border-radius:10px;padding:8px 14px}
+.familles summary{cursor:pointer;font-weight:700}
+.familles ul{margin:6px 0 2px}
+.methode{background:#EEF1F8;border-left:5px solid #204394;border-radius:8px;padding:8px 12px}
+.consigne{display:grid;gap:10px;margin:0;padding-left:1.3em}
+.consigne ul{margin:4px 0 0}
+.attendu{background:#EEF6EF;border-left:5px solid #2E8B57;border-radius:8px;padding:8px 12px}
+.attendu h3{margin:0 0 4px;font-size:1rem}
+.attendu p{margin:0}
 .pas p{margin:0}
 .modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
 .modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -100,24 +113,21 @@ details.ailleurs[open] summary{margin-bottom:6px}
 
   <p class="lead">Tu construis ta base, puis ton jeu, <strong>en suivant ton plan</strong>. Quand la réalité t'oblige à changer quelque chose, tu le notes : un changement expliqué compte autant qu'un jeu réussi.</p>
 
-  <section id="c-i" data-menu="C.i · Mon plan logique" class="bloc tache" aria-labelledby="t-c-i">
+
+  <section id="c-i" data-menu="C.i · Mon plan d'action" class="bloc tache" aria-labelledby="t-c-i">
     <p class="etiquette"><i>🛠️</i> C. Création</p>
-    <h2 id="t-c-i">C.i · Mon plan logique</h2>
+    <h2 id="t-c-i">C.i · Mon plan d'action</h2>
     <p class="officiel">Tâche C.i du cycle de design : Élaborer un plan logique qui décrit l'utilisation efficace du temps et des ressources, suffisamment détaillé pour que d'autres puissent le suivre pour créer la solution.</p>
-    <p>Deux pièces, à écrire <strong>avant</strong> de programmer :</p>
-<ol><li><strong>L'algorithme de ton jeu</strong>, en pseudo-code ou en organigramme : variables, boucle, condition, hasard (<a class="hors-sites" href="09-boucle-de-jeu.html">chapitre 9</a><span class="dans-sites">chapitre 9 · Boucle de jeu</span>).</li>
-<li><strong>Le plan de réalisation</strong> : les étapes dans l'ordre, l'outil, le temps prévu. Quelqu'un d'autre doit pouvoir le suivre.</li></ol>
-    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Étape</th><th>Outil</th><th>Temps prévu</th><th>Fait le</th><th>Temps réel</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    <p>Écris ton plan <strong>avant</strong> de programmer. Reprends ton <strong>organigramme de création</strong> (B.iv) : les mêmes services et les mêmes tâches. Ajoute maintenant le temps, les personnes et les ressources. Quelqu'un d'autre doit pouvoir suivre ton plan.</p>
+<ol><li><strong>Recopie</strong> chaque service et ses tâches, une tâche par ligne.</li>
+<li><strong>Numérote l'ordre.</strong> Deux services en parallèle ont le même numéro.</li>
+<li><strong>Complète</strong> : qui, combien de temps, avec quoi.</li>
+<li><strong>Écris « Finie quand… »</strong> : le résultat qui montre que la tâche est finie.</li>
+<li>Pendant la création, <strong>note le temps réel</strong>.</li></ol><div class="ailleurs"><h3>💡 Le plan de Séna et Komi</h3><div style="overflow-x:auto"><table style="min-width:760px"><thead><tr><th>Ordre</th><th>Service</th><th>Tâche</th><th>Qui ?</th><th>Temps prévu</th><th>Ressources</th><th>Finie quand…</th></tr></thead><tbody><tr><td>1</td><td>Design</td><td>Choisir les couleurs et les polices</td><td>Séna et Komi</td><td>20 min</td><td>Cahier des charges, croquis</td><td>Chaque poubelle a sa couleur sur la fiche.</td></tr><tr><td>1</td><td>Design</td><td>Fixer les règles du score</td><td>Séna et Komi</td><td>10 min</td><td>Prototype papier</td><td>La fiche dit combien vaut une bonne réponse.</td></tr><tr><td>2</td><td>Base de données</td><td>Créer les tables</td><td>Séna</td><td>40 min</td><td>Access, plan de la base</td><td>Les 3 tables ont leur clé primaire.</td></tr><tr><td>2</td><td>Base de données</td><td>Relier les tables</td><td>Séna</td><td>15 min</td><td>Access</td><td>Chaque Ref_ est reliée à sa table.</td></tr><tr><td>2</td><td>Base de données</td><td>Saisir les poubelles et les déchets</td><td>Séna</td><td>25 min</td><td>Access</td><td>Chaque déchet a sa poubelle.</td></tr><tr><td>2</td><td>Images</td><td>Photographier les déchets</td><td>Komi</td><td>20 min</td><td>Téléphone, déchets propres</td><td>Chaque déchet a une photo nette.</td></tr><tr><td>2</td><td>Images</td><td>Noter l’auteur de chaque image</td><td>Komi</td><td>10 min</td><td>Tableur</td><td>Aucune image n’est sans auteur.</td></tr><tr><td>2</td><td>Écrans</td><td>Construire l’accueil</td><td>Komi</td><td>15 min</td><td>Thunkable, croquis</td><td>Le bouton « Jouer » ouvre la question.</td></tr><tr><td>2</td><td>Écrans</td><td>Construire l’écran de question</td><td>Komi</td><td>25 min</td><td>Thunkable</td><td>La photo et les boutons se voient sans défiler.</td></tr><tr><td>2</td><td>Écrans</td><td>Construire l’écran de score</td><td>Komi</td><td>10 min</td><td>Thunkable</td><td>Le bouton « Rejouer » revient à l’accueil.</td></tr><tr><td>3</td><td>Questions</td><td>Écrire 12 questions</td><td>Séna</td><td>50 min</td><td>Access, recherches</td><td>12 questions ont une explication.</td></tr><tr><td>3</td><td>Questions</td><td>Vérifier leurs sources</td><td>Séna</td><td>20 min</td><td>Sites et livres notés en A</td><td>12 questions sur 12 sont marquées vérifiées.</td></tr><tr><td>3</td><td>Règles du jeu</td><td>Tirer un déchet au hasard</td><td>Komi</td><td>20 min</td><td>Thunkable, algorithme</td><td>Aucun déchet ne revient deux fois.</td></tr><tr><td>3</td><td>Règles du jeu</td><td>Comparer la réponse</td><td>Komi</td><td>25 min</td><td>Thunkable</td><td>La bonne et la mauvaise réponse donnent chacune leur message.</td></tr><tr><td>3</td><td>Règles du jeu</td><td>Compter le score</td><td>Komi</td><td>15 min</td><td>Thunkable</td><td>Le score est juste après 10 réponses.</td></tr><tr><td>4</td><td>Assemblage</td><td>Relier le jeu à la base</td><td>Séna et Komi</td><td>40 min</td><td>Base en ligne, Thunkable</td><td>Une question changée dans la base change dans le jeu.</td></tr><tr><td>4</td><td>Assemblage</td><td>Jouer une partie entière</td><td>Séna et Komi</td><td>15 min</td><td>Tablette</td><td>La partie va de l’accueil au score sans blocage.</td></tr><tr><td>5</td><td>Vérification</td><td>Vérifier le cahier des charges</td><td>Séna et Komi</td><td>20 min</td><td>Cahier des charges</td><td>Chaque contrainte a une réponse : oui ou non.</td></tr><tr><td>5</td><td>Vérification</td><td>Corriger</td><td>Séna et Komi</td><td>40 min</td><td>Liste des « non »</td><td>Chaque « non » est corrigé ou expliqué.</td></tr></tbody></table></div><p>Trois services portent le numéro 2, mais ils ne sont que deux : Séna s'occupe de la base, Komi des images puis des écrans.</p></div>
+    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Ordre</th><th>Service</th><th>Tâche</th><th>Qui ?</th><th>Temps prévu</th><th>Ressources</th><th>Finie quand…</th><th>Temps réel</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
     
-    <details class="ailleurs"><summary>💡 Exemple de Séna et Komi</summary><pre>score ← 0
-répéter 10 fois
-    déchet ← un déchet au hasard dans la base
-    afficher la photo du déchet
-    attendre la poubelle touchée
-    si poubelle touchée = bonne poubelle
-        score ← score + 1
-    afficher l'explication
-afficher le score</pre></details>
+    
+    
   </section>
   <section id="c-ii" data-menu="C.ii · Je construis ma base et mon jeu" class="bloc tache" aria-labelledby="t-c-ii">
     <p class="etiquette"><i>🛠️</i> C. Création</p>
@@ -129,6 +139,7 @@ afficher le score</pre></details>
 <tr><td>Le jeu</td><td>Quiz Access, application Thunkable, programme Python ou plateau avec cartes imprimées depuis Access ; les questions viennent <strong>de la base</strong> (<a class="hors-sites" href="10-base-en-ligne.html">chapitre 10</a><span class="dans-sites">chapitre 10 · Base en ligne</span>).</td></tr>
 <tr><td>La 3D (si ton jeu en a)</td><td>Un pion-personnage avec sa clé gravée, ou le moulin du hasard (<a class="hors-sites" href="11-animaux-3d.html">chapitre 11</a><span class="dans-sites">chapitre 11 · Animaux en 3D</span>).</td></tr></tbody></table>
     
+    
     <p class="piege">⚠️ Les données personnelles n'ont rien à faire dans ton jeu : pseudos seulement, images libres ou à toi, avec leur auteur.</p>
     
   </section>
@@ -138,6 +149,7 @@ afficher le score</pre></details>
     <p class="officiel">Tâche C.iii du cycle de design : Suivre le plan afin de créer la solution, qui fonctionne comme prévu.</p>
     <p>À la fin de chaque séance, compare ce que tu as fait avec ton plan et note chaque <strong>écart avec ta conception</strong> : ce qui a changé et pourquoi. Ton jeu doit fonctionner <strong>du début à la fin d'une partie</strong>.</p>
     <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Date</th><th>Ce qui a changé</th><th>Pourquoi</th><th>Contrainte concernée</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
     
     <details class="ailleurs"><summary>💡 Exemple de Séna et Komi</summary><p>« J'ai remplacé la saisie du nom de la poubelle par quatre boutons de couleur : les CM2 écrivaient « plastik » et le quiz disait « Raté » (contrainte public). »</p></details>
   </section>
@@ -150,7 +162,7 @@ afficher le score</pre></details>
     <div class="diapos">
       <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
       <ul>
-        <li>Diapo « Mon plan logique » (algorithme + plan de réalisation)</li>
+        <li>Diapo « Mon plan d'action » (services, tâches, temps)</li>
         <li>Diapo « Ma base » (captures des tables, relations, requête)</li>
         <li>Diapo « Mon jeu » (captures à 2 ou 3 moments)</li>
         <li>Diapo « Mes changements justifiés »</li>
@@ -158,7 +170,8 @@ afficher le score</pre></details>
     </div>
     <div class="liste-ctrl">
       <h3>✅ Ma checklist <span class="prog"></span></h3>
-      <label><input type="checkbox"> <span>Mon plan logique est <strong>écrit avant</strong> de programmer, avec les temps prévus.</span></label>
+      <label><input type="checkbox"> <span>Mon plan d'action est <strong>écrit avant</strong> de programmer, avec les temps prévus.</span></label>
+      <label><input type="checkbox"> <span>Il reprend <strong>tous les services et toutes les tâches</strong> de mon organigramme.</span></label>
       <label><input type="checkbox"> <span>Ma base a au moins <strong>12 questions</strong> avec source, et les questions du jeu viennent <strong>de la base</strong>.</span></label>
       <label><input type="checkbox"> <span>Mon jeu <strong>fonctionne</strong> du début à la fin d'une partie.</span></label>
       <label><input type="checkbox"> <span>Aucune <strong>donnée personnelle</strong> ; images libres ou à moi.</span></label>

@@ -4,7 +4,7 @@ Module commun aux unités PEI 3 et PEI 4 (outils/generation/pei3/projet.py, outi
 Chaque page critère contient : ce qu'on regarde pour noter, un pas à pas expliqué (avec modèles à recopier),
 un exemple complet dans un AUTRE contexte que le projet (pour éviter le recopiage), un petit exercice,
 les diapositives du portfolio, la checklist et les rappels du cours. Rien n'est enregistré."""
-import re
+import json, re
 
 STYLE = """
 .rail{background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px;margin:0 0 6px}
@@ -169,6 +169,9 @@ class Unite:
     def html(self, fichier, titre_page, h1, contenu, avec_exos=False):
         links = "\n".join(f'<link rel="stylesheet" href="../../../commun/{c}">' for c in self.css)
         exo = '<script src="../../../commun/exercices.js"></script>' if avec_exos else ""
+        if 'class="orga-' in contenu:
+            links += '\n<link rel="stylesheet" href="../../../commun/organigramme.css">'
+            exo += '\n<script src="../../../commun/organigramme.js"></script>'
         return f'''<!doctype html>
 <html lang="{self.t['lang']}">
 <head>
@@ -314,6 +317,32 @@ def tableau(entetes, lignes=2):
     th = "".join(f"<th>{e}</th>" for e in entetes)
     td = "".join("<tr>" + "".join('<td class="v"></td>' for _ in entetes) + "</tr>" for _ in range(lignes))
     return f"<table><thead><tr>{th}</tr></thead><tbody>{td}</tbody></table>"
+
+
+def organigramme(services):
+    """Organigramme de création, dessiné par commun/organigramme.js.
+    services : [(service, "tâche ; tâche", "numéros attendus", "ce qu'il donne")], dans l'ordre des numéros."""
+    return '<div class="orga-ex"><script type="application/json">' + json.dumps(services, ensure_ascii=False) + '</script></div>'
+
+
+def exemple_ouvert(nom, html):
+    """Exemple montré sans clic (organigramme, plan d'action)."""
+    return f'<div class="ailleurs"><h3>💡 {nom}</h3>{html}</div>'
+
+
+def plan_rempli(entetes, lignes):
+    """Plan d'action rempli. Vérifie que chaque ligne a toutes ses colonnes."""
+    assert all(len(l) == len(entetes) for l in lignes), [l for l in lignes if len(l) != len(entetes)]
+    th = "".join(f"<th>{e}</th>" for e in entetes)
+    td = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in l) + "</tr>" for l in lignes)
+    return f'<div style="overflow-x:auto"><table style="min-width:760px"><thead><tr>{th}</tr></thead><tbody>{td}</tbody></table></div>'
+
+
+def taches_du_plan(services, lignes):
+    """Le plan (C.i) reprend exactement les services et les tâches de l'organigramme (B.iv)."""
+    attendu = [(s, t.strip()) for s, ts, _, _ in services for t in ts.split(";")]
+    assert sorted(attendu) == sorted((l[1], l[2]) for l in lignes), set(attendu) ^ {(l[1], l[2]) for l in lignes}
+    return lignes
 
 
 def vf(titre, items):

@@ -29,6 +29,19 @@
 .pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
 .pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
 .pas h3{margin:0}
+.passions{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.passions li{background:var(--paper);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.question-cle{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:1.08rem}
+.familles{display:grid;gap:8px}
+.familles details{background:#fff;box-shadow:var(--ombre);border-radius:10px;padding:8px 14px}
+.familles summary{cursor:pointer;font-weight:700}
+.familles ul{margin:6px 0 2px}
+.methode{background:#EEF1F8;border-left:5px solid #204394;border-radius:8px;padding:8px 12px}
+.consigne{display:grid;gap:10px;margin:0;padding-left:1.3em}
+.consigne ul{margin:4px 0 0}
+.attendu{background:#EEF6EF;border-left:5px solid #2E8B57;border-radius:8px;padding:8px 12px}
+.attendu h3{margin:0 0 4px;font-size:1rem}
+.attendu p{margin:0}
 .pas p{margin:0}
 .modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
 .modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -132,8 +145,8 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <h2 id="t-etapes">Four steps, one page each</h2>
     <ol class="etapes-projet">
       <li><h3>A · Inquiring and analysing</h3><p>The problem and the audience, my research, two quizzes analysed, my design brief.</p><a class="hors-sites" href="project-a.html">Open →</a><span class="dans-sites">page “Project · A”</span></li>
-      <li><h3>B · Developing ideas</h3><p>My specification, three ideas tested on paper, my choice and my database plan.</p><a class="hors-sites" href="project-b.html">Open →</a><span class="dans-sites">page “Project · B”</span></li>
-      <li><h3>C · Creating the solution</h3><p>My logical plan, my database in Access, my game, my change log.</p><a class="hors-sites" href="project-c.html">Open →</a><span class="dans-sites">page “Project · C”</span></li>
+      <li><h3>B · Developing ideas</h3><p>My specification, three ideas tested on paper, my choice, my creation flowchart and my database plan.</p><a class="hors-sites" href="project-b.html">Open →</a><span class="dans-sites">page “Project · B”</span></li>
+      <li><h3>C · Creating the solution</h3><p>My action plan, my database in Access, my game, my change log.</p><a class="hors-sites" href="project-c.html">Open →</a><span class="dans-sites">page “Project · C”</span></li>
       <li><h3>D · Evaluating</h3><p>My tests with players, my success, my improvements, my proposal to the reading club.</p><a class="hors-sites" href="project-d.html">Open →</a><span class="dans-sites">page “Project · D”</span></li>
     </ol>
   </section>
@@ -150,8 +163,9 @@ details.ailleurs[open] summary{margin-bottom:6px}
 <tr><td>A.iv</td><td>Develop a detailed design brief which summarizes the analysis of relevant research.</td><td>summarise my game in a design brief, with my user stories.</td></tr>
 <tr><td>B.i</td><td>Develop a design specification which clearly states the success criteria for the design of a solution.</td><td>write what my game must respect: a main function and constraints that can be checked.</td></tr>
 <tr><td>B.ii</td><td>Develop a range of feasible design ideas which can be correctly interpreted by others.</td><td>present three really different game ideas, tested on paper, that others understand without me.</td></tr>
-<tr><td>B.iii</td><td>Present the final chosen design and justify its selection.</td><td>choose one idea, justify it with my specification, then detail it (database plan, screens or board).</td></tr>
-<tr><td>C.i</td><td>Construct a logical plan, which describes the efficient use of time and resources, sufficient for peers to be able to follow to create the solution.</td><td>write my game's algorithm and my production plan, with planned times.</td></tr>
+<tr><td>B.iii</td><td>Present the final chosen design and justify its selection.</td><td>choose one idea, justify it with my specification, and present it with an annotated sketch.</td></tr>
+<tr><td>B.iv</td><td>Develop accurate and detailed planning drawings/diagrams and outline the requirements for the creation of the chosen solution.</td><td>draw the creation flowchart of my game (services, tasks, links), then my database plan, the screens and the algorithm.</td></tr>
+<tr><td>C.i</td><td>Construct a logical plan, which describes the efficient use of time and resources, sufficient for peers to be able to follow to create the solution.</td><td>write my action plan: bring in my services and tasks, then add who, how long and with what.</td></tr>
 <tr><td>C.ii</td><td>Demonstrate excellent technical skills when making the solution.</td><td>build my database in Access and my game with care.</td></tr>
 <tr><td>C.iii</td><td>Follow the plan to create the solution, which functions as intended.</td><td>follow my plan, get a game that works from start to finish, and record each change with its reason.</td></tr>
 <tr><td>D.i</td><td>Design detailed and relevant testing methods, which generate data, to measure the success of the solution.</td><td>plan tests that give figures, taken from my specification.</td></tr>

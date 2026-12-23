@@ -5,7 +5,7 @@ Intitulés officiels repris du projet U1&2 PEI-2 « Mon spot ODD » (descripteur
 Textes courts : élèves de 12-13 ans débutants. Le fil rouge (Kossi, le site d'accueil des nouveaux) est dans un AUTRE contexte."""
 import os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from projet_criteres import Unite, tableau, vf
+from projet_criteres import Unite, tableau, vf, organigramme, exemple_ouvert, plan_rempli, taches_du_plan
 
 src = open("activite-conceptuelle.html", encoding="utf-8").read()
 integre = re.search(r"<script>/\* Dans une iframe.*?</script>", src, re.S).group(0)
@@ -36,6 +36,8 @@ OFF = {"A.i":"Expliquer et justifier la nécessité d'une solution à un problè
  "B.i":"Élaborer un cahier des charges (design specification) qui énonce les critères de réussite de la conception d'une solution, à partir des données recueillies.",
  "B.ii":"Présenter une gamme d'idées de conception réalisables, qui peuvent être correctement interprétées par d'autres.",
  "B.iii":"Présenter la conception choisie et exposer les raisons de sa sélection.",
+ "B.iv":"Élaborer des dessins ou diagrammes de planification précis et exposer les exigences pour la création de la solution choisie.",
+ "C.i":"Construire un plan logique, qui expose l'utilisation efficace du temps et des ressources, suffisant pour que des pairs puissent le suivre pour créer la solution.",
  "C.ii":"Faire preuve d'excellentes compétences techniques lors de la création de la solution.",
  "C.iii":"Suivre le plan pour créer la solution, qui fonctionne comme prévu.",
  "D.i":"Décrire des méthodes de test détaillées et pertinentes, qui génèrent des données exactes, pour mesurer la réussite de la solution.",
@@ -49,6 +51,8 @@ MOTS = {"A.i":"choisir ma passion créative, décrire le problème qui me pousse
  "B.i":"écrire ce que mon site doit respecter, avec des contraintes que je pourrai vérifier.",
  "B.ii":"dessiner 3 pages d'accueil vraiment différentes, que d'autres comprennent.",
  "B.iii":"choisir un croquis, dire pourquoi, et faire ma maquette annotée.",
+ "B.iv":"dessiner l'organigramme de création de mon site : les services, leurs tâches et leurs liens.",
+ "C.i":"écrire mon plan d'action : reprendre mes services et mes tâches, puis ajouter la séance, les ressources et le résultat attendu.",
  "C.ii":"fabriquer mes pages avec les composants, puis dans VS Code, avec soin.",
  "C.iii":"suivre mon plan et ma maquette, obtenir 4 pages qui marchent, noter mes changements.",
  "D.i":"prévoir des tests avec de vrais utilisateurs, qui donnent des chiffres.",
@@ -77,8 +81,8 @@ accueil = dict(
 <li><strong>Chercher, puis écrire le cahier des charges</strong> : {ch(10)}, {ch(11)}.</li>
 <li><strong>La boîte à messages de la classe</strong> : {ch(8)}, {ch(9)}.</li></ul>""",
  etapes=[("projet-a.html","A","Recherche et analyse","Mon problème, mes recherches, un site analysé, mon énoncé."),
-         ("projet-b.html","B","Développement des idées","Mon cahier des charges, 3 croquis, mon choix, ma maquette."),
-         ("projet-c.html","C","Création","Mes 4 pages, avec les composants puis VS Code."),
+         ("projet-b.html","B","Développement des idées","Mon cahier des charges, 3 croquis, mon choix, ma maquette, mon organigramme de création."),
+         ("projet-c.html","C","Création","Mon plan d'action, mes 4 pages, avec les composants puis VS Code."),
          ("projet-d.html","D","Évaluation","Mes tests, ma réussite, l'impact, ma proposition.")],
  taches=[dict(code=k, officiel=OFF[k], mots=MOTS[k]) for k in OFF],
  evaluation="<p>Chaque élève est évalué <strong>seul</strong>, sur son site et son portfolio. Chaque page se termine par un <strong>point d'arrêt</strong> : tu vérifies ta checklist avant de passer à la suite.</p>",
@@ -175,8 +179,39 @@ N'oublie pas ta <strong>petite enquête</strong> (3 questions posées à 5 membr
  check=["Ma passion est <strong>créative</strong> : je crée quelque chose.","Mon problème dit <strong>quoi et où</strong>, avec <strong>un fait ou un chiffre</strong>.","J'ai trouvé <strong>la première personne</strong> qui vit le problème, puis les autres qui le vivent comme elle.","Mon <strong>client</strong> est décrit : qui, ce qu'il crée, comment le problème le touche.","Le <strong>besoin</strong> est <strong>expliqué</strong> (« a besoin de… ») et <strong>justifié</strong> (« si rien ne change… »).","J'ai fait la <strong>carte mentale</strong> de mon site : une branche par page.","J'ai cherché les <strong>textes, images et vidéos</strong> de chaque page.","Chaque ligne de mon tableau est <strong>numérotée</strong> et a son <strong>résultat</strong> sous le tableau, avec sa source.","Mes recherches sont <strong>hiérarchisées</strong> : principales ou secondaires, avec un <strong>rang</strong>, et le rang 1 et le dernier sont justifiés.","Tous mes résultats sont <strong>dans mon fascicule</strong>.","J'ai analysé <strong>2 ou 3 sites</strong> : ce que je reprends, ce que j'évite.","Ma fiche « mon site » contient les <strong>8 points</strong>."],
  rappels=(10, 7))
 
+# Même découpage en B.iv (organigramme) et en C.i (plan d'action)
+SERVICES = [
+ ('Design', 'Créer le dossier mon-site ; Fixer les couleurs et les polices', '', 'Dossier mon-site, la base commune'),
+ ('Images', 'Choisir et renommer les images ; Noter leur auteur', '1', 'Dossier images, ce que l’on voit'),
+ ('Page modèle', 'Construire l’en-tête et le menu ; Écrire l’accueil', '1', 'accueil.html, le modèle des autres pages'),
+ ('Page passion', 'Présenter les BD ; Écrire les légendes', '3', 'ma-passion.html, ce que Kossi partage'),
+ ('Page règles', 'Écrire les 3 règles ; Ajouter l’encadré d’aide', '3', 'nos-regles.html, ce qui protège'),
+ ('Page messages', 'Choisir les messages ; Rappeler la règle', '3', 'messages.html, ce qui rapproche'),
+ ('Assemblage', 'Placer les images ; Relier les 4 pages par le menu', '2, 4, 5, 6', 'Un site complet à vérifier'),
+ ('Vérification', 'Cliquer sur chaque lien ; Ouvrir le site sur un téléphone ; Corriger', '7', 'Le site terminé, prêt pour les tests'),
+]
+PLAN = [
+ ('1', 'Design', 'Créer le dossier mon-site', '1', 'Ordinateur', 'Le dossier contient un sous-dossier images.'),
+ ('1', 'Design', 'Fixer les couleurs et les polices', '1', 'Cahier des charges, maquette', '3 couleurs et 2 polices sont notées.'),
+ ('2', 'Images', 'Choisir et renommer les images', '1', 'Planches de BD, scanner', 'Aucun nom de fichier n’a d’espace ni d’accent.'),
+ ('2', 'Images', 'Noter leur auteur', '1', 'Portfolio', 'Chaque image a son auteur.'),
+ ('2', 'Page modèle', 'Construire l’en-tête et le menu', '2', 'Éditeur, boîte à composants', 'Le menu montre les 4 pages.'),
+ ('2', 'Page modèle', 'Écrire l’accueil', '2', 'VS Code, textes', 'La page ressemble à la maquette.'),
+ ('3', 'Page passion', 'Présenter les BD', '3', 'VS Code', 'Chaque planche a sa place.'),
+ ('3', 'Page passion', 'Écrire les légendes', '3', 'VS Code', 'Chaque image a un texte alternatif.'),
+ ('3', 'Page règles', 'Écrire les 3 règles', '3', 'VS Code, enquête', 'Les 3 règles sont des phrases courtes.'),
+ ('3', 'Page règles', 'Ajouter l’encadré d’aide', '4', 'VS Code', 'L’encadré se voit sans faire défiler.'),
+ ('3', 'Page messages', 'Choisir les messages', '4', 'Boîte à messages de la classe', 'Aucun message ne contient un nom de famille.'),
+ ('3', 'Page messages', 'Rappeler la règle', '4', 'VS Code', 'La règle est écrite en haut de la page.'),
+ ('4', 'Assemblage', 'Placer les images', '5', 'Dossier images', 'Toutes les images s’affichent.'),
+ ('4', 'Assemblage', 'Relier les 4 pages par le menu', '5', 'VS Code', 'On va de chaque page aux trois autres.'),
+ ('5', 'Vérification', 'Cliquer sur chaque lien', '6', 'Site complet', 'Aucun lien n’est cassé.'),
+ ('5', 'Vérification', 'Ouvrir le site sur un téléphone', '6', 'Téléphone', 'Le menu et l’aide se lisent sans zoomer.'),
+ ('5', 'Vérification', 'Corriger', '6', 'Liste des erreurs', 'Chaque erreur notée est corrigée.'),
+]
+
 B = dict(fichier="projet-b.html", lettre="B", titre="Développement des idées", icone="✏️", etiquette="B. Développement des idées",
- intro="Tu écris ce que ton site doit respecter, tu dessines 3 idées, tu choisis en justifiant, puis tu fais le plan de ton site et ta maquette.",
+ intro="Tu écris ce que ton site doit respecter, tu dessines 3 idées, tu choisis en justifiant, puis tu fais le plan de ton site, ta maquette et ton organigramme de création.",
  taches=[
   T("B.i","Mon cahier des charges",
     f"""<ol class="consigne">
@@ -207,6 +242,15 @@ B = dict(fichier="projet-b.html", lettre="B", titre="Développement des idées",
     modele=tableau(["Critère","Croquis 1","Croquis 2","Croquis 3"], 4),
     attendu="<p>Le choix justifié critère par critère, le plan du site et la maquette annotée des 4 pages.</p>",
     exemple="<p>« Je choisis le croquis n° 2 : l'aide se voit sans faire défiler (critère 6, les croquis 1 et 3 ne le respectent pas), et le menu est en haut de chaque page (critère 1). »</p>"),
+  T("B.iv","Mon organigramme de création",
+    """<p>On découpe une création comme on partage le travail dans une équipe. Chaque partie s'appelle un <strong>système</strong>, ou un <strong>service</strong>. Un service fait ses tâches dans l'ordre, puis <strong>donne</strong> son résultat aux autres.</p>
+<ol><li><strong>Nomme tes services</strong> : le design, les images, chaque page, l’assemblage…</li>
+<li><strong>Écris les tâches</strong> de chaque service, dans l'ordre.</li>
+<li><strong>Relie les services.</strong> Demande-toi : « De quels services ai-je besoin avant de commencer celui-ci ? » S'il attend un autre service, il vient après : c'est <strong>en séquence</strong>. Si deux services ne s'attendent pas, ils avancent <strong>en parallèle</strong>.</li>
+<li><strong>Note ce que chaque service donne</strong> : le nom du fichier ou du dossier, <strong>et</strong> ce que cela représente.</li></ol>
+<p>Ici, n'écris ni temps, ni personnes : ce sera le plan d'action, en C.i.</p>""" + exemple_ouvert("L'organigramme de Kossi", organigramme(SERVICES) + """<p>La page modèle vient en premier, parce que les autres pages reprennent son menu. Ensuite, les trois pages avancent en parallèle : aucune n'attend les autres.</p>""")
+    + """<h3>À toi : ton organigramme</h3><p>Remplis les cinq colonnes : ton organigramme se dessine tout seul. Recopie-le ensuite dans ton portfolio.</p><div class="orga-moi"></div>""",
+    attendu="<p>L'organigramme de création : tous les services, leurs tâches dans l'ordre, les flèches et ce que chaque service donne.</p>"),
  ],
  exo_titre="Petit test, puis ta checklist.",
  exo=vf("Contrainte vérifiable ?", [
@@ -214,13 +258,21 @@ B = dict(fichier="projet-b.html", lettre="B", titre="Développement des idées",
    ("Le site est sécurisé.", "faux", "Dis quoi exactement : « aucun nom de famille, aucune photo de visage »."),
    ("3 élèves sur 3 trouvent l'aide en moins de 10 secondes.", "vrai", "On teste avec un chronomètre."),
    ("Le site plaît à tout le monde.", "faux", "Impossible à vérifier.")]),
- diapos=["Diapo « Mon cahier des charges »","Diapo « Mes trois croquis » (photos)","Diapo « Mon choix »","Diapo « Le plan de mon site et ma maquette »"],
- check=["Ma fonction principale suit le <strong>modèle</strong>.","J'ai les <strong>2 critères obligatoires</strong> et au moins <strong>5 autres</strong>.","Chaque critère se vérifie par <strong>oui ou non</strong> et vient d'une recherche.","Mes trois croquis sont <strong>vraiment différents</strong> et annotés.","Mon choix est justifié <strong>critère par critère</strong>.","Mon plan du site et ma maquette couvrent les <strong>4 pages</strong>."],
+ diapos=["Diapo « Mon cahier des charges »","Diapo « Mes trois croquis » (photos)","Diapo « Mon choix »","Diapo « Le plan de mon site et ma maquette »","Diapo « Mon organigramme de création »"],
+ check=["Ma fonction principale suit le <strong>modèle</strong>.","J'ai les <strong>2 critères obligatoires</strong> et au moins <strong>5 autres</strong>.","Chaque critère se vérifie par <strong>oui ou non</strong> et vient d'une recherche.","Mes trois croquis sont <strong>vraiment différents</strong> et annotés.","Mon choix est justifié <strong>critère par critère</strong>.","Mon plan du site et ma maquette couvrent les <strong>4 pages</strong>.","Mon organigramme montre les <strong>services</strong>, leurs tâches et ce qui se fait <strong>en parallèle</strong>."],
  rappels=(11, 6, 5))
 
 C = dict(fichier="projet-c.html", lettre="C", titre="Création", icone="🛠️", etiquette="C. Création",
  intro="Tu fabriques tes 4 pages en suivant ta maquette, étape par étape. Quand tu changes quelque chose, tu le notes.",
  taches=[
+  T("C.i","Mon plan d'action",
+    """<p>Reprends ton <strong>organigramme de création</strong> (B.iv) : les mêmes services et les mêmes tâches. Ajoute maintenant le temps et les ressources. Un camarade doit pouvoir suivre ton plan.</p>
+<ol class="consigne"><li><strong>Recopie</strong> chaque service et ses tâches, une tâche par ligne.</li>
+<li><strong>Numérote</strong> l'ordre. Deux services en parallèle ont le même numéro.</li>
+<li><strong>Complète</strong> : à quelle séance, avec quoi.</li>
+<li><strong>Écris</strong> « Finie quand… » : le résultat qui montre que la tâche est finie.</li></ol>""" + exemple_ouvert("Le plan de Kossi", plan_rempli(["Ordre","Service","Tâche","Séance","Ressources","Finie quand…"], taches_du_plan(SERVICES, PLAN)) + """<p>Kossi travaille sans équipe. Les trois pages qui portent le numéro 3 se font donc l'une après l'autre, dans l'ordre de son choix : aucune n'attend les deux autres.</p>"""),
+    modele=tableau(["Ordre","Service","Tâche","Séance","Ressources","Finie quand…"], 6),
+    attendu="<p>Le plan d'action complet, écrit avant de commencer les pages.</p>"),
   T("C.ii","Je fabrique mes pages",
     f"""<p><strong>Crée</strong> ton site en suivant ces étapes, dans l'ordre.</p>
 <ol class="consigne">
@@ -237,12 +289,12 @@ C = dict(fichier="projet-c.html", lettre="C", titre="Création", icone="🛠️"
     piege="Noms de fichiers sans espace ni accent : <code>nos-regles.html</code>, pas <code>Nos règles.html</code>."),
   T("C.iii","Je suis mon plan",
     """<ol class="consigne">
-<li>Avant de commencer, <strong>écris ton plan de travail</strong> : les étapes dans l'ordre, page par page, avec la séance prévue.</li>
+<li>Au début de chaque séance, <strong>relis ton plan d'action</strong> (C.i) : quelle tâche fais-tu aujourd'hui ?</li>
 <li>À la fin de <strong>chaque séance</strong>, <strong>documente</strong> ce que tu as fait.</li>
 <li>Quand tu t'écartes de ta maquette, <strong>explique</strong> quoi et pourquoi.</li>
 <li>À la fin, <strong>vérifie</strong> que ton site fonctionne comme prévu : 4 pages, tous les liens, l'aide visible.</li></ol>""",
     modele=tableau(["Séance","Ce que j'ai fait","Ce que j'ai changé","Pourquoi"], 3),
-    attendu="<p>Le plan de travail, le journal de création (une ligne par séance) et la vérification finale.</p>",
+    attendu="<p>Le journal de création (une ligne par séance) et la vérification finale.</p>",
     exemple="<p>« Séance 3 : j'ai mis l'encadré « À qui parler ? » tout en haut de la page Messages : en bas, on ne le voyait pas sur un téléphone. »</p>"),
  ],
  exo_titre="Petit test, puis ta checklist.",
@@ -251,8 +303,8 @@ C = dict(fichier="projet-c.html", lettre="C", titre="Création", icone="🛠️"
    ("Tous mes fichiers sont dans le dossier mon-site.", "vrai", "Sinon les liens ne marchent pas."),
    ("Je clique sur chaque lien du menu pour vérifier.", "vrai", "Un lien cassé, c'est une page perdue."),
    ("Je change ma maquette sans rien noter.", "faux", "Note quoi et pourquoi.")]),
- diapos=["Diapo « Mon plan de travail »","Diapo « Ma réalisation » (captures à 2 ou 3 moments)","Diapo « Mes modifications justifiées »"],
- check=["Mon plan de travail est écrit <strong>avant</strong> de commencer.","J'ai suivi les <strong>9 étapes</strong> dans l'ordre.","Mes fichiers sont nommés <strong>sans espace ni accent</strong>, dans un seul dossier.","Le même menu est sur chaque page et <strong>tous les liens marchent</strong>.","Aucune <strong>donnée personnelle</strong> ; chaque image est à moi ou libre, avec son auteur.","Mon journal a <strong>une ligne par séance</strong>, avec les changements et leur raison."],
+ diapos=["Diapo « Mon plan d'action »","Diapo « Ma réalisation » (captures à 2 ou 3 moments)","Diapo « Mes modifications justifiées »"],
+ check=["Mon plan d'action est écrit <strong>avant</strong> de commencer et reprend <strong>tous les services</strong> de mon organigramme.","J'ai suivi les <strong>9 étapes</strong> dans l'ordre.","Mes fichiers sont nommés <strong>sans espace ni accent</strong>, dans un seul dossier.","Le même menu est sur chaque page et <strong>tous les liens marchent</strong>.","Aucune <strong>donnée personnelle</strong> ; chaque image est à moi ou libre, avec son auteur.","Mon journal a <strong>une ligne par séance</strong>, avec les changements et leur raison."],
  rappels=(2, 3, 4, 5, 6, 7))
 
 D = dict(fichier="projet-d.html", lettre="D", titre="Évaluation", icone="🧪", etiquette="D. Évaluation",

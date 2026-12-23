@@ -1,11 +1,11 @@
 """Builds the MYP 4 Project pages (Legacy, Animal Farm), English version of outils/generation/pei4/projet.py:
 project.html (home) + project-a/b/c/d.html. Run from en/myp4/database-game: python3 ../../../outils/generation/myp4/projet.py
 Same structure as the teacher's U1&2 projects (one page per criterion, split by strand, checkpoint at the end of each criterion).
-Strand wording: MYP design guide, year 5 (as in the teacher's U1&2 MYP 4 project); C.i and D.iii added (to be checked by the teacher).
+Strand wording: MYP design guide, year 5 (as in the teacher's U1&2 MYP 4 project); B.iv, C.i and D.iii added (to be checked by the teacher).
 The common thread (Sena and Komi, the waste-sorting quiz) is deliberately in ANOTHER context than the students' project."""
 import os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from projet_criteres import Unite, tableau, vf
+from projet_criteres import Unite, tableau, vf, organigramme, exemple_ouvert, plan_rempli, taches_du_plan
 
 src = open("conceptual-activity.html", encoding="utf-8").read()
 integre = re.search(r"<script>/\* Dans une iframe.*?</script>", src, re.S).group(0)
@@ -35,6 +35,7 @@ OFF = {
  "B.i":"Develop a design specification which clearly states the success criteria for the design of a solution.",
  "B.ii":"Develop a range of feasible design ideas which can be correctly interpreted by others.",
  "B.iii":"Present the final chosen design and justify its selection.",
+ "B.iv":"Develop accurate and detailed planning drawings/diagrams and outline the requirements for the creation of the chosen solution.",
  "C.i":"Construct a logical plan, which describes the efficient use of time and resources, sufficient for peers to be able to follow to create the solution.",
  "C.ii":"Demonstrate excellent technical skills when making the solution.",
  "C.iii":"Follow the plan to create the solution, which functions as intended.",
@@ -49,8 +50,9 @@ MOTS = {
  "A.iv":"summarise my game in a design brief, with my user stories.",
  "B.i":"write what my game must respect: a main function and constraints that can be checked.",
  "B.ii":"present three really different game ideas, tested on paper, that others understand without me.",
- "B.iii":"choose one idea, justify it with my specification, then detail it (database plan, screens or board).",
- "C.i":"write my game's algorithm and my production plan, with planned times.",
+ "B.iii":"choose one idea, justify it with my specification, and present it with an annotated sketch.",
+ "B.iv":"draw the creation flowchart of my game (services, tasks, links), then my database plan, the screens and the algorithm.",
+ "C.i":"write my action plan: bring in my services and tasks, then add who, how long and with what.",
  "C.ii":"build my database in Access and my game with care.",
  "C.iii":"follow my plan, get a game that works from start to finish, and record each change with its reason.",
  "D.i":"plan tests that give figures, taken from my specification.",
@@ -86,8 +88,8 @@ accueil = dict(
 <li><strong>Creating</strong>: {ch(9)}, {ch(10)}, {ch(11)}.</li>
 </ul>""",
  etapes=[("project-a.html","A","Inquiring and analysing","The problem and the audience, my research, two quizzes analysed, my design brief."),
-         ("project-b.html","B","Developing ideas","My specification, three ideas tested on paper, my choice and my database plan."),
-         ("project-c.html","C","Creating the solution","My logical plan, my database in Access, my game, my change log."),
+         ("project-b.html","B","Developing ideas","My specification, three ideas tested on paper, my choice, my creation flowchart and my database plan."),
+         ("project-c.html","C","Creating the solution","My action plan, my database in Access, my game, my change log."),
          ("project-d.html","D","Evaluating","My tests with players, my success, my improvements, my proposal to the reading club.")],
  taches=[dict(code=k, officiel=OFF[k], mots=MOTS[k]) for k in OFF],
  evaluation="<p>Each student is assessed <strong>individually</strong>, on their own portfolio, even if the team shares some parts of the game. Each page ends with a <strong>checkpoint</strong>: check your checklist before moving on to the next criterion.</p>",
@@ -138,6 +140,39 @@ A = dict(fichier="project-a.html", lettre="A", titre="Inquiring and analysing", 
  check=["My problem says <strong>which difficulty</strong> and is backed by a fact.","My <strong>client</strong> is described and the <strong>need</strong> is <strong>explained and justified</strong>.","My research is <strong>prioritised</strong>, with at least one primary and one secondary source.","I analysed <strong>two</strong> quizzes or games and noted what I reuse.","My 4 user stories have a <strong>checkable acceptance criterion</strong>.","My brief says <strong>what, for whom, why</strong> and what my research showed."],
  rappels=(1, 5))
 
+# Même découpage en B.iv (organigramme) et en C.i (plan d'action)
+SERVICES = [
+ ('Design', 'Choose the colours and fonts ; Set the scoring rules', '', 'Design sheet, the shared rules'),
+ ('Database', 'Create the tables ; Link the tables ; Enter the bins and the waste items', '1', 'sorting.accdb, the memory of the game'),
+ ('Images', 'Photograph the waste items ; Note the author of each image', '1', 'Photos folder, what the player recognises'),
+ ('Screens', 'Build the home screen ; Build the question screen ; Build the score screen', '1', 'Thunkable screens, what the player sees and taps'),
+ ('Questions', 'Write 12 questions ; Check their sources', '2', 'Question table, what the player learns'),
+ ('Game rules', 'Pick a random waste item ; Compare the answer ; Count the score', '4', 'Thunkable blocks, a playable game'),
+ ('Assembly', 'Connect the game to the database ; Play a full game', '3, 5, 6', 'A first complete game to check'),
+ ('Checking', 'Check the specification ; Correct', '7', 'The finished quiz, ready for testing'),
+]
+PLAN = [
+ ('1', 'Design', 'Choose the colours and fonts', 'Sena and Komi', '20 min', 'Specification, sketches', 'Each bin has its colour on the sheet.'),
+ ('1', 'Design', 'Set the scoring rules', 'Sena and Komi', '10 min', 'Paper prototype', 'The sheet says what a right answer is worth.'),
+ ('2', 'Database', 'Create the tables', 'Sena', '40 min', 'Access, database plan', 'The 3 tables have their primary key.'),
+ ('2', 'Database', 'Link the tables', 'Sena', '15 min', 'Access', 'Each Ref_ is linked to its table.'),
+ ('2', 'Database', 'Enter the bins and the waste items', 'Sena', '25 min', 'Access', 'Each waste item has its bin.'),
+ ('2', 'Images', 'Photograph the waste items', 'Komi', '20 min', 'Phone, clean waste items', 'Each waste item has a sharp photo.'),
+ ('2', 'Images', 'Note the author of each image', 'Komi', '10 min', 'Spreadsheet', 'No image is without an author.'),
+ ('2', 'Screens', 'Build the home screen', 'Komi', '15 min', 'Thunkable, sketches', 'The “Play” button opens the question.'),
+ ('2', 'Screens', 'Build the question screen', 'Komi', '25 min', 'Thunkable', 'The photo and the buttons can be seen without scrolling.'),
+ ('2', 'Screens', 'Build the score screen', 'Komi', '10 min', 'Thunkable', 'The “Play again” button goes back to the home screen.'),
+ ('3', 'Questions', 'Write 12 questions', 'Sena', '50 min', 'Access, research', '12 questions have an explanation.'),
+ ('3', 'Questions', 'Check their sources', 'Sena', '20 min', 'Websites and books noted in A', '12 questions out of 12 are marked as checked.'),
+ ('3', 'Game rules', 'Pick a random waste item', 'Komi', '20 min', 'Thunkable, algorithm', 'No waste item comes back twice.'),
+ ('3', 'Game rules', 'Compare the answer', 'Komi', '25 min', 'Thunkable', 'Right and wrong answers each give their own message.'),
+ ('3', 'Game rules', 'Count the score', 'Komi', '15 min', 'Thunkable', 'The score is right after 10 answers.'),
+ ('4', 'Assembly', 'Connect the game to the database', 'Sena and Komi', '40 min', 'Online database, Thunkable', 'A question changed in the database changes in the game.'),
+ ('4', 'Assembly', 'Play a full game', 'Sena and Komi', '15 min', 'Tablet', 'The game runs from the home screen to the score without stopping.'),
+ ('5', 'Checking', 'Check the specification', 'Sena and Komi', '20 min', 'Specification', 'Each constraint has an answer: yes or no.'),
+ ('5', 'Checking', 'Correct', 'Sena and Komi', '40 min', 'List of “no” answers', 'Each “no” is corrected or explained.'),
+]
+
 B = dict(fichier="project-b.html", lettre="B", titre="Developing ideas", icone="✏️", etiquette="B. Developing ideas",
  intro="You turn your needs into <strong>checkable rules</strong>, then explore several possible games before choosing one. No coding here: you draw, play on paper and compare.",
  taches=[
@@ -150,32 +185,25 @@ B = dict(fichier="project-b.html", lettre="B", titre="Developing ideas", icone="
 <p>Before choosing, play your rules with a <strong>paper prototype</strong>: cut-out cards, a dice, a classmate from another group ({ch(6)}). Note what goes wrong.</p>""",
     exemple="<p>Idea 1: tablet quiz, 10 photos of waste, you tap the right bin. Idea 2: “Sorting battle” card game printed from the database. Idea 3: a race on a board, each square asks a question. In the paper test, idea 3 lasted 20 minutes: too long for break time.</p>"),
   T("B.iii","My final chosen design",
-    f"""<p>Compare your three ideas with your specification, in a table. Choose, then <strong>justify</strong>: which constraints your idea meets, and what its <strong>limit</strong> is.</p>
-<p>Then detail the chosen idea so you can build it in C:</p>
-<ul><li><strong>your database plan</strong>: list of information, entities, conceptual data model, attributes with their format, tables with primary keys and Ref_ foreign keys ({ch(3)});</li>
-<li><strong>the main screens</strong> (home, question, answer, score) or the board and the cards, annotated.</li></ul>""",
-    modele=tableau(["Constraint","Idea 1","Idea 2","Idea 3"], 3) + "<p>I choose idea … because … Its limit: …</p>",
-    exemple="<p>Sena and Komi's tables: <strong>Bin</strong> (IdBin, Colour Varchar, Instruction Text); <strong>Waste</strong> (IdWaste, Name Varchar, Photo Blob, Ref_IdBin); <strong>Question</strong> (IdQuestion, Wording Text, Explanation Text, Source Varchar, Checked Boolean, Ref_IdWaste). One bin receives several waste items; one waste item can have several questions.</p>"),
- ],
- exo_titre="Check your B with this quick test, then your checklist.",
- exo=vf("Can this constraint be checked?", [
-   ("The game is beautiful.", "faux", "Impossible to check with yes or no."),
-   ("A game lasts less than 5 minutes.", "vrai", "You time it."),
-   ("All the questions come from the database.", "vrai", "You check that no question is written in the program."),
-   ("Players learn a lot.", "faux", "Be precise, e.g. “4 players out of 5 answer correctly after one game”.")]),
- diapos=["Slide “My design specification”","Slide “My three ideas” (sketches, mock-ups)","Slide “The paper prototype test”","Slide “My justified choice”","Slide “My database plan” (data model + tables)"],
- check=["Each constraint can be checked with <strong>yes or no</strong> and says how I will test it.","My three ideas are <strong>really different</strong> and understandable without me.","My rules were <strong>tested on paper</strong> by another group.","My choice cites <strong>my specification</strong> and one limit.","My data model has <strong>cardinalities</strong> and my tables have their <strong>keys</strong>."],
- rappels=(8, 3, 6, 7))
-
-C = dict(fichier="project-c.html", lettre="C", titre="Creating the solution", icone="🛠️", etiquette="C. Creating the solution",
- intro="You build your database, then your game, <strong>following your plan</strong>. When reality forces you to change something, you write it down: an explained change counts as much as a successful game.",
- taches=[
-  T("C.i","My logical plan",
-    f"""<p>Two parts, to write <strong>before</strong> programming:</p>
-<ol><li><strong>Your game's algorithm</strong>, as pseudo-code or a flowchart: variables, loop, condition, randomness ({ch(9)}).</li>
-<li><strong>The production plan</strong>: the steps in order, the tool, the planned time. Someone else must be able to follow it.</li></ol>""",
-    modele=tableau(["Step","Tool","Planned time","Done on","Actual time"], 4),
-    exemple="""<pre>score ← 0
+    """<p>Compare your three ideas with your specification, in a table. Choose, then <strong>justify</strong>: which constraints your idea meets, and what its <strong>limit</strong> is.</p>
+<p>Then present the chosen idea with an <strong>annotated sketch</strong>: its parts, the name of each one and its role. You will use these names again in your flowchart.</p>""",
+    modele=tableau(["Constraint","Idea 1","Idea 2","Idea 3"], 3) + "<p>I choose idea … because … Its limit: …</p>" + tableau(["Part of my game","Its name (file, table, screen)","Its role"], 3),
+    exemple="<p>“We choose idea 1, the tablet quiz: a game lasts less than 5 minutes and each question shows a photo. Its limit: it needs a charged tablet.” Its parts: <strong>sorting.accdb</strong>, the database that keeps the bins, the waste items and the questions; the <strong>photos folder</strong>, to recognise the waste item; <strong>three Thunkable screens</strong> (home, question, score).</p>"),
+  T("B.iv","My creation flowchart and my plans",
+    """<h3>1. The creation flowchart</h3>
+<p>You split a creation the way a team shares its work. Each part is called a <strong>system</strong>, or a <strong>service</strong>. A service does its tasks in order, then <strong>gives</strong> its result to the others.</p>
+<ol><li><strong>Name your services</strong>: design, database, questions, images, screens, game rules…</li>
+<li><strong>Write the tasks</strong> of each service, in order.</li>
+<li><strong>Link the services.</strong> Ask yourself: “Which services do I need before I can start this one?” If it waits for another service, it comes after it: they work <strong>in sequence</strong>. If two services do not wait for each other, they work <strong>in parallel</strong>.</li>
+<li><strong>Note what each service gives</strong>: the name of the file, table or screen, <strong>and</strong> what it represents.</li></ol>
+<p>Do not write times or people here: they belong in the action plan, in C.i.</p>""" + exemple_ouvert("Sena and Komi's flowchart", organigramme(SERVICES) + """<p>The database, the images and the screens move forward in parallel: none of them waits for another. The questions wait for the database, because they are written in its tables. The assembly waits for services 3, 5 and 6.</p>""")
+    + """<h3>Your turn: your flowchart</h3><p>Fill in the five columns: your flowchart is drawn for you. Then copy it into your portfolio.</p><div class="orga-moi"></div>"""
+    + f"""<h3>2. The plans for my services</h3>
+<ul><li><strong>Your database plan</strong>: list of information, entities, conceptual data model, attributes with their format, tables with primary keys and Ref_ foreign keys ({ch(3)}).</li>
+<li><strong>The main screens</strong> (home, question, answer, score) or the board and the cards, annotated ({ch(7)}).</li>
+<li><strong>Your game's algorithm</strong>, as pseudo-code: variables, loop, condition, randomness ({ch(9)}).</li></ul>""",
+    exemple="""<p>Sena and Komi's tables: <strong>Bin</strong> (IdBin, Colour Varchar, Instruction Text); <strong>Waste</strong> (IdWaste, Name Varchar, Photo Blob, Ref_IdBin); <strong>Question</strong> (IdQuestion, Wording Text, Explanation Text, Source Varchar, Checked Boolean, Ref_IdWaste). One bin receives several waste items; one waste item can have several questions.</p>
+<p>Their algorithm:</p><pre>score ← 0
 repeat 10 times
     item ← a random waste item from the database
     show the photo of the item
@@ -184,6 +212,28 @@ repeat 10 times
         score ← score + 1
     show the explanation
 show the score</pre>"""),
+ ],
+ exo_titre="Check your B with this quick test, then your checklist.",
+ exo=vf("Can this constraint be checked?", [
+   ("The game is beautiful.", "faux", "Impossible to check with yes or no."),
+   ("A game lasts less than 5 minutes.", "vrai", "You time it."),
+   ("All the questions come from the database.", "vrai", "You check that no question is written in the program."),
+   ("Players learn a lot.", "faux", "Be precise, e.g. “4 players out of 5 answer correctly after one game”.")]),
+ diapos=["Slide “My design specification”","Slide “My three ideas” (sketches, mock-ups)","Slide “The paper prototype test”","Slide “My justified choice”","Slide “My creation flowchart”","Slide “My database plan” (data model + tables)","Slide “My screens and my algorithm”"],
+ check=["Each constraint can be checked with <strong>yes or no</strong> and says how I will test it.","My three ideas are <strong>really different</strong> and understandable without me.","My rules were <strong>tested on paper</strong> by another group.","My choice cites <strong>my specification</strong> and one limit.","My flowchart shows the <strong>services</strong>, their tasks and what is done <strong>in parallel</strong>.","My data model has <strong>cardinalities</strong> and my tables have their <strong>keys</strong>."],
+ rappels=(8, 3, 6, 7, 9))
+
+C = dict(fichier="project-c.html", lettre="C", titre="Creating the solution", icone="🛠️", etiquette="C. Creating the solution",
+ intro="You build your database, then your game, <strong>following your plan</strong>. When reality forces you to change something, you write it down: an explained change counts as much as a successful game.",
+ taches=[
+  T("C.i","My action plan",
+    """<p>Write your plan <strong>before</strong> programming. Go back to your <strong>creation flowchart</strong> (B.iv): the same services and the same tasks. Now add the time, the people and the resources. Someone else must be able to follow your plan.</p>
+<ol><li><strong>Copy</strong> each service and its tasks, one task per row.</li>
+<li><strong>Number the order.</strong> Two services in parallel have the same number.</li>
+<li><strong>Complete</strong>: who, how long, with what.</li>
+<li><strong>Write “Finished when…”</strong>: the result that shows the task is finished.</li>
+<li>While you create, <strong>write down the actual time</strong>.</li></ol>""" + exemple_ouvert("Sena and Komi's plan", plan_rempli(["Order","Service","Task","Who?","Planned time","Resources","Finished when…"], taches_du_plan(SERVICES, PLAN)) + """<p>Three services have number 2, but there are only two people: Sena takes the database, Komi takes the images, then the screens.</p>"""),
+    modele=tableau(["Order","Service","Task","Who?","Planned time","Resources","Finished when…","Actual time"], 6)),
   T("C.ii","I build my database and my game",
     f"""<p>Work in this order: the database first, then the game. A game without a database does not meet the client's request.</p>
 <table class="objectifs"><thead><tr><th>Part</th><th>What is expected</th></tr></thead><tbody>
@@ -202,8 +252,8 @@ show the score</pre>"""),
    ("My plan says how much time I plan for each step.", "vrai", "That is what lets you follow and adjust the plan."),
    ("I changed the button colours and wrote down why.", "vrai", "A justified change is evidence for C."),
    ("My leaderboard shows the players' first and last names.", "faux", "Nicknames only.")]),
- diapos=["Slide “My logical plan” (algorithm + production plan)","Slide “My database” (screenshots of tables, relationships, query)","Slide “My game” (screenshots at 2 or 3 moments)","Slide “My justified changes”"],
- check=["My logical plan is <strong>written before</strong> programming, with planned times.","My database has at least <strong>12 questions</strong> with a source, and the game's questions come <strong>from the database</strong>.","My game <strong>works</strong> from the start to the end of a game.","No <strong>personal data</strong>; free or own images.","I recorded at least <strong>two changes</strong> with their reason."],
+ diapos=["Slide “My action plan” (services, tasks, times)","Slide “My database” (screenshots of tables, relationships, query)","Slide “My game” (screenshots at 2 or 3 moments)","Slide “My justified changes”"],
+ check=["My action plan is <strong>written before</strong> programming, with planned times.","It contains <strong>all the services and tasks</strong> of my flowchart.","My database has at least <strong>12 questions</strong> with a source, and the game's questions come <strong>from the database</strong>.","My game <strong>works</strong> from the start to the end of a game.","No <strong>personal data</strong>; free or own images.","I recorded at least <strong>two changes</strong> with their reason."],
  rappels=(4, 9, 10, 11))
 
 D = dict(fichier="project-d.html", lettre="D", titre="Evaluating", icone="🧪", etiquette="D. Evaluating",

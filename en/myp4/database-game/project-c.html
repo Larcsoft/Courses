@@ -29,6 +29,19 @@
 .pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
 .pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
 .pas h3{margin:0}
+.passions{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.passions li{background:var(--paper);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.question-cle{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:1.08rem}
+.familles{display:grid;gap:8px}
+.familles details{background:#fff;box-shadow:var(--ombre);border-radius:10px;padding:8px 14px}
+.familles summary{cursor:pointer;font-weight:700}
+.familles ul{margin:6px 0 2px}
+.methode{background:#EEF1F8;border-left:5px solid #204394;border-radius:8px;padding:8px 12px}
+.consigne{display:grid;gap:10px;margin:0;padding-left:1.3em}
+.consigne ul{margin:4px 0 0}
+.attendu{background:#EEF6EF;border-left:5px solid #2E8B57;border-radius:8px;padding:8px 12px}
+.attendu h3{margin:0 0 4px;font-size:1rem}
+.attendu p{margin:0}
 .pas p{margin:0}
 .modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
 .modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -100,24 +113,21 @@ details.ailleurs[open] summary{margin-bottom:6px}
 
   <p class="lead">You build your database, then your game, <strong>following your plan</strong>. When reality forces you to change something, you write it down: an explained change counts as much as a successful game.</p>
 
-  <section id="c-i" data-menu="C.i · My logical plan" class="bloc tache" aria-labelledby="t-c-i">
+
+  <section id="c-i" data-menu="C.i · My action plan" class="bloc tache" aria-labelledby="t-c-i">
     <p class="etiquette"><i>🛠️</i> C. Creating the solution</p>
-    <h2 id="t-c-i">C.i · My logical plan</h2>
+    <h2 id="t-c-i">C.i · My action plan</h2>
     <p class="officiel">Strand C.i of the design cycle: Construct a logical plan, which describes the efficient use of time and resources, sufficient for peers to be able to follow to create the solution.</p>
-    <p>Two parts, to write <strong>before</strong> programming:</p>
-<ol><li><strong>Your game's algorithm</strong>, as pseudo-code or a flowchart: variables, loop, condition, randomness (<a class="hors-sites" href="09-game-loop.html">chapter 9</a><span class="dans-sites">chapter 9 · Game loop</span>).</li>
-<li><strong>The production plan</strong>: the steps in order, the tool, the planned time. Someone else must be able to follow it.</li></ol>
-    <div class="modele"><span class="ct">✍️ Template to copy into my portfolio</span><table><thead><tr><th>Step</th><th>Tool</th><th>Planned time</th><th>Done on</th><th>Actual time</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    <p>Write your plan <strong>before</strong> programming. Go back to your <strong>creation flowchart</strong> (B.iv): the same services and the same tasks. Now add the time, the people and the resources. Someone else must be able to follow your plan.</p>
+<ol><li><strong>Copy</strong> each service and its tasks, one task per row.</li>
+<li><strong>Number the order.</strong> Two services in parallel have the same number.</li>
+<li><strong>Complete</strong>: who, how long, with what.</li>
+<li><strong>Write “Finished when…”</strong>: the result that shows the task is finished.</li>
+<li>While you create, <strong>write down the actual time</strong>.</li></ol><div class="ailleurs"><h3>💡 Sena and Komi's plan</h3><div style="overflow-x:auto"><table style="min-width:760px"><thead><tr><th>Order</th><th>Service</th><th>Task</th><th>Who?</th><th>Planned time</th><th>Resources</th><th>Finished when…</th></tr></thead><tbody><tr><td>1</td><td>Design</td><td>Choose the colours and fonts</td><td>Sena and Komi</td><td>20 min</td><td>Specification, sketches</td><td>Each bin has its colour on the sheet.</td></tr><tr><td>1</td><td>Design</td><td>Set the scoring rules</td><td>Sena and Komi</td><td>10 min</td><td>Paper prototype</td><td>The sheet says what a right answer is worth.</td></tr><tr><td>2</td><td>Database</td><td>Create the tables</td><td>Sena</td><td>40 min</td><td>Access, database plan</td><td>The 3 tables have their primary key.</td></tr><tr><td>2</td><td>Database</td><td>Link the tables</td><td>Sena</td><td>15 min</td><td>Access</td><td>Each Ref_ is linked to its table.</td></tr><tr><td>2</td><td>Database</td><td>Enter the bins and the waste items</td><td>Sena</td><td>25 min</td><td>Access</td><td>Each waste item has its bin.</td></tr><tr><td>2</td><td>Images</td><td>Photograph the waste items</td><td>Komi</td><td>20 min</td><td>Phone, clean waste items</td><td>Each waste item has a sharp photo.</td></tr><tr><td>2</td><td>Images</td><td>Note the author of each image</td><td>Komi</td><td>10 min</td><td>Spreadsheet</td><td>No image is without an author.</td></tr><tr><td>2</td><td>Screens</td><td>Build the home screen</td><td>Komi</td><td>15 min</td><td>Thunkable, sketches</td><td>The “Play” button opens the question.</td></tr><tr><td>2</td><td>Screens</td><td>Build the question screen</td><td>Komi</td><td>25 min</td><td>Thunkable</td><td>The photo and the buttons can be seen without scrolling.</td></tr><tr><td>2</td><td>Screens</td><td>Build the score screen</td><td>Komi</td><td>10 min</td><td>Thunkable</td><td>The “Play again” button goes back to the home screen.</td></tr><tr><td>3</td><td>Questions</td><td>Write 12 questions</td><td>Sena</td><td>50 min</td><td>Access, research</td><td>12 questions have an explanation.</td></tr><tr><td>3</td><td>Questions</td><td>Check their sources</td><td>Sena</td><td>20 min</td><td>Websites and books noted in A</td><td>12 questions out of 12 are marked as checked.</td></tr><tr><td>3</td><td>Game rules</td><td>Pick a random waste item</td><td>Komi</td><td>20 min</td><td>Thunkable, algorithm</td><td>No waste item comes back twice.</td></tr><tr><td>3</td><td>Game rules</td><td>Compare the answer</td><td>Komi</td><td>25 min</td><td>Thunkable</td><td>Right and wrong answers each give their own message.</td></tr><tr><td>3</td><td>Game rules</td><td>Count the score</td><td>Komi</td><td>15 min</td><td>Thunkable</td><td>The score is right after 10 answers.</td></tr><tr><td>4</td><td>Assembly</td><td>Connect the game to the database</td><td>Sena and Komi</td><td>40 min</td><td>Online database, Thunkable</td><td>A question changed in the database changes in the game.</td></tr><tr><td>4</td><td>Assembly</td><td>Play a full game</td><td>Sena and Komi</td><td>15 min</td><td>Tablet</td><td>The game runs from the home screen to the score without stopping.</td></tr><tr><td>5</td><td>Checking</td><td>Check the specification</td><td>Sena and Komi</td><td>20 min</td><td>Specification</td><td>Each constraint has an answer: yes or no.</td></tr><tr><td>5</td><td>Checking</td><td>Correct</td><td>Sena and Komi</td><td>40 min</td><td>List of “no” answers</td><td>Each “no” is corrected or explained.</td></tr></tbody></table></div><p>Three services have number 2, but there are only two people: Sena takes the database, Komi takes the images, then the screens.</p></div>
+    <div class="modele"><span class="ct">✍️ Template to copy into my portfolio</span><table><thead><tr><th>Order</th><th>Service</th><th>Task</th><th>Who?</th><th>Planned time</th><th>Resources</th><th>Finished when…</th><th>Actual time</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
     
-    <details class="ailleurs"><summary>💡 Sena and Komi's example</summary><pre>score ← 0
-repeat 10 times
-    item ← a random waste item from the database
-    show the photo of the item
-    wait for the bin tapped
-    if bin tapped = right bin
-        score ← score + 1
-    show the explanation
-show the score</pre></details>
+    
+    
   </section>
   <section id="c-ii" data-menu="C.ii · I build my database and my game" class="bloc tache" aria-labelledby="t-c-ii">
     <p class="etiquette"><i>🛠️</i> C. Creating the solution</p>
@@ -129,6 +139,7 @@ show the score</pre></details>
 <tr><td>The game</td><td>Access quiz, Thunkable app, Python program or board game with cards printed from Access; the questions come <strong>from the database</strong> (<a class="hors-sites" href="10-online-database.html">chapter 10</a><span class="dans-sites">chapter 10 · Online database</span>).</td></tr>
 <tr><td>3D (if your game has some)</td><td>A character pawn with its key engraved, or the wheel of chance (<a class="hors-sites" href="11-animals-3d.html">chapter 11</a><span class="dans-sites">chapter 11 · Animals in 3D</span>).</td></tr></tbody></table>
     
+    
     <p class="piege">⚠️ Personal data has no place in your game: nicknames only, free or own images, with their author.</p>
     
   </section>
@@ -138,6 +149,7 @@ show the score</pre></details>
     <p class="officiel">Strand C.iii of the design cycle: Follow the plan to create the solution, which functions as intended.</p>
     <p>At the end of each lesson, compare what you did with your plan and record each <strong>difference from your design</strong>: what changed and why. Your game must work <strong>from the start to the end of a game</strong>.</p>
     <div class="modele"><span class="ct">✍️ Template to copy into my portfolio</span><table><thead><tr><th>Date</th><th>What changed</th><th>Why</th><th>Constraint concerned</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
     
     <details class="ailleurs"><summary>💡 Sena and Komi's example</summary><p>“I replaced typing the bin name with four coloured buttons: the pupils typed “plastik” and the quiz said “Wrong” (audience constraint).”</p></details>
   </section>
@@ -150,7 +162,7 @@ show the score</pre></details>
     <div class="diapos">
       <h3>🖼️ In my portfolio (one slide per aspect)</h3>
       <ul>
-        <li>Slide “My logical plan” (algorithm + production plan)</li>
+        <li>Slide “My action plan” (services, tasks, times)</li>
         <li>Slide “My database” (screenshots of tables, relationships, query)</li>
         <li>Slide “My game” (screenshots at 2 or 3 moments)</li>
         <li>Slide “My justified changes”</li>
@@ -158,7 +170,8 @@ show the score</pre></details>
     </div>
     <div class="liste-ctrl">
       <h3>✅ My checklist <span class="prog"></span></h3>
-      <label><input type="checkbox"> <span>My logical plan is <strong>written before</strong> programming, with planned times.</span></label>
+      <label><input type="checkbox"> <span>My action plan is <strong>written before</strong> programming, with planned times.</span></label>
+      <label><input type="checkbox"> <span>It contains <strong>all the services and tasks</strong> of my flowchart.</span></label>
       <label><input type="checkbox"> <span>My database has at least <strong>12 questions</strong> with a source, and the game's questions come <strong>from the database</strong>.</span></label>
       <label><input type="checkbox"> <span>My game <strong>works</strong> from the start to the end of a game.</span></label>
       <label><input type="checkbox"> <span>No <strong>personal data</strong>; free or own images.</span></label>

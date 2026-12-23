@@ -28,6 +28,19 @@
 .pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
 .pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
 .pas h3{margin:0}
+.passions{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.passions li{background:var(--paper);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.question-cle{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:1.08rem}
+.familles{display:grid;gap:8px}
+.familles details{background:#fff;box-shadow:var(--ombre);border-radius:10px;padding:8px 14px}
+.familles summary{cursor:pointer;font-weight:700}
+.familles ul{margin:6px 0 2px}
+.methode{background:#EEF1F8;border-left:5px solid #204394;border-radius:8px;padding:8px 12px}
+.consigne{display:grid;gap:10px;margin:0;padding-left:1.3em}
+.consigne ul{margin:4px 0 0}
+.attendu{background:#EEF6EF;border-left:5px solid #2E8B57;border-radius:8px;padding:8px 12px}
+.attendu h3{margin:0 0 4px;font-size:1rem}
+.attendu p{margin:0}
 .pas p{margin:0}
 .modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
 .modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -129,8 +142,8 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <h2 id="t-etapes">Four steps, one page each</h2>
     <ol class="etapes-projet">
       <li><h3>A · Inquiring and analysing · 2 h 30</h3><p>The problem, the rules up close, the mBot2 and instruments analysed, my design brief.</p><a class="hors-sites" href="project-a.html">Open →</a><span class="dans-sites">page “Project · A”</span></li>
-      <li><h3>B · Developing ideas · 4 h</h3><p>My design specification, a strategy and an instrument, my choice, the dimensioned drawing.</p><a class="hors-sites" href="project-b.html">Open →</a><span class="dans-sites">page “Project · B”</span></li>
-      <li><h3>C · Creating the solution · 4 h 30</h3><p>The team's plan, the instrument (printed outside lessons), the fine-tuned program, my changes.</p><a class="hors-sites" href="project-c.html">Open →</a><span class="dans-sites">page “Project · C”</span></li>
+      <li><h3>B · Developing ideas · 4 h</h3><p>My design specification, a strategy and an instrument, my choice, the creation flowchart, the dimensioned drawing.</p><a class="hors-sites" href="project-b.html">Open →</a><span class="dans-sites">page “Project · B”</span></li>
+      <li><h3>C · Creating the solution · 4 h 30</h3><p>The team's action plan, the instrument (printed outside lessons), the fine-tuned program, my changes.</p><a class="hors-sites" href="project-c.html">Open →</a><span class="dans-sites">page “Project · C”</span></li>
       <li><h3>D · Tournament and evaluating · 2 h + 1 h</h3><p>The class tournament, my measurements, my success, my improvements, the impact.</p><a class="hors-sites" href="project-d.html">Open →</a><span class="dans-sites">page “Project · D”</span></li>
     </ol>
   </section>
@@ -149,8 +162,8 @@ details.ailleurs[open] summary{margin-bottom:6px}
 <tr><td>B.i</td><td>Develop a design specification, which outlines the success criteria for the design of a solution based on the data collected.</td><td>write the statement of need, the interactor diagram and the table of constraints (4 rows).</td></tr>
 <tr><td>B.ii</td><td>Present a range of feasible design ideas, which can be correctly interpreted by others.</td><td>present at least 2 ideas: a strategy tested in the simulator and an instrument as an annotated sketch.</td></tr>
 <tr><td>B.iii</td><td>Present the chosen design and outline the reasons for its selection.</td><td>choose a strategy and an instrument, and say why using my table of constraints.</td></tr>
-<tr><td>B.iv</td><td>Develop accurate planning drawings/diagrams and outline requirements for the creation of the chosen solution.</td><td>draw the instrument with dimensions in mm and list what is needed to make it.</td></tr>
-<tr><td>C.i</td><td>Construct a logical plan, which outlines the efficient use of time and resources, sufficient for peers to be able to follow to create the solution.</td><td>write the team's plan: tasks, order, who, how long, with what.</td></tr>
+<tr><td>B.iv</td><td>Develop accurate planning drawings/diagrams and outline requirements for the creation of the chosen solution.</td><td>draw the creation flowchart (services, tasks, links), then the instrument with dimensions in mm and what is needed to make it.</td></tr>
+<tr><td>C.i</td><td>Construct a logical plan, which outlines the efficient use of time and resources, sufficient for peers to be able to follow to create the solution.</td><td>write the team's action plan: bring in my services and tasks, then add who, how long and with what.</td></tr>
 <tr><td>C.ii</td><td>Demonstrate excellent technical skills when making the solution.</td><td>print and fit the instrument, fine-tune the program on the real robot.</td></tr>
 <tr><td>C.iii</td><td>Follow the plan to create the solution, which functions as intended.</td><td>follow the plan and arrive at the tournament with an equipped robot that works.</td></tr>
 <tr><td>C.iv</td><td>Explain changes made to the chosen design and plan when making the solution.</td><td>explain what has changed since B, and why.</td></tr>

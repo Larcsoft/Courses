@@ -28,6 +28,19 @@
 .pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
 .pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
 .pas h3{margin:0}
+.passions{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.passions li{background:var(--paper);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.question-cle{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:1.08rem}
+.familles{display:grid;gap:8px}
+.familles details{background:#fff;box-shadow:var(--ombre);border-radius:10px;padding:8px 14px}
+.familles summary{cursor:pointer;font-weight:700}
+.familles ul{margin:6px 0 2px}
+.methode{background:#EEF1F8;border-left:5px solid #204394;border-radius:8px;padding:8px 12px}
+.consigne{display:grid;gap:10px;margin:0;padding-left:1.3em}
+.consigne ul{margin:4px 0 0}
+.attendu{background:#EEF6EF;border-left:5px solid #2E8B57;border-radius:8px;padding:8px 12px}
+.attendu h3{margin:0 0 4px;font-size:1rem}
+.attendu p{margin:0}
 .pas p{margin:0}
 .modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
 .modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -99,14 +112,21 @@ details.ailleurs[open] summary{margin-bottom:6px}
 
   <p class="lead">Les robots tournent entre les écuries : sans plan, on perd son tour. Tu organises, tu fabriques, tu règles, et tu notes ce qui change.</p>
 
-  <section id="c-i" data-menu="C.i · Le plan de l'écurie" class="bloc tache" aria-labelledby="t-c-i">
+
+  <section id="c-i" data-menu="C.i · Le plan d'action de l'écurie" class="bloc tache" aria-labelledby="t-c-i">
     <p class="etiquette"><i>🛠️</i> C. Création · 4 h 30</p>
-    <h2 id="t-c-i">C.i · Le plan de l'écurie</h2>
+    <h2 id="t-c-i">C.i · Le plan d'action de l'écurie</h2>
     <p class="officiel">Tâche C.i du cycle de design : Construire un plan logique, qui expose l'utilisation efficace du temps et des ressources, suffisant pour que des pairs puissent le suivre pour créer la solution.</p>
-    <p>Liste les tâches dans l'ordre, avec <strong>qui</strong> les fait, <strong>combien de temps</strong> et <strong>avec quoi</strong> : programme, impression, accessoire, essais, design, planning des passages sur le robot. Une autre écurie doit pouvoir le suivre.</p>
-    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Tâche</th><th>Qui</th><th>Temps prévu</th><th>Ressource (robot, imprimante, outil)</th><th>Fait ?</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    <p>Reprends ton <strong>organigramme de création</strong> (B.iv) : les mêmes services et les mêmes tâches. Ajoute maintenant le temps, les personnes et les ressources. Une autre écurie doit pouvoir suivre ton plan.</p>
+<ol><li><strong>Recopie</strong> chaque service et ses tâches, une tâche par ligne.</li>
+<li><strong>Numérote l'ordre.</strong> Deux services en parallèle ont le même numéro.</li>
+<li><strong>Complète</strong> : qui, combien de temps, avec quoi (robot, imprimante, outil).</li>
+<li><strong>Écris « Finie quand… »</strong> : le résultat qui montre que la tâche est finie.</li></ol>
+<p>Deux services en parallèle ne peuvent pas utiliser le même robot au même moment. Prévois ton tour de robot et l'impression hors cours.</p><div class="ailleurs"><h3>💡 Le plan de l'écurie d'Edem</h3><div style="overflow-x:auto"><table style="min-width:760px"><thead><tr><th>Ordre</th><th>Service</th><th>Tâche</th><th>Qui ?</th><th>Temps prévu</th><th>Ressources</th><th>Finie quand… (à cocher)</th></tr></thead><tbody><tr><td>1</td><td>Stratégie</td><td>Choisir le trajet et les arrêts</td><td>Toute l’écurie</td><td>10 min</td><td>Plan du terrain</td><td>Le trajet et les arrêts sont dessinés.</td></tr><tr><td>1</td><td>Stratégie</td><td>Fixer les limites de l’instrument</td><td>Toute l’écurie</td><td>10 min</td><td>Cahier des charges, robot</td><td>La taille, la masse et les zones à laisser libres sont notées.</td></tr><tr><td>2</td><td>Déplacements</td><td>Suivre la ligne</td><td>Afi</td><td>30 min</td><td>Simulateur</td><td>0 sortie de ligne sur 3 parcours.</td></tr><tr><td>2</td><td>Déplacements</td><td>Repartir après un arrêt</td><td>Afi</td><td>20 min</td><td>Simulateur</td><td>Le robot repart seul 5 fois sur 5.</td></tr><tr><td>2</td><td>Capteurs</td><td>Repérer la table</td><td>Kodjo</td><td>30 min</td><td>Simulateur</td><td>La bonne table est trouvée 5 fois sur 5.</td></tr><tr><td>2</td><td>Capteurs</td><td>S’arrêter devant la table</td><td>Kodjo</td><td>20 min</td><td>Simulateur</td><td>Le robot s’arrête sans toucher la table.</td></tr><tr><td>2</td><td>Porte-gobelets</td><td>Dessiner la pièce en 3D</td><td>Edem</td><td>50 min</td><td>FreeCAD, dessin coté</td><td>Les cotes sont celles du dessin.</td></tr><tr><td>2</td><td>Porte-gobelets</td><td>Imprimer la pièce</td><td>Edem</td><td>1 h 40, hors cours</td><td>Imprimante 3D</td><td>Un gobelet tient dans chaque alvéole.</td></tr><tr><td>2</td><td>Accessoire</td><td>Choisir le tissu</td><td>Mawuena</td><td>10 min</td><td>Chutes de tissu</td><td>Le tissu couvre le dessus du robot.</td></tr><tr><td>2</td><td>Accessoire</td><td>Fabriquer la nappe</td><td>Mawuena</td><td>30 min</td><td>Ciseaux, aiguille, fil</td><td>La nappe ne cache aucun capteur.</td></tr><tr><td>3</td><td>Programme complet</td><td>Réunir les blocs</td><td>Afi et Kodjo</td><td>20 min</td><td>mBlock</td><td>Un seul programme contient les deux blocs.</td></tr><tr><td>3</td><td>Programme complet</td><td>Tester une tournée dans le simulateur</td><td>Afi et Kodjo</td><td>20 min</td><td>Simulateur</td><td>Les 10 tables sont servies.</td></tr><tr><td>4</td><td>Robot équipé</td><td>Téléverser le programme</td><td>Kodjo</td><td>10 min</td><td>Vrai robot, câble</td><td>Le programme démarre sur le robot.</td></tr><tr><td>4</td><td>Robot équipé</td><td>Fixer l’instrument et la nappe</td><td>Edem et Mawuena</td><td>15 min</td><td>Vis ou clips</td><td>Rien ne bouge quand le robot roule.</td></tr><tr><td>5</td><td>Essais et réglages</td><td>Mesurer trois essais</td><td>Toute l’écurie</td><td>30 min</td><td>Terrain, chronomètre, gobelets</td><td>Trois résultats sont notés dans le journal.</td></tr><tr><td>5</td><td>Essais et réglages</td><td>Régler une seule valeur à la fois</td><td>Toute l’écurie</td><td>40 min</td><td>Terrain, journal d’essais</td><td>9 gobelets sur 10 arrivent sans être renversés.</td></tr></tbody></table></div></div>
+    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Ordre</th><th>Service</th><th>Tâche</th><th>Qui ?</th><th>Temps prévu</th><th>Ressources</th><th>Finie quand… (à cocher)</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
     
-    <details class="ailleurs"><summary>💡 Exemple de l'écurie d'Edem</summary><p>« Séance 1 : Edem envoie le fichier du porte-gobelets à imprimer (hors cours, 1 h 40) ; Afi et Kodjo règlent le suivi de ligne pendant notre tour de robot (20 min) ; Mawuena fabrique la nappe en tissu (accessoire). »</p></details>
+    
+    
   </section>
   <section id="c-ii" data-menu="C.ii · Je fabrique et je mets au point" class="bloc tache" aria-labelledby="t-c-ii">
     <p class="etiquette"><i>🛠️</i> C. Création · 4 h 30</p>
@@ -118,12 +138,14 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Essai</th><th>Ce que j'ai changé</th><th>Résultat mesuré</th><th>Je garde ?</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
     
     
+    
   </section>
   <section id="c-iii" data-menu="C.iii · Je suis le plan" class="bloc tache" aria-labelledby="t-c-iii">
     <p class="etiquette"><i>🛠️</i> C. Création · 4 h 30</p>
     <h2 id="t-c-iii">C.iii · Je suis le plan</h2>
     <p class="officiel">Tâche C.iii du cycle de design : Suivre le plan pour créer la solution, qui fonctionne comme prévu.</p>
-    <p>À chaque séance, coche ce qui est fait dans le plan et ajuste la suite. À la fin, le robot équipé doit être <strong>prêt pour le tournoi</strong> : batterie chargée, programme téléversé, instrument fixé.</p>
+    <p>À chaque séance, coche dans la dernière colonne ce qui est fini et ajuste la suite. À la fin, le robot équipé doit être <strong>prêt pour le tournoi</strong> : batterie chargée, programme téléversé, instrument fixé.</p>
+    
     
     
     
@@ -133,6 +155,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <h2 id="t-c-iv">C.iv · Mes changements expliqués</h2>
     <p class="officiel">Tâche C.iv du cycle de design : Expliquer les changements apportés à la conception choisie et au plan pendant la création de la solution.</p>
     <p>Compare ce que tu as fait avec ton B : chaque changement de <strong>conception</strong> ou de <strong>plan</strong>, avec sa raison (une mesure, un essai raté, un problème de temps).</p>
+    
     
     
     <details class="ailleurs"><summary>💡 Exemple de l'écurie d'Edem</summary><p>« Sur la vraie table, le robot tournait trop court : nous avons réglé l'angle de 90° à 97° (3 essais sur 3). Le porte-gobelets touchait le capteur : nous l'avons reculé de 8 mm. L'impression a pris 2 h 10 : nous avons réduit le remplissage. »</p></details>
@@ -146,7 +169,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <div class="diapos">
       <h3>🖼️ Dans mon portfolio (une diapositive par aspect)</h3>
       <ul>
-        <li>Diapo « Notre plan de réalisation » (tâches et noms)</li>
+        <li>Diapo « Notre plan d'action » (services, tâches et noms)</li>
         <li>Diapo « Notre instrument » (photos : imprimé et fait main)</li>
         <li>Diapo « Mon journal d'essais »</li>
         <li>Diapo « Mes changements expliqués »</li>
@@ -154,6 +177,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
     </div>
     <div class="liste-ctrl">
       <h3>✅ Ma checklist <span class="prog"></span></h3>
+      <label><input type="checkbox"> <span>Mon plan reprend <strong>tous les services et toutes les tâches</strong> de mon organigramme.</span></label>
       <label><input type="checkbox"> <span>Chaque tâche du plan a un <strong>responsable</strong> et un temps prévu.</span></label>
       <label><input type="checkbox"> <span>L'impression dure <strong>2 h au plus</strong>.</span></label>
       <label><input type="checkbox"> <span>J'ai changé <strong>une seule valeur</strong> à la fois pendant les essais.</span></label>

@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../../../commun/exercices.css">
 <link rel="stylesheet" href="../../../commun/menus.css">
 <link rel="stylesheet" href="../../../commun/themes/atelier-web.css">
+<link rel="stylesheet" href="../../../commun/organigramme.css">
 <script>/* Dans une iframe : mode « intégré » (le menu de Google Sites remplace le nôtre), sauf si l'adresse contient ?complet (tout le site dans une seule iframe) */
 (function(){var d=document.documentElement,c=/[?&]complet/.test(location.search);try{if(c)sessionStorage.setItem("complet","1");else c=sessionStorage.getItem("complet")==="1"}catch(e){}var f=true;try{f=self!==top}catch(e){}if(f&&!c)d.classList.add("integre")})();</script>
 <style>
@@ -29,6 +30,19 @@
 .pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
 .pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
 .pas h3{margin:0}
+.passions{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.passions li{background:var(--paper);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.question-cle{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:1.08rem}
+.familles{display:grid;gap:8px}
+.familles details{background:#fff;box-shadow:var(--ombre);border-radius:10px;padding:8px 14px}
+.familles summary{cursor:pointer;font-weight:700}
+.familles ul{margin:6px 0 2px}
+.methode{background:#EEF1F8;border-left:5px solid #204394;border-radius:8px;padding:8px 12px}
+.consigne{display:grid;gap:10px;margin:0;padding-left:1.3em}
+.consigne ul{margin:4px 0 0}
+.attendu{background:#EEF6EF;border-left:5px solid #2E8B57;border-radius:8px;padding:8px 12px}
+.attendu h3{margin:0 0 4px;font-size:1rem}
+.attendu p{margin:0}
 .pas p{margin:0}
 .modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
 .modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -100,12 +114,14 @@ details.ailleurs[open] summary{margin-bottom:6px}
 
   <p class="lead">Tu transformes tes besoins en <strong>règles vérifiables</strong>, puis tu explores plusieurs jeux possibles avant d'en choisir un. On ne code rien ici : on dessine, on joue sur papier, on compare.</p>
 
+
   <section id="b-i" data-menu="B.i · Mon cahier des charges" class="bloc tache" aria-labelledby="t-b-i">
     <p class="etiquette"><i>✏️</i> B. Développement des idées</p>
     <h2 id="t-b-i">B.i · Mon cahier des charges</h2>
     <p class="officiel">Tâche B.i du cycle de design : Développer un cahier des charges énonçant clairement les critères de réussite établis pour la conception d'une solution.</p>
     <p>Commence par ta <strong>fonction principale</strong> en une phrase. Puis écris <strong>une contrainte vérifiable par catégorie</strong> : public, contenu, données, règles, interface, message, sécurité. Chaque contrainte vient d'une user story ou d'une recherche, et tu dois déjà savoir <strong>comment tu la testeras</strong> (<a class="hors-sites" href="08-cahier-des-charges.html">chapitre 8</a><span class="dans-sites">chapitre 8 · Cahier des charges</span>).</p>
     <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><p>Fonction principale : Mon jeu doit permettre à … de comprendre … en …</p><table><thead><tr><th>Catégorie</th><th>Contrainte vérifiable</th><th>D'où elle vient</th><th>Comment je la testerai</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
     <p class="piege">⚠️ « Le jeu est amusant » ne se vérifie pas. « 4 testeurs sur 5 veulent rejouer » se vérifie.</p>
     
   </section>
@@ -117,6 +133,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 <p>Avant de choisir, joue tes règles avec un <strong>prototype papier</strong> : des cartes découpées, un dé, un camarade d'un autre groupe (<a class="hors-sites" href="06-regles-du-jeu.html">chapitre 6</a><span class="dans-sites">chapitre 6 · Règles du jeu</span>). Note ce qui coince.</p>
     
     
+    
     <details class="ailleurs"><summary>💡 Exemple de Séna et Komi</summary><p>Idée 1 : quiz sur tablette, 10 photos de déchets, on touche la bonne poubelle. Idée 2 : jeu de cartes « Bataille du tri » imprimé depuis la base. Idée 3 : course sur un plateau, chaque case pose une question. Au test papier, l'idée 3 durait 20 minutes : trop long pour la récréation.</p></details>
   </section>
   <section id="b-iii" data-menu="B.iii · Ma conception retenue" class="bloc tache" aria-labelledby="t-b-iii">
@@ -124,12 +141,39 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <h2 id="t-b-iii">B.iii · Ma conception retenue</h2>
     <p class="officiel">Tâche B.iii du cycle de design : Présenter la conception retenue et justifier leur choix.</p>
     <p>Compare tes trois idées avec ton cahier des charges, dans un tableau. Choisis, puis <strong>justifie</strong> : quelles contraintes ton idée respecte, et quelle est sa <strong>limite</strong>.</p>
-<p>Ensuite, détaille l'idée retenue pour pouvoir la construire en C :</p>
-<ul><li><strong>le plan de ta base</strong> : liste des informations, entités, MCD, attributs avec leur format, tables avec clés primaires et clés étrangères Ref_ (<a class="hors-sites" href="03-merise.html">chapitre 3</a><span class="dans-sites">chapitre 3 · Merise</span>) ;</li>
-<li><strong>les écrans principaux</strong> (accueil, question, réponse, score) ou le plateau et les cartes, annotés.</li></ul>
-    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Contrainte</th><th>Idée 1</th><th>Idée 2</th><th>Idée 3</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table><p>Je choisis l'idée … parce que … Sa limite : …</p></div>
+<p>Présente ensuite l'idée retenue avec un <strong>croquis annoté</strong> : ses parties, le nom de chacune et son rôle. Tu réutiliseras ces noms dans ton organigramme.</p>
+    <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Contrainte</th><th>Idée 1</th><th>Idée 2</th><th>Idée 3</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table><p>Je choisis l'idée … parce que … Sa limite : …</p><table><thead><tr><th>Partie de mon jeu</th><th>Son nom (fichier, table, écran)</th><th>Son rôle</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
     
-    <details class="ailleurs"><summary>💡 Exemple de Séna et Komi</summary><p>Tables de Séna et Komi : <strong>Poubelle</strong> (IdPoubelle, Couleur Varchar, Consigne Text) ; <strong>Déchet</strong> (IdDechet, Nom Varchar, Photo Blob, Ref_IdPoubelle) ; <strong>Question</strong> (IdQuestion, Enonce Text, Explication Text, Source Varchar, Verifiee Boolean, Ref_IdDechet). Une poubelle reçoit plusieurs déchets ; un déchet peut avoir plusieurs questions.</p></details>
+    
+    <details class="ailleurs"><summary>💡 Exemple de Séna et Komi</summary><p>« Nous choisissons l'idée 1, le quiz sur tablette : une partie dure moins de 5 minutes et chaque question montre une photo. Sa limite : il faut une tablette chargée. » Ses parties : <strong>tri.accdb</strong>, la base qui garde les poubelles, les déchets et les questions ; le <strong>dossier photos</strong>, pour reconnaître le déchet ; <strong>trois écrans Thunkable</strong> (accueil, question, score).</p></details>
+  </section>
+  <section id="b-iv" data-menu="B.iv · Mon organigramme de création et mes plans" class="bloc tache" aria-labelledby="t-b-iv">
+    <p class="etiquette"><i>✏️</i> B. Développement des idées</p>
+    <h2 id="t-b-iv">B.iv · Mon organigramme de création et mes plans</h2>
+    <p class="officiel">Tâche B.iv du cycle de design : Développer des dessins ou des schémas de planification précis et détaillés, et résumer les modalités requises pour la création de la solution retenue.</p>
+    <h3>1. L'organigramme de création</h3>
+<p>On découpe une création comme on partage le travail dans une équipe. Chaque partie s'appelle un <strong>système</strong>, ou un <strong>service</strong>. Un service fait ses tâches dans l'ordre, puis <strong>donne</strong> son résultat aux autres.</p>
+<ol><li><strong>Nomme tes services</strong> : le design, la base de données, les questions, les images, les écrans, les règles du jeu…</li>
+<li><strong>Écris les tâches</strong> de chaque service, dans l'ordre.</li>
+<li><strong>Relie les services.</strong> Demande-toi : « De quels services ai-je besoin avant de commencer celui-ci ? » S'il attend un autre service, il vient après : c'est <strong>en séquence</strong>. Si deux services ne s'attendent pas, ils avancent <strong>en parallèle</strong>.</li>
+<li><strong>Note ce que chaque service donne</strong> : le nom du fichier, de la table ou de l’écran, <strong>et</strong> ce que cela représente.</li></ol>
+<p>Ici, n'écris ni temps, ni personnes : ce sera le plan d'action, en C.i.</p><div class="ailleurs"><h3>💡 L'organigramme de Séna et Komi</h3><div class="orga-ex"><script type="application/json">[["Design", "Choisir les couleurs et les polices ; Fixer les règles du score", "", "Fiche design, les règles communes"], ["Base de données", "Créer les tables ; Relier les tables ; Saisir les poubelles et les déchets", "1", "tri.accdb, la mémoire du jeu"], ["Images", "Photographier les déchets ; Noter l’auteur de chaque image", "1", "Dossier photos, ce que le joueur reconnaît"], ["Écrans", "Construire l’accueil ; Construire l’écran de question ; Construire l’écran de score", "1", "Écrans Thunkable, ce que le joueur voit et touche"], ["Questions", "Écrire 12 questions ; Vérifier leurs sources", "2", "Table Question, ce que le joueur apprend"], ["Règles du jeu", "Tirer un déchet au hasard ; Comparer la réponse ; Compter le score", "4", "Blocs Thunkable, une partie jouable"], ["Assemblage", "Relier le jeu à la base ; Jouer une partie entière", "3, 5, 6", "Un premier jeu complet à vérifier"], ["Vérification", "Vérifier le cahier des charges ; Corriger", "7", "Le quiz terminé, prêt pour les tests"]]</script></div><p>La base, les images et les écrans avancent en parallèle : aucun n'attend l'autre. Les questions attendent la base, parce qu'elles s'écrivent dans ses tables. L'assemblage attend les services 3, 5 et 6.</p></div><h3>À toi : ton organigramme</h3><p>Remplis les cinq colonnes : ton organigramme se dessine tout seul. Recopie-le ensuite dans ton portfolio.</p><div class="orga-moi"></div><h3>2. Les plans de mes services</h3>
+<ul><li><strong>Le plan de ta base</strong> : liste des informations, entités, MCD, attributs avec leur format, tables avec clés primaires et clés étrangères Ref_ (<a class="hors-sites" href="03-merise.html">chapitre 3</a><span class="dans-sites">chapitre 3 · Merise</span>).</li>
+<li><strong>Les écrans principaux</strong> (accueil, question, réponse, score) ou le plateau et les cartes, annotés (<a class="hors-sites" href="07-interfaces.html">chapitre 7</a><span class="dans-sites">chapitre 7 · Interfaces</span>).</li>
+<li><strong>L'algorithme de ton jeu</strong>, en pseudo-code : variables, boucle, condition, hasard (<a class="hors-sites" href="09-boucle-de-jeu.html">chapitre 9</a><span class="dans-sites">chapitre 9 · Boucle de jeu</span>).</li></ul>
+    
+    
+    
+    <details class="ailleurs"><summary>💡 Exemple de Séna et Komi</summary><p>Tables de Séna et Komi : <strong>Poubelle</strong> (IdPoubelle, Couleur Varchar, Consigne Text) ; <strong>Déchet</strong> (IdDechet, Nom Varchar, Photo Blob, Ref_IdPoubelle) ; <strong>Question</strong> (IdQuestion, Enonce Text, Explication Text, Source Varchar, Verifiee Boolean, Ref_IdDechet). Une poubelle reçoit plusieurs déchets ; un déchet peut avoir plusieurs questions.</p>
+<p>Leur algorithme :</p><pre>score ← 0
+répéter 10 fois
+    déchet ← un déchet au hasard dans la base
+    afficher la photo du déchet
+    attendre la poubelle touchée
+    si poubelle touchée = bonne poubelle
+        score ← score + 1
+    afficher l'explication
+afficher le score</pre></details>
   </section>
 
   <section id="arret" data-menu="Point d'arrêt" class="bloc arret" aria-labelledby="t-arret">
@@ -144,7 +188,9 @@ details.ailleurs[open] summary{margin-bottom:6px}
         <li>Diapo « Mes trois idées » (croquis, maquettes)</li>
         <li>Diapo « Le test du prototype papier »</li>
         <li>Diapo « Mon choix justifié »</li>
+        <li>Diapo « Mon organigramme de création »</li>
         <li>Diapo « Le plan de ma base » (MCD + tables)</li>
+        <li>Diapo « Mes écrans et mon algorithme »</li>
       </ul>
     </div>
     <div class="liste-ctrl">
@@ -153,9 +199,10 @@ details.ailleurs[open] summary{margin-bottom:6px}
       <label><input type="checkbox"> <span>Mes trois idées sont <strong>vraiment différentes</strong> et compréhensibles sans moi.</span></label>
       <label><input type="checkbox"> <span>Mes règles ont été <strong>testées sur papier</strong> par un autre groupe.</span></label>
       <label><input type="checkbox"> <span>Mon choix cite <strong>mon cahier des charges</strong> et une limite.</span></label>
+      <label><input type="checkbox"> <span>Mon organigramme montre les <strong>services</strong>, leurs tâches et ce qui se fait <strong>en parallèle</strong>.</span></label>
       <label><input type="checkbox"> <span>Mon MCD a des <strong>cardinalités</strong> et mes tables ont leurs <strong>clés</strong>.</span></label>
     </div>
-    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="08-cahier-des-charges.html">chapitre 8</a><span class="dans-sites">chapitre 8 · Cahier des charges</span>, <a class="hors-sites" href="03-merise.html">chapitre 3</a><span class="dans-sites">chapitre 3 · Merise</span>, <a class="hors-sites" href="06-regles-du-jeu.html">chapitre 6</a><span class="dans-sites">chapitre 6 · Règles du jeu</span>, <a class="hors-sites" href="07-interfaces.html">chapitre 7</a><span class="dans-sites">chapitre 7 · Interfaces</span>.</p>
+    <p class="rappel">🔁 Besoin d'un rappel ? <a class="hors-sites" href="08-cahier-des-charges.html">chapitre 8</a><span class="dans-sites">chapitre 8 · Cahier des charges</span>, <a class="hors-sites" href="03-merise.html">chapitre 3</a><span class="dans-sites">chapitre 3 · Merise</span>, <a class="hors-sites" href="06-regles-du-jeu.html">chapitre 6</a><span class="dans-sites">chapitre 6 · Règles du jeu</span>, <a class="hors-sites" href="07-interfaces.html">chapitre 7</a><span class="dans-sites">chapitre 7 · Interfaces</span>, <a class="hors-sites" href="09-boucle-de-jeu.html">chapitre 9</a><span class="dans-sites">chapitre 9 · Boucle de jeu</span>.</p>
   </section>
 <nav class="suite-projet" aria-label="Page suivante"><a class="hors-sites" href="projet-a.html">← Recherche et analyse</a><span class="dans-sites">← page « Projet · A »</span><a class="hors-sites" href="projet-c.html">Création →</a><span class="dans-sites">page « Projet · C » →</span></nav>
 </main>
@@ -163,6 +210,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 <script src="unite.js"></script>
 <script src="../../../commun/menus.js"></script>
 <script src="../../../commun/exercices.js"></script>
+<script src="../../../commun/organigramme.js"></script>
 
 <script>
 /* Les checklists comptent les cases cochées (rien n'est enregistré) */

@@ -133,7 +133,7 @@ contenu = f'''
     "Un <strong>algorithme</strong> est une suite d'instructions précises ; un <strong>programme</strong> l'écrit dans un langage (Python, blocs).",
     "<strong>Variable</strong> : une boîte nommée dont la valeur change (score, vies).",
     "<strong>Boucle</strong> : répéter ; <strong>condition</strong> : SI … ALORS … SINON ; <strong>hasard</strong> : tirer au sort.",
-    "Le <strong>plan logique</strong> de mon jeu = son algorithme ou son organigramme (critère C ii).",
+    "L'<strong>algorithme</strong> de mon jeu fait partie de mes plans (B.iv). Le plan d'action (C.i) dit qui fait quoi, et quand.",
   ])}
 {exercices(
     associer("Quelle brique ?", ["Variable", "Boucle", "Condition", "Hasard"], [
@@ -145,7 +145,7 @@ contenu = f'''
         ("Les questions doivent être écrites dans le programme.", False, "Elles viennent de la base de données : on les change sans toucher au code."),
     ]),
   )}
-{ex_cahier("Le plan logique de mon jeu", [
+{ex_cahier("L'algorithme de mon jeu", [
     "Liste les <strong>variables</strong> de ton jeu, avec leur valeur au départ.",
     "Écris l'algorithme de ton jeu en <strong>pseudo-code</strong>, puis dessine-le en <strong>organigramme</strong>.",
     "Repère dans ton algorithme les 4 briques (variable, boucle, condition, hasard).",

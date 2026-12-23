@@ -7,7 +7,7 @@ The common thread (Edem's team, the fun-fair cup-carrying robot) is deliberately
 When a French project page changes, make the same change here."""
 import os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from projet_criteres import Unite, tableau, vf
+from projet_criteres import Unite, tableau, vf, organigramme, exemple_ouvert, plan_rempli, taches_du_plan
 
 src = open("conceptual-activity.html", encoding="utf-8").read()
 integre = re.search(r"<script>/\* Dans une iframe.*?</script>", src, re.S).group(0)
@@ -56,8 +56,8 @@ MOTS = {"A.i":"explain why our robot is not ready, why we must act, and for whom
  "B.i":"write the statement of need, the interactor diagram and the table of constraints (4 rows).",
  "B.ii":"present at least 2 ideas: a strategy tested in the simulator and an instrument as an annotated sketch.",
  "B.iii":"choose a strategy and an instrument, and say why using my table of constraints.",
- "B.iv":"draw the instrument with dimensions in mm and list what is needed to make it.",
- "C.i":"write the team's plan: tasks, order, who, how long, with what.",
+ "B.iv":"draw the creation flowchart (services, tasks, links), then the instrument with dimensions in mm and what is needed to make it.",
+ "C.i":"write the team's action plan: bring in my services and tasks, then add who, how long and with what.",
  "C.ii":"print and fit the instrument, fine-tune the program on the real robot.",
  "C.iii":"follow the plan and arrive at the tournament with an equipped robot that works.",
  "C.iv":"explain what has changed since B, and why.",
@@ -93,8 +93,8 @@ accueil = dict(
 <li><strong>The design specification</strong>: {ch(7)}, {ch(8)}.</li>
 <li><strong>Designing an instrument</strong>: {ch(9)}.</li></ul>""",
  etapes=[("project-a.html","A","Inquiring and analysing · 2 h 30","The problem, the rules up close, the mBot2 and instruments analysed, my design brief."),
-         ("project-b.html","B","Developing ideas · 4 h","My design specification, a strategy and an instrument, my choice, the dimensioned drawing."),
-         ("project-c.html","C","Creating the solution · 4 h 30","The team's plan, the instrument (printed outside lessons), the fine-tuned program, my changes."),
+         ("project-b.html","B","Developing ideas · 4 h","My design specification, a strategy and an instrument, my choice, the creation flowchart, the dimensioned drawing."),
+         ("project-c.html","C","Creating the solution · 4 h 30","The team's action plan, the instrument (printed outside lessons), the fine-tuned program, my changes."),
          ("project-d.html","D","Tournament and evaluating · 2 h + 1 h","The class tournament, my measurements, my success, my improvements, the impact.")],
  taches=[dict(code=k, officiel=OFF[k], mots=MOTS[k]) for k in OFF],
  evaluation="""<p>The team works together, but each student is assessed <strong>individually</strong>, on their own portfolio. Each page ends with a <strong>checkpoint</strong>: you go through your checklist before moving on to the next criterion.</p>
@@ -144,6 +144,36 @@ A = dict(fichier="project-a.html", lettre="A", titre="Inquiring and analysing", 
  check=["I wrote the problem, <strong>for whom</strong>, and why we must act.","My list contains the <strong>core</strong> and <strong>at least 2 options</strong>, ranked, with where to look.","I noted my <strong>sources</strong>.","I analysed the mBot2 and <strong>at least 2</strong> existing products.","My brief says <strong>what, for which event, for whom</strong>."],
  rappels=(2, 3))
 
+# Même découpage en B.iv (organigramme) et en C.i (plan d'action)
+SERVICES = [
+ ('Strategy', 'Choose the route and the stops ; Set the limits of the instrument', '', 'Strategy sheet, the shared rules'),
+ ('Movement', 'Follow the line ; Start again after a stop', '1', '“follow” block, the robot stays on the line'),
+ ('Sensors', 'Find the table ; Stop in front of the table', '1', '“stop” block, the robot finds the right table'),
+ ('Cup holder', 'Draw the part in 3D ; Print the part', '1', 'cup-holder.stl, the instrument that carries'),
+ ('Accessory', 'Choose the fabric ; Make the tablecloth', '1', 'The tablecloth, the mood of the fun fair'),
+ ('Full program', 'Bring the blocks together ; Test a full round in the simulator', '2, 3', 'funfair.json, a full round'),
+ ('Equipped robot', 'Upload the program ; Fix the instrument and the tablecloth', '4, 5, 6', 'The assembled robot, ready to run'),
+ ('Tests and settings', 'Measure three tests ; Change one value at a time', '7', 'A fine-tuned robot that reaches its level'),
+]
+PLAN = [
+ ('1', 'Strategy', 'Choose the route and the stops', 'Whole team', '10 min', 'Map of the field', 'The route and the stops are drawn.'),
+ ('1', 'Strategy', 'Set the limits of the instrument', 'Whole team', '10 min', 'Specification, robot', 'The size, the mass and the areas to leave free are written down.'),
+ ('2', 'Movement', 'Follow the line', 'Afi', '30 min', 'Simulator', 'The robot never leaves the line over 3 runs.'),
+ ('2', 'Movement', 'Start again after a stop', 'Afi', '20 min', 'Simulator', 'The robot starts again by itself 5 times out of 5.'),
+ ('2', 'Sensors', 'Find the table', 'Kodjo', '30 min', 'Simulator', 'The right table is found 5 times out of 5.'),
+ ('2', 'Sensors', 'Stop in front of the table', 'Kodjo', '20 min', 'Simulator', 'The robot stops without touching the table.'),
+ ('2', 'Cup holder', 'Draw the part in 3D', 'Edem', '50 min', 'FreeCAD, dimensioned drawing', 'The dimensions match the drawing.'),
+ ('2', 'Cup holder', 'Print the part', 'Edem', '1 h 40, outside lessons', '3D printer', 'A cup fits in each slot.'),
+ ('2', 'Accessory', 'Choose the fabric', 'Mawuena', '10 min', 'Fabric scraps', 'The fabric covers the top of the robot.'),
+ ('2', 'Accessory', 'Make the tablecloth', 'Mawuena', '30 min', 'Scissors, needle, thread', 'The tablecloth does not hide any sensor.'),
+ ('3', 'Full program', 'Bring the blocks together', 'Afi and Kodjo', '20 min', 'mBlock', 'One single program contains both blocks.'),
+ ('3', 'Full program', 'Test a full round in the simulator', 'Afi and Kodjo', '20 min', 'Simulator', 'All 10 tables are served.'),
+ ('4', 'Equipped robot', 'Upload the program', 'Kodjo', '10 min', 'Real robot, cable', 'The program starts on the robot.'),
+ ('4', 'Equipped robot', 'Fix the instrument and the tablecloth', 'Edem and Mawuena', '15 min', 'Screws or clips', 'Nothing moves when the robot runs.'),
+ ('5', 'Tests and settings', 'Measure three tests', 'Whole team', '30 min', 'Field, stopwatch, cups', 'Three results are written in the test log.'),
+ ('5', 'Tests and settings', 'Change one value at a time', 'Whole team', '40 min', 'Field, test log', '9 cups out of 10 arrive without spilling.'),
+]
+
 # ---------------------------------------------------------------- B
 B = dict(fichier="project-b.html", lettre="B", titre="Developing ideas", icone="✏️", etiquette="B. Developing ideas · 4 h",
  intro="You write what the equipped robot must achieve, then look for several ways to get there: in the simulator for the program, on paper for the instrument.",
@@ -168,9 +198,18 @@ B = dict(fichier="project-b.html", lettre="B", titre="Developing ideas", icone="
   T("B.iii","My choice and my reasons",
     """<p>Compare your ideas <strong>row by row</strong> with your table of constraints, then choose. Give at least <strong>two reasons</strong> taken from the table, and measurements from the simulator if you have them.</p>""",
     exemple="<p>“We keep stopping with the ultrasonic sensor rather than counting the turns: in the simulator, it stops at the right table 10 times out of 10, against 7 out of 10 (MF). The cup holder with 2 slots weighs less than the one with 4 (CF3).”</p>"),
-  T("B.iv","The dimensioned drawing and what is needed to make it",
-    """<p>Draw the chosen instrument: 2D orthographic views or a dimensioned perspective, in mm, in FreeCAD (drawing sheet) or by hand. Then list the <strong>requirements</strong> to make it: material, estimated printing time, screws or clips, tools, hand-made accessory.</p>""",
-    modele=tableau(["What is needed","Quantity or value","Where / who"], 3),
+  T("B.iv","The creation flowchart and the dimensioned drawing",
+    """<h3>1. The creation flowchart</h3>
+<p>You split a creation the way a team shares its work. Each part is called a <strong>system</strong>, or a <strong>service</strong>. A service does its tasks in order, then <strong>gives</strong> its result to the others.</p>
+<ol><li><strong>Name your services</strong>: strategy, movement, sensors, instrument, accessory, full program…</li>
+<li><strong>Write the tasks</strong> of each service, in order.</li>
+<li><strong>Link the services.</strong> Ask yourself: “Which services do I need before I can start this one?” If it waits for another service, it comes after it: they work <strong>in sequence</strong>. If two services do not wait for each other, they work <strong>in parallel</strong>.</li>
+<li><strong>Note what each service gives</strong>: the name of the file, block or part, <strong>and</strong> what it represents.</li></ol>
+<p>Do not write times or people here: they belong in the action plan, in C.i.</p>""" + exemple_ouvert("The flowchart of Edem's team", organigramme(SERVICES) + """<p>Services 2, 3, 4 and 5 move forward in parallel: nobody waits for the printer to start programming. Service 7 waits for services 4, 5 and 6: you cannot assemble a robot without a program or an instrument.</p>""")
+    + """<h3>Your turn: your flowchart</h3><p>Fill in the five columns: your flowchart is drawn for you. Then copy it into your portfolio.</p><div class="orga-moi"></div>
+<h3>2. The dimensioned drawing of the instrument</h3>
+<p>This is the plan for the service that makes the instrument. Draw the chosen instrument: 2D orthographic views or a dimensioned perspective, in mm, in FreeCAD (drawing sheet) or by hand. Then list the <strong>requirements</strong> to make it: material, dimensions, screws or clips, tools, hand-made accessory.</p>""",
+    modele=tableau(["What is needed","Quantity or value","For which service?"], 3),
     piege="Leave a little clearance for 3D printing: a 3.2 mm slot for a 3 mm part."),
  ],
  exo_titre="Check your B with this short quiz, then your checklist.",
@@ -179,25 +218,29 @@ B = dict(fichier="project-b.html", lettre="B", titre="Developing ideas", icone="
    ("At least 3 parcels delivered out of 4.", "vrai", "You count during the run."),
    ("The colour sensor stays visible: yes / no.", "vrai", "A yes/no is a level."),
    ("The instrument is strong.", "faux", "Be precise: “does not come off after 3 runs”." )]),
- diapos=["Slide “My design specification” (need, interactors, table)","Slide “My ideas” (screenshot of the program, sketch)","Slide “My choice and my reasons”","Slide “The dimensioned drawing and the requirements”"],
- check=["My table has <strong>4 rows</strong> with levels that can be checked.","My program is <strong>saved</strong> (.json) and tested in the simulator.","My sketch shows how the instrument is fixed <strong>without blocking the sensors</strong>.","My choice gives at least <strong>2 reasons</strong> linked to the table.","My drawing has <strong>dimensions in mm</strong> and I have listed the requirements."],
+ diapos=["Slide “My design specification” (need, interactors, table)","Slide “My ideas” (screenshot of the program, sketch)","Slide “My choice and my reasons”","Slide “My creation flowchart”","Slide “The dimensioned drawing and the requirements”"],
+ check=["My table has <strong>4 rows</strong> with levels that can be checked.","My program is <strong>saved</strong> (.json) and tested in the simulator.","My sketch shows how the instrument is fixed <strong>without blocking the sensors</strong>.","My choice gives at least <strong>2 reasons</strong> linked to the table.","My flowchart shows the <strong>services</strong>, their tasks and what is done <strong>in parallel</strong>.","My drawing has <strong>dimensions in mm</strong> and I have listed the requirements."],
  rappels=(7, 8, 9, 4))
 
 # ---------------------------------------------------------------- C
 C = dict(fichier="project-c.html", lettre="C", titre="Creating the solution", icone="🛠️", etiquette="C. Creating the solution · 4 h 30",
  intro="The robots rotate between the teams: without a plan, you miss your turn. You organise, you make, you adjust, and you write down what changes.",
  taches=[
-  T("C.i","The team's plan",
-    """<p>List the tasks in order, with <strong>who</strong> does them, <strong>how long</strong> and <strong>with what</strong>: program, printing, accessory, tests, design, schedule of turns on the robot. Another team must be able to follow it.</p>""",
-    modele=tableau(["Task","Who","Planned time","Resource (robot, printer, tool)","Done?"], 4),
-    exemple="<p>“Lesson 1: Edem sends the cup-holder file for printing (outside lessons, 1 h 40); Afi and Kodjo adjust the line following during our turn on the robot (20 min); Mawuena makes the fabric tablecloth (accessory).”</p>"),
+  T("C.i","The team's action plan",
+    """<p>Go back to your <strong>creation flowchart</strong> (B.iv): the same services and the same tasks. Now add the time, the people and the resources. Another team must be able to follow your plan.</p>
+<ol><li><strong>Copy</strong> each service and its tasks, one task per row.</li>
+<li><strong>Number the order.</strong> Two services in parallel have the same number.</li>
+<li><strong>Complete</strong>: who, how long, with what (robot, printer, tool).</li>
+<li><strong>Write “Finished when…”</strong>: the result that shows the task is finished.</li></ol>
+<p>Two services in parallel cannot use the same robot at the same moment. Plan your turn on the robot and the printing outside lessons.</p>""" + exemple_ouvert("The plan of Edem's team", plan_rempli(["Order","Service","Task","Who?","Planned time","Resources","Finished when… (tick)"], taches_du_plan(SERVICES, PLAN))),
+    modele=tableau(["Order","Service","Task","Who?","Planned time","Resources","Finished when… (tick)"], 6)),
   T("C.ii","I make and fine-tune",
     f"""<p>Two jobs at the same time:</p>
 <ul><li><strong>The instrument</strong>: 3D printed outside lessons (2 h at most, otherwise a hand-made version), fitted without damaging the robot, and one hand-made accessory.</li>
 <li><strong>The program</strong>: uploaded to the real robot, then adjusted with the method from {ch(5)}: same start, battery charged, <strong>only one value changed at a time</strong>, 3 tests, a test log.</li></ul>""",
     modele=tableau(["Test","What I changed","Measured result","Keep it?"], 3)),
   T("C.iii","I follow the plan",
-    """<p>At each lesson, tick what is done in the plan and adjust what comes next. At the end, the equipped robot must be <strong>ready for the tournament</strong>: battery charged, program uploaded, instrument fixed.</p>"""),
+    """<p>At each lesson, tick what is finished in the last column and adjust what comes next. At the end, the equipped robot must be <strong>ready for the tournament</strong>: battery charged, program uploaded, instrument fixed.</p>"""),
   T("C.iv","My changes explained",
     """<p>Compare what you did with your B: each change to the <strong>design</strong> or the <strong>plan</strong>, with its reason (a measurement, a failed test, a time problem).</p>""",
     exemple="<p>“On the real table, the robot turned too short: we changed the angle from 90° to 97° (3 tests out of 3). The cup holder touched the sensor: we moved it back by 8 mm. Printing took 2 h 10: we reduced the infill.”</p>"),
@@ -208,8 +251,8 @@ C = dict(fichier="project-c.html", lettre="C", titre="Creating the solution", ic
    ("I repeat each test 3 times.", "vrai", "A single test can be misleading."),
    ("Each task in the plan has someone in charge.", "vrai", "Otherwise nobody does it."),
    ("I only write down the tests that worked.", "faux", "Failed tests explain your changes.")]),
- diapos=["Slide “Our plan” (tasks and names)","Slide “Our instrument” (photos: printed and hand-made)","Slide “My test log”","Slide “My changes explained”"],
- check=["Each task in the plan has <strong>someone in charge</strong> and a planned time.","Printing takes <strong>2 h at most</strong>.","I changed <strong>only one value</strong> at a time during the tests.","I explained at least <strong>2 changes</strong>.","The equipped robot is <strong>ready</strong> (battery charged, program uploaded)."],
+ diapos=["Slide “Our action plan” (services, tasks and names)","Slide “Our instrument” (photos: printed and hand-made)","Slide “My test log”","Slide “My changes explained”"],
+ check=["My plan contains <strong>all the services and tasks</strong> of my flowchart.","Each task in the plan has <strong>someone in charge</strong> and a planned time.","Printing takes <strong>2 h at most</strong>.","I changed <strong>only one value</strong> at a time during the tests.","I explained at least <strong>2 changes</strong>.","The equipped robot is <strong>ready</strong> (battery charged, program uploaded)."],
  rappels=(5, 6, 9))
 
 # ---------------------------------------------------------------- D

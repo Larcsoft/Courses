@@ -29,6 +29,19 @@
 .pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
 .pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
 .pas h3{margin:0}
+.passions{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.passions li{background:var(--paper);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.question-cle{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:1.08rem}
+.familles{display:grid;gap:8px}
+.familles details{background:#fff;box-shadow:var(--ombre);border-radius:10px;padding:8px 14px}
+.familles summary{cursor:pointer;font-weight:700}
+.familles ul{margin:6px 0 2px}
+.methode{background:#EEF1F8;border-left:5px solid #204394;border-radius:8px;padding:8px 12px}
+.consigne{display:grid;gap:10px;margin:0;padding-left:1.3em}
+.consigne ul{margin:4px 0 0}
+.attendu{background:#EEF6EF;border-left:5px solid #2E8B57;border-radius:8px;padding:8px 12px}
+.attendu h3{margin:0 0 4px;font-size:1rem}
+.attendu p{margin:0}
 .pas p{margin:0}
 .modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
 .modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -100,6 +113,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 
   <p class="lead">Avant d'inventer ton jeu, tu dois comprendre <strong>pour qui</strong> tu le fais et <strong>ce qui leur manque</strong>. Les quatre tâches s'enchaînent : chacune se sert de la précédente.</p>
 
+
   <section id="a-i" data-menu="A.i · Le problème, le public, le besoin" class="bloc tache" aria-labelledby="t-a-i">
     <p class="etiquette"><i>🔎</i> A. Recherche et analyse</p>
     <h2 id="t-a-i">A.i · Le problème, le public, le besoin</h2>
@@ -109,6 +123,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 <li><strong>Le public</strong> : qui exactement (âge, classe, club, habitudes) ? Un seul public, pas « tout le monde ».</li>
 <li><strong>Le besoin, expliqué et justifié</strong> : pourquoi un jeu peut aider, et ce qui se passe si rien ne change. Appuie-toi sur <strong>un fait</strong> : une observation, une réponse d'élève, un chiffre.</li></ol>
     <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><p>Les … (public) ne comprennent pas … (difficulté). Je l'ai constaté : … (fait). Ils ont besoin d'un jeu qui … C'est important, parce que si rien ne change, …</p></div>
+    
     
     <details class="ailleurs"><summary>💡 Exemple de Séna et Komi</summary><p>« Les élèves de CM2 de l'école voisine ne savent pas dans quelle poubelle jeter leurs déchets. À la cantine, j'ai compté 14 bouteilles en plastique sur 20 dans la poubelle des restes. Ils ont besoin d'un jeu court qui leur apprend le bon geste. Si rien ne change, le compost de l'école reste inutilisable. »</p></details>
   </section>
@@ -122,6 +137,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 <li><strong>Mes questions et leurs sources</strong> (secondaire) : d'où vient chaque information, est-elle vérifiée, a-t-elle été produite par une IA ?</li>
 <li><strong>Ce qui donne envie de rejouer</strong> (primaire) : observer un camarade jouer à un quiz et noter ce qui l'amuse ou l'agace.</li></ol>
     <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Ma question</th><th>Primaire ou secondaire</th><th>Où chercher</th><th>Priorité (1, 2, 3)</th><th>Ce que j'ai trouvé + source</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
     <p class="piege">⚠️ « Est-ce que mon jeu va plaire ? » n'est pas une question de recherche : personne ne peut y répondre avant le test. Demande plutôt « Combien d'élèves de mon public connaissent déjà … ? »</p>
     
   </section>
@@ -137,6 +153,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 <tr><td>Pour moi</td><td>Deux idées à reprendre, une erreur à éviter.</td></tr></tbody></table>
     
     
+    
     <details class="ailleurs"><summary>💡 Exemple de Séna et Komi</summary><p>Séna analyse un quiz en ligne sur l'environnement : « Les réponses s'affichent en 4 grosses couleurs, faciles à toucher pour des CM2 (je garde). Mais la bonne réponse n'est jamais expliquée : on devine sans apprendre (j'évite). »</p></details>
   </section>
   <section id="a-iv" data-menu="A.iv · Mon énoncé de projet et mes user stories" class="bloc tache" aria-labelledby="t-a-iv">
@@ -145,6 +162,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <p class="officiel">Tâche A.iv du cycle de design : Développer un énoncé de projet détaillé qui récapitule l'analyse des recherches pertinentes qu'ils ont menées.</p>
     <p>Ta recherche te donne les <strong>besoins de ton public</strong>. Écris-en quatre sous forme de <strong>user stories</strong>, chacune avec un critère d'acceptation : c'est ce que tu vérifieras en D (<a class="hors-sites" href="05-recherche.html">chapitre 5</a><span class="dans-sites">chapitre 5 · Recherche</span>). Puis résume tout dans ton <strong>énoncé de projet</strong> : quoi, pour qui, pourquoi, et ce que ta recherche a montré.</p>
     <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><p><strong>User story :</strong> En tant que … je veux … afin de … · Je saurai que c'est réussi si …</p><p><strong>Énoncé :</strong> Je vais créer … pour … qui … Ma recherche montre que … Mon jeu … Les questions viendront de ma base de données.</p></div>
+    
     
     <details class="ailleurs"><summary>💡 Exemple de Séna et Komi</summary><p>« En tant qu'élève de CM2, je veux voir une image du déchet afin de le reconnaître sans lire · réussi si chaque question montre une photo. »</p><p>« Nous allons créer un quiz sur tablette pour les CM2 de l'école voisine, qui confondent les poubelles. 4 élèves sur 5 de notre enquête ne savent pas où va une canette. Chaque réponse montrera la bonne poubelle et dira pourquoi. Les questions viendront de notre base. »</p></details>
   </section>

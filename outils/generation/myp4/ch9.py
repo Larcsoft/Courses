@@ -133,7 +133,7 @@ contenu = f'''
     "An <strong>algorithm</strong> is a series of precise instructions; a <strong>program</strong> writes it in a language (Python, blocks).",
     "<strong>Variable</strong>: a named box whose value changes (score, lives).",
     "<strong>Loop</strong>: repeat; <strong>condition</strong>: IF … THEN … ELSE; <strong>chance</strong>: random draw.",
-    "The <strong>logical plan</strong> of my game = its algorithm or flowchart (criterion C ii).",
+    "The <strong>algorithm</strong> of my game is one of my plans (B.iv). The action plan (C.i) says who does what, and when.",
   ])}
 {exercices(
     associer("Which building block?", ["Variable", "Loop", "Condition", "Chance"], [
@@ -145,7 +145,7 @@ contenu = f'''
         ("The questions must be written in the program.", False, "They come from the database: we change them without touching the code."),
     ]),
   )}
-{ex_cahier("The logical plan of my game", [
+{ex_cahier("The algorithm of my game", [
     "List the <strong>variables</strong> of your game, with their starting value.",
     "Write your game's algorithm in <strong>pseudocode</strong>, then draw it as a <strong>flowchart</strong>.",
     "Find the 4 building blocks in your algorithm (variable, loop, condition, chance).",

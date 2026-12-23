@@ -28,6 +28,19 @@
 .pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
 .pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
 .pas h3{margin:0}
+.passions{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.passions li{background:var(--paper);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.question-cle{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:1.08rem}
+.familles{display:grid;gap:8px}
+.familles details{background:#fff;box-shadow:var(--ombre);border-radius:10px;padding:8px 14px}
+.familles summary{cursor:pointer;font-weight:700}
+.familles ul{margin:6px 0 2px}
+.methode{background:#EEF1F8;border-left:5px solid #204394;border-radius:8px;padding:8px 12px}
+.consigne{display:grid;gap:10px;margin:0;padding-left:1.3em}
+.consigne ul{margin:4px 0 0}
+.attendu{background:#EEF6EF;border-left:5px solid #2E8B57;border-radius:8px;padding:8px 12px}
+.attendu h3{margin:0 0 4px;font-size:1rem}
+.attendu p{margin:0}
 .pas p{margin:0}
 .modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
 .modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -99,6 +112,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 
   <p class="lead">Avant de programmer quoi que ce soit, ton écurie choisit son épreuve et rassemble ce qu'il faut savoir. Les quatre tâches s'enchaînent : chacune se sert de la précédente.</p>
 
+
   <section id="a-i" data-menu="A.i · Le problème et sa nécessité" class="bloc tache" aria-labelledby="t-a-i">
     <p class="etiquette"><i>🔎</i> A. Recherche et analyse · 2 h 30</p>
     <h2 id="t-a-i">A.i · Le problème et sa nécessité</h2>
@@ -108,6 +122,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 <li><strong>Mon client.</strong> Décris <strong>un client précis</strong> (l'agence de jeux, le jury ou la classe) : qui il est, ce qu'il attend, et <strong>comment le problème le touche</strong>.</li>
 <li><strong>Le besoin, expliqué et justifié.</strong> <em>Expliquer</em> : « Mon client a besoin de… ». <em>Justifier</em> : « C'est important, parce que si rien ne change… ».</li></ol>
     <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><p><strong>Le problème :</strong> notre classe organise un tournoi de robots, et rien n'est prêt : … (fait, chiffre ou observation). Nous avons choisi l'épreuve … <strong>Mon client :</strong> … Le problème le touche, parce que … <strong>Le besoin :</strong> mon client a besoin de … C'est important, parce que si rien ne change, …</p></div>
+    
     <p class="piege">⚠️ Le problème seul ne suffit pas. Sans <strong>client décrit</strong> et sans <strong>besoin expliqué et justifié</strong>, A.i n'est pas complet.</p>
     <details class="ailleurs"><summary>💡 Exemple de l'écurie d'Edem</summary><p><strong>Le problème :</strong> la kermesse a lieu dans 3 semaines et notre robot ne sait ni suivre la ligne, ni s'arrêter aux tables, ni porter un gobelet. Au premier essai dans le simulateur, il est sorti de la ligne au bout de 40 cm.</p>
 <p><strong>Mon client :</strong> les bénévoles de la kermesse, des parents d'élèves. Ils doivent servir 20 tables à la fois et courent toute la journée.</p>
@@ -121,6 +136,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 <p><strong>Le socle</strong> : les <strong>règles</strong> de l'épreuve (terrain, temps, points) ; le <strong>mBot2</strong> (ce qu'il sait faire, ses limites) ; le <strong>public</strong> (ce qu'attendent l'agence, la classe et le jury).</p>
 <p><strong>Des options</strong> : les stratégies de programmation pour mon épreuve ; fixer un instrument sans gêner les capteurs ; dépenser le moins d'énergie possible sur un parcours (P = U × I, compteur du <a class="hors-sites" href="simulateur.html?defi">simulateur (version défi)</a><span class="dans-sites">page « Simulateur »</span>) ; matériaux et temps d'impression ; rendre le robot beau et reconnaissable.</p>
     <div class="modele"><span class="ct">✍️ Modèle à recopier dans mon portfolio</span><table><thead><tr><th>Ma question</th><th>Primaire ou secondaire</th><th>Où chercher</th><th>Ordre</th><th>Ce que j'ai trouvé + source</th></tr></thead><tbody><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr><tr><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td><td class="v"></td></tr></tbody></table></div>
+    
     <p class="piege">⚠️ « Est-ce qu'on va gagner ? » n'a pas de réponse. « En combien de temps notre robot sort-il du labyrinthe dans le simulateur ? » en a une.</p>
     
   </section>
@@ -133,6 +149,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
 <li><strong>Deux ou trois instruments ou robots existants</strong> qui font un travail proche du tien (vidéos du défi, robots de livraison, pinces de bras robotiques…) : ce que je reprends, ce que j'évite.</li></ol>
     
     
+    
     <details class="ailleurs"><summary>💡 Exemple de l'écurie d'Edem</summary><p>« Les robots serveurs de restaurant ont des plateaux à bords hauts : je reprends l'idée d'un rebord. Mais ils sont lourds et lents : notre porte-gobelets doit rester léger, sinon le mBot2 vide sa batterie plus vite. »</p></details>
   </section>
   <section id="a-iv" data-menu="A.iv · Mon dossier de conception" class="bloc tache" aria-labelledby="t-a-iv">
@@ -140,6 +157,7 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <h2 id="t-a-iv">A.iv · Mon dossier de conception</h2>
     <p class="officiel">Tâche A.iv du cycle de design : Élaborer un dossier de conception (design brief) qui présente l'analyse des recherches pertinentes.</p>
     <p>Résume ta recherche en 3 ou 4 phrases : ce que vous allez <strong>programmer</strong> et <strong>fabriquer</strong>, pour <strong>quelle épreuve</strong>, pour <strong>qui</strong>, et les <strong>2 ou 3 découvertes</strong> de ta recherche qui guident la suite.</p>
+    
     
     
     <details class="ailleurs"><summary>💡 Exemple de l'écurie d'Edem</summary><p>« Notre écurie va programmer le mBot2 pour qu'il suive la ligne et s'arrête à chaque table, et lui fabriquer un porte-gobelets imprimé, pour les invités de la kermesse. Le règlement de la kermesse interdit de courir près des tables : le robot ira à 30 % de sa vitesse. Le capteur à ultrasons doit rester libre. Nous testerons d'abord dans le simulateur. »</p></details>

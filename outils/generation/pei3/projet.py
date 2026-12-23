@@ -8,7 +8,7 @@ Durées alignées sur le planning v3 : A 2 h 30, B 4 h, C 4 h 30, tournoi de cla
 Le fil rouge (l'écurie d'Edem, le robot porte-gobelets de la kermesse) est volontairement dans un AUTRE contexte que le tournoi."""
 import os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from projet_criteres import Unite, tableau, vf
+from projet_criteres import Unite, tableau, vf, organigramme, exemple_ouvert, plan_rempli, taches_du_plan
 
 src = open("activite-conceptuelle.html", encoding="utf-8").read()
 integre = re.search(r"<script>/\* Dans une iframe.*?</script>", src, re.S).group(0)
@@ -57,8 +57,8 @@ MOTS = {"A.i":"expliquer pourquoi notre robot n'est pas prêt et pourquoi il fau
  "B.i":"écrire l'expression du besoin, le diagramme des interacteurs et le tableau des contraintes (4 lignes).",
  "B.ii":"présenter au moins 2 idées : une stratégie testée dans le simulateur et un instrument en croquis annoté.",
  "B.iii":"choisir une stratégie et un instrument, et dire pourquoi avec mon tableau des contraintes.",
- "B.iv":"dessiner l'instrument coté en mm et lister ce qu'il faut pour le fabriquer.",
- "C.i":"écrire le plan de réalisation de l'écurie : tâches, ordre, qui, combien de temps, avec quoi.",
+ "B.iv":"dessiner l'organigramme de création (services, tâches, liens), puis l'instrument coté en mm avec ce qu'il faut pour le fabriquer.",
+ "C.i":"écrire le plan d'action de l'écurie : reprendre mes services et mes tâches, puis ajouter qui, combien de temps et avec quoi.",
  "C.ii":"imprimer et monter l'instrument, mettre au point le programme sur le vrai robot.",
  "C.iii":"suivre le plan et arriver au tournoi avec un robot équipé qui marche.",
  "C.iv":"expliquer ce qui a changé depuis le B, et pourquoi.",
@@ -94,8 +94,8 @@ accueil = dict(
 <li><strong>Le cahier des charges</strong> : {ch(7)}, {ch(8)}.</li>
 <li><strong>Concevoir un instrument</strong> : {ch(9)}.</li></ul>""",
  etapes=[("projet-a.html","A","Recherche et analyse · 2 h 30","Le problème, les règlements à la loupe, le mBot2 et des instruments analysés, mon dossier de conception."),
-         ("projet-b.html","B","Développement des idées · 4 h","Mon cahier des charges, une stratégie et un instrument, mon choix, le dessin coté."),
-         ("projet-c.html","C","Création · 4 h 30","Le plan de l'écurie, l'instrument (imprimé hors cours), le programme mis au point, mes changements."),
+         ("projet-b.html","B","Développement des idées · 4 h","Mon cahier des charges, une stratégie et un instrument, mon choix, l'organigramme de création, le dessin coté."),
+         ("projet-c.html","C","Création · 4 h 30","Le plan d'action de l'écurie, l'instrument (imprimé hors cours), le programme mis au point, mes changements."),
          ("projet-d.html","D","Tournoi et évaluation · 2 h + 1 h","Le tournoi de classe, mes mesures, ma réussite, mes améliorations, l'impact.")],
  taches=[dict(code=k, officiel=OFF[k], mots=MOTS[k]) for k in OFF],
  evaluation="""<p>L'écurie travaille ensemble, mais chaque élève est évalué <strong>seul</strong>, sur son propre portfolio. Chaque page se termine par un <strong>point d'arrêt</strong> : tu vérifies ta checklist avant de passer au critère suivant.</p>
@@ -145,6 +145,36 @@ A = dict(fichier="projet-a.html", lettre="A", titre="Recherche et analyse", icon
  check=["J'ai écrit le problème, <strong>pour qui</strong>, et pourquoi il faut agir.","Ma liste contient le <strong>socle</strong> et <strong>au moins 2 options</strong>, classés, avec où chercher.","J'ai noté mes <strong>sources</strong>.","J'ai analysé le mBot2 et <strong>au moins 2</strong> produits existants.","Mon dossier dit <strong>quoi, pour quelle épreuve, pour qui</strong>."],
  rappels=(2, 3))
 
+# Même découpage en B.iv (organigramme) et en C.i (plan d'action)
+SERVICES = [
+ ('Stratégie', 'Choisir le trajet et les arrêts ; Fixer les limites de l’instrument', '', 'Fiche stratégie, les règles communes'),
+ ('Déplacements', 'Suivre la ligne ; Repartir après un arrêt', '1', 'Bloc « suivre », le robot reste sur la ligne'),
+ ('Capteurs', 'Repérer la table ; S’arrêter devant la table', '1', 'Bloc « arrêt », le robot trouve la bonne table'),
+ ('Porte-gobelets', 'Dessiner la pièce en 3D ; Imprimer la pièce', '1', 'porte-gobelets.stl, l’instrument qui transporte'),
+ ('Accessoire', 'Choisir le tissu ; Fabriquer la nappe', '1', 'La nappe, l’ambiance de la kermesse'),
+ ('Programme complet', 'Réunir les blocs ; Tester une tournée dans le simulateur', '2, 3', 'kermesse.json, une tournée complète'),
+ ('Robot équipé', 'Téléverser le programme ; Fixer l’instrument et la nappe', '4, 5, 6', 'Le robot monté, prêt à rouler'),
+ ('Essais et réglages', 'Mesurer trois essais ; Régler une seule valeur à la fois', '7', 'Un robot réglé, qui tient son niveau'),
+]
+PLAN = [
+ ('1', 'Stratégie', 'Choisir le trajet et les arrêts', 'Toute l’écurie', '10 min', 'Plan du terrain', 'Le trajet et les arrêts sont dessinés.'),
+ ('1', 'Stratégie', 'Fixer les limites de l’instrument', 'Toute l’écurie', '10 min', 'Cahier des charges, robot', 'La taille, la masse et les zones à laisser libres sont notées.'),
+ ('2', 'Déplacements', 'Suivre la ligne', 'Afi', '30 min', 'Simulateur', '0 sortie de ligne sur 3 parcours.'),
+ ('2', 'Déplacements', 'Repartir après un arrêt', 'Afi', '20 min', 'Simulateur', 'Le robot repart seul 5 fois sur 5.'),
+ ('2', 'Capteurs', 'Repérer la table', 'Kodjo', '30 min', 'Simulateur', 'La bonne table est trouvée 5 fois sur 5.'),
+ ('2', 'Capteurs', 'S’arrêter devant la table', 'Kodjo', '20 min', 'Simulateur', 'Le robot s’arrête sans toucher la table.'),
+ ('2', 'Porte-gobelets', 'Dessiner la pièce en 3D', 'Edem', '50 min', 'FreeCAD, dessin coté', 'Les cotes sont celles du dessin.'),
+ ('2', 'Porte-gobelets', 'Imprimer la pièce', 'Edem', '1 h 40, hors cours', 'Imprimante 3D', 'Un gobelet tient dans chaque alvéole.'),
+ ('2', 'Accessoire', 'Choisir le tissu', 'Mawuena', '10 min', 'Chutes de tissu', 'Le tissu couvre le dessus du robot.'),
+ ('2', 'Accessoire', 'Fabriquer la nappe', 'Mawuena', '30 min', 'Ciseaux, aiguille, fil', 'La nappe ne cache aucun capteur.'),
+ ('3', 'Programme complet', 'Réunir les blocs', 'Afi et Kodjo', '20 min', 'mBlock', 'Un seul programme contient les deux blocs.'),
+ ('3', 'Programme complet', 'Tester une tournée dans le simulateur', 'Afi et Kodjo', '20 min', 'Simulateur', 'Les 10 tables sont servies.'),
+ ('4', 'Robot équipé', 'Téléverser le programme', 'Kodjo', '10 min', 'Vrai robot, câble', 'Le programme démarre sur le robot.'),
+ ('4', 'Robot équipé', 'Fixer l’instrument et la nappe', 'Edem et Mawuena', '15 min', 'Vis ou clips', 'Rien ne bouge quand le robot roule.'),
+ ('5', 'Essais et réglages', 'Mesurer trois essais', 'Toute l’écurie', '30 min', 'Terrain, chronomètre, gobelets', 'Trois résultats sont notés dans le journal.'),
+ ('5', 'Essais et réglages', 'Régler une seule valeur à la fois', 'Toute l’écurie', '40 min', 'Terrain, journal d’essais', '9 gobelets sur 10 arrivent sans être renversés.'),
+]
+
 # ---------------------------------------------------------------- B
 B = dict(fichier="projet-b.html", lettre="B", titre="Développement des idées", icone="✏️", etiquette="B. Développement des idées · 4 h",
  intro="Tu écris ce que le robot équipé doit réussir, puis tu cherches plusieurs façons d'y arriver : dans le simulateur pour le programme, sur papier pour l'instrument.",
@@ -169,9 +199,18 @@ B = dict(fichier="projet-b.html", lettre="B", titre="Développement des idées",
   T("B.iii","Mon choix et mes raisons",
     """<p>Compare tes idées <strong>ligne par ligne</strong> avec ton tableau des contraintes, puis choisis. Donne au moins <strong>deux raisons</strong> tirées du tableau, et des mesures du simulateur si tu en as.</p>""",
     exemple="<p>« Nous gardons l'arrêt au capteur à ultrasons plutôt que le comptage des virages : dans le simulateur, il s'arrête à la bonne table 10 fois sur 10, contre 7 sur 10 (FP). Le porte-gobelets à 2 alvéoles pèse moins que celui à 4 (FC3). »</p>"),
-  T("B.iv","Le dessin coté et ce qu'il faut pour fabriquer",
-    """<p>Dessine l'instrument choisi : vues orthogonales 2D ou perspective cotée, en mm, dans FreeCAD (mise en plan) ou à la main. Puis liste les <strong>exigences</strong> pour le fabriquer : matière, temps d'impression estimé, vis ou clips, outils, accessoire fait main.</p>""",
-    modele=tableau(["Ce qu'il faut","Quantité ou valeur","Où / qui"], 3),
+  T("B.iv","L'organigramme de création et le dessin coté",
+    """<h3>1. L'organigramme de création</h3>
+<p>On découpe une création comme on partage le travail dans une équipe. Chaque partie s'appelle un <strong>système</strong>, ou un <strong>service</strong>. Un service fait ses tâches dans l'ordre, puis <strong>donne</strong> son résultat aux autres.</p>
+<ol><li><strong>Nomme tes services</strong> : la stratégie, les déplacements, les capteurs, l’instrument, l’accessoire, le programme complet…</li>
+<li><strong>Écris les tâches</strong> de chaque service, dans l'ordre.</li>
+<li><strong>Relie les services.</strong> Demande-toi : « De quels services ai-je besoin avant de commencer celui-ci ? » S'il attend un autre service, il vient après : c'est <strong>en séquence</strong>. Si deux services ne s'attendent pas, ils avancent <strong>en parallèle</strong>.</li>
+<li><strong>Note ce que chaque service donne</strong> : le nom du fichier, du bloc ou de la pièce, <strong>et</strong> ce que cela représente.</li></ol>
+<p>Ici, n'écris ni temps, ni personnes : ce sera le plan d'action, en C.i.</p>""" + exemple_ouvert("L'organigramme de l'écurie d'Edem", organigramme(SERVICES) + """<p>Les services 2, 3, 4 et 5 avancent en parallèle : personne n'attend l'imprimante pour programmer. Le service 7 attend les services 4, 5 et 6 : on ne monte pas un robot sans programme ni instrument.</p>""")
+    + """<h3>À toi : ton organigramme</h3><p>Remplis les cinq colonnes : ton organigramme se dessine tout seul. Recopie-le ensuite dans ton portfolio.</p><div class="orga-moi"></div>
+<h3>2. Le dessin coté de l'instrument</h3>
+<p>C'est le plan du service qui fabrique l'instrument. Dessine l'instrument choisi : vues orthogonales 2D ou perspective cotée, en mm, dans FreeCAD (mise en plan) ou à la main. Puis liste les <strong>exigences</strong> pour le fabriquer : matière, dimensions, vis ou clips, outils, accessoire fait main.</p>""",
+    modele=tableau(["Ce qu'il faut","Quantité ou valeur","Pour quel service ?"], 3),
     piege="Laisse un peu de jeu pour l'impression 3D : une fente de 3,2 mm pour une pièce de 3 mm."),
  ],
  exo_titre="Vérifie ton B avec ce petit test, puis ta checklist.",
@@ -180,25 +219,29 @@ B = dict(fichier="projet-b.html", lettre="B", titre="Développement des idées",
    ("Au moins 3 colis livrés sur 4.", "vrai", "On compte pendant le passage."),
    ("Le capteur de couleur reste visible : oui / non.", "vrai", "Un oui/non est un niveau."),
    ("L'instrument est solide.", "faux", "Précise : « ne se détache pas après 3 passages »." )]),
- diapos=["Diapo « Mon cahier des charges » (besoin, interacteurs, tableau)","Diapo « Mes idées » (capture du programme, croquis)","Diapo « Mon choix et mes raisons »","Diapo « Le dessin coté et les exigences »"],
- check=["Mon tableau a <strong>4 lignes</strong> avec des niveaux vérifiables.","Mon programme est <strong>enregistré</strong> (.json) et testé dans le simulateur.","Mon croquis montre comment l'instrument se fixe <strong>sans gêner les capteurs</strong>.","Mon choix donne au moins <strong>2 raisons</strong> liées au tableau.","Mon dessin est <strong>coté en mm</strong> et j'ai listé les exigences."],
+ diapos=["Diapo « Mon cahier des charges » (besoin, interacteurs, tableau)","Diapo « Mes idées » (capture du programme, croquis)","Diapo « Mon choix et mes raisons »","Diapo « Mon organigramme de création »","Diapo « Le dessin coté et les exigences »"],
+ check=["Mon tableau a <strong>4 lignes</strong> avec des niveaux vérifiables.","Mon programme est <strong>enregistré</strong> (.json) et testé dans le simulateur.","Mon croquis montre comment l'instrument se fixe <strong>sans gêner les capteurs</strong>.","Mon choix donne au moins <strong>2 raisons</strong> liées au tableau.","Mon organigramme montre les <strong>services</strong>, leurs tâches et ce qui se fait <strong>en parallèle</strong>.","Mon dessin est <strong>coté en mm</strong> et j'ai listé les exigences."],
  rappels=(7, 8, 9, 4))
 
 # ---------------------------------------------------------------- C
 C = dict(fichier="projet-c.html", lettre="C", titre="Création", icone="🛠️", etiquette="C. Création · 4 h 30",
  intro="Les robots tournent entre les écuries : sans plan, on perd son tour. Tu organises, tu fabriques, tu règles, et tu notes ce qui change.",
  taches=[
-  T("C.i","Le plan de l'écurie",
-    """<p>Liste les tâches dans l'ordre, avec <strong>qui</strong> les fait, <strong>combien de temps</strong> et <strong>avec quoi</strong> : programme, impression, accessoire, essais, design, planning des passages sur le robot. Une autre écurie doit pouvoir le suivre.</p>""",
-    modele=tableau(["Tâche","Qui","Temps prévu","Ressource (robot, imprimante, outil)","Fait ?"], 4),
-    exemple="<p>« Séance 1 : Edem envoie le fichier du porte-gobelets à imprimer (hors cours, 1 h 40) ; Afi et Kodjo règlent le suivi de ligne pendant notre tour de robot (20 min) ; Mawuena fabrique la nappe en tissu (accessoire). »</p>"),
+  T("C.i","Le plan d'action de l'écurie",
+    """<p>Reprends ton <strong>organigramme de création</strong> (B.iv) : les mêmes services et les mêmes tâches. Ajoute maintenant le temps, les personnes et les ressources. Une autre écurie doit pouvoir suivre ton plan.</p>
+<ol><li><strong>Recopie</strong> chaque service et ses tâches, une tâche par ligne.</li>
+<li><strong>Numérote l'ordre.</strong> Deux services en parallèle ont le même numéro.</li>
+<li><strong>Complète</strong> : qui, combien de temps, avec quoi (robot, imprimante, outil).</li>
+<li><strong>Écris « Finie quand… »</strong> : le résultat qui montre que la tâche est finie.</li></ol>
+<p>Deux services en parallèle ne peuvent pas utiliser le même robot au même moment. Prévois ton tour de robot et l'impression hors cours.</p>""" + exemple_ouvert("Le plan de l'écurie d'Edem", plan_rempli(["Ordre","Service","Tâche","Qui ?","Temps prévu","Ressources","Finie quand… (à cocher)"], taches_du_plan(SERVICES, PLAN))),
+    modele=tableau(["Ordre","Service","Tâche","Qui ?","Temps prévu","Ressources","Finie quand… (à cocher)"], 6)),
   T("C.ii","Je fabrique et je mets au point",
     f"""<p>Deux chantiers en parallèle :</p>
 <ul><li><strong>L'instrument</strong> : imprimé en 3D en dehors des cours (2 h au plus, sinon une version à la main), monté sans abîmer le robot, et un accessoire fait main.</li>
 <li><strong>Le programme</strong> : téléversé sur le vrai robot, puis réglé avec la méthode du {ch(5)} : même départ, batterie chargée, <strong>une seule valeur changée à la fois</strong>, 3 essais, un journal d'essais.</li></ul>""",
     modele=tableau(["Essai","Ce que j'ai changé","Résultat mesuré","Je garde ?"], 3)),
   T("C.iii","Je suis le plan",
-    """<p>À chaque séance, coche ce qui est fait dans le plan et ajuste la suite. À la fin, le robot équipé doit être <strong>prêt pour le tournoi</strong> : batterie chargée, programme téléversé, instrument fixé.</p>"""),
+    """<p>À chaque séance, coche dans la dernière colonne ce qui est fini et ajuste la suite. À la fin, le robot équipé doit être <strong>prêt pour le tournoi</strong> : batterie chargée, programme téléversé, instrument fixé.</p>"""),
   T("C.iv","Mes changements expliqués",
     """<p>Compare ce que tu as fait avec ton B : chaque changement de <strong>conception</strong> ou de <strong>plan</strong>, avec sa raison (une mesure, un essai raté, un problème de temps).</p>""",
     exemple="<p>« Sur la vraie table, le robot tournait trop court : nous avons réglé l'angle de 90° à 97° (3 essais sur 3). Le porte-gobelets touchait le capteur : nous l'avons reculé de 8 mm. L'impression a pris 2 h 10 : nous avons réduit le remplissage. »</p>"),
@@ -209,8 +252,8 @@ C = dict(fichier="projet-c.html", lettre="C", titre="Création", icone="🛠️"
    ("Je refais chaque essai 3 fois.", "vrai", "Un seul essai peut tromper."),
    ("Chaque tâche du plan a un responsable.", "vrai", "Sinon personne ne la fait."),
    ("Je ne note que les essais réussis.", "faux", "Les essais ratés expliquent tes changements.")]),
- diapos=["Diapo « Notre plan de réalisation » (tâches et noms)","Diapo « Notre instrument » (photos : imprimé et fait main)","Diapo « Mon journal d'essais »","Diapo « Mes changements expliqués »"],
- check=["Chaque tâche du plan a un <strong>responsable</strong> et un temps prévu.","L'impression dure <strong>2 h au plus</strong>.","J'ai changé <strong>une seule valeur</strong> à la fois pendant les essais.","J'ai expliqué au moins <strong>2 changements</strong>.","Le robot équipé est <strong>prêt</strong> (batterie chargée, programme téléversé)."],
+ diapos=["Diapo « Notre plan d'action » (services, tâches et noms)","Diapo « Notre instrument » (photos : imprimé et fait main)","Diapo « Mon journal d'essais »","Diapo « Mes changements expliqués »"],
+ check=["Mon plan reprend <strong>tous les services et toutes les tâches</strong> de mon organigramme.","Chaque tâche du plan a un <strong>responsable</strong> et un temps prévu.","L'impression dure <strong>2 h au plus</strong>.","J'ai changé <strong>une seule valeur</strong> à la fois pendant les essais.","J'ai expliqué au moins <strong>2 changements</strong>.","Le robot équipé est <strong>prêt</strong> (batterie chargée, programme téléversé)."],
  rappels=(5, 6, 9))
 
 # ---------------------------------------------------------------- D

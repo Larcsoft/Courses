@@ -28,6 +28,19 @@
 .pas>li{counter-increment:p;background:#fff;box-shadow:var(--ombre);border-radius:var(--r);padding:14px 18px 14px 62px;position:relative;display:grid;gap:8px}
 .pas>li::before{content:counter(p);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
 .pas h3{margin:0}
+.passions{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.passions li{background:var(--paper);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.question-cle{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:1.08rem}
+.familles{display:grid;gap:8px}
+.familles details{background:#fff;box-shadow:var(--ombre);border-radius:10px;padding:8px 14px}
+.familles summary{cursor:pointer;font-weight:700}
+.familles ul{margin:6px 0 2px}
+.methode{background:#EEF1F8;border-left:5px solid #204394;border-radius:8px;padding:8px 12px}
+.consigne{display:grid;gap:10px;margin:0;padding-left:1.3em}
+.consigne ul{margin:4px 0 0}
+.attendu{background:#EEF6EF;border-left:5px solid #2E8B57;border-radius:8px;padding:8px 12px}
+.attendu h3{margin:0 0 4px;font-size:1rem}
+.attendu p{margin:0}
 .pas p{margin:0}
 .modele{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;overflow-x:auto}
 .modele .ct{font-family:"Roboto Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -129,8 +142,8 @@ details.ailleurs[open] summary{margin-bottom:6px}
     <h2 id="t-etapes">Quatre étapes, une page chacune</h2>
     <ol class="etapes-projet">
       <li><h3>A · Recherche et analyse · 2 h 30</h3><p>Le problème, les règlements à la loupe, le mBot2 et des instruments analysés, mon dossier de conception.</p><a class="hors-sites" href="projet-a.html">Ouvrir →</a><span class="dans-sites">page « Projet · A »</span></li>
-      <li><h3>B · Développement des idées · 4 h</h3><p>Mon cahier des charges, une stratégie et un instrument, mon choix, le dessin coté.</p><a class="hors-sites" href="projet-b.html">Ouvrir →</a><span class="dans-sites">page « Projet · B »</span></li>
-      <li><h3>C · Création · 4 h 30</h3><p>Le plan de l'écurie, l'instrument (imprimé hors cours), le programme mis au point, mes changements.</p><a class="hors-sites" href="projet-c.html">Ouvrir →</a><span class="dans-sites">page « Projet · C »</span></li>
+      <li><h3>B · Développement des idées · 4 h</h3><p>Mon cahier des charges, une stratégie et un instrument, mon choix, l'organigramme de création, le dessin coté.</p><a class="hors-sites" href="projet-b.html">Ouvrir →</a><span class="dans-sites">page « Projet · B »</span></li>
+      <li><h3>C · Création · 4 h 30</h3><p>Le plan d'action de l'écurie, l'instrument (imprimé hors cours), le programme mis au point, mes changements.</p><a class="hors-sites" href="projet-c.html">Ouvrir →</a><span class="dans-sites">page « Projet · C »</span></li>
       <li><h3>D · Tournoi et évaluation · 2 h + 1 h</h3><p>Le tournoi de classe, mes mesures, ma réussite, mes améliorations, l'impact.</p><a class="hors-sites" href="projet-d.html">Ouvrir →</a><span class="dans-sites">page « Projet · D »</span></li>
     </ol>
   </section>
@@ -149,8 +162,8 @@ details.ailleurs[open] summary{margin-bottom:6px}
 <tr><td>B.i</td><td>Élaborer un cahier des charges (design specification) qui énonce les critères de réussite de la conception d'une solution, à partir des données recueillies.</td><td>écrire l'expression du besoin, le diagramme des interacteurs et le tableau des contraintes (4 lignes).</td></tr>
 <tr><td>B.ii</td><td>Présenter une gamme d'idées de conception réalisables, qui peuvent être correctement interprétées par d'autres.</td><td>présenter au moins 2 idées : une stratégie testée dans le simulateur et un instrument en croquis annoté.</td></tr>
 <tr><td>B.iii</td><td>Présenter la conception choisie et exposer les raisons de sa sélection.</td><td>choisir une stratégie et un instrument, et dire pourquoi avec mon tableau des contraintes.</td></tr>
-<tr><td>B.iv</td><td>Élaborer des dessins ou diagrammes de planification précis et exposer les exigences pour la création de la solution choisie.</td><td>dessiner l'instrument coté en mm et lister ce qu'il faut pour le fabriquer.</td></tr>
-<tr><td>C.i</td><td>Construire un plan logique, qui expose l'utilisation efficace du temps et des ressources, suffisant pour que des pairs puissent le suivre pour créer la solution.</td><td>écrire le plan de réalisation de l'écurie : tâches, ordre, qui, combien de temps, avec quoi.</td></tr>
+<tr><td>B.iv</td><td>Élaborer des dessins ou diagrammes de planification précis et exposer les exigences pour la création de la solution choisie.</td><td>dessiner l'organigramme de création (services, tâches, liens), puis l'instrument coté en mm avec ce qu'il faut pour le fabriquer.</td></tr>
+<tr><td>C.i</td><td>Construire un plan logique, qui expose l'utilisation efficace du temps et des ressources, suffisant pour que des pairs puissent le suivre pour créer la solution.</td><td>écrire le plan d'action de l'écurie : reprendre mes services et mes tâches, puis ajouter qui, combien de temps et avec quoi.</td></tr>
 <tr><td>C.ii</td><td>Faire preuve d'excellentes compétences techniques lors de la création de la solution.</td><td>imprimer et monter l'instrument, mettre au point le programme sur le vrai robot.</td></tr>
 <tr><td>C.iii</td><td>Suivre le plan pour créer la solution, qui fonctionne comme prévu.</td><td>suivre le plan et arriver au tournoi avec un robot équipé qui marche.</td></tr>
 <tr><td>C.iv</td><td>Expliquer les changements apportés à la conception choisie et au plan pendant la création de la solution.</td><td>expliquer ce qui a changé depuis le B, et pourquoi.</td></tr>
