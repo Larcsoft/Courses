@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De la recherche au projet : écrire l'énoncé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3F6F2;--ink:#14211E;--muted:#52625C;--line:#D3DCD5;--pcb:#0E4A42;--pcb-2:#0B3B35;--pcb-ink:#E8F2EC;--silk:#BFD9CF;
+--copper:#B5652A;--copper-soft:#F7E9DB;--copper-ink:#7A3F12;--crit-a:#9ab7dd;
+--f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;--f-mono:"JetBrains Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html{background:var(--paper);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance}
+p{margin:0 0 .8em}
+.board{background:var(--pcb);color:var(--pcb-ink);padding:0 16px;position:relative;overflow:hidden}
+.board::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+ background-image:linear-gradient(90deg,transparent 0 46%,var(--silk) 46% 48%,transparent 48%),linear-gradient(0deg,transparent 0 46%,var(--silk) 46% 48%,transparent 48%);
+ background-size:140px 90px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.board-in{max-width:1080px;margin:0 auto;padding:22px 0 28px;position:relative}
+.pins{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pins i{width:11px;height:11px;background:var(--pcb-2);border:2px solid var(--silk);border-radius:2px;display:block}
+.pins i:nth-child(3n){background:var(--copper)}
+.label{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--silk);margin:0 0 8px}
+.board h1{color:#fff;font-weight:800;letter-spacing:-.02em;font-size:clamp(1.7rem,3.6vw,2.6rem);margin:0 0 10px;max-width:22ch}
+.board .desc{color:var(--silk);max-width:62ch;margin:0}
+.badge{display:inline-block;font-family:var(--f-mono);font-size:.74rem;background:var(--crit-a);color:#14211E;border-radius:4px;padding:1px 8px;margin-right:6px;font-weight:700}
+.page{max-width:1080px;margin:0 auto;padding:8px 16px 48px;display:grid;grid-template-columns:230px 1fr;gap:28px}
+nav.rail{position:sticky;top:16px;align-self:start;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:.92rem}
+nav.rail p{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+nav.rail ol{margin:0;padding-left:1.2em}
+nav.rail li{margin:4px 0}
+nav.rail a{color:var(--ink);text-decoration:none}
+nav.rail a:hover{color:var(--copper)}
+main{min-width:0}
+main>section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin:22px 0 0}
+main>section>h2{font-size:1.5rem;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+main>section>h2 .num{color:var(--copper);margin-right:.35em}
+h3{font-size:1.15rem;margin:26px 0 10px;color:var(--pcb)}
+a{color:var(--copper)}
+.encadre{border-left:5px solid;border-radius:8px;padding:12px 16px 4px;margin:12px 0 14px}
+.encadre .etiquette{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 6px}
+.encadre ul,.encadre ol{margin:0 0 .8em;padding-left:1.3em}
+.encadre.principe{background:#EAF1FA;border-color:#3E6FA8}.encadre.principe .etiquette{color:#3E6FA8}
+.encadre.questions{background:#E3F3E8;border-color:#1E7F46}.encadre.questions .etiquette{color:#1E7F46}
+.encadre.produit{background:#F7E9DB;border-color:#B5652A}.encadre.produit .etiquette{color:#B5652A}
+.encadre.erreur{background:#FBE7E5;border-color:#B83A33}.encadre.erreur .etiquette{color:#B83A33}
+.encadre.ab{background:#F1EBF8;border-color:#6B4FA0}.encadre.ab .etiquette{color:#6B4FA0}
+.encadre.fictif{background:#FBF0DC;border-color:#9A6514}.encadre.fictif .etiquette{color:#9A6514}
+.encadre.retenir{background:#F7E9DB;border-color:#B5652A}.encadre.retenir .etiquette{color:#B5652A}
+.encadre.exemple{background:#FBF0DC;border-color:#9A6514}.encadre.exemple .etiquette{color:#9A6514}
+.encadre.commentaire{background:#EEF3F0;border-color:#0E4A42}.encadre.commentaire .etiquette{color:#0E4A42}
+
+.tab{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.45;table-layout:fixed;min-width:640px}
+th{background:var(--pcb);color:var(--pcb-ink);text-align:left;font-family:var(--f-display);font-weight:600;padding:8px 10px;vertical-align:bottom}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:#F8FAF8}
+td.centre{text-align:center}
+.prio{display:inline-block;min-width:1.8em;border-radius:4px;font-weight:700;font-family:var(--f-mono)}
+.prio.p1{background:var(--copper);color:#fff}.prio.p2{background:var(--copper-soft);color:var(--copper-ink)}.prio.p3{background:#E8EDEA;color:var(--muted)}
+.ok{color:#1E7F46;font-weight:700}.non{color:#B83A33;font-weight:700}
+.case{display:inline-block;width:18px;height:18px;border:2px solid var(--muted);border-radius:3px}
+.fictif{display:inline-block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;background:#FBF0DC;color:#9A6514;border:1px solid #E5C78F;border-radius:4px;padding:1px 7px;vertical-align:middle;margin-left:6px}
+.schema{margin:14px 0 20px;display:flex;flex-direction:column;align-items:center}
+.sc-ext{background:#fff;border:2px solid var(--pcb);border-radius:22px;padding:7px 18px;text-align:center;max-width:560px;font-size:.92rem}
+.sc-ext .t,.sc-bloc .t{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--pcb)}
+.sc-fl{color:var(--copper);font-size:1.05rem;line-height:1;padding:6px 0;text-align:center}
+.sc-liaison{font-family:var(--f-mono);font-size:.78rem;color:var(--copper-ink);background:var(--copper-soft);border-radius:4px;padding:5px 10px;margin:6px 0}
+.sc-boitier{width:100%;border:2px dashed var(--copper);border-radius:12px;padding:10px 12px 12px;background:#FCFAF7}
+.sc-titre{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--copper-ink);margin:0 0 8px}
+.sc-ligne{display:flex;align-items:stretch;gap:6px}
+.sc-ar{align-self:center;color:var(--muted);font-size:.8rem}
+.sc-bloc{flex:1 1 0;border-radius:8px;padding:8px 10px;font-size:.88rem;line-height:1.4;border-top:4px solid}
+.sc-bloc.entree{background:#EAF1FA;border-color:#3E6FA8}.sc-bloc.entree .t{color:#3E6FA8}
+.sc-bloc.traitement{background:#E3F3E8;border-color:#1E7F46}.sc-bloc.traitement .t{color:#1E7F46}
+.sc-bloc.sortie{background:#F7E9DB;border-color:#B5652A}.sc-bloc.sortie .t{color:#B5652A}
+.sc-bloc.alim{background:#FBF0DC;border-color:#9A6514}.sc-bloc.alim .t{color:#9A6514}
+.sc-alim{margin-top:8px}
+@media (max-width:640px){.sc-ligne{flex-direction:column}.sc-ar{transform:rotate(90deg)}}
+footer{color:var(--muted);font-size:.85rem;margin-top:26px}
+@media (max-width:860px){.page{grid-template-columns:1fr}nav.rail{position:static}}
+@media print{
+ body{font-size:11pt;background:#fff}.board{background:none;color:#000}.board::before,.pins,nav.rail{display:none}
+ .board h1,.board .desc,.label{color:#000}.page{display:block}
+ main>section{border:none;padding:0;break-before:page}main>section:first-child{break-before:auto}
+ .tab{overflow:visible}.schema{break-inside:avoid}.sc-boitier,.sc-bloc,.sc-ext,.sc-liaison{-webkit-print-color-adjust:exact;print-color-adjust:exact}table{min-width:0}tr,.encadre{break-inside:avoid}
+ th{background:#0E4A42 !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .encadre,.prio{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<link rel="stylesheet" href="../../../commun/parcours.css">
+<script>try{if(self!==top)document.documentElement.classList.add("integre")}catch(e){document.documentElement.classList.add("integre")}</script>
+<style>.board nav.fil{margin-bottom:14px}</style>
+<link rel="stylesheet" href="../../../commun/serein.css"><!-- style commun : en dernier -->
+<style>.prod th a{color:#fff}section h2 .num{display:none}.rail ol{list-style:none;padding-left:0}.prod td:first-child{font-weight:700}.prod td,.prod th{font-size:.88rem}
+.trous td:last-child{height:92px}.trous td{vertical-align:top}.trous td span{display:block;font-weight:400;color:#5C6B66;font-size:.86rem}
+@media screen and (max-width:760px){.prod table{min-width:720px}}
+@media print{.trous td,.trous th,.prod td,.prod th{background:#fff!important;color:#000!important;border:1px solid #000!important}.trous td span{color:#000}.trous tr,.prod tr{break-inside:avoid}}</style><style>.encadre.fictif{display:block;font-family:var(--f-body);font-size:inherit;letter-spacing:normal;text-transform:none;color:var(--ink);border:0;border-left:5px solid #9A6514;padding:12px 16px 4px;margin:12px 0 14px}@media print{nav.fil{display:none}}</style></head><body>
+<header class="board"><div class="board-in"><nav class="fil" aria-label="Parcours du cours">
+      <ol class="parcours">
+        <li><a class="som" href="index.html">Sommaire</a></li>
+        <li><a href="Preparer-ton-atelier.html"><b>1</b><span class="t">Prépare ton atelier</span></a></li>
+        <li><a href="Atelier-Arduino-ESP32.html"><b>2</b><span class="t">Atelier Arduino &amp; ESP32</span></a></li>
+        <li><a href="Apprivoiser-un-composant.html"><b>3</b><span class="t">Apprivoiser un composant</span></a></li>
+        <li><a href="Plan-de-recherche.html"><b>4</b><span class="t">Mener sa recherche</span></a></li>
+        <li><a href="Enonce-du-projet.html" aria-current="page"><b>5</b><span class="t">Énoncé du projet</span></a></li>
+        <li><a href="Cahier-des-charges.html"><b>6</b><span class="t">Cahier des charges</span></a></li>
+      </ol>
+    </nav><div class="pins"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="label">Arduino &amp; ESP32 · Méthode</p>
+<h1>De la recherche au projet&nbsp;: écrire l'énoncé</h1><p class="desc">Justifier le besoin, comparer trois produits, dire ce que tu vas créer</p></div></header>
+<div class="page"><nav class="rail"><p>Sommaire</p><ol><li><a href="#but">À quoi sert cette page</a></li><li><a href="#justifier">Étape 1 · Justifier le besoin</a></li><li><a href="#produits">Étape 2 · Comparer des produits qui existent déjà</a></li><li><a href="#enonce">Étape 3 · Écrire l'énoncé du projet</a></li><li><a href="#toi">À toi</a></li><li><a href="#questions">Avant de continuer, demande-toi</a></li></ol></nav>
+<main><section id="but"><h2><span class="num">1.</span>À quoi sert cette page</h2><p>Tu as fini ta <a href="Plan-de-recherche.html">recherche</a>. Avant d'écrire ton cahier des charges, tu dois pouvoir dire <strong>pourquoi</strong> ton projet est utile, <strong>ce qui existe déjà</strong>, et <strong>ce que tu vas créer</strong>. On continue avec Koffi, l'étudiant qui consomme trop d'électricité.</p><figure class="schema" aria-label="Les trois étapes"><div class="sc-ligne" style="width:100%"><div class="sc-bloc entree"><span class="t">Étape 1</span><strong>Justifier</strong> le besoin</div><span class="sc-ar">&#9654;</span><div class="sc-bloc traitement"><span class="t">Étape 2</span><strong>Comparer</strong> des produits qui existent</div><span class="sc-ar">&#9654;</span><div class="sc-bloc sortie"><span class="t">Étape 3</span><strong>Écrire</strong> l'énoncé du projet</div></div></figure></section>
+<section id="justifier"><h2><span class="num">2.</span>Étape 1 · Justifier le besoin</h2><p><strong>Expliquer</strong>, c'est dire quel est le problème et d'où il vient. <strong>Justifier</strong>, c'est prouver qu'il vaut la peine d'être résolu. Mes preuves viennent de ma recherche.</p><div class="tab"><table><colgroup><col style="width:34.0%"><col style="width:66.0%"></colgroup><thead><tr><th>La question</th><th>Pour Koffi</th></tr></thead><tbody><tr><td><strong>Qui</strong> a le problème ?</td><td>Koffi, un étudiant qui paie lui-même l'électricité de sa chambre.</td></tr><tr><td><strong>Quel</strong> est le problème, et <strong>d'où</strong> vient-il ?</td><td>Il sort vite et oublie d'éteindre son climatiseur.</td></tr><tr><td><strong>Quelle preuve</strong> ai-je ?</td><td>Pendant 7 jours, le climatiseur a marché en moyenne 2 heures par jour dans une chambre vide.</td></tr><tr><td><strong>Quelle conséquence</strong> pour lui ?</td><td>54 kWh gaspillés par mois, soit 6 480 FCFA. C'est plus d'un quart de sa facture.</td></tr><tr><td><strong>Pourquoi un système</strong> ?</td><td>Koffi connaît le problème, mais il y pense trop tard. Il lui faut une aide au bon moment.</td></tr></tbody></table></div>
+<aside class="encadre exemple"><p class="etiquette">Ma justification</p><p>Koffi oublie souvent son climatiseur quand il sort. Je l'ai vérifié pendant une semaine : l'appareil marche 2 heures par jour pour personne, et cela lui coûte 6 480 FCFA par mois. Pour un étudiant, c'est beaucoup. Il sait qu'il faut éteindre, mais il s'en souvient trop tard. Une aide au moment où il sort réglerait la plus grande partie du gaspillage.</p></aside></section>
+<section id="produits"><h2><span class="num">3.</span>Étape 2 · Comparer des produits qui existent déjà</h2><p>Je choisis trois produits <strong>différents</strong>, qui répondent chacun à une partie du besoin. Je ne cherche pas le meilleur à acheter : je cherche <strong>ce que chacun m'apprend</strong> pour mon projet.</p><div class="tab prod"><table><colgroup><col style="width:18.0%"><col style="width:27.0%"><col style="width:27.0%"><col style="width:28.0%"></colgroup><thead><tr><th></th><th><a href="https://www.pearl.fr/article/NC5561/wattmetre-avec-ecran-pivotant-a-180deg-jusqua-3680-w">Wattmètre Revolt</a></th><th><a href="https://www.leroymerlin.fr/produits/mini-alarme-sans-fil-emission-sonore-105-db-sedea-89126433.html">Mini-alarme de porte Sedea</a></th><th><a href="https://support.sensibo.com/products/air">Contrôleur Sensibo Air</a></th></tr></thead><tbody><tr><td>Ce qu'il fait</td><td>Il se place entre un appareil et sa prise. Il affiche la consommation et le coût.</td><td>Elle sonne quand on ouvre la porte.</td><td>Il remplace la télécommande du climatiseur. On le pilote avec un téléphone.</td></tr><tr><td>Repérer que le climatiseur marche (F1)</td><td><span class="ok">Oui</span>, par la consommation</td><td><span class="non">Non</span>, elle surveille seulement la porte</td><td>En partie : il sait ce qu'il a commandé</td></tr><tr><td>Avertir Koffi quand il sort (F2)</td><td><span class="non">Non</span></td><td><span class="ok">Oui</span>, mais à chaque ouverture, même si tout est éteint</td><td>Il fait autrement : il peut éteindre au départ, avec un abonnement payant</td></tr><tr><td>Indiquer ce que ça lui a coûté (F3)</td><td><span class="ok">Oui</span>, après avoir réglé le prix du kWh</td><td><span class="non">Non</span></td><td>Je n'ai pas trouvé cette information</td></tr><tr><td>Ergonomie</td><td>Écran de 5 cm qui pivote. Il faut aller le lire sur la prise.</td><td>105 dB : impossible à manquer, mais trop fort dans une chambre.</td><td>Très petit (6,5 × 6,5 × 1,7 cm). Il se colle au mur, mais son câble ne mesure que 1 m.</td></tr><tr><td>Énergie et sécurité</td><td>Il est branché sur le secteur, jusqu'à 3 680 W.</td><td>Elle marche sur piles. Aucun contact avec le secteur.</td><td>Adaptateur 5 V. Il commande le climatiseur sans fil, sans toucher au secteur.</td></tr><tr><td>Prix</td><td>12,95 €, environ 8 500 FCFA</td><td>24,90 €, environ 16 300 FCFA</td><td>89 €, environ 58 400 FCFA, selon <a href="https://www.ladomotiquepourtous.com/test-du-sensibo-air-controleur-intelligent-pour-climatiseur">un test du produit</a></td></tr><tr><td>Limite pour Koffi</td><td>La prise de son climatiseur est en hauteur : il ne verrait pas l'écran.</td><td>Il finirait par ne plus écouter l'alarme.</td><td>Trop cher pour un étudiant, et il faut du wifi.</td></tr><tr><td><strong>Ce que j'en retiens</strong></td><td>Montrer le coût <strong>en FCFA</strong>, à un endroit que Koffi voit.</td><td>Surveiller la <strong>porte</strong> est une bonne idée, mais il faut avertir <strong>seulement si le climatiseur marche</strong>.</td><td>Un <strong>petit</strong> boîtier qui se <strong>colle</strong>, et qui n'a pas besoin d'abonnement.</td></tr></tbody></table></div>
+<p><strong>Ma conclusion</strong> : chaque produit répond à une partie du besoin, mais aucun ne fait les trois fonctions à un prix qui convient à Koffi. Mon projet a donc sa place.</p><aside class="encadre commentaire"><p class="etiquette">Ce que l'analyse change</p><p>J'avais écarté « éteindre le climatiseur à sa place » à cause du danger du 220 V. Le troisième produit y arrive sans toucher au secteur, avec le signal de la télécommande. J'en reparle à Koffi : il préfère être averti et éteindre lui-même. Je garde donc mes trois fonctions, et je note cette idée pour une amélioration future.</p></aside></section>
+<section id="enonce"><h2><span class="num">4.</span>Étape 3 · Écrire l'énoncé du projet</h2><p>L'énoncé du projet résume ce que j'ai appris et dit ce que je vais créer. Il est <strong>court</strong>, et je l'écris <strong>avec mes propres mots</strong> : je ne copie pas mes sources. Je ne garde que ce qui a servi à décider.</p><aside class="encadre exemple"><p class="etiquette">Mon énoncé de projet</p><p><strong>Pour qui et pourquoi.</strong> Koffi, étudiant, oublie son climatiseur quand il sort. Il perd ainsi 6 480 FCFA par mois.</p><p><strong>Ce que ma recherche m'a appris.</strong> On sait que le climatiseur marche quand l'air qui en sort est nettement plus froid que celui de la chambre. Koffi part quelques secondes après avoir ouvert la porte, souvent les mains prises : il faut donc l'avertir très vite, sans qu'il ait à chercher le boîtier. Il veut connaître ce qu'il a dépensé, chaque soir. Le système doit rester loin du secteur et de l'eau.</p><p><strong>Ce que les produits m'ont appris.</strong> Une alarme qui sonne à chaque sortie finit par être ignorée. Un coût se comprend mieux en FCFA qu'en kWh. Un petit boîtier qui se colle suffit.</p><p><strong>Ce que je vais créer.</strong> Un petit système Arduino ou ESP32, placé près de la porte. Il repère que le climatiseur marche, avertit Koffi au moment où il sort, et lui indique chaque soir ce que le climatiseur lui a coûté.</p></aside><aside class="encadre retenir"><p class="etiquette">À remarquer</p><ul><li>Chaque phrase vient d'une recherche ou d'un produit analysé.</li><li>Aucun composant n'est nommé : ils viendront avec les idées de conception.</li><li>Les valeurs exactes à respecter viendront dans le cahier des charges.</li></ul></aside></section>
+<section id="toi"><h2><span class="num">5.</span>À toi</h2><p>Fais la même chose pour <strong>ton propre client</strong>.</p><div class="tab trous"><table><colgroup><col style="width:42.0%"><col style="width:58.0%"></colgroup><thead><tr><th>Ce que je dois écrire</th><th>Mon projet</th></tr></thead><tbody><tr><td><strong>Je justifie le besoin</strong><span>Qui ? Quel problème ? Quelle preuve ? Quelle conséquence ?</span></td><td></td></tr><tr><td><strong>Produit 1</strong><span>Ce qu'il fait, ses points forts, ses limites, ce que j'en retiens</span></td><td></td></tr><tr><td><strong>Produit 2</strong><span>Ce qu'il fait, ses points forts, ses limites, ce que j'en retiens</span></td><td></td></tr><tr><td><strong>Produit 3</strong><span>Ce qu'il fait, ses points forts, ses limites, ce que j'en retiens</span></td><td></td></tr><tr><td><strong>Ce que ma recherche m'a appris</strong><span>Seulement ce qui m'aide à décider, avec mes mots</span></td><td></td></tr><tr><td><strong>Ce que je vais créer</strong><span>« Je vais créer… pour… qui… » avec mes trois fonctions au maximum</span></td><td></td></tr></tbody></table></div>
+</section>
+<section id="questions"><h2><span class="num">6.</span>Avant de continuer, demande-toi</h2><ul><li>Est-ce que je prouve le besoin avec des faits de ma recherche ?</li><li>Est-ce que j'ai analysé trois produits vraiment différents ?</li><li>Est-ce que je dis ce que chaque produit m'apprend pour mon projet ?</li><li>Est-ce que mon énoncé est écrit avec mes propres mots ?</li><li>Est-ce que quelqu'un qui ne connaît pas mon projet comprend ce que je vais créer, et pour qui ?</li></ul><p><strong>Ensuite</strong> : transforme cet énoncé en critères de réussite dans ton <a href="Cahier-des-charges.html">cahier des charges</a>.</p></section>
+<footer>Koffi et ses chiffres sont inventés. Les trois produits existent ; leurs prix sont ceux des sites français cités, sans la livraison, et peuvent changer.</footer></main></div>
+</body></html>
