@@ -38,7 +38,7 @@ PLAN = [
  ("3", "Alerte", "Sonner au bon moment", "4", "Élève A", "mesure.ino, porte.ino", "Le buzzer sonne seulement si le climatiseur marche."),
  ("3", "Coût", "Compter le temps de marche", "4", "Élèves B et C", "mesure.ino, chronomètre", "La durée est la même que celle du chronomètre."),
  ("3", "Coût", "Calculer le coût du jour", "4", "Élèves B et C", "affichage.ino, calculatrice", "Le coût affiché est égal au calcul fait à la main."),
- ("4", "Assemblage du prototype", "Réunir les fichiers et les composants", "5", "Élèves A et B", "Carte no 1, tous les composants", "Le programme complet se téléverse sans erreur."),
+ ("4", "Assemblage du prototype", "Réunir les fichiers et les composants", "5", "Élèves A et B", "Carte no 1, tous les composants", "Le programme a un seul setup() et un seul loop(), et il se téléverse sans erreur."),
  ("4", "Assemblage du prototype", "Tester chaque fonction", "6", "Toute l’équipe", "Cahier des charges", "F1, F2 et F3 ont chacune un résultat noté."),
  ("4", "Assemblage du prototype", "Corriger", "6", "Toute l’équipe", "Liste des erreurs", "Chaque fonction ratée est testée de nouveau."),
  ("5", "Assemblage final", "Installer le prototype dans le boîtier", "7", "Élèves C et D", "Boîtier, attaches", "Rien ne bouge quand on secoue doucement le boîtier."),
@@ -99,6 +99,14 @@ CROQUIS = ('<div class="orga-cadre"><svg class="orga" viewBox="0 0 760 330" styl
  + pastille(1, 180, 146) + pastille(2, 660, 50) + pastille(3, 435, 152) + pastille(4, 540, 253)
  + '<text x="380" y="48" text-anchor="middle" font-size="15" fill="#0E1A33">câble fixé en haut du mur</text><text x="300" y="322" text-anchor="middle" font-size="15" fill="#0E1A33">3 m entre le climatiseur et la porte : aucun câble ne traverse le passage</text></svg></div>')
 
+LOOP = '''<pre style="overflow-x:auto;background:#EEF3F0;border-left:5px solid #0E4A42;padding:12px 16px;margin:0 0 14px;font:.9rem/1.6 var(--f-mono)">void loop() {
+  mesurerClimatiseur();   // mesure.ino
+  surveillerPorte();      // porte.ino
+  alerter();              // alerte.ino
+  calculerCout();         // cout.ino
+  afficher();             // affichage.ino
+}</pre>'''
+
 ORGA = '<div class="orga-ex"><script type="application/json">' + json.dumps(SERVICES, ensure_ascii=False) + "</script></div>"
 
 page("Organigramme-de-creation.html", "Organigramme de création : découper le travail", "La suite de l'exemple de Koffi", [
@@ -131,7 +139,15 @@ page("Organigramme-de-creation.html", "Organigramme de création : découper le 
     ("Contact magnétique", "3 et GND", "Entrée : porte ouverte ou fermée"),
     ("Buzzer", "8 et GND", "Sortie : le son"),
     ("Écran à deux lignes (I2C)", "A4 (SDA) et A5 (SCL), 5 V et GND", "Sortie : l'état et le coût")])
-  + "<h3>L'algorithme de l'alerte</h3><p>À chaque ouverture de la porte :</p><ol><li>Le climatiseur marche-t-il ?</li><li>Si oui, le buzzer sonne et l'écran affiche « Clim allumée ».</li><li>Si non, le système ne fait rien.</li></ol>"),
+  + "<h3>L'algorithme de l'alerte</h3><p>À chaque ouverture de la porte :</p><ol><li>Le climatiseur marche-t-il ?</li><li>Si oui, le buzzer sonne et l'écran affiche « Clim allumée ».</li><li>Si non, le système ne fait rien.</li></ol>"
+  + "<h3>Le détail du service 8 : réunir les fichiers</h3>"
+    "<p>Tous les fichiers sont dans le même dossier, <code>alerte-clim</code>. Le logiciel Arduino les réunit lui-même quand il compile : tu n'as rien à copier.</p>"
+  + tab([("Fichier", 34), ("Ce qu'il contient", 66)], [
+    ("<code>alerte-clim.ino</code>", "Le fichier principal : <code>#include \"reglages.h\"</code> en haut, puis le <strong>seul</strong> <code>setup()</code> et le <strong>seul</strong> <code>loop()</code> du projet."),
+    ("<code>reglages.h</code>", "Les réglages et les variables que plusieurs fichiers utilisent."),
+    ("Les cinq autres fichiers <code>.ino</code>", "Seulement des fonctions. Le <code>loop()</code> les appelle dans l'ordre.")], 480)
+  + "<p>Le <code>loop()</code> du fichier principal reste donc très court :</p>" + LOOP
+  + encadre("retenir", "Deux pièges à l'assemblage", "<ul><li><strong>Deux <code>loop()</code>.</strong> Quand tu testes un composant seul, ton programme a son propre <code>setup()</code> et son propre <code>loop()</code>. À l'assemblage, garde les fonctions et déplace le contenu du <code>setup()</code> dans le fichier principal. Sinon, le logiciel affiche une erreur.</li><li><strong>Un long <code>delay()</code>.</strong> Pendant cette attente, le système ne voit pas la porte s'ouvrir.</li></ul>")),
  ("toi", "À toi : ton organigramme",
   "<p>Remplis les <strong>cinq colonnes</strong>. Ton organigramme se dessine sous le tableau.</p>" + '<div class="orga-moi" data-cle="arduino-esp32"></div>'),
  ("questions", "Avant de continuer, demande-toi",
