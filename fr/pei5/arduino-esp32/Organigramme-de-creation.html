@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Organigramme de création : découper le travail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3F6F2;--ink:#14211E;--muted:#52625C;--line:#D3DCD5;--pcb:#0E4A42;--pcb-2:#0B3B35;--pcb-ink:#E8F2EC;--silk:#BFD9CF;
+--copper:#B5652A;--copper-soft:#F7E9DB;--copper-ink:#7A3F12;--crit-a:#9ab7dd;
+--f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;--f-mono:"JetBrains Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html{background:var(--paper);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance}
+p{margin:0 0 .8em}
+.board{background:var(--pcb);color:var(--pcb-ink);padding:0 16px;position:relative;overflow:hidden}
+.board::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+ background-image:linear-gradient(90deg,transparent 0 46%,var(--silk) 46% 48%,transparent 48%),linear-gradient(0deg,transparent 0 46%,var(--silk) 46% 48%,transparent 48%);
+ background-size:140px 90px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.board-in{max-width:1080px;margin:0 auto;padding:22px 0 28px;position:relative}
+.pins{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pins i{width:11px;height:11px;background:var(--pcb-2);border:2px solid var(--silk);border-radius:2px;display:block}
+.pins i:nth-child(3n){background:var(--copper)}
+.label{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--silk);margin:0 0 8px}
+.board h1{color:#fff;font-weight:800;letter-spacing:-.02em;font-size:clamp(1.7rem,3.6vw,2.6rem);margin:0 0 10px;max-width:22ch}
+.board .desc{color:var(--silk);max-width:62ch;margin:0}
+.badge{display:inline-block;font-family:var(--f-mono);font-size:.74rem;background:var(--crit-a);color:#14211E;border-radius:4px;padding:1px 8px;margin-right:6px;font-weight:700}
+.page{max-width:1080px;margin:0 auto;padding:8px 16px 48px;display:grid;grid-template-columns:230px 1fr;gap:28px}
+nav.rail{position:sticky;top:16px;align-self:start;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:.92rem}
+nav.rail p{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+nav.rail ol{margin:0;padding-left:1.2em}
+nav.rail li{margin:4px 0}
+nav.rail a{color:var(--ink);text-decoration:none}
+nav.rail a:hover{color:var(--copper)}
+main{min-width:0}
+main>section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin:22px 0 0}
+main>section>h2{font-size:1.5rem;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+main>section>h2 .num{color:var(--copper);margin-right:.35em}
+h3{font-size:1.15rem;margin:26px 0 10px;color:var(--pcb)}
+a{color:var(--copper)}
+.encadre{border-left:5px solid;border-radius:8px;padding:12px 16px 4px;margin:12px 0 14px}
+.encadre .etiquette{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 6px}
+.encadre ul,.encadre ol{margin:0 0 .8em;padding-left:1.3em}
+.encadre.principe{background:#EAF1FA;border-color:#3E6FA8}.encadre.principe .etiquette{color:#3E6FA8}
+.encadre.questions{background:#E3F3E8;border-color:#1E7F46}.encadre.questions .etiquette{color:#1E7F46}
+.encadre.produit{background:#F7E9DB;border-color:#B5652A}.encadre.produit .etiquette{color:#B5652A}
+.encadre.erreur{background:#FBE7E5;border-color:#B83A33}.encadre.erreur .etiquette{color:#B83A33}
+.encadre.ab{background:#F1EBF8;border-color:#6B4FA0}.encadre.ab .etiquette{color:#6B4FA0}
+.encadre.fictif{background:#FBF0DC;border-color:#9A6514}.encadre.fictif .etiquette{color:#9A6514}
+.encadre.retenir{background:#F7E9DB;border-color:#B5652A}.encadre.retenir .etiquette{color:#B5652A}
+.encadre.exemple{background:#FBF0DC;border-color:#9A6514}.encadre.exemple .etiquette{color:#9A6514}
+.encadre.commentaire{background:#EEF3F0;border-color:#0E4A42}.encadre.commentaire .etiquette{color:#0E4A42}
+
+.tab{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.45;table-layout:fixed;min-width:640px}
+th{background:var(--pcb);color:var(--pcb-ink);text-align:left;font-family:var(--f-display);font-weight:600;padding:8px 10px;vertical-align:bottom}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:#F8FAF8}
+td.centre{text-align:center}
+.prio{display:inline-block;min-width:1.8em;border-radius:4px;font-weight:700;font-family:var(--f-mono)}
+.prio.p1{background:var(--copper);color:#fff}.prio.p2{background:var(--copper-soft);color:var(--copper-ink)}.prio.p3{background:#E8EDEA;color:var(--muted)}
+.ok{color:#1E7F46;font-weight:700}.non{color:#B83A33;font-weight:700}
+.case{display:inline-block;width:18px;height:18px;border:2px solid var(--muted);border-radius:3px}
+.fictif{display:inline-block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;background:#FBF0DC;color:#9A6514;border:1px solid #E5C78F;border-radius:4px;padding:1px 7px;vertical-align:middle;margin-left:6px}
+.schema{margin:14px 0 20px;display:flex;flex-direction:column;align-items:center}
+.sc-ext{background:#fff;border:2px solid var(--pcb);border-radius:22px;padding:7px 18px;text-align:center;max-width:560px;font-size:.92rem}
+.sc-ext .t,.sc-bloc .t{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--pcb)}
+.sc-fl{color:var(--copper);font-size:1.05rem;line-height:1;padding:6px 0;text-align:center}
+.sc-liaison{font-family:var(--f-mono);font-size:.78rem;color:var(--copper-ink);background:var(--copper-soft);border-radius:4px;padding:5px 10px;margin:6px 0}
+.sc-boitier{width:100%;border:2px dashed var(--copper);border-radius:12px;padding:10px 12px 12px;background:#FCFAF7}
+.sc-titre{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--copper-ink);margin:0 0 8px}
+.sc-ligne{display:flex;align-items:stretch;gap:6px}
+.sc-ar{align-self:center;color:var(--muted);font-size:.8rem}
+.sc-bloc{flex:1 1 0;border-radius:8px;padding:8px 10px;font-size:.88rem;line-height:1.4;border-top:4px solid}
+.sc-bloc.entree{background:#EAF1FA;border-color:#3E6FA8}.sc-bloc.entree .t{color:#3E6FA8}
+.sc-bloc.traitement{background:#E3F3E8;border-color:#1E7F46}.sc-bloc.traitement .t{color:#1E7F46}
+.sc-bloc.sortie{background:#F7E9DB;border-color:#B5652A}.sc-bloc.sortie .t{color:#B5652A}
+.sc-bloc.alim{background:#FBF0DC;border-color:#9A6514}.sc-bloc.alim .t{color:#9A6514}
+.sc-alim{margin-top:8px}
+@media (max-width:640px){.sc-ligne{flex-direction:column}.sc-ar{transform:rotate(90deg)}}
+footer{color:var(--muted);font-size:.85rem;margin-top:26px}
+@media (max-width:860px){.page{grid-template-columns:1fr}nav.rail{position:static}}
+@media print{
+ body{font-size:11pt;background:#fff}.board{background:none;color:#000}.board::before,.pins,nav.rail{display:none}
+ .board h1,.board .desc,.label{color:#000}.page{display:block}
+ main>section{border:none;padding:0;break-before:page}main>section:first-child{break-before:auto}
+ .tab{overflow:visible}.schema{break-inside:avoid}.sc-boitier,.sc-bloc,.sc-ext,.sc-liaison{-webkit-print-color-adjust:exact;print-color-adjust:exact}table{min-width:0}tr,.encadre{break-inside:avoid}
+ th{background:#0E4A42 !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .encadre,.prio{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<link rel="stylesheet" href="../../../commun/parcours.css">
+<link rel="stylesheet" href="../../../commun/organigramme.css">
+<script>try{if(self!==top)document.documentElement.classList.add("integre")}catch(e){document.documentElement.classList.add("integre")}</script>
+<style>.board nav.fil{margin-bottom:14px}</style>
+<link rel="stylesheet" href="../../../commun/serein.css"><!-- style commun : en dernier -->
+<style>.prio{min-width:1.8em;text-align:center}.prio.p3{background:#fff;color:#8A4B1E;box-shadow:inset 0 0 0 1px #C9A48A}tr.etape td{background:#E3ECE7!important;font-weight:700;color:var(--pcb)}</style><style>
+.plan td,.plan th{font-size:.84rem;padding:7px 8px}.plan th{hyphens:manual}.codes{columns:2;column-gap:28px}.codes li{break-inside:avoid}
+.vide tbody tr:not(.etape) td{height:62px;vertical-align:top}
+.entete{display:grid;grid-template-columns:1fr 2fr;gap:18px;margin:14px 0}.entete span{border-bottom:1px solid #14211E;padding-bottom:4px}
+.impr{font:inherit;font-weight:700;background:var(--pcb);color:#fff;border:0;border-radius:6px;padding:9px 16px;cursor:pointer}
+@media screen and (max-width:760px){.codes{columns:1}.plan table{min-width:760px}.entete{grid-template-columns:1fr}}
+@page tableau{size:A4 landscape;margin:10mm}
+@media print{
+ .sans-impr{display:none}
+ #toi{page:tableau;break-before:page}
+ #toi .tab,#toi table{overflow:visible;width:100%;min-width:0}
+ #toi th,#toi td{background:#fff!important;color:#000!important;border:1px solid #000!important}
+ #toi tr{break-inside:avoid} #toi .codes{margin:4px 0 8px;font-size:9.5pt} #toi td,#toi th{font-size:9.5pt;padding:3px 6px}
+ .vide tbody tr:not(.etape) td{height:11.5mm}
+ body.seul .board,body.seul .rail,body.seul footer,body.seul main>section:not(#toi),body.seul #toi>h2+p{display:none!important}
+ html:has(body.seul),body.seul{background:#fff!important}
+ body.seul #toi{break-before:auto;border:0;padding:0;margin:0}
+ body.seul .page{display:block;padding:0;margin:0;max-width:none}
+}</style><style>.encadre.fictif{display:block;font-family:var(--f-body);font-size:inherit;letter-spacing:normal;text-transform:none;color:var(--ink);border:0;border-left:5px solid #9A6514;padding:12px 16px 4px;margin:12px 0 14px}@media print{nav.fil{display:none}}</style></head><body>
+<header class="board"><div class="board-in"><nav class="fil" aria-label="Parcours du cours">
+      <ol class="parcours">
+        <li><a class="som" href="index.html">Sommaire</a></li>
+        <li><a href="Preparer-ton-atelier.html"><b>1</b><span class="t">Prépare ton atelier</span></a></li>
+        <li><a href="Atelier-Arduino-ESP32.html"><b>2</b><span class="t">Atelier Arduino &amp; ESP32</span></a></li>
+        <li><a href="Apprivoiser-un-composant.html"><b>3</b><span class="t">Apprivoiser un composant</span></a></li>
+        <li><a href="Plan-de-recherche.html"><b>4</b><span class="t">Mener sa recherche</span></a></li>
+        <li><a href="Enonce-du-projet.html"><b>5</b><span class="t">Énoncé du projet</span></a></li>
+        <li><a href="Cahier-des-charges.html"><b>6</b><span class="t">Cahier des charges</span></a></li>
+        <li><a href="Organigramme-de-creation.html" aria-current="page"><b>7</b><span class="t">Organigramme de création</span></a></li>
+        <li><a href="Plan-d-action.html"><b>8</b><span class="t">Plan d'action</span></a></li>
+      </ol>
+    </nav><div class="pins"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="label">Arduino &amp; ESP32 · Méthode</p>
+<h1>Organigramme de création&nbsp;: découper le travail</h1><p class="desc">La suite de l'exemple de Koffi</p></div></header>
+<div class="page"><nav class="rail"><p>Sommaire</p><ol><li><a href="#concept">Avant de découper : la conception choisie</a></li><li><a href="#service">Un service, qu'est-ce que c'est ?</a></li><li><a href="#exemple">L'organigramme de création de Koffi</a></li><li><a href="#plans">Les plans de tes services</a></li><li><a href="#toi">À toi : ton organigramme</a></li><li><a href="#questions">Avant de continuer, demande-toi</a></li></ol></nav>
+<main><section id="concept"><h2><span class="num">1.</span>Avant de découper : la conception choisie</h2><p>Tu as dessiné plusieurs idées. Tu as gardé celle qui respecte le mieux ton <a href="Cahier-des-charges.html">cahier des charges</a>. Présente-la avec un croquis annoté : ses parties, leur nom et leur rôle.</p><h3>La conception choisie pour Koffi</h3><div class="orga-cadre"><svg class="orga" viewBox="0 0 760 330" style="min-width:600px;max-width:760px" role="img" aria-label="Croquis du mur : la sonde est à la sortie d’air du climatiseur, son câble suit le haut du mur jusqu’au boîtier, posé entre le climatiseur et la porte. Le contact est en haut de la porte. Le chargeur est branché sur la prise, sous le boîtier."><rect x="1" y="1" width="758" height="298" fill="#F4F9FC" stroke="#0E1A33"/><path d="M0 299H760" stroke="#0E1A33" stroke-width="3"/><rect x="40" y="50" width="190" height="62" fill="#fff" stroke="#0E1A33" stroke-width="2"/><path d="M54 98H216" stroke="#0E1A33" stroke-width="3"/><text x="135" y="80" text-anchor="middle" font-size="16" fill="#0E1A33">Climatiseur</text><rect x="600" y="70" width="110" height="229" fill="#fff" stroke="#0E1A33" stroke-width="2"/><circle cx="616" cy="190" r="5" fill="#0E1A33"/><text x="655" y="190" text-anchor="middle" font-size="16" fill="#0E1A33">Porte</text><path d="M180 112V126H262V26H500V120" fill="none" stroke="#1479AD" stroke-width="4"/><rect x="174" y="102" width="12" height="22" fill="#1479AD"/><path d="M545 135H575V60H628V70" fill="none" stroke="#1479AD" stroke-width="4"/><rect x="618" y="60" width="22" height="11" fill="#1479AD"/><rect x="455" y="120" width="90" height="66" fill="#25AAE2" stroke="#0E1A33" stroke-width="2"/><rect x="467" y="130" width="66" height="24" fill="#fff" stroke="#0E1A33"/><text x="500" y="147" text-anchor="middle" font-size="13" fill="#0E1A33">216 FCFA</text><path d="M500 186V240" stroke="#1479AD" stroke-width="4"/><rect x="484" y="240" width="32" height="26" fill="#fff" stroke="#0E1A33" stroke-width="2"/><circle cx="180" cy="146" r="13" fill="#204394"/><text x="180" y="151" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">1</text><circle cx="660" cy="50" r="13" fill="#204394"/><text x="660" y="55" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">2</text><circle cx="435" cy="152" r="13" fill="#204394"/><text x="435" y="157" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3</text><circle cx="540" cy="253" r="13" fill="#204394"/><text x="540" y="258" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">4</text><text x="380" y="48" text-anchor="middle" font-size="15" fill="#0E1A33">câble fixé en haut du mur</text><text x="300" y="322" text-anchor="middle" font-size="15" fill="#0E1A33">3 m entre le climatiseur et la porte : aucun câble ne traverse le passage</text></svg></div><div class="tab"><table style="min-width:520px"><colgroup><col style="width:7%"><col style="width:33%"><col style="width:60%"></colgroup><thead><tr><th>No</th><th>Partie</th><th>Son rôle</th></tr></thead><tbody><tr><td>1</td><td><strong>Sonde de température</strong> étanche</td><td>Repérer que le climatiseur marche (F1).</td></tr><tr><td>2</td><td><strong>Contact magnétique</strong></td><td>Repérer que la porte s'ouvre (F2).</td></tr><tr><td>3</td><td><strong>Boîtier</strong> : carte Arduino Uno, écran et buzzer</td><td>Avertir Koffi (F2) et afficher le coût du jour (F3).</td></tr><tr><td>4</td><td><strong>Chargeur 5 V</strong></td><td>Alimenter le système 7 jours de suite, sans toucher au climatiseur.</td></tr></tbody></table></div><p>Le programme est dans un dossier <code>alerte-clim</code>. Il est coupé en plusieurs fichiers, un par rôle : <code>reglages.h</code>, <code>mesure.ino</code>, <code>porte.ino</code>, <code>affichage.ino</code>, <code>alerte.ino</code>, <code>cout.ino</code>. Le fichier principal, <code>alerte-clim.ino</code>, les fait travailler ensemble.</p><aside class="encadre commentaire"><p class="etiquette">Pourquoi cette idée</p><ul><li>Le son s'entend même quand Koffi a les mains prises et ne regarde pas l'écran.</li><li>La sonde touche seulement l'air qui sort : rien n'est relié au climatiseur ni au secteur.</li><li>Le boîtier est du même côté que la prise, et le câble de la sonde suit le haut du mur.</li></ul></aside></section>
+<section id="service"><h2><span class="num">2.</span>Un service, qu'est-ce que c'est ?</h2><p>Un système comme celui de Koffi se découpe comme le travail d'une équipe. Chaque partie s'appelle un <strong>système</strong>, ou un <strong>service</strong> : la mesure, la porte, l'affichage, le boîtier… Un service fait ses tâches dans l'ordre, puis <strong>donne</strong> son résultat aux autres.</p><aside class="encadre retenir"><p class="etiquette">La question à se poser</p><p>« De quels services ai-je besoin <strong>avant</strong> de commencer celui-ci ? »</p><ul><li>S'il attend un autre service, il vient après : ils travaillent <strong>en séquence</strong>.</li><li>Si deux services ne s'attendent pas, ils travaillent <strong>en parallèle</strong>, en même temps.</li></ul></aside><ol><li><strong>Nomme</strong> tes services. Pars des fonctions, puis ajoute le design, le boîtier et l'assemblage.</li><li><strong>Écris</strong> les tâches de chaque service, dans l'ordre. Pour un composant, la première tâche est de <a href="Apprivoiser-un-composant.html">le tester seul</a>.</li><li><strong>Relie</strong> les services avec la question ci-dessus.</li><li><strong>Note</strong> ce que chaque service donne : le nom du fichier ou de la pièce, et ce qu'il représente.</li></ol><p>L'organigramme dit <strong>quoi</strong> faire et dans <strong>quel ordre</strong>. Il ne dit ni combien de temps, ni qui : ce sera le <a href="Plan-d-action.html">plan d'action</a>.</p></section>
+<section id="exemple"><h2><span class="num">3.</span>L'organigramme de création de Koffi</h2><div class="orga-ex"><script type="application/json">[["Design", "Fixer les règles communes ; Placer chaque élément dans la chambre", "", "reglages.h, les règles communes"], ["Porte", "Tester le contact seul ; Repérer chaque ouverture", "1", "porte.ino, le moment où Koffi sort"], ["Mesure du climatiseur", "Tester la sonde seule ; Décider : en marche ou à l’arrêt", "1", "mesure.ino, l’état du climatiseur"], ["Affichage", "Tester l’écran seul ; Organiser ce que l’écran montre", "1", "affichage.ino, ce que Koffi lit"], ["Boîtier", "Dessiner le boîtier ; Fabriquer le boîtier", "1", "Le boîtier, la protection du système"], ["Alerte", "Tester le buzzer seul ; Sonner au bon moment", "2, 3", "alerte.ino, l’avertissement à la sortie"], ["Coût", "Compter le temps de marche ; Calculer le coût du jour", "3, 4", "cout.ino, ce que la journée a coûté"], ["Assemblage du prototype", "Réunir les fichiers et les composants ; Tester chaque fonction ; Corriger", "6, 7", "alerte-clim.ino, un prototype testé"], ["Assemblage final", "Installer le prototype dans le boîtier ; Fixer le système chez Koffi ; Vérifier les critères", "5, 8", "Le système complet"]]</script></div><aside class="encadre commentaire"><p class="etiquette">À remarquer</p><ul><li>Les services 2, 3, 4 et 5 sont <strong>en parallèle</strong> : on peut tester la porte sans attendre la sonde.</li><li>L'alerte attend les services 2 et 3. Pour sonner au bon moment, elle doit savoir si la porte s'ouvre <strong>et</strong> si le climatiseur marche.</li><li>Le boîtier avance seul jusqu'à l'assemblage final : il a seulement besoin des dimensions fixées par le design.</li></ul></aside></section>
+<section id="plans"><h2><span class="num">4.</span>Les plans de tes services</h2><p>L'organigramme montre tout le projet. Certains services ont aussi besoin d'un <strong>plan précis</strong> :</p><div class="tab"><table style="min-width:640px"><colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup><thead><tr><th>Service</th><th>Le plan à dessiner</th><th>Ce qu'il doit montrer</th></tr></thead><tbody><tr><td>Mesure, porte, affichage, alerte</td><td>Le schéma de branchement</td><td>Chaque composant, chaque broche, chaque fil.</td></tr><tr><td>Boîtier</td><td>Le dessin coté, en cm</td><td>Les dimensions et la place des ouvertures.</td></tr><tr><td>Alerte, coût</td><td>L'algorithme</td><td>Ce que le programme vérifie, dans l'ordre.</td></tr></tbody></table></div><h3>Le branchement chez Koffi</h3><div class="tab"><table style="min-width:640px"><colgroup><col style="width:34%"><col style="width:28%"><col style="width:38%"></colgroup><thead><tr><th>Composant</th><th>Broche de la carte Uno</th><th>Rôle</th></tr></thead><tbody><tr><td>Sonde de température</td><td>2, avec une résistance de 4,7 kΩ entre le fil de données et le 5 V</td><td>Entrée : la température de l'air</td></tr><tr><td>Contact magnétique</td><td>3 et GND</td><td>Entrée : porte ouverte ou fermée</td></tr><tr><td>Buzzer</td><td>8 et GND</td><td>Sortie : le son</td></tr><tr><td>Écran à deux lignes (I2C)</td><td>A4 (SDA) et A5 (SCL), 5 V et GND</td><td>Sortie : l'état et le coût</td></tr></tbody></table></div><h3>L'algorithme de l'alerte</h3><p>À chaque ouverture de la porte :</p><ol><li>Le climatiseur marche-t-il ?</li><li>Si oui, le buzzer sonne et l'écran affiche « Clim allumée ».</li><li>Si non, le système ne fait rien.</li></ol></section>
+<section id="toi"><h2><span class="num">5.</span>À toi : ton organigramme</h2><p>Remplis les <strong>cinq colonnes</strong>. Ton organigramme se dessine sous le tableau.</p><div class="orga-moi" data-cle="arduino-esp32"></div></section>
+<section id="questions"><h2><span class="num">6.</span>Avant de continuer, demande-toi</h2><ul><li>Est-ce que chaque fonction de mon cahier des charges est dans un service ?</li><li>Est-ce que chaque composant est testé seul avant l'assemblage ?</li><li>Est-ce que chaque flèche veut dire « j'ai besoin de ce résultat » ?</li><li>Est-ce que j'ai mis en parallèle tout ce qui peut l'être ?</li><li>Est-ce que chaque service dit ce qu'il donne, et ce que cela représente ?</li><li>Est-ce que quelqu'un d'autre comprend mon organigramme sans moi ?</li></ul><p><strong>Ensuite</strong> : ajoute le temps, les personnes et les ressources dans ton <a href="Plan-d-action.html">plan d'action</a>.</p></section>
+<footer>Koffi, ses chiffres et ses prix sont inventés.</footer></main></div>
+<script src="../../../commun/organigramme.js"></script>
+</body></html>
