@@ -1,0 +1,24 @@
+/* Organigramme de création et plan d'action : voir commun/organigramme.js */
+.orga-cadre{overflow-x:auto;background:#fff;border:1px solid #C9D6E2;margin:10px 0 14px;padding:8px}
+.orga-cadre svg.orga{display:block;width:100%;height:auto;margin:0 auto;background:#fff;font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+.orga-cadre:has(table){padding:0}
+table.orga-tab{border-collapse:collapse;table-layout:fixed;width:100%;min-width:720px;font-size:.92rem;background:#fff;margin:0}
+.orga-tab th{background:var(--pcb,#204394);color:#fff;text-align:left;padding:8px 10px;border:1px solid #fff;vertical-align:bottom}
+.orga-tab td{border:1px solid #C9D6E2;padding:0;vertical-align:top;background:#fff}
+.orga-tab td.no{text-align:center;font-weight:700;padding:8px 4px}
+.orga-tab textarea{display:block;width:100%;min-height:58px;box-sizing:border-box;border:0;padding:8px 10px;font:inherit;line-height:1.4;color:inherit;background:transparent;resize:vertical}
+.orga-tab textarea:focus{outline:3px solid #25AAE2;outline-offset:-3px}
+.orga-tab textarea::placeholder{color:#5B6B79}
+.orga-b{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.orga-b button{font:inherit;font-weight:700;cursor:pointer;background:#204394;color:#fff;border:2px solid #204394;padding:7px 14px}
+.orga-b button.doux{background:#fff;color:#204394}
+.orga-b button:focus-visible{outline:3px solid #25AAE2;outline-offset:2px}
+.orga-dit{font-weight:700;margin:0 0 6px}.orga-dit:empty{display:none}
+.orga-note{font-size:.92rem;margin:0 0 8px}
+.orga-attente{border:2px dashed #6E8CA3;padding:18px;text-align:center;margin:0 0 12px}
+.orga-pb{background:#E6F4FA;border-left:5px solid #0E1A33;padding:10px 14px 10px 30px;margin:0 0 12px}
+.orga-legende{font-size:.92rem;margin:0 0 8px}
+@media print{.orga-b,.orga-note,.orga-dit{display:none}.orga-cadre{overflow:visible}.orga-cadre svg.orga{min-width:0!important}}
+/* dans une grille, un tableau large défile dans son cadre au lieu d'élargir la page */
+.tache,.tache>*,.ailleurs>*,.orga-ex,.orga-moi,.plan-moi{min-width:0}
+.tache{grid-template-columns:minmax(0,1fr)}.ailleurs{grid-template-columns:minmax(0,1fr)}
