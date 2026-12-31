@@ -1,16 +1,29 @@
-/* Les pages du cours Arduino & ESP32 : modifier cette liste suffit pour le menu de toutes les pages. */
+/* Les pages du cours Arduino : modifier cette liste suffit pour le menu de toutes les pages.
+   Une page sans « fichier » s'affiche en gris : elle n'est pas encore écrite. */
 window.COURS = {
-  titre: "Arduino & ESP32", accueil: "index.html",
+  titre: "Arduino", accueil: "index.html",
   rubriques: [
-    {titre: "Les compétences techniques", pages: [
-      {fichier: "Preparer-ton-atelier.html", titre: "Prépare ton atelier"},
-      {fichier: "Atelier-Arduino-ESP32.html", titre: "Atelier Arduino & ESP32"},
-      {fichier: "Apprivoiser-un-composant.html", titre: "Apprivoiser un composant"}]},
     {titre: "La méthode", pages: [
-      {fichier: "Plan-de-recherche.html", titre: "Mener sa recherche"},
-      {fichier: "Enonce-du-projet.html", titre: "Énoncé du projet"},
-      {fichier: "Cahier-des-charges.html", titre: "Cahier des charges"},
-      {fichier: "Organigramme-de-creation.html", titre: "Organigramme de création"},
-      {fichier: "Plan-d-action.html", titre: "Plan d'action"}]}
+      {titre: "Le workflow", no: "→"},
+      {fichier: "Plan-de-recherche.html", titre: "Plan de recherche", no: 1},
+      {titre: "Fonctions et sous-systèmes", no: 2},
+      {fichier: "Enonce-du-projet.html", titre: "Produits existants et énoncé", no: 3},
+      {fichier: "Cahier-des-charges.html", titre: "Cahier des charges", no: 4},
+      {titre: "Idées", no: 5},
+      {fichier: "Organigramme-de-creation.html", titre: "Organigramme de création", no: 6},
+      {fichier: "Plan-d-action.html", titre: "Plan d'action", no: 7}]},
+    {titre: "Les compétences techniques", pages: [
+      {fichier: "Preparer-ton-atelier.html", titre: "Préparer son atelier", no: 1},
+      {fichier: "Atelier-Arduino-ESP32.html", titre: "La carte et le programme", no: 2},
+      {titre: "Décider avec un programme", no: 3},
+      {fichier: "Apprivoiser-un-composant.html", titre: "Apprivoiser un composant", no: 4},
+      {titre: "Fabriquer", no: 5},
+      {titre: "Pièges et pannes", no: 6}]},
+    {titre: "Le projet", pages: [
+      {titre: "Rechercher et analyser", no: "A"},
+      {titre: "Développer des idées", no: "B"},
+      {titre: "Créer la solution", no: "C"},
+      {titre: "Évaluer", no: "D"},
+      {titre: "L'exemple suivi", no: "→"}]}
   ]
 };

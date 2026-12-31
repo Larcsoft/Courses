@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arduino &amp; ESP32 · Design PEI 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<!-- Styles communs : à modifier une seule fois pour toutes les pages -->
+<link rel="stylesheet" href="../../../commun/base.css">
+<link rel="stylesheet" href="../../../commun/themes/circuit-imprime.css">
+<link rel="stylesheet" href="../../../commun/menu-cours.css">
+<!-- Intégrée dans Google Sites : le menu de Sites remplace le menu du cours -->
+<script>try{if(self!==top)document.documentElement.classList.add("integre")}catch(e){document.documentElement.classList.add("integre")}</script>
+<style>
+/* Page de liaison : les trois pages reliées par une piste de cuivre */
+.hub{max-width:860px;margin:0 auto;padding:28px 16px 56px;display:grid;gap:22px}
+.circuit{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:e}
+.circuit li{counter-increment:e;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px}
+.circuit .via{position:relative;display:flex;justify-content:center}
+.circuit .via::before{content:"";position:absolute;top:0;bottom:0;width:4px;background:var(--copper);opacity:.75}
+.circuit li:first-child .via::before{top:28px}
+.circuit li:last-child .via::before{bottom:auto;height:28px}
+.circuit .via span{position:relative;margin-top:8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--pcb);color:var(--pcb-ink);border:3px solid var(--copper);font-family:var(--f-mono);font-weight:600}
+.circuit .via span::before{content:counter(e)}
+.circuit a.card{display:grid;gap:6px;margin-bottom:16px;padding:16px 18px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.circuit a.card:hover{border-color:var(--copper);transform:translateX(3px)}
+.circuit .card b{font-family:var(--f-display);font-size:1.25rem}
+.circuit .card .etq{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+.circuit .card .tags{display:flex;gap:6px;flex-wrap:wrap}
+.circuit .card .tags i{font-style:normal;font-size:.82rem;border:1px solid var(--line);border-radius:99px;padding:0 .6rem;color:var(--muted)}
+.circuit .card .go{font-weight:700;color:var(--copper)}
+.tip{border-left:4px solid var(--copper);background:var(--copper-soft);border-radius:0 var(--r) var(--r) 0;padding:12px 16px}
+</style>
+<link rel="stylesheet" href="../../../commun/serein.css"><!-- style commun : en dernier -->
+</head>
+<body>
+<script src="cours.js"></script><script src="../../../commun/menu-cours.js"></script>
+<header class="board">
+  <div class="board-in">
+    <div class="pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="board-top">
+      <div>
+        <p class="silk">Design PEI 5 · Niveau 1 · Découverte</p>
+        <h1>Arduino <span>&amp;</span> ESP32</h1>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="hub">
+  <p class="lead">Huit étapes reliées comme les pistes d'un circuit : suis-les dans l'ordre. D'abord les compétences techniques, puis la méthode du projet. Le menu de chaque page te permet de passer de l'une à l'autre.</p>
+  <h2>Les compétences techniques</h2>
+  <ol class="circuit">
+    <li>
+      <div class="via" aria-hidden="true"><span></span></div>
+      <a class="card" href="Preparer-ton-atelier.html">
+        <span class="etq">Étape 1 · Module 0</span>
+        <b>Prépare ton atelier</b>
+        <span>Choisir son logiciel, l'installer, brancher sa carte et ranger son travail.</span>
+        <span class="tags"><i>Simulateur</i><i>IDE Arduino ou Thonny</i><i>Dépannage</i></span>
+        <span class="go">Commencer ici →</span>
+      </a>
+    </li>
+    <li>
+      <div class="via" aria-hidden="true"><span></span></div>
+      <a class="card" href="Atelier-Arduino-ESP32.html">
+        <span class="etq">Étape 2 · Découverte</span>
+        <b>Atelier Arduino &amp; ESP32</b>
+        <span>Comment une carte perçoit le monde, réfléchit et te parle : entrées, traitement, sorties.</span>
+        <span class="tags"><i>LED</i><i>Capteurs</i><i>C/C++ et Python</i></span>
+        <span class="go">Ouvrir l'atelier →</span>
+      </a>
+    </li>
+    <li>
+      <div class="via" aria-hidden="true"><span></span></div>
+      <a class="card" href="Apprivoiser-un-composant.html">
+        <span class="etq">Étape 3 · Méthode</span>
+        <b>Apprivoiser un composant</b>
+        <span>Comprendre un capteur, trouver sa datasheet, le brancher, le tester seul, puis l'intégrer.</span>
+        <span class="tags"><i>Datasheet</i><i>Branchement</i><i>Test</i></span>
+        <span class="go">Découvrir la méthode →</span>
+      </a>
+    </li>
+  </ol>
+  <h2>La méthode</h2>
+  <ol class="circuit" style="counter-reset:e 3">
+    <li>
+      <div class="via" aria-hidden="true"><span></span></div>
+      <a class="card" href="Plan-de-recherche.html">
+        <span class="etq">Étape 4 · Méthode</span>
+        <b>Du besoin au système : mener sa recherche</b>
+        <span>Comprendre le besoin d'un client, trouver les fonctions du système, les choisir, puis chercher ce qu'il faut savoir pour chacune.</span>
+        <span class="tags"><i>Besoins</i><i>Fonctions</i><i>Plan de recherche</i></span>
+        <span class="go">Mener ma recherche →</span>
+      </a>
+    </li>
+    <li>
+      <div class="via" aria-hidden="true"><span></span></div>
+      <a class="card" href="Enonce-du-projet.html">
+        <span class="etq">Étape 5 · Méthode</span>
+        <b>De la recherche au projet : écrire l'énoncé</b>
+        <span>Justifier le besoin, comparer trois produits qui existent, puis dire ce que tu vas créer.</span>
+        <span class="tags"><i>Justification</i><i>Produits existants</i><i>Énoncé</i></span>
+        <span class="go">Écrire mon énoncé →</span>
+      </a>
+    </li>
+    <li>
+      <div class="via" aria-hidden="true"><span></span></div>
+      <a class="card" href="Cahier-des-charges.html">
+        <span class="etq">Étape 6 · Méthode</span>
+        <b>Cahier des charges : savoir si c'est réussi</b>
+        <span>Transformer chaque réponse de la recherche en critère de réussite que l'on peut vérifier.</span>
+        <span class="tags"><i>Critères mesurables</i><i>Vérification</i></span>
+        <span class="go">Écrire mes critères →</span>
+      </a>
+    </li>
+    <li>
+      <div class="via" aria-hidden="true"><span></span></div>
+      <a class="card" href="Organigramme-de-creation.html">
+        <span class="etq">Étape 7 · Méthode</span>
+        <b>Organigramme de création : découper le travail</b>
+        <span>Partager la création en services, ranger leurs tâches et voir ce qui peut avancer en parallèle.</span>
+        <span class="tags"><i>Services</i><i>Tâches</i><i>En parallèle</i></span>
+        <span class="go">Dessiner mon organigramme →</span>
+      </a>
+    </li>
+    <li>
+      <div class="via" aria-hidden="true"><span></span></div>
+      <a class="card" href="Plan-d-action.html">
+        <span class="etq">Étape 8 · Méthode</span>
+        <b>Plan d'action : organiser la création</b>
+        <span>Reprendre les mêmes services et les mêmes tâches, puis ajouter les séances, les personnes et les ressources.</span>
+        <span class="tags"><i>Séances</i><i>Ressources</i><i>Finie quand…</i></span>
+        <span class="go">Écrire mon plan →</span>
+      </a>
+    </li>
+  </ol>
+  <p class="tip">Ta progression est gardée sur chaque page : tu peux t'arrêter et reprendre plus tard au même endroit, sur le même ordinateur.</p>
+</main>
+</body>
+</html>

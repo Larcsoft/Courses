@@ -14,8 +14,9 @@
   if(window.PAGE_COURS) fichier = window.PAGE_COURS;
   var pages = [], ici = -1, rub = -1;
   C.rubriques.forEach(function(r, i){ r.pages.forEach(function(p){
+    if(!p.fichier) return;                                  /* page à venir : en gris dans le menu */
     if(p.fichier === fichier){ ici = pages.length; rub = i; }
-    pages.push(p); p.n = pages.length;
+    pages.push(p);
   }); });
 
   /* ---- barre du haut et menu ---- */
@@ -23,13 +24,16 @@
   barre.className = "barre-cours";
   barre.innerHTML = '<button type="button" aria-expanded="false" aria-controls="menu-cours"><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M0 2h20M0 8h20M0 14h20" stroke="currentColor" stroke-width="2.5"/></svg>Menu</button>'
     + '<a class="marque" href="' + C.accueil + '">' + esc(C.titre) + '</a><nav class="rus" aria-label="Rubriques">'
-    + C.rubriques.map(function(r, i){ return '<a class="ru" href="' + r.pages[0].fichier + '"' + (i === rub ? ' aria-current="true"' : '') + '>' + esc(r.titre) + '</a>'; }).join("")
+    + C.rubriques.map(function(r, i){ 
+        var p = r.pages.filter(function(p){ return p.fichier; })[0];
+        return p ? '<a class="ru" href="' + p.fichier + '"' + (i === rub ? ' aria-current="true"' : '') + '>' + esc(r.titre) + '</a>' : '<span class="ru a-venir" title="À venir">' + esc(r.titre) + '</span>'; }).join("")
     + '</nav>' + (ici < 0 ? '' : '<span class="ou-je">' + esc(pages[ici].titre) + '</span>');
   menu.className = "menu-cours"; menu.id = "menu-cours"; menu.setAttribute("aria-label", "Pages du cours");
   menu.innerHTML = '<ul class="mac"><li><a href="' + C.accueil + '"' + (ici < 0 ? ' aria-current="page"' : '') + '>Accueil</a></li></ul>'
     + C.rubriques.map(function(r, i){
       return '<div class="sec' + (i === rub ? ' ici' : '') + '"><h2>' + esc(r.titre) + '</h2><ul>' + r.pages.map(function(p){
-        return '<li><a href="' + p.fichier + '"' + (p.fichier === fichier ? ' aria-current="page"' : '') + '><b>' + p.n + '</b>' + esc(p.titre) + '</a></li>';
+        if(!p.fichier) return '<li><span class="a-venir" title="À venir"><b>' + p.no + '</b>' + esc(p.titre) + '</span></li>';
+        return '<li><a href="' + p.fichier + '"' + (p.fichier === fichier ? ' aria-current="page"' : '') + '><b>' + p.no + '</b>' + esc(p.titre) + '</a></li>';
       }).join("") + '</ul></div>';
     }).join("");
   corps.prepend(barre, menu);
@@ -58,7 +62,7 @@
     if(suite && main){
       var p = document.createElement("p"), mods = main.querySelectorAll("section.mod"), pied = main.querySelector(":scope > footer");
       p.className = "etape-suivante";
-      p.innerHTML = '<a href="' + suite.fichier + '">Étape ' + suite.n + ' : ' + esc(suite.titre) + ' →</a>';
+      p.innerHTML = '<a href="' + suite.fichier + '">Page suivante : ' + esc(suite.titre) + ' →</a>';
       if(mods.length) window.addEventListener("load", function(){ setTimeout(function(){ window.scrollTo(0, 0); }, 0); });   /* atelier : ouvrir en haut, titre visible */
       if(mods.length) mods[mods.length - 1].appendChild(p); else main.insertBefore(p, pied);
     }

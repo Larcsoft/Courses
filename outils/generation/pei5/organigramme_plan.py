@@ -4,7 +4,7 @@ Le style vient de Cahier-des-charges.html (étape 6). Les deux pages partagent l
 l'organigramme est conceptuel (ni temps, ni personnes), le plan d'action ajoute l'ordre, les séances, les personnes et les ressources."""
 import json, re
 
-SRC = open("Cahier-des-charges.html", encoding="utf-8").read()
+SRC = open("brouillon/Cahier-des-charges-ancien.html", encoding="utf-8").read()
 TETE = SRC[:SRC.index("</head>")]
 
 SERVICES = [

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Arduino &amp; ESP32 · Design PEI 5</title>
+<title>Arduino · Design PEI 5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -14,130 +14,88 @@
 <!-- Intégrée dans Google Sites : le menu de Sites remplace le menu du cours -->
 <script>try{if(self!==top)document.documentElement.classList.add("integre")}catch(e){document.documentElement.classList.add("integre")}</script>
 <style>
-/* Page de liaison : les trois pages reliées par une piste de cuivre */
-.hub{max-width:860px;margin:0 auto;padding:28px 16px 56px;display:grid;gap:22px}
-.circuit{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:e}
-.circuit li{counter-increment:e;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px}
-.circuit .via{position:relative;display:flex;justify-content:center}
-.circuit .via::before{content:"";position:absolute;top:0;bottom:0;width:4px;background:var(--copper);opacity:.75}
-.circuit li:first-child .via::before{top:28px}
-.circuit li:last-child .via::before{bottom:auto;height:28px}
-.circuit .via span{position:relative;margin-top:8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--pcb);color:var(--pcb-ink);border:3px solid var(--copper);font-family:var(--f-mono);font-weight:600}
-.circuit .via span::before{content:counter(e)}
-.circuit a.card{display:grid;gap:6px;margin-bottom:16px;padding:16px 18px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
-.circuit a.card:hover{border-color:var(--copper);transform:translateX(3px)}
-.circuit .card b{font-family:var(--f-display);font-size:1.25rem}
-.circuit .card .etq{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
-.circuit .card .tags{display:flex;gap:6px;flex-wrap:wrap}
-.circuit .card .tags i{font-style:normal;font-size:.82rem;border:1px solid var(--line);border-radius:99px;padding:0 .6rem;color:var(--muted)}
-.circuit .card .go{font-weight:700;color:var(--copper)}
-.tip{border-left:4px solid var(--copper);background:var(--copper-soft);border-radius:0 var(--r) var(--r) 0;padding:12px 16px}
+/* Accueil : le système de Koffi, boîtier ouvert, puis les trois rubriques */
+.acc{max-width:1180px;margin:0 auto;padding:30px 16px 56px;display:grid;gap:34px}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}
+.intro{display:grid;gap:10px;max-width:70ch}
+.intro h1{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0}
+.intro p{margin:0;font-size:1.08rem}
+.dessin{border:1.5px solid #14211E;background:#fff;color:#14211E}
+.dessin svg{display:block;width:100%;height:auto;font-family:var(--f-body)}
+.dessin text{fill:#14211E}.dessin [data-p=carte] text{fill:#fff}
+.pc{cursor:pointer;outline:none}.pc:hover>*,.pc.vu>*{filter:brightness(1.12)}
+.pc:focus-visible{outline:4px solid #25AAE2;outline-offset:3px}
+.led{fill:#B9C4BF}.air,.ouvre,.son{visibility:hidden}
+.on .led{fill:#25AAE2}.on .air,.dehors .ouvre,.alerte .son{visibility:visible}.dehors .ferme{visibility:hidden}.dehors .aimant{transform:translate(26px,14px)}
+.on .f1,.dehors .f2,.alerte .f3{stroke-dasharray:14 8;animation:va .6s linear infinite}
+@keyframes va{to{stroke-dashoffset:-22}}
+.gestes{display:flex;flex-wrap:wrap;gap:10px;padding:12px;background:#F3F6F2;border-top:1.5px solid #14211E}
+.gestes button{font:inherit;font-weight:700;min-height:48px;padding:8px 18px;border:2px solid #0E4A42;background:#fff;color:#0E4A42;cursor:pointer}
+.gestes button[aria-pressed=true]{background:#0E4A42;color:#fff}
+.dit{margin:0;padding:12px 14px;min-height:5em;background:#0E4A42;color:#fff}
+.role{border:1.5px solid var(--line);border-top:8px solid var(--k,#1E7F46);background:var(--surface);padding:16px;display:grid;gap:8px;min-height:240px;align-content:start}
+.role h2{font-size:1.3rem;margin:0}.role p{margin:0}.role .sy{font-weight:700}
+.cote{margin:16px 0 0;background:#fff;color:#14211E;border:1.5px solid var(--line);padding:10px}
+.cote svg{display:block;width:100%;height:auto;font-family:var(--f-body)}.cote text{fill:#14211E}
+.note{margin:8px 0 0!important;padding:0!important;font-size:.92rem;color:var(--muted)}
+.portes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.porte-r{border-top:8px solid #0E4A42;background:var(--surface);padding:22px}
+.porte-r h2{font-size:1.5rem;margin:0 0 6px}.porte-r p{margin:0 0 12px}
+.porte-r ul{list-style:none;margin:0;padding:0}
+.porte-r li{border-top:1px solid var(--line)}
+.porte-r li>*{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 0;color:inherit;text-decoration:none}
+.porte-r li>a:hover{text-decoration:underline}.porte-r b{min-width:1.2em;color:var(--copper)}
+.porte-r li>span{color:var(--muted)}.porte-r em{margin-left:auto;font-style:normal;font-size:.85rem}
+@media(max-width:960px){.scene,.portes{grid-template-columns:minmax(0,1fr)}.role{min-height:0}.cote svg{max-width:300px;margin:auto}}
+@media(max-width:560px){.gestes button{flex:1 1 100%}}
 </style>
 <link rel="stylesheet" href="../../../commun/serein.css"><!-- style commun : en dernier -->
 </head>
 <body>
 <script src="cours.js"></script><script src="../../../commun/menu-cours.js"></script>
-<header class="board">
-  <div class="board-in">
-    <div class="pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="board-top">
-      <div>
-        <p class="silk">Design PEI 5 · Niveau 1 · Découverte</p>
-        <h1>Arduino <span>&amp;</span> ESP32</h1>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main class="hub">
-  <p class="lead">Huit étapes reliées comme les pistes d'un circuit : suis-les dans l'ordre. D'abord les compétences techniques, puis la méthode du projet. Le menu de chaque page te permet de passer de l'une à l'autre.</p>
-  <h2>Les compétences techniques</h2>
-  <ol class="circuit">
-    <li>
-      <div class="via" aria-hidden="true"><span></span></div>
-      <a class="card" href="Preparer-ton-atelier.html">
-        <span class="etq">Étape 1 · Module 0</span>
-        <b>Prépare ton atelier</b>
-        <span>Choisir son logiciel, l'installer, brancher sa carte et ranger son travail.</span>
-        <span class="tags"><i>Simulateur</i><i>IDE Arduino ou Thonny</i><i>Dépannage</i></span>
-        <span class="go">Commencer ici →</span>
-      </a>
-    </li>
-    <li>
-      <div class="via" aria-hidden="true"><span></span></div>
-      <a class="card" href="Atelier-Arduino-ESP32.html">
-        <span class="etq">Étape 2 · Découverte</span>
-        <b>Atelier Arduino &amp; ESP32</b>
-        <span>Comment une carte perçoit le monde, réfléchit et te parle : entrées, traitement, sorties.</span>
-        <span class="tags"><i>LED</i><i>Capteurs</i><i>C/C++ et Python</i></span>
-        <span class="go">Ouvrir l'atelier →</span>
-      </a>
-    </li>
-    <li>
-      <div class="via" aria-hidden="true"><span></span></div>
-      <a class="card" href="Apprivoiser-un-composant.html">
-        <span class="etq">Étape 3 · Méthode</span>
-        <b>Apprivoiser un composant</b>
-        <span>Comprendre un capteur, trouver sa datasheet, le brancher, le tester seul, puis l'intégrer.</span>
-        <span class="tags"><i>Datasheet</i><i>Branchement</i><i>Test</i></span>
-        <span class="go">Découvrir la méthode →</span>
-      </a>
-    </li>
-  </ol>
-  <h2>La méthode</h2>
-  <ol class="circuit" style="counter-reset:e 3">
-    <li>
-      <div class="via" aria-hidden="true"><span></span></div>
-      <a class="card" href="Plan-de-recherche.html">
-        <span class="etq">Étape 4 · Méthode</span>
-        <b>Du besoin au système : mener sa recherche</b>
-        <span>Comprendre le besoin d'un client, trouver les fonctions du système, les choisir, puis chercher ce qu'il faut savoir pour chacune.</span>
-        <span class="tags"><i>Besoins</i><i>Fonctions</i><i>Plan de recherche</i></span>
-        <span class="go">Mener ma recherche →</span>
-      </a>
-    </li>
-    <li>
-      <div class="via" aria-hidden="true"><span></span></div>
-      <a class="card" href="Enonce-du-projet.html">
-        <span class="etq">Étape 5 · Méthode</span>
-        <b>De la recherche au projet : écrire l'énoncé</b>
-        <span>Justifier le besoin, comparer trois produits qui existent, puis dire ce que tu vas créer.</span>
-        <span class="tags"><i>Justification</i><i>Produits existants</i><i>Énoncé</i></span>
-        <span class="go">Écrire mon énoncé →</span>
-      </a>
-    </li>
-    <li>
-      <div class="via" aria-hidden="true"><span></span></div>
-      <a class="card" href="Cahier-des-charges.html">
-        <span class="etq">Étape 6 · Méthode</span>
-        <b>Cahier des charges : savoir si c'est réussi</b>
-        <span>Transformer chaque réponse de la recherche en critère de réussite que l'on peut vérifier.</span>
-        <span class="tags"><i>Critères mesurables</i><i>Vérification</i></span>
-        <span class="go">Écrire mes critères →</span>
-      </a>
-    </li>
-    <li>
-      <div class="via" aria-hidden="true"><span></span></div>
-      <a class="card" href="Organigramme-de-creation.html">
-        <span class="etq">Étape 7 · Méthode</span>
-        <b>Organigramme de création : découper le travail</b>
-        <span>Partager la création en services, ranger leurs tâches et voir ce qui peut avancer en parallèle.</span>
-        <span class="tags"><i>Services</i><i>Tâches</i><i>En parallèle</i></span>
-        <span class="go">Dessiner mon organigramme →</span>
-      </a>
-    </li>
-    <li>
-      <div class="via" aria-hidden="true"><span></span></div>
-      <a class="card" href="Plan-d-action.html">
-        <span class="etq">Étape 8 · Méthode</span>
-        <b>Plan d'action : organiser la création</b>
-        <span>Reprendre les mêmes services et les mêmes tâches, puis ajouter les séances, les personnes et les ressources.</span>
-        <span class="tags"><i>Séances</i><i>Ressources</i><i>Finie quand…</i></span>
-        <span class="go">Écrire mon plan →</span>
-      </a>
-    </li>
-  </ol>
-  <p class="tip">Ta progression est gardée sur chaque page : tu peux t'arrêter et reprendre plus tard au même endroit, sur le même ordinateur.</p>
+<main class="acc">
+<div class="intro"><h1>Crée ton système avec Arduino</h1><p>Voici ce que tu sauras fabriquer. Koffi, étudiant, oublie son climatiseur quand il sort. Ce système l'avertit et lui montre ce que le climatiseur a coûté.</p></div>
+<div class="scene"><div>
+<div class="dessin" id="scene"><div id="dessin"></div>
+<div class="gestes"><button type="button" id="bClim" aria-pressed="false">Allumer le climatiseur</button><button type="button" id="bPorte" aria-pressed="false">Ouvrir la porte</button></div>
+<p class="dit" id="dit" role="status">Allume le climatiseur, puis ouvre la porte. Regarde ce que fait la carte.</p></div>
+<p class="note">Ici, 1 seconde vaut 10 minutes. Le climatiseur, la porte et le boîtier ne sont pas à la même échelle.</p></div>
+<div><div class="role" id="role" aria-live="polite"><h2>À quoi sert chaque pièce ?</h2><p>Touche une pièce du dessin pour voir son rôle.</p></div>
+<figure class="cote"><svg viewBox="0 0 270 290" role="img" aria-label="Le boîtier vu en coupe, de côté : la carte est au fond, l'écran et le buzzer sont derrière le couvercle.">
+<text x="135" y="20" text-anchor="middle" font-size="16" font-weight="700">En coupe, de côté</text>
+<path fill="#1E7F46" fill-rule="evenodd" d="M62 34H196V256H62ZM71 43V247H187V43Z"/>
+<rect x="138" y="54" width="54" height="76" fill="#A4551F"/><rect x="190" y="60" width="7" height="62" fill="#CFE3C0" stroke="#14211E"/>
+<rect x="164" y="159" width="28" height="26" fill="#14211E"/><rect x="82" y="134" width="8" height="108" fill="#2F6296"/><rect x="90" y="146" width="18" height="20" fill="#B9C4BF"/><rect x="90" y="190" width="12" height="40" fill="#14211E"/><path d="M71 146H82M71 232H82" stroke="#14211E" stroke-width="4"/>
+<text x="206" y="96" font-size="15">Écran</text><text x="206" y="177" font-size="15">Buzzer</text><text x="54" y="190" text-anchor="end" font-size="15">Carte</text><text x="135" y="278" text-anchor="middle" font-size="15">5 cm</text></svg></figure></div>
+</div>
+<div class="portes" id="portes"></div>
+<p><a href="../../../accueil.html">← Tous les cours</a></p>
 </main>
+<script src="koffi.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)},sc=$("scene"),clim=false,porte=false,cout=0,t=null;
+var svg=dessinKoffi($("dessin"));
+function maj(){
+  var al=clim&&porte;
+  sc.classList.toggle("on",clim);sc.classList.toggle("dehors",porte);sc.classList.toggle("alerte",al);
+  svg.querySelector(".l1").textContent=al?"Clim en marche !":clim?"Clim en marche":"Pas de clim";
+  svg.querySelector(".l2").textContent="Jour : "+cout+" FCFA";svg.querySelector(".temp").textContent=clim?"17 °C":"28 °C";
+  $("bClim").textContent=clim?"Éteindre le climatiseur":"Allumer le climatiseur";$("bClim").setAttribute("aria-pressed",clim);
+  $("bPorte").textContent=porte?"Fermer la porte":"Ouvrir la porte";$("bPorte").setAttribute("aria-pressed",porte);
+}
+function dit(){$("dit").textContent=clim&&porte?"La porte s'ouvre et le climatiseur marche encore : le buzzer sonne. Koffi pense à l'éteindre.":clim?"L'air est froid : la carte sait que le climatiseur marche. Elle compte ce qu'il coûte, 108 FCFA par heure.":porte?"La porte s'ouvre, mais le climatiseur est éteint : la carte ne fait rien.":"Tout est calme. L'écran garde le coût du jour."}
+$("bClim").onclick=function(){clim=!clim;clearInterval(t);if(clim)t=setInterval(function(){if(cout<2592)cout+=18;maj()},1000);maj();dit()};
+$("bPorte").onclick=function(){porte=!porte;maj();dit()};
+function role(g){var p=KOFFI.pieces[g.dataset.p],s=KOFFI.ss[p[0]];svg.querySelectorAll(".pc").forEach(function(x){x.classList.toggle("vu",x===g)});
+  $("role").style.setProperty("--k",s[1]);$("role").innerHTML="<h2>"+p[1]+"</h2><p class=\"sy\">Sous-système "+p[0]+" : "+s[0]+"</p><p>"+p[2]+"</p><p>Contraintes : "+p[3]+".</p><p><a href=\"Cahier-des-charges.html\">Voir le cahier des charges →</a></p>"}
+svg.addEventListener("click",function(e){var g=e.target.closest(".pc");if(g)role(g)});
+svg.addEventListener("keydown",function(e){var g=e.target.closest(".pc");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();role(g)}});
+var mots=["Comment faire, pour n'importe quel système Arduino.","Comment se servir des outils, avec le système de Koffi comme exemple.","Ce que tu dois produire, étape par étape."];
+$("portes").innerHTML=COURS.rubriques.map(function(r,i){return '<section class="porte-r"><h2>'+r.titre+'</h2><p>'+mots[i]+'</p><ul>'+r.pages.map(function(p){var c='<b>'+p.no+'</b>'+p.titre;return '<li>'+(p.fichier?'<a href="'+p.fichier+'">'+c+'</a>':'<span>'+c+'<em>à venir</em></span>')+'</li>'}).join("")+'</ul></section>'}).join("");
+maj();
+})();
+</script>
 </body>
 </html>
