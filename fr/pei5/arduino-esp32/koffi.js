@@ -1,13 +1,13 @@
 /* Le système de Koffi, dessiné boîtier ouvert. dessinKoffi(element, {pastilles: true}) ajoute les repères des contraintes. */
 window.KOFFI = {
-  ss: {1: ["Alimentation", "#6B4FA0"], 2: ["Détection et cerveau", "#2F6296"], 3: ["Action et affichage", "#A4551F"], 4: ["Boîtier", "#1E7F46"]},
+  ss: {1: ["Alimentation", "#6B4FA0"], 2: ["Capteurs", "#2F6296"], 3: ["Traitement et communication", "#A4551F"], 4: ["Boîtier", "#1E7F46"]},
   pieces: {
     chargeur: [1, "Le chargeur 5 V", "Il donne l'énergie à la carte, sans danger.", "1.1 tension et 1.2 durée"],
     sonde: [2, "La sonde de température", "Elle touche l'air qui sort du climatiseur. Si l'air est froid, le climatiseur marche.", "2.1 climatiseur"],
     contact: [2, "Le contact de la porte", "Il signale à la carte que la porte s'ouvre.", "2.2 porte"],
-    carte: [2, "La carte et son programme", "Elle lit la sonde et le contact, puis décide s'il faut avertir Koffi. Elle calcule aussi le coût du jour.", "2.3 décision, 2.4 calcul et 2.5 remise à zéro"],
-    buzzer: [3, "Le buzzer", "Il sonne si Koffi sort alors que le climatiseur marche.", "3.1 rapidité et 3.2 alerte"],
-    ecran: [3, "L'écran", "Il montre l'état du climatiseur et le coût du jour.", "3.3 coût"],
+    carte: [3, "La carte et son programme", "Elle lit la sonde et le contact, puis décide s'il faut avertir Koffi. Elle calcule aussi le coût du jour.", "3.1 décision, 3.2 calcul et 3.3 remise à zéro"],
+    buzzer: [3, "Le buzzer", "Il sonne si Koffi sort alors que le climatiseur marche.", "3.4 rapidité et 3.5 alerte"],
+    ecran: [3, "L'écran", "Il montre l'état du climatiseur et le coût du jour.", "3.6 coût"],
     boite: [4, "Le boîtier", "Il protège les pièces et les tient en place. Son couvercle est retiré ici, pour voir l'intérieur.", "4.1 taille à 4.4 passage"]
   }
 };
@@ -38,8 +38,8 @@ window.dessinKoffi = function(el, o){
   /* sorties */
   + piece("buzzer", '<path class="fil f3" d="M345 296H455" fill="none" stroke="' + c(3) + '" stroke-width="5"/><circle cx="345" cy="296" r="20" fill="#14211E"/><circle cx="345" cy="296" r="5" fill="#fff"/><g class="son" fill="none" stroke="' + c(3) + '" stroke-width="4" stroke-linecap="round"><path d="M320 276a32 32 0 0 0 0 40"/><path d="M308 268a46 46 0 0 0 0 56"/></g>')
   + piece("ecran", '<path class="fil f3" d="M590 240V252" stroke="' + c(3) + '" stroke-width="8"/><rect x="368" y="150" width="252" height="92" fill="' + c(3) + '" stroke="#14211E" stroke-width="2"/><rect x="380" y="162" width="228" height="68" fill="#CFE3C0" stroke="#14211E" stroke-width="2"/><text class="l1" x="390" y="190" font-size="21" font-family="JetBrains Mono,Consolas,monospace">Pas de clim</text><text class="l2" x="390" y="218" font-size="21" font-family="JetBrains Mono,Consolas,monospace">Jour : 0 FCFA</text>')
-  + piece("carte", '<path d="M455 252H628L639 263V385H455Z" fill="' + c(2) + '" stroke="#14211E" stroke-width="2"/>' + broches + '<rect x="447" y="318" width="38" height="36" fill="#B9C4BF" stroke="#14211E" stroke-width="2"/><rect x="528" y="334" width="90" height="22" fill="#14211E"/><text x="556" y="304" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Carte Uno</text>')
-  + past(150, 172, "2.1", 2) + past(742, 116, "2.2", 2) + past(640, 330, "2.3", 2) + past(338, 232, "3.1", 3) + past(612, 156, "3.3", 3) + past(300, 336, "1.1", 1) + past(270, 385, "4.1", 4)
+  + piece("carte", '<path d="M455 252H628L639 263V385H455Z" fill="' + c(3) + '" stroke="#14211E" stroke-width="2"/>' + broches + '<rect x="447" y="318" width="38" height="36" fill="#B9C4BF" stroke="#14211E" stroke-width="2"/><rect x="528" y="334" width="90" height="22" fill="#14211E"/><text x="556" y="304" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Carte Uno</text>')
+  + past(150, 172, "2.1", 2) + past(742, 116, "2.2", 2) + past(640, 330, "3.1", 3) + past(338, 232, "3.4", 3) + past(612, 156, "3.6", 3) + past(300, 336, "1.1", 1) + past(270, 385, "4.1", 4)
   + '</svg>';
   return el.querySelector("svg");
 };

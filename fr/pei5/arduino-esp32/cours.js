@@ -4,12 +4,12 @@ window.COURS = {
   titre: "Arduino", accueil: "index.html",
   rubriques: [
     {titre: "La méthode", pages: [
-      {titre: "Le workflow", no: "→"},
+      {fichier: "Le-workflow.html", titre: "Le workflow", no: "→"},
       {fichier: "Plan-de-recherche.html", titre: "Plan de recherche", no: 1},
-      {titre: "Fonctions et sous-systèmes", no: 2},
+      {fichier: "Fonctions-et-sous-systemes.html", titre: "Fonctions et sous-systèmes", no: 2},
       {fichier: "Enonce-du-projet.html", titre: "Produits existants et énoncé", no: 3},
       {fichier: "Cahier-des-charges.html", titre: "Cahier des charges", no: 4},
-      {titre: "Idées", no: 5},
+      {fichier: "Idees.html", titre: "Idées", no: 5},
       {fichier: "Organigramme-de-creation.html", titre: "Organigramme de création", no: 6},
       {fichier: "Plan-d-action.html", titre: "Plan d'action", no: 7}]},
     {titre: "Les compétences techniques", pages: [
