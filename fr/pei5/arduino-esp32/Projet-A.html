@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A · Rechercher et analyser · Arduino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3F6F2;--ink:#14211E;--muted:#52625C;--line:#D3DCD5;--pcb:#0E4A42;--pcb-2:#0B3B35;--pcb-ink:#E8F2EC;--silk:#BFD9CF;
+--copper:#B5652A;--copper-soft:#F7E9DB;--copper-ink:#7A3F12;--crit-a:#9ab7dd;
+--f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;--f-mono:"JetBrains Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html{background:var(--paper);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance}
+p{margin:0 0 .8em}
+.board{background:var(--pcb);color:var(--pcb-ink);padding:0 16px;position:relative;overflow:hidden}
+.board::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+ background-image:linear-gradient(90deg,transparent 0 46%,var(--silk) 46% 48%,transparent 48%),linear-gradient(0deg,transparent 0 46%,var(--silk) 46% 48%,transparent 48%);
+ background-size:140px 90px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.board-in{max-width:1080px;margin:0 auto;padding:22px 0 28px;position:relative}
+.pins{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pins i{width:11px;height:11px;background:var(--pcb-2);border:2px solid var(--silk);border-radius:2px;display:block}
+.pins i:nth-child(3n){background:var(--copper)}
+.label{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--silk);margin:0 0 8px}
+.board h1{color:#fff;font-weight:800;letter-spacing:-.02em;font-size:clamp(1.7rem,3.6vw,2.6rem);margin:0 0 10px;max-width:22ch}
+.board .desc{color:var(--silk);max-width:62ch;margin:0}
+.badge{display:inline-block;font-family:var(--f-mono);font-size:.74rem;background:var(--crit-a);color:#14211E;border-radius:4px;padding:1px 8px;margin-right:6px;font-weight:700}
+.page{max-width:1080px;margin:0 auto;padding:8px 16px 48px;display:grid;grid-template-columns:230px 1fr;gap:28px}
+nav.rail{position:sticky;top:16px;align-self:start;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:.92rem}
+nav.rail p{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+nav.rail ol{margin:0;padding-left:1.2em}
+nav.rail li{margin:4px 0}
+nav.rail a{color:var(--ink);text-decoration:none}
+nav.rail a:hover{color:var(--copper)}
+main{min-width:0}
+main>section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin:22px 0 0}
+main>section>h2{font-size:1.5rem;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+main>section>h2 .num{color:var(--copper);margin-right:.35em}
+h3{font-size:1.15rem;margin:26px 0 10px;color:var(--pcb)}
+a{color:var(--copper)}
+.encadre{border-left:5px solid;border-radius:8px;padding:12px 16px 4px;margin:12px 0 14px}
+.encadre .etiquette{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 6px}
+.encadre ul,.encadre ol{margin:0 0 .8em;padding-left:1.3em}
+.encadre.principe{background:#EAF1FA;border-color:#3E6FA8}.encadre.principe .etiquette{color:#3E6FA8}
+.encadre.questions{background:#E3F3E8;border-color:#1E7F46}.encadre.questions .etiquette{color:#1E7F46}
+.encadre.produit{background:#F7E9DB;border-color:#B5652A}.encadre.produit .etiquette{color:#B5652A}
+.encadre.erreur{background:#FBE7E5;border-color:#B83A33}.encadre.erreur .etiquette{color:#B83A33}
+.encadre.ab{background:#F1EBF8;border-color:#6B4FA0}.encadre.ab .etiquette{color:#6B4FA0}
+.encadre.fictif{background:#FBF0DC;border-color:#9A6514}.encadre.fictif .etiquette{color:#9A6514}
+.encadre.retenir{background:#F7E9DB;border-color:#B5652A}.encadre.retenir .etiquette{color:#B5652A}
+.encadre.exemple{background:#FBF0DC;border-color:#9A6514}.encadre.exemple .etiquette{color:#9A6514}
+.encadre.commentaire{background:#EEF3F0;border-color:#0E4A42}.encadre.commentaire .etiquette{color:#0E4A42}
+
+.tab{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.45;table-layout:fixed;min-width:640px}
+th{background:var(--pcb);color:var(--pcb-ink);text-align:left;font-family:var(--f-display);font-weight:600;padding:8px 10px;vertical-align:bottom}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:#F8FAF8}
+td.centre{text-align:center}
+.prio{display:inline-block;min-width:1.8em;border-radius:4px;font-weight:700;font-family:var(--f-mono)}
+.prio.p1{background:var(--copper);color:#fff}.prio.p2{background:var(--copper-soft);color:var(--copper-ink)}.prio.p3{background:#E8EDEA;color:var(--muted)}
+.ok{color:#1E7F46;font-weight:700}.non{color:#B83A33;font-weight:700}
+.case{display:inline-block;width:18px;height:18px;border:2px solid var(--muted);border-radius:3px}
+.fictif{display:inline-block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;background:#FBF0DC;color:#9A6514;border:1px solid #E5C78F;border-radius:4px;padding:1px 7px;vertical-align:middle;margin-left:6px}
+.schema{margin:14px 0 20px;display:flex;flex-direction:column;align-items:center}
+.sc-ext{background:#fff;border:2px solid var(--pcb);border-radius:22px;padding:7px 18px;text-align:center;max-width:560px;font-size:.92rem}
+.sc-ext .t,.sc-bloc .t{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--pcb)}
+.sc-fl{color:var(--copper);font-size:1.05rem;line-height:1;padding:6px 0;text-align:center}
+.sc-liaison{font-family:var(--f-mono);font-size:.78rem;color:var(--copper-ink);background:var(--copper-soft);border-radius:4px;padding:5px 10px;margin:6px 0}
+.sc-boitier{width:100%;border:2px dashed var(--copper);border-radius:12px;padding:10px 12px 12px;background:#FCFAF7}
+.sc-titre{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--copper-ink);margin:0 0 8px}
+.sc-ligne{display:flex;align-items:stretch;gap:6px}
+.sc-ar{align-self:center;color:var(--muted);font-size:.8rem}
+.sc-bloc{flex:1 1 0;border-radius:8px;padding:8px 10px;font-size:.88rem;line-height:1.4;border-top:4px solid}
+.sc-bloc.entree{background:#EAF1FA;border-color:#3E6FA8}.sc-bloc.entree .t{color:#3E6FA8}
+.sc-bloc.traitement{background:#E3F3E8;border-color:#1E7F46}.sc-bloc.traitement .t{color:#1E7F46}
+.sc-bloc.sortie{background:#F7E9DB;border-color:#B5652A}.sc-bloc.sortie .t{color:#B5652A}
+.sc-bloc.alim{background:#FBF0DC;border-color:#9A6514}.sc-bloc.alim .t{color:#9A6514}
+.sc-alim{margin-top:8px}
+@media (max-width:640px){.sc-ligne{flex-direction:column}.sc-ar{transform:rotate(90deg)}}
+footer{color:var(--muted);font-size:.85rem;margin-top:26px}
+@media (max-width:860px){.page{grid-template-columns:1fr}nav.rail{position:static}}
+@media print{
+ body{font-size:11pt;background:#fff}.board{background:none;color:#000}.board::before,.pins,nav.rail{display:none}
+ .board h1,.board .desc,.label{color:#000}.page{display:block}
+ main>section{border:none;padding:0;break-before:page}main>section:first-child{break-before:auto}
+ .tab{overflow:visible}.schema{break-inside:avoid}.sc-boitier,.sc-bloc,.sc-ext,.sc-liaison{-webkit-print-color-adjust:exact;print-color-adjust:exact}table{min-width:0}tr,.encadre{break-inside:avoid}
+ th{background:#0E4A42 !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .encadre,.prio{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<link rel="stylesheet" href="../../../commun/menu-cours.css">
+<script>try{if(self!==top)document.documentElement.classList.add("integre")}catch(e){document.documentElement.classList.add("integre")}</script>
+<link rel="stylesheet" href="../../../commun/serein.css"><!-- style commun : en dernier -->
+<style>.prio{min-width:1.8em;text-align:center}.prio.p3{background:#fff;color:#8A4B1E;box-shadow:inset 0 0 0 1px #C9A48A}tr.etape td{background:#E3ECE7!important;font-weight:700;color:var(--pcb)}</style><style>
+.plan td,.plan th{font-size:.84rem;padding:7px 8px}.plan th{hyphens:manual}.codes{columns:2;column-gap:28px}.codes li{break-inside:avoid}
+.vide tbody tr:not(.etape) td{height:62px;vertical-align:top}
+.entete{display:grid;grid-template-columns:1fr 2fr;gap:18px;margin:14px 0}.entete span{border-bottom:1px solid #14211E;padding-bottom:4px}
+.impr{font:inherit;font-weight:700;background:var(--pcb);color:#fff;border:0;border-radius:6px;padding:9px 16px;cursor:pointer}
+@media screen and (max-width:760px){.codes{columns:1}.plan table{min-width:760px}.entete{grid-template-columns:1fr}}
+@page tableau{size:A4 landscape;margin:10mm}
+@media print{
+ .sans-impr{display:none}
+ #toi{page:tableau;break-before:page}
+ #toi .tab,#toi table{overflow:visible;width:100%;min-width:0}
+ #toi th,#toi td{background:#fff!important;color:#000!important;border:1px solid #000!important}
+ #toi tr{break-inside:avoid} #toi .codes{margin:4px 0 8px;font-size:9.5pt} #toi td,#toi th{font-size:9.5pt;padding:3px 6px}
+ .vide tbody tr:not(.etape) td{height:11.5mm}
+ body.seul .board,body.seul .rail,body.seul footer,body.seul main>section:not(#toi),body.seul #toi>h2+p{display:none!important}
+ html:has(body.seul),body.seul{background:#fff!important}
+ body.seul #toi{break-before:auto;border:0;padding:0;margin:0}
+ body.seul .page{display:block;padding:0;margin:0;max-width:none}
+}</style><style>.encadre.fictif{display:block;font-family:var(--f-body);font-size:inherit;letter-spacing:normal;text-transform:none;color:var(--ink);border:0;border-left:5px solid #9A6514;padding:12px 16px 4px;margin:12px 0 14px}</style><style>
+.k1{--k:#6B4FA0}.k2{--k:#2F6296}.k3{--k:#A4551F}.k4{--k:#1E7F46}.k5{--k:#14211E}
+.dess{border:1.5px solid #14211E;background:#fff;color:#14211E;margin:14px 0}.dess svg{display:block;width:100%;height:auto;font-family:var(--f-body)}
+.dess text{fill:#14211E}.dess g>circle+text,.dess [data-p=carte] text{fill:#fff}
+.led{fill:#B9C4BF}.air,.ouvre,.son{visibility:hidden}
+.on .led{fill:#25AAE2}.on .air,.dehors .ouvre,.alerte .son{visibility:visible}.dehors .ferme{visibility:hidden}.dehors .aimant{transform:translate(26px,14px)}
+.on .f1,.dehors .f2,.alerte .f3{stroke-dasharray:14 8;animation:va .6s linear infinite}@keyframes va{to{stroke-dashoffset:-22}}
+@media(prefers-reduced-motion:reduce){.dess *{animation:none!important}}
+.gl{display:none}.codes{columns:2;column-gap:28px}.plan td,.plan th{font-size:.84rem;padding:7px 8px}.plan table{min-width:760px}.prod td,.prod th{font-size:.88rem}.prod th a{color:#fff}.prod table{min-width:720px}.prod td:first-child{font-weight:700}.prio.p3{background:#fff;color:#8A4B1E;box-shadow:inset 0 0 0 1px #C9A48A}tr.etape td{background:#E3ECE7!important;font-weight:700;color:#0E4A42}.plan tr.attente td{background:#FBF0DC!important}.sc-bloc.comm{background:#F1EBF8;border-color:#6B4FA0}
+.wf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.wf section{border:0;padding:0;margin:0;background:none;display:contents}
+.wf h3{grid-column:1/-1;margin:10px 0 0;padding:6px 12px;background:#0E4A42;color:#fff;font-size:1.05rem}
+.wf a,.wf div{display:flex;gap:10px;align-items:center;min-height:64px;padding:8px 12px;border:2px solid #0E4A42;background:#fff;color:#14211E;text-decoration:none;line-height:1.25;position:relative}
+.wf a:hover{background:#EEF3F0}.wf b{font-size:1.5rem;color:#B5652A}.wf i{margin-left:auto;font-style:normal;font-size:1.3rem;color:#0E4A42}
+.pas{border-top:1px solid var(--line);padding:16px 0 8px;display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:0 18px;scroll-margin-top:70px}
+.pas>b{font-size:1.8rem;line-height:1.1;color:#B5652A}.pas h3{margin:0 0 6px}.pas p{margin:0 0 6px}.pas .kf{background:#FBF0DC;border-left:5px solid #9A6514;padding:10px 14px;align-self:start}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{font:inherit;font-size:.95rem;min-height:44px;padding:6px 14px;border:2px solid #0E4A42;background:#fff;color:#0E4A42;cursor:pointer}
+.ch button[aria-pressed=true]{background:#0E4A42;color:#fff}.ch button.bon{background:#1E7F46;border-color:#1E7F46;color:#fff}.ch button.faux{border-color:#B83A33;color:#B83A33;text-decoration:line-through}
+.sc{border:1.5px solid #14211E;border-top:0;margin:-14px 0 14px;padding:12px 16px;min-height:9.5em}.sc p{margin:0 0 6px}
+.trav{display:flex;flex-wrap:wrap;gap:6px}.trav span{padding:3px 10px;border:2px solid var(--k);color:var(--k);background:#fff}.trav span.oui{background:var(--k);color:#fff;font-weight:700}
+.qui td:nth-child(n+2){text-align:center}.qui td b{color:#1E7F46}
+.ss{border-left:8px solid var(--k);padding:2px 0 2px 14px;margin:18px 0}.ss h3{margin:0 0 6px;color:var(--k)}.ss .tab{margin:0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.duo.coupe{grid-template-columns:8fr 5fr;align-items:start}.duo.coupe .dess{margin:0}.duo h3{margin:0 0 6px}.duo .dess{margin:0 0 8px}
+.non{color:#B83A33;font-weight:700}.oui1{color:#1E7F46;font-weight:700}
+.algo{counter-reset:a;list-style:none;margin:12px 0!important;padding:0!important}.algo li{counter-increment:a;border:2px solid #2F6296;padding:9px 14px 9px 46px;position:relative;margin:0 0 16px!important;background:#fff;max-width:640px}
+.algo li::before{content:counter(a);position:absolute;left:14px;font-weight:700;color:#2F6296}.algo li:not(:last-child)::after{content:"";position:absolute;left:24px;bottom:-18px;height:16px;border-left:2px solid #2F6296}
+.jeu{display:grid;gap:10px;margin:14px 0}.jeu>div{border:1px solid var(--line);padding:12px 14px}.jeu p{margin:0 0 8px}.jeu .rep{margin:8px 0 0}.jeu .rep:empty{display:none}
+@media(max-width:760px){.wf,.duo,.duo.coupe{grid-template-columns:minmax(0,1fr)}.pas{grid-template-columns:36px minmax(0,1fr)}.pas .kf{grid-column:1/-1;margin-top:6px}main>section{padding:18px 14px}
+.car table,.car tbody,.car tr,.car td{display:block;min-width:0!important;width:auto}.car thead,.car colgroup{display:none}.car tr{padding:10px 12px;border-bottom:1px solid var(--line)}.car td{border:0!important;padding:2px 0!important;text-align:left!important}.car td:nth-child(n+2)::before{content:attr(data-l) " : ";font-weight:700}}
+@media print{.ch,.jeu{display:none}}
+</style><style>
+.cah{border:2px solid #0E4A42;border-left-width:12px;padding:12px 16px 6px;margin:18px 0;background:#fff}
+.cah>.titre{margin:0 0 6px;font-weight:700;color:#0E4A42}.cah h3{margin:14px 0 6px}
+.cah .tab{margin:0 0 14px}.cah .vide table{min-width:560px}.cah .vide td{height:2.7em;background:#fff!important}.cah .vide td:first-child{font-weight:700}
+.imp{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:2px solid #0E4A42;background:#fff;color:#0E4A42;cursor:pointer;margin:0 0 10px}.imp:hover{background:#E3ECE7}
+.ev{border:1.5px solid var(--line);margin:14px 0 0}.ev summary{min-height:44px;padding:10px 14px;font-weight:700;cursor:pointer}.ev>div{padding:0 14px 14px}
+.niv{display:grid;gap:8px}.niv button,.niv p{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;text-align:left;font:inherit;color:#14211E;background:#fff;border:1.5px solid #0E4A42;padding:9px 12px;margin:0;max-width:none}
+.niv button{cursor:pointer;min-height:44px}.niv button[aria-pressed=true]{background:#0E4A42;color:#fff}.niv p{border:1px dashed #7C8A85;color:#4B5A55}
+.ou{font-size:.95rem}.fil{border-left:4px solid #1E7F46;margin:14px 0;padding:2px 0 2px 16px}
+@media(max-width:700px){.cah{padding:10px 10px 4px}}
+@media print{.cah tr{break-inside:avoid}.imp,.ev{display:none}.cah .vide table{min-width:0}.cah .vide td{height:14mm}
+body.une .board,body.une nav.rail,body.une footer,body.une main>section:not(.impr1),body.une .impr1>:not(.cah):not(h2){display:none!important}body.une .page{display:block;padding:0;margin:0;max-width:none}}
+</style></head><body>
+<script src="cours.js"></script><script src="../../../commun/menu-cours.js"></script>
+<header class="board"><div class="board-in"><div class="pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="label">Arduino · Le projet</p>
+<h1>A · Rechercher et analyser</h1><p class="desc">Comprendre un vrai problème, puis dire ce que tu vas créer.</p></div></header>
+<div class="page"><nav class="rail"><p>Sommaire</p><ol><li><a href="#a-i">A.i · Le problème et le besoin</a></li><li><a href="#a-ii">A.ii · Le plan de recherche</a></li><li><a href="#a-iii">A.iii · Les produits existants</a></li><li><a href="#a-iv">A.iv · L'énoncé du projet</a></li></ol></nav>
+<main><section id="a-i"><h2>A.i · Le problème et le besoin</h2><p>Montre un vrai problème : quelque chose qui ne va pas, pour une personne précise. Cette personne est ton client.</p><p class="ou"><strong>La méthode :</strong> <a href="Enonce-du-projet.html">Justifier le besoin</a></p><h3>Ce que tu fais</h3><ol><li>Choisis ton client. C'est une vraie personne, que tu peux rencontrer.</li><li>Observe ce qui ne va pas, avec le lieu et le moment.</li><li>Trouve une preuve : une mesure, une observation ou un document.</li><li>Écris le problème, puis le besoin.</li></ol><aside class="encadre retenir"><p class="etiquette">Où écrire ?</p><p>Tu écris dans ton cahier ou sur un autre support, pas sur cette page. Recopie les colonnes de chaque tableau, ou imprime les tableaux vides.</p></aside><div class="cah"><p class="titre">✎ À écrire dans ton cahier</p><h3>Mon problème</h3><div class="tab vide"><table><colgroup><col style="width:40%"><col style="width:60%"></colgroup><thead><tr><th>Question</th><th>Ma réponse</th></tr></thead><tbody><tr><td>Qui a le problème ?</td><td></td></tr><tr><td>Quel est le problème, et d'où vient-il ?</td><td></td></tr><tr><td>Quelle preuve ai-je ?</td><td></td></tr><tr><td>Quelle est la conséquence pour cette personne ?</td><td></td></tr><tr><td>Pourquoi faut-il un système ?</td><td></td></tr></tbody></table></div><h3>Mon paragraphe</h3><ul><li>Mon client est… Son problème est…</li><li>Je le sais parce que…</li><li>À cause de cela, …</li><li>Mon client a besoin de…</li></ul></div><button class="imp" type="button">Imprimer les tableaux vides</button><details class="ev"><summary>Évalue ton A.i<span class="choix"></span></summary><div><p>Choisis le niveau qui décrit ton travail aujourd'hui. Relis ensuite la phrase du niveau au-dessus : elle te dit quoi améliorer.</p><div class="niv" data-a="A.i"><button type="button" data-v="1-2" aria-pressed="false"><b>1-2</b><span>L'élève indique qu'il y a un problème à résoudre pour une personne précise.</span></button><button type="button" data-v="3-4" aria-pressed="false"><b>3-4</b><span>L'élève résume le problème et le besoin d'une solution pour cette personne.</span></button><button type="button" data-v="5-6" aria-pressed="false"><b>5-6</b><span>L'élève explique le problème et le besoin d'une solution pour cette personne.</span></button><button type="button" data-v="7-8" aria-pressed="false"><b>7-8</b><span>L'élève explique et justifie le problème et le besoin d'une solution pour cette personne.</span></button></div></div></details></section>
+<section id="a-ii"><h2>A.ii · Le plan de recherche</h2><p>Prépare tes recherches avant de commencer. Tu y trouveras aussi tes fonctions.</p><p class="ou"><strong>La méthode :</strong> <a href="Plan-de-recherche.html">Le plan de recherche</a>, puis <a href="Fonctions-et-sous-systemes.html">Fonctions et sous-systèmes</a></p><h3>Ce que tu fais</h3><ol><li>Remplis ton plan de départ : besoins, ergonomie, sécurité, énergie, budget, produits existants.</li><li>Cherche les besoins de ton client et classe-les.</li><li>Cherche des fonctions, puis garde F1, F2 et F3 au maximum.</li><li>Ajoute une ligne de recherche pour chaque fonction.</li><li>Écris le résultat de <strong>chaque</strong> recherche.</li><li>Raconte une journée de ton client, puis fais-la relire.</li></ol><div class="cah"><p class="titre">✎ À écrire dans ton cahier</p><h3>1. Mon plan de recherche</h3><div class="tab vide"><table><colgroup><col style="width:6%"><col style="width:24%"><col style="width:17%"><col style="width:29%"><col style="width:11%"><col style="width:13%"></colgroup><thead><tr><th>No</th><th>Sur quoi chercher ?</th><th>Type et numéro (RP-1, RS-1…)</th><th>Pourquoi ? Sans cette réponse, je ne peux pas…</th><th>Priorité (1, 2 ou 3)</th><th>Date</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div><h3>2. Mes fonctions</h3><div class="tab vide"><table><colgroup><col style="width:28%"><col style="width:24%"><col style="width:24%"><col style="width:24%"></colgroup><thead><tr><th>Fonction</th><th>Besoin important ?</th><th>Faisable en 5 V ?</th><th>Sans danger ?</th></tr></thead><tbody><tr><td>F1</td><td></td><td></td><td></td></tr><tr><td>F2</td><td></td><td></td><td></td></tr><tr><td>F3</td><td></td><td></td><td></td></tr></tbody></table></div><h3>3. Mes résultats</h3><div class="tab vide"><table><colgroup><col style="width:16%"><col style="width:42%"><col style="width:42%"></colgroup><thead><tr><th>Recherche</th><th>Ce que j'ai appris</th><th>Ce que je dois faire</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table></div><h3>4. La journée de mon client</h3><div class="tab vide"><table><colgroup><col style="width:13%"><col style="width:33%"><col style="width:37%"><col style="width:17%"></colgroup><thead><tr><th>Moment</th><th>Mon client</th><th>Le système</th><th>Fonctions</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table></div></div><button class="imp" type="button">Imprimer les tableaux vides</button><details class="ev"><summary>Évalue ton A.ii<span class="choix"></span></summary><div><p>Choisis le niveau qui décrit ton travail aujourd'hui. Relis ensuite la phrase du niveau au-dessus : elle te dit quoi améliorer.</p><div class="niv" data-a="A.ii"><p><b>1-2</b><span>Le guide ne décrit pas ce niveau pour A.ii. Ton travail reste à commencer ou à compléter.</span></p><button type="button" data-v="3-4" aria-pressed="false"><b>3-4</b><span>L'élève résume, avec de l'aide, un plan avec des recherches primaires et secondaires.</span></button><button type="button" data-v="5-6" aria-pressed="false"><b>5-6</b><span>L'élève construit, avec de l'aide, un plan qui classe les recherches primaires et secondaires par priorité.</span></button><button type="button" data-v="7-8" aria-pressed="false"><b>7-8</b><span>L'élève construit seul un plan détaillé, qui classe les recherches primaires et secondaires par priorité.</span></button></div></div></details></section>
+<section id="a-iii"><h2>A.iii · Les produits existants</h2><p>Regarde ce qui existe déjà. Chaque produit t'apprend quelque chose pour ta solution.</p><p class="ou"><strong>La méthode :</strong> <a href="Enonce-du-projet.html">Comparer des produits</a></p><h3>Ce que tu fais</h3><ol><li>Choisis trois produits différents.</li><li>Compare-les avec la même grille.</li><li>Écris ce que tu retiens de chacun.</li><li>Écris ce que ta solution doit respecter. S'il n'y a rien à dire, écris RAS (rien à signaler).</li></ol><div class="cah"><p class="titre">✎ À écrire dans ton cahier</p><h3>1. Mes trois produits</h3><div class="tab vide"><table><colgroup><col style="width:28%"><col style="width:24%"><col style="width:24%"><col style="width:24%"></colgroup><thead><tr><th>Ma grille</th><th>Produit 1</th><th>Produit 2</th><th>Produit 3</th></tr></thead><tbody><tr><td>Ce qu'il fait</td><td></td><td></td><td></td></tr><tr><td>Répond à F1, F2, F3 ?</td><td></td><td></td><td></td></tr><tr><td>Ergonomie</td><td></td><td></td><td></td></tr><tr><td>Énergie et sécurité</td><td></td><td></td><td></td></tr><tr><td>Prix et source</td><td></td><td></td><td></td></tr><tr><td>Limite pour mon client</td><td></td><td></td><td></td></tr><tr><td>Ce que je retiens</td><td></td><td></td><td></td></tr></tbody></table></div><h3>2. Ce que ma solution doit respecter</h3><div class="tab vide"><table><colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup><thead><tr><th>Domaine</th><th>Ma solution doit…</th><th>Parce que…</th></tr></thead><tbody><tr><td>Énergie</td><td></td><td></td></tr><tr><td>Capteurs</td><td></td><td></td></tr><tr><td>Actions et affichage</td><td></td><td></td></tr><tr><td>Place</td><td></td><td></td></tr><tr><td>Sécurité</td><td></td><td></td></tr><tr><td>Budget</td><td></td><td></td></tr></tbody></table></div></div><button class="imp" type="button">Imprimer les tableaux vides</button><details class="ev"><summary>Évalue ton A.iii<span class="choix"></span></summary><div><p>Choisis le niveau qui décrit ton travail aujourd'hui. Relis ensuite la phrase du niveau au-dessus : elle te dit quoi améliorer.</p><div class="niv" data-a="A.iii"><p><b>1-2</b><span>Le guide ne décrit pas ce niveau pour A.iii. Ton travail reste à commencer ou à compléter.</span></p><button type="button" data-v="3-4" aria-pressed="false"><b>3-4</b><span>L'élève analyse un produit existant qui peut l'inspirer.</span></button><button type="button" data-v="5-6" aria-pressed="false"><b>5-6</b><span>L'élève analyse plusieurs produits existants qui peuvent l'inspirer.</span></button><button type="button" data-v="7-8" aria-pressed="false"><b>7-8</b><span>L'élève analyse en détail plusieurs produits existants qui peuvent l'inspirer.</span></button></div></div></details></section>
+<section id="a-iv"><h2>A.iv · L'énoncé du projet</h2><p>Résume ta recherche, puis dis ce que tu vas créer. Ne nomme encore aucun composant.</p><p class="ou"><strong>La méthode :</strong> <a href="Enonce-du-projet.html">Écrire l'énoncé</a></p><h3>Ce que tu fais</h3><ol><li>Relis A.i, tes résultats et ton analyse des produits.</li><li>Écris les quatre parties avec tes propres mots.</li><li>Après chaque information, note le numéro de la recherche entre crochets : [RP-1].</li><li>Fais lire ton énoncé à quelqu'un qui ne connaît pas ton projet.</li></ol><div class="cah"><p class="titre">✎ À écrire dans ton cahier</p><h3>Mon énoncé</h3><ul><li><strong>Pour qui et pourquoi.</strong> …</li><li><strong>Ce que ma recherche m'a appris.</strong> …</li><li><strong>Ce que les produits m'ont appris.</strong> …</li><li><strong>Ce que je vais créer.</strong> Un système qui… (F1), … (F2) et … (F3).</li></ul></div><details class="ev"><summary>Évalue ton A.iv<span class="choix"></span></summary><div><p>Choisis le niveau qui décrit ton travail aujourd'hui. Relis ensuite la phrase du niveau au-dessus : elle te dit quoi améliorer.</p><div class="niv" data-a="A.iv"><button type="button" data-v="1-2" aria-pressed="false"><b>1-2</b><span>L'élève écrit un énoncé simple, qui indique ce que la recherche a trouvé.</span></button><button type="button" data-v="3-4" aria-pressed="false"><b>3-4</b><span>L'élève écrit un énoncé qui résume l'analyse de ses recherches.</span></button><button type="button" data-v="5-6" aria-pressed="false"><b>5-6</b><span>L'élève écrit un énoncé qui explique l'analyse de ses recherches.</span></button><button type="button" data-v="7-8" aria-pressed="false"><b>7-8</b><span>L'élève écrit un énoncé détaillé, qui récapitule l'analyse de ses recherches.</span></button></div></div></details></section>
+<footer></footer></main></div>
+<script>
+document.querySelectorAll(".imp").forEach(function(b){b.onclick=function(){var s=b.closest("section");s.classList.add("impr1");document.body.classList.add("une");print()}});
+addEventListener("afterprint",function(){document.body.classList.remove("une");document.querySelectorAll(".impr1").forEach(function(s){s.classList.remove("impr1")})});
+document.querySelectorAll(".niv").forEach(function(d){var c="arduino-eval-"+d.dataset.a,v=null,o=d.closest(".ev").querySelector(".choix");try{v=localStorage.getItem(c)}catch(e){}
+function m(){d.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});o.textContent=v?" : niveau "+v:""}m();
+d.onclick=function(e){var b=e.target.closest("button");if(!b)return;v=v===b.dataset.v?null:b.dataset.v;try{v?localStorage.setItem(c,v):localStorage.removeItem(c)}catch(e){}m()}});
+</script>
+</body></html>

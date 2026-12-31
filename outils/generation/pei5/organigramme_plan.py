@@ -57,6 +57,8 @@ def encadre(genre, titre, html):
     return f'<aside class="encadre {genre}"><p class="etiquette">{titre}</p>{html}</aside>'
 
 
+METH = '<p class="meth">La méthode</p>'
+def koffi(html): return f'<div class="koffi"><p class="titre">L\'exemple de Koffi</p>{html}</div>'
 def page(fichier, titre, desc, sections):
     tete = re.sub(r"<title>.*?</title>", f"<title>{titre}</title>", TETE)
     tete = tete.replace('<link rel="stylesheet" href="../../../commun/menu-cours.css">', '<link rel="stylesheet" href="../../../commun/menu-cours.css">\n<link rel="stylesheet" href="../../../commun/organigramme.css">')
@@ -91,10 +93,10 @@ LOOP = '''<pre style="overflow-x:auto;background:#EEF3F0;border-left:5px solid #
 
 ORGA = '<div class="orga-ex"><script type="application/json">' + json.dumps(SERVICES, ensure_ascii=False) + "</script></div>"
 
-page("Organigramme-de-creation.html", "Organigramme de création : découper le travail", "La suite de l'exemple de Koffi", [
- ("concept", "Avant de découper : la conception choisie",
-  '<p>Tu as gardé l\'<a href="Idees.html">idée</a> qui répond à toutes tes contraintes. Avant de découper le travail, fais la liste de ses parties, avec leurs repères.</p>'
-  '<h3>L\'idée choisie pour Koffi</h3><div class="dess" id="idee"></div>'
+page("Organigramme-de-creation.html", "Organigramme de création", "Découper le travail en services, puis montrer ce qui se fait en même temps.", [
+ ("concept", "Étape 1 · Lister les parties de ton idée", METH
+  + '<p>Reprends l\'<a href="Idees.html">idée</a> que tu as choisie. Avant de découper le travail, liste toutes ses parties. Pour chacune, note le sous-système et les repères de tes contraintes. Ajoute le programme : il compte aussi comme une partie.</p>'
+  + koffi('<div class="dess" id="idee"></div>'
   + tab([("Partie", 38), ("Sous-système", 30), ("Contraintes", 32)], [
     ("<strong>Chargeur 5 V</strong>", "1 Alimentation", "1.1 tension, 1.2 durée"),
     ("<strong>Sonde de température</strong> étanche", "2 Capteurs", "2.1 climatiseur"),
@@ -103,45 +105,39 @@ page("Organigramme-de-creation.html", "Organigramme de création : découper le 
     ("<strong>Buzzer</strong>", "3 Traitement et communication", "3.4 rapidité, 3.5 alerte"),
     ("<strong>Écran</strong> à deux lignes", "3 Traitement et communication", "3.6 coût"),
     ("<strong>Boîtier</strong>", "4 Boîtier", "4.1 taille à 4.4 passage")], 480)
-  + "<p>Le programme est dans un dossier <code>alerte-clim</code>. Il est coupé en plusieurs fichiers, un par rôle : <code>reglages.h</code>, <code>mesure.ino</code>, <code>porte.ino</code>, <code>affichage.ino</code>, <code>alerte.ino</code>, <code>cout.ino</code>. Le fichier principal, <code>alerte-clim.ino</code>, les fait travailler ensemble.</p>"),
- ("service", "Un service, qu'est-ce que c'est ?",
-  "<p>Un système comme celui de Koffi se découpe comme le travail d'une équipe. Chaque partie s'appelle un <strong>système</strong>, ou un <strong>service</strong> : la mesure, la porte, l'affichage, le boîtier… Un service fait ses tâches dans l'ordre, puis <strong>donne</strong> son résultat aux autres.</p>"
+  + "<p>Le programme est dans un dossier <code>alerte-clim</code>. Il est coupé en plusieurs fichiers, un par rôle : <code>reglages.h</code>, <code>mesure.ino</code>, <code>porte.ino</code>, <code>affichage.ino</code>, <code>alerte.ino</code>, <code>cout.ino</code>. Le fichier principal, <code>alerte-clim.ino</code>, les fait travailler ensemble.</p>")),
+ ("service", "Étape 2 · Découper le travail en services", METH
+  + "<p>Un système se découpe comme le travail d'une équipe. Chaque partie s'appelle un <strong>service</strong>. Un service fait ses tâches dans l'ordre, puis <strong>donne</strong> son résultat aux autres.</p><ol><li><strong>Nomme</strong> tes services. Pars de tes quatre sous-systèmes. Coupe ceux qui ont plusieurs travaux. Ajoute le design au début et l'assemblage à la fin.</li><li><strong>Écris</strong> les tâches de chaque service, dans l'ordre. Pour un composant, la première tâche est de <a href=\"Apprivoiser-un-composant.html\">le tester seul</a>.</li><li><strong>Relie</strong> les services avec la question ci-dessous.</li><li><strong>Note</strong> ce que chaque service donne : le nom du fichier ou de la pièce, et ce qu'il représente.</li></ol>"
   + encadre("retenir", "La question à se poser", "<p>« De quels services ai-je besoin <strong>avant</strong> de commencer celui-ci ? »</p><ul><li>S'il attend un autre service, il vient après : ils travaillent <strong>en séquence</strong>.</li><li>Si deux services ne s'attendent pas, ils travaillent <strong>en parallèle</strong>, en même temps.</li></ul>")
-  + "<ol><li><strong>Nomme</strong> tes services. Pars de tes quatre sous-systèmes. Coupe ceux qui ont plusieurs travaux : chez Koffi, « Capteurs » donne la porte et la mesure, « Traitement et communication » donne l'affichage, l'alerte et le coût. Ajoute le design au début et l'assemblage à la fin.</li><li><strong>Écris</strong> les tâches de chaque service, dans l'ordre. Pour un composant, la première tâche est de <a href=\"Apprivoiser-un-composant.html\">le tester seul</a>.</li><li><strong>Relie</strong> les services avec la question ci-dessus.</li><li><strong>Note</strong> ce que chaque service donne : le nom du fichier ou de la pièce, et ce qu'il représente.</li></ol>"
-  "<p>L'organigramme dit <strong>quoi</strong> faire et dans <strong>quel ordre</strong>. Il ne dit ni combien de temps, ni qui : ce sera le <a href=\"Plan-d-action.html\">plan d'action</a>.</p>"),
- ("exemple", "L'organigramme de création de Koffi", ORGA
-  + encadre("commentaire", "À remarquer", "<ul><li>Les services 2, 3, 4 et 5 sont <strong>en parallèle</strong> : on peut tester la porte sans attendre la sonde.</li><li>L'alerte attend les services 2 et 3. Pour sonner au bon moment, elle doit savoir si la porte s'ouvre <strong>et</strong> si le climatiseur marche.</li><li>Le boîtier avance seul jusqu'à l'assemblage final : il a seulement besoin des dimensions fixées par le design.</li></ul>")),
- ("plans", "Les plans de tes services",
-  "<p>L'organigramme montre tout le projet. Certains services ont aussi besoin d'un <strong>plan précis</strong> :</p>"
+  + "<p>L'organigramme dit <strong>quoi</strong> faire et dans <strong>quel ordre</strong>. Il ne dit ni combien de temps, ni qui : ce sera le <a href=\"Plan-d-action.html\">plan d'action</a>.</p>"
+  + koffi("<p>« Capteurs » donne deux services : la porte et la mesure. « Traitement et communication » en donne trois : l'affichage, l'alerte et le coût.</p>" + ORGA
+  + encadre("commentaire", "À remarquer", "<ul><li>Les services 2, 3, 4 et 5 sont <strong>en parallèle</strong> : on peut tester la porte sans attendre la sonde.</li><li>L'alerte attend les services 2 et 3. Pour sonner au bon moment, elle doit savoir si la porte s'ouvre <strong>et</strong> si le climatiseur marche.</li><li>Le boîtier avance seul jusqu'à l'assemblage final : il a seulement besoin des dimensions fixées par le design.</li></ul>"))),
+ ("plans", "Étape 3 · Dessiner les plans précis", METH + "<p>L'organigramme montre tout le projet. Certains services ont aussi besoin d'un <strong>plan précis</strong> :</p>"
   + tab([("Service", 24), ("Le plan à dessiner", 38), ("Ce qu'il doit montrer", 38)], [
-    ("Mesure, porte, affichage, alerte", "Le schéma de branchement", "Chaque composant, chaque broche, chaque fil."),
-    ("Boîtier", "Le dessin coté, en cm", "Les dimensions et la place des ouvertures."),
-    ("Alerte, coût", "L'algorithme", "Ce que le programme vérifie, dans l'ordre.")])
-  + "<h3>Le branchement chez Koffi</h3>"
-  + tab([("Composant", 34), ("Broche de la carte Uno", 28), ("Rôle", 38)], [
+    ("Un composant électronique", "Le schéma de branchement", "Chaque composant, chaque broche, chaque fil."),
+    ("Le boîtier", "Le dessin coté, en cm", "Les dimensions et la place des ouvertures."),
+    ("Le programme", "L'algorithme", "Ce que le programme vérifie, dans l'ordre.")])
+  + koffi("<p><strong>Le branchement :</strong></p>" + tab([("Composant", 34), ("Broche de la carte Uno", 28), ("Rôle", 38)], [
     ("Sonde de température", "2, avec une résistance de 4,7 kΩ entre le fil de données et le 5 V", "Entrée : la température de l'air"),
     ("Contact magnétique", "3 et GND", "Entrée : porte ouverte ou fermée"),
     ("Buzzer", "8 et GND", "Sortie : le son"),
     ("Écran à deux lignes (I2C)", "A4 (SDA) et A5 (SCL), 5 V et GND", "Sortie : l'état et le coût")])
-  + "<h3>L'algorithme de l'alerte</h3><p>À chaque ouverture de la porte :</p><ol><li>Le climatiseur marche-t-il ?</li><li>Si oui, le buzzer sonne et l'écran affiche « Clim en marche ! ».</li><li>Si non, le système ne fait rien.</li></ol>"
-  + "<h3>Le détail du service 8 : réunir les fichiers</h3>"
-    "<p>Tous les fichiers sont dans le même dossier, <code>alerte-clim</code>. Le logiciel Arduino les réunit lui-même quand il compile : tu n'as rien à copier.</p>"
-  + tab([("Fichier", 34), ("Ce qu'il contient", 66)], [
+  + "<p>Le dessin du boîtier et l'algorithme sont dans la page <a href=\"Idees.html\">Idées</a>.</p>")),
+ ("fichiers", "Étape 4 · Prévoir comment réunir les fichiers", METH + "<p>Mets tous les fichiers dans le même dossier. Le logiciel Arduino les réunit lui-même quand il compile : tu n'as rien à copier. Le fichier principal porte le nom du dossier. Il contient le <strong>seul</strong> <code>setup()</code> et le <strong>seul</strong> <code>loop()</code> du projet.</p>"
+  + encadre("retenir", "Deux pièges à l'assemblage", "<ul><li><strong>Deux <code>loop()</code>.</strong> Quand tu testes un composant seul, ton programme a son propre <code>setup()</code> et son propre <code>loop()</code>. À l'assemblage, garde les fonctions et déplace le contenu du <code>setup()</code> dans le fichier principal. Sinon, le logiciel affiche une erreur.</li><li><strong>Un long <code>delay()</code>.</strong> Pendant cette attente, le système ne voit pas la porte s'ouvrir.</li></ul>")
+  + koffi(tab([("Fichier", 34), ("Ce qu'il contient", 66)], [
     ("<code>alerte-clim.ino</code>", "Le fichier principal : <code>#include \"reglages.h\"</code> en haut, puis le <strong>seul</strong> <code>setup()</code> et le <strong>seul</strong> <code>loop()</code> du projet."),
     ("<code>reglages.h</code>", "Les réglages et les variables que plusieurs fichiers utilisent."),
     ("Les cinq autres fichiers <code>.ino</code>", "Seulement des fonctions. Le <code>loop()</code> les appelle dans l'ordre.")], 480)
-  + "<p>Le <code>loop()</code> du fichier principal reste donc très court :</p>" + LOOP
-  + encadre("retenir", "Deux pièges à l'assemblage", "<ul><li><strong>Deux <code>loop()</code>.</strong> Quand tu testes un composant seul, ton programme a son propre <code>setup()</code> et son propre <code>loop()</code>. À l'assemblage, garde les fonctions et déplace le contenu du <code>setup()</code> dans le fichier principal. Sinon, le logiciel affiche une erreur.</li><li><strong>Un long <code>delay()</code>.</strong> Pendant cette attente, le système ne voit pas la porte s'ouvrir.</li></ul>")),
- ("toi", "À toi : ton organigramme",
-  "<p>Remplis les <strong>cinq colonnes</strong>. Ton organigramme se dessine sous le tableau.</p>" + '<div class="orga-moi" data-cle="arduino-esp32"></div>'),
+  + "<p>Le <code>loop()</code> du fichier principal reste donc très court :</p>" + LOOP)),
  ("questions", "Avant de continuer, demande-toi",
-  "<ul><li>Est-ce que chaque contrainte de mon cahier des charges est vérifiée par un service ?</li><li>Est-ce que chaque composant est testé seul avant l'assemblage ?</li><li>Est-ce que chaque flèche veut dire « j'ai besoin de ce résultat » ?</li><li>Est-ce que j'ai mis en parallèle tout ce qui peut l'être ?</li><li>Est-ce que chaque service dit ce qu'il donne, et ce que cela représente ?</li><li>Est-ce que quelqu'un d'autre comprend mon organigramme sans moi ?</li></ul><p><strong>Ensuite</strong> : ajoute le temps, les personnes et les ressources dans ton <a href=\"Plan-d-action.html\">plan d'action</a>.</p>"),
+  "<ul><li>Est-ce que chaque contrainte de mon cahier des charges est vérifiée par un service ?</li><li>Est-ce que chaque composant est testé seul avant l'assemblage ?</li><li>Est-ce que chaque flèche veut dire « j'ai besoin de ce résultat » ?</li><li>Est-ce que j'ai mis en parallèle tout ce qui peut l'être ?</li><li>Est-ce que chaque service dit ce qu'il donne, et ce que cela représente ?</li><li>Est-ce que quelqu'un d'autre comprend mon organigramme sans moi ?</li></ul><p><strong>Ensuite</strong> : ajoute le temps, les personnes et les ressources dans ton <a href=\"Plan-d-action.html\">plan d'action</a>. À toi de jouer dans <a href=\"Projet-B.html\">Le projet, partie B</a>.</p>"),
 ])
 
 COLS = [("Ordre", 7), ("Service", 14), ("Tâche", 19), ("Séance", 9), ("Qui ?", 12), ("Ressources", 17), ("Finie quand…", 22)]
-page("Plan-d-action.html", "Plan d'action : organiser la création", "La suite de l'exemple de Koffi", [
+page("Plan-d-action.html", "Plan d'action", "Ajouter le temps, les personnes et les ressources.", [
  ("but", "De l'organigramme au plan",
-  "<p>Ton <a href=\"Organigramme-de-creation.html\">organigramme de création</a> dit quoi faire et dans quel ordre. Le plan d'action reprend <strong>les mêmes services et les mêmes tâches</strong>. Il ajoute ce qu'il faut pour les réaliser.</p>"
+  METH + "<p>Ton <a href=\"Organigramme-de-creation.html\">organigramme de création</a> dit quoi faire et dans quel ordre. Le plan d'action reprend <strong>les mêmes services et les mêmes tâches</strong>. Il ajoute ce qu'il faut pour les réaliser.</p>"
   + tab([("Colonne", 24), ("Ce que tu écris", 76)], [
     ("<strong>Ordre</strong>", "La place du service dans l'organigramme. Deux services en parallèle ont le même numéro."),
     ("<strong>Service, tâche</strong>", "Les mêmes noms que dans l'organigramme, une tâche par ligne."),
@@ -150,10 +146,8 @@ page("Plan-d-action.html", "Plan d'action : organiser la création", "La suite d
     ("<strong>Ressources</strong>", "Les composants, les outils et les fichiers nécessaires."),
     ("<strong>Finie quand…</strong>", "Le résultat qui prouve que la tâche est finie.")], 480)
   + encadre("retenir", "La règle", "<p>Une autre équipe doit pouvoir créer ton système en suivant seulement ton plan.</p>")),
- ("exemple", "Le plan d'action pour Koffi", "<p>L'équipe a quatre élèves et trois cartes.</p>" + tab(COLS, [(f'<strong>{l[0]}</strong>',) + l[1:] for l in PLAN], 735).replace('class="tab"', 'class="tab plan"')
+ ("exemple", "L'exemple de Koffi", "<p>L'équipe a quatre élèves et trois cartes.</p>" + tab(COLS, [(f'<strong>{l[0]}</strong>',) + l[1:] for l in PLAN], 735).replace('class="tab"', 'class="tab plan"')
   + encadre("commentaire", "À remarquer", "<ul><li>Aux séances 2 et 3, quatre services avancent en même temps. Il faut donc une carte par service qui programme : <strong>trois cartes</strong>. Avec une seule carte, utilise le simulateur ou fais les services l'un après l'autre.</li><li>Le boîtier peut prendre une séance de plus sans retarder les autres : personne ne l'attend avant la séance 7.</li><li>Si le service 3, la mesure du climatiseur, prend du retard, l'alerte <strong>et</strong> le coût attendent. C'est le service à surveiller.</li><li>« Finie quand… » donne un résultat que l'on voit ou que l'on mesure, jamais « quand ça marche ».</li></ul>")),
- ("toi", "À toi : ton plan d'action",
-  "<p>Reprends d'abord tes services et tes tâches avec le bouton. Complète ensuite les colonnes <strong>Séance</strong>, <strong>Qui ?</strong>, <strong>Ressources</strong> et <strong>Finie quand…</strong></p>" + '<div class="plan-moi" data-cle="arduino-esp32"></div>'),
  ("questions", "Avant de continuer, demande-toi",
-  "<ul><li>Est-ce que toutes les tâches de mon organigramme sont dans mon plan ?</li><li>Est-ce que l'ordre respecte les flèches de mon organigramme ?</li><li>Est-ce que deux services en parallèle ont besoin du même matériel au même moment ?</li><li>Est-ce que tous les composants sont disponibles, et leur prix respecte-t-il mon budget ?</li><li>Est-ce que j'ai prévu du temps pour tester et pour corriger ?</li><li>Est-ce que chaque tâche a un résultat que je peux vérifier ?</li></ul><p><strong>Ensuite</strong> : crée ton système en suivant ton plan. Si tu changes quelque chose, note quoi et pourquoi.</p>"),
+  "<ul><li>Est-ce que toutes les tâches de mon organigramme sont dans mon plan ?</li><li>Est-ce que l'ordre respecte les flèches de mon organigramme ?</li><li>Est-ce que deux services en parallèle ont besoin du même matériel au même moment ?</li><li>Est-ce que tous les composants sont disponibles, et leur prix respecte-t-il mon budget ?</li><li>Est-ce que j'ai prévu du temps pour tester et pour corriger ?</li><li>Est-ce que chaque tâche a un résultat que je peux vérifier ?</li></ul><p><strong>Ensuite</strong> : crée ton système en suivant ton plan. Si tu changes quelque chose, note quoi et pourquoi. À toi de jouer dans <a href=\"Projet-C.html\">Le projet, partie C</a>.</p>"),
 ])

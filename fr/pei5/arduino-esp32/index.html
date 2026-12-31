@@ -16,26 +16,30 @@
 <style>
 /* Accueil : le système de Koffi, boîtier ouvert, puis les trois rubriques */
 .acc{max-width:1180px;margin:0 auto;padding:30px 16px 56px;display:grid;gap:34px}
-.scene{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}
+.scene{border:1.5px solid #14211E;background:#fff;color:#14211E}
 .intro{display:grid;gap:10px;max-width:70ch}
 .intro h1{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0}
 .intro p{margin:0;font-size:1.08rem}
-.dessin{border:1.5px solid #14211E;background:#fff;color:#14211E}
-.dessin svg{display:block;width:100%;height:auto;font-family:var(--f-body)}
-.dessin text{fill:#14211E}.dessin [data-p=carte] text{fill:#fff}
-.pc{cursor:pointer;outline:none}.pc:hover>*,.pc.vu>*{filter:brightness(1.12)}
-.pc:focus-visible{outline:4px solid #25AAE2;outline-offset:3px}
-.led{fill:#B9C4BF}.air,.ouvre,.son{visibility:hidden}
-.on .led{fill:#25AAE2}.on .air,.dehors .ouvre,.alerte .son{visibility:visible}.dehors .ferme{visibility:hidden}.dehors .aimant{transform:translate(26px,14px)}
-.on .f1,.dehors .f2,.alerte .f3{stroke-dasharray:14 8;animation:va .6s linear infinite}
-@keyframes va{to{stroke-dashoffset:-22}}
+.dessin svg{display:block;width:100%;height:auto;font-family:var(--f-body);font-size:26px}.dessin text{fill:#14211E}
+.ouv{opacity:0;transition:opacity .35s}.dehors .ouv{opacity:1}
+.lcd text{font-family:"JetBrains Mono",Consolas,monospace;font-size:35px;font-weight:700;fill:#22330C}
+.led{fill:#B9C4BF}.on .led{fill:#19C37D;filter:drop-shadow(0 0 7px #19C37D)}
+.air,.son,.sig{visibility:hidden;fill:none;pointer-events:none}.on .air,.alerte .son,.on .s1,.dehors .s2{visibility:visible}
+.air path{stroke:#4FB4E8;stroke-width:9;stroke-linecap:round;opacity:.75;stroke-dasharray:46 54;animation:souffle 1.8s linear infinite}@keyframes souffle{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.sig{stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-dasharray:.1 34;animation:sig .7s linear infinite}@keyframes sig{to{stroke-dashoffset:-34}}
+.son ellipse{stroke:#F2872B;stroke-width:7;transform-box:fill-box;transform-origin:center;animation:son 1.2s ease-out infinite}.son ellipse:nth-child(2){animation-delay:.4s}.son ellipse:nth-child(3){animation-delay:.8s}@keyframes son{from{transform:scale(1);opacity:1}to{transform:scale(2.3);opacity:0}}
+.etis{pointer-events:none}.pc{fill:transparent;stroke:transparent;stroke-width:5;cursor:pointer;outline:none}.pc:hover,.pc.vu{stroke:#fff;filter:drop-shadow(0 0 3px #14211E)}.pc:focus-visible{stroke:#25AAE2;stroke-width:8}
+.puces{display:none;flex-wrap:wrap;gap:8px;padding:0 12px 12px;background:#F3F6F2}.puces button{font:inherit;min-height:44px;padding:4px 12px;border:1.5px solid var(--k);background:#fff;color:#14211E;border-left-width:10px;cursor:pointer}
+.mini{display:none;margin:0;padding:10px 14px;background:#C9E07A;color:#22330C;font:700 1rem/1.5 "JetBrains Mono",Consolas,monospace;white-space:pre-line}
+.expl{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:stretch}
+@media(prefers-reduced-motion:reduce){.air path,.sig,.son ellipse{animation:none}.air path{stroke-dasharray:none}.son ellipse:nth-child(2){transform:scale(1.5)}.son ellipse:nth-child(3){transform:scale(2)}}
 .gestes{display:flex;flex-wrap:wrap;gap:10px;padding:12px;background:#F3F6F2;border-top:1.5px solid #14211E}
 .gestes button{font:inherit;font-weight:700;min-height:48px;padding:8px 18px;border:2px solid #0E4A42;background:#fff;color:#0E4A42;cursor:pointer}
 .gestes button[aria-pressed=true]{background:#0E4A42;color:#fff}
-.dit{margin:0;padding:12px 14px;min-height:5em;background:#0E4A42;color:#fff}
-.role{border:1.5px solid var(--line);border-top:8px solid var(--k,#1E7F46);background:var(--surface);padding:16px;display:grid;gap:8px;min-height:240px;align-content:start}
+.dit{margin:0;padding:12px 14px;min-height:3.4em;background:#0E4A42;color:#fff}
+.role{border:1.5px solid var(--line);border-top:8px solid var(--k,#1E7F46);background:var(--surface);padding:16px;display:grid;gap:8px;align-content:start}
 .role h2{font-size:1.3rem;margin:0}.role p{margin:0}.role .sy{font-weight:700}
-.cote{margin:16px 0 0;background:#fff;color:#14211E;border:1.5px solid var(--line);padding:10px}
+.cote{margin:0;background:#fff;color:#14211E;border:1.5px solid var(--line);padding:10px}
 .cote svg{display:block;width:100%;height:auto;font-family:var(--f-body)}.cote text{fill:#14211E}
 .note{margin:8px 0 0!important;padding:0!important;font-size:.92rem;color:var(--muted)}
 .portes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
@@ -46,7 +50,8 @@
 .porte-r li>*{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 0;color:inherit;text-decoration:none}
 .porte-r li>a:hover{text-decoration:underline}.porte-r b{min-width:1.2em;color:var(--copper)}
 .porte-r li>span{color:var(--muted)}.porte-r em{margin-left:auto;font-style:normal;font-size:.85rem}
-@media(max-width:960px){.scene,.portes{grid-template-columns:minmax(0,1fr)}.role{min-height:0}.cote svg{max-width:300px;margin:auto}}
+@media(max-width:960px){.expl,.portes{grid-template-columns:minmax(0,1fr)}.role{min-height:0}.cote svg{max-width:300px;margin:auto}}
+@media(max-width:700px){.etis{display:none}.puces{display:flex}.mini{display:block}}
 @media(max-width:560px){.gestes button{flex:1 1 100%}}
 </style>
 <link rel="stylesheet" href="../../../commun/serein.css"><!-- style commun : en dernier -->
@@ -55,19 +60,25 @@
 <script src="cours.js"></script><script src="../../../commun/menu-cours.js"></script>
 <main class="acc">
 <div class="intro"><h1>Crée ton système avec Arduino</h1><p>Voici ce que tu sauras fabriquer. Koffi, étudiant, oublie son climatiseur quand il sort. Ce système l'avertit et lui montre ce que le climatiseur a coûté.</p></div>
-<div class="scene"><div>
-<div class="dessin" id="scene"><div id="dessin"></div>
-<div class="gestes"><button type="button" id="bClim" aria-pressed="false">Allumer le climatiseur</button><button type="button" id="bPorte" aria-pressed="false">Ouvrir la porte</button></div>
+<div><div class="scene" id="scene"><div class="dessin"><svg viewBox="0 0 1600 896" role="group" aria-label="Le système de Koffi, boîtier ouvert. Une sonde sous le climatiseur et un contact sur la porte sont reliés au boîtier. Dedans, la carte Uno commande un écran et un buzzer. Un chargeur 5 volts donne l'énergie.">
+<image href="images/koffi-porte-ferme.webp" width="1600" height="896"/><image class="ouv" href="images/koffi-porte-ouverte.webp" width="1600" height="896"/>
+<circle class="led" cx="457.4" cy="126.0" r="8"/><g class="air"><path pathLength="100" d="M174 300c-26 44 26 70 0 118s26 70 0 112" style="animation-delay:0.0s"/><path pathLength="100" d="M247 297c-26 44 26 70 0 118s26 70 0 112" style="animation-delay:-0.35s"/><path pathLength="100" d="M320 294c-26 44 26 70 0 118s26 70 0 112" style="animation-delay:-0.7s"/><path pathLength="100" d="M393 291c-26 44 26 70 0 118s26 70 0 112" style="animation-delay:-1.0499999999999998s"/></g>
+<polyline class="sig s1" points="479,280 479,277 479,274 479,271 479,269 479,265 479,265 479,263 479,261 479,260 480,258 480,256 480,256 481,254 481,254 482,253 483,252 484,251 484,251 488,249 493,248 498,247 504,245 509,242 509,242 511,240 513,238 514,236 516,233 517,230 517,230 518,225 519,221 520,216 520,211 520,206 520,206 519,178 517,152 514,127 513,102 515,75 515,75 516,70 516,65 518,60 519,56 522,52 522,52 526,48 530,46 534,44 539,43 544,42 544,42 550,41 556,40 561,40 566,40 573,41 573,41 578,42 582,42 587,44 591,46 595,49 595,49 598,53 600,57 602,61 603,66 604,71 604,71 609,101 610,133 610,167 610,204 610,244"/><polyline class="sig s2" points="1348,119 1354,119 1360,119 1365,119 1370,119 1375,118 1375,118 1379,117 1382,116 1385,115 1388,113 1391,111 1391,111 1393,108 1394,105 1395,102 1396,98 1396,94 1396,94 1398,83 1398,72 1398,62 1396,52 1394,40 1394,40 1392,35 1391,30 1390,25 1387,21 1384,16 1384,16 1379,13 1375,11 1370,10 1365,9 1360,8 1360,8 1319,5 1262,5 1200,8 1144,13 1103,19 1103,19 1098,20 1093,21 1088,23 1084,25 1080,29 1080,29 1077,34 1075,38 1074,43 1073,48 1072,54 1072,54 1070,84 1070,116 1073,150 1076,186 1078,224"/>
+<g transform="matrix(0.6465 -0.0273 0.0000 0.6457 809.3000 321.6000)" class="lcd"><text class="l1" x="12" y="42">Pas de clim</text><text class="l2" x="12" y="82">Jour : 0 FCFA</text></g>
+<g class="son"><ellipse cx="656.3" cy="490.9" rx="46" ry="48"/><ellipse cx="656.3" cy="490.9" rx="46" ry="48"/><ellipse cx="656.3" cy="490.9" rx="46" ry="48"/></g>
+<g class="etis"><g class="eti"><path d="M376 474L478 350" stroke="#14211E" stroke-width="3"/><circle cx="478" cy="350" r="6" fill="#14211E"/><rect x="300" y="452" width="152" height="44" fill="#fff" stroke="#14211E" stroke-width="2"/><rect x="300" y="452" width="38" height="44" fill="#2F6296"/><text x="319" y="483" text-anchor="middle" font-weight="700" style="fill:#fff">2</text><text x="350" y="483">Sonde</text></g><g class="eti"><path d="M1169 108L1312 122" stroke="#14211E" stroke-width="3"/><circle cx="1312" cy="122" r="6" fill="#14211E"/><rect x="1085" y="86" width="168" height="44" fill="#fff" stroke="#14211E" stroke-width="2"/><rect x="1085" y="86" width="38" height="44" fill="#2F6296"/><text x="1104" y="117" text-anchor="middle" font-weight="700" style="fill:#fff">2</text><text x="1135" y="117">Contact</text></g><g class="eti"><path d="M932 226L940 312" stroke="#14211E" stroke-width="3"/><circle cx="940" cy="312" r="6" fill="#14211E"/><rect x="860" y="204" width="144" height="44" fill="#fff" stroke="#14211E" stroke-width="2"/><rect x="860" y="204" width="38" height="44" fill="#A4551F"/><text x="879" y="235" text-anchor="middle" font-weight="700" style="fill:#fff">3</text><text x="910" y="235">Écran</text></g><g class="eti"><path d="M644 597L656 522" stroke="#14211E" stroke-width="3"/><circle cx="656" cy="522" r="6" fill="#14211E"/><rect x="560" y="575" width="168" height="44" fill="#fff" stroke="#14211E" stroke-width="2"/><rect x="560" y="575" width="38" height="44" fill="#A4551F"/><text x="579" y="606" text-anchor="middle" font-weight="700" style="fill:#fff">3</text><text x="610" y="606">Buzzer</text></g><g class="eti"><path d="M1004 716L960 560" stroke="#14211E" stroke-width="3"/><circle cx="960" cy="560" r="6" fill="#14211E"/><rect x="905" y="694" width="199" height="44" fill="#fff" stroke="#14211E" stroke-width="2"/><rect x="905" y="694" width="38" height="44" fill="#A4551F"/><text x="924" y="725" text-anchor="middle" font-weight="700" style="fill:#fff">3</text><text x="955" y="725">Carte Uno</text></g><g class="eti"><path d="M628 790L712 752" stroke="#14211E" stroke-width="3"/><circle cx="712" cy="752" r="6" fill="#14211E"/><rect x="505" y="768" width="246" height="44" fill="#fff" stroke="#14211E" stroke-width="2"/><rect x="505" y="768" width="38" height="44" fill="#6B4FA0"/><text x="524" y="799" text-anchor="middle" font-weight="700" style="fill:#fff">1</text><text x="555" y="799">Chargeur 5 V</text></g><g class="eti"><path d="M700 198L700 238" stroke="#14211E" stroke-width="3"/><circle cx="700" cy="238" r="6" fill="#14211E"/><rect x="620" y="176" width="160" height="44" fill="#fff" stroke="#14211E" stroke-width="2"/><rect x="620" y="176" width="38" height="44" fill="#1E7F46"/><text x="639" y="207" text-anchor="middle" font-weight="700" style="fill:#fff">4</text><text x="670" y="207">Boîtier</text></g></g>
+<polygon class="pc" data-p="boite" tabindex="0" role="button" aria-label="Le boîtier" points="528,237 1138,211 1192,243 1192,659 582,685 528,653"/><polygon class="pc" data-p="ecran" tabindex="0" role="button" aria-label="L'écran" points="785,305 1090,292 1092,294 1092,389 788,401 785,400"/><polygon class="pc" data-p="carte" tabindex="0" role="button" aria-label="La carte Uno" points="802,397 1116,384 1128,391 1128,621 814,634 802,627"/><polygon class="pc" data-p="buzzer" tabindex="0" role="button" aria-label="Le buzzer" points="615,442 716,438 717,439 717,547 616,550 615,550"/><polygon class="pc" data-p="sonde" tabindex="0" role="button" aria-label="La sonde de température" points="441,240 510,238 516,242 516,395 448,397 441,393"/><polygon class="pc" data-p="contact" tabindex="0" role="button" aria-label="Le contact de la porte" points="1254,95 1368,91 1374,95 1374,181 1260,185 1254,181"/><polygon class="pc" data-p="chargeur" tabindex="0" role="button" aria-label="Le chargeur 5 V" points="662,664 792,659 811,670 811,794 681,799 662,788"/>
+</svg></div><p class="mini" id="mini" aria-hidden="true"></p>
+<div class="gestes"><button type="button" id="bClim" aria-pressed="false">Allumer le climatiseur</button><button type="button" id="bPorte" aria-pressed="false">Ouvrir la porte</button></div><div class="puces" id="puces"></div>
 <p class="dit" id="dit" role="status">Allume le climatiseur, puis ouvre la porte. Regarde ce que fait la carte.</p></div>
-<p class="note">Les capteurs, en bleu, sont à l'extérieur du boîtier, près de ce qu'ils observent. Ici, 1 seconde vaut 10 minutes. Le climatiseur, la porte et le boîtier ne sont pas à la même échelle.</p></div>
-<div><div class="role" id="role" aria-live="polite"><h2>À quoi sert chaque pièce ?</h2><p>Touche une pièce du dessin pour voir son rôle.</p></div>
+<p class="note">Les capteurs sont à l'extérieur du boîtier, près de ce qu'ils observent. Ici, 1 seconde vaut 10 minutes. La chambre et le boîtier ne sont pas à la même échelle.</p></div>
+<div class="expl"><div class="role" id="role" aria-live="polite"><h2>À quoi sert chaque pièce ?</h2><p>Touche une pièce de l'image pour voir son rôle.</p><p>Chaque couleur est un sous-système : 1 l'alimentation, 2 les capteurs, 3 le traitement et la communication, 4 le boîtier.</p></div>
 <figure class="cote"><svg viewBox="0 0 270 290" role="img" aria-label="Le boîtier vu en coupe, de côté : la carte est au fond, l'écran et le buzzer sont derrière le couvercle.">
 <text x="135" y="20" text-anchor="middle" font-size="16" font-weight="700">En coupe, de côté</text>
 <path fill="#1E7F46" fill-rule="evenodd" d="M62 34H196V256H62ZM71 43V247H187V43Z"/>
-<rect x="138" y="54" width="54" height="76" fill="#A4551F"/><rect x="190" y="60" width="7" height="62" fill="#CFE3C0" stroke="#14211E"/>
-<rect x="164" y="159" width="28" height="26" fill="#14211E"/><rect x="82" y="134" width="8" height="108" fill="#2F6296"/><rect x="90" y="146" width="18" height="20" fill="#B9C4BF"/><rect x="90" y="190" width="12" height="40" fill="#14211E"/><path d="M71 146H82M71 232H82" stroke="#14211E" stroke-width="4"/>
+<rect x="138" y="54" width="54" height="76" fill="#16191B"/><rect x="190" y="60" width="7" height="62" fill="#CFE3C0" stroke="#14211E"/>
+<rect x="164" y="159" width="28" height="26" fill="#14211E"/><rect x="82" y="134" width="8" height="108" fill="#0E7C8C"/><rect x="90" y="146" width="18" height="20" fill="#B9C4BF"/><rect x="90" y="190" width="12" height="40" fill="#14211E"/><path d="M71 146H82M71 232H82" stroke="#14211E" stroke-width="4"/>
 <text x="206" y="96" font-size="15">Écran</text><text x="206" y="177" font-size="15">Buzzer</text><text x="54" y="190" text-anchor="end" font-size="15">Carte</text><text x="135" y="278" text-anchor="middle" font-size="15">5 cm</text></svg></figure></div>
-</div>
 <div class="portes" id="portes"></div>
 <p><a href="../../../accueil.html">← Tous les cours</a></p>
 </main>
@@ -76,12 +87,12 @@
 (function(){
 "use strict";
 var $=function(i){return document.getElementById(i)},sc=$("scene"),clim=false,porte=false,cout=0,t=null;
-var svg=dessinKoffi($("dessin"));
+var svg=document.querySelector(".dessin svg");
 function maj(){
   var al=clim&&porte;
   sc.classList.toggle("on",clim);sc.classList.toggle("dehors",porte);sc.classList.toggle("alerte",al);
   svg.querySelector(".l1").textContent=al?"Clim en marche !":clim?"Clim en marche":"Pas de clim";
-  svg.querySelector(".l2").textContent="Jour : "+cout+" FCFA";svg.querySelector(".temp").textContent=clim?"17 °C":"28 °C";
+  svg.querySelector(".l2").textContent="Jour : "+cout+" FCFA";$("mini").textContent=svg.querySelector(".l1").textContent+"\n"+svg.querySelector(".l2").textContent;
   $("bClim").textContent=clim?"Éteindre le climatiseur":"Allumer le climatiseur";$("bClim").setAttribute("aria-pressed",clim);
   $("bPorte").textContent=porte?"Fermer la porte":"Ouvrir la porte";$("bPorte").setAttribute("aria-pressed",porte);
 }
@@ -90,9 +101,10 @@ $("bClim").onclick=function(){clim=!clim;clearInterval(t);if(clim)t=setInterval(
 $("bPorte").onclick=function(){porte=!porte;maj();dit()};
 function role(g){var p=KOFFI.pieces[g.dataset.p],s=KOFFI.ss[p[0]];svg.querySelectorAll(".pc").forEach(function(x){x.classList.toggle("vu",x===g)});
   $("role").style.setProperty("--k",s[1]);$("role").innerHTML="<h2>"+p[1]+"</h2><p class=\"sy\">Sous-système "+p[0]+" : "+s[0]+"</p><p>"+p[2]+"</p><p>Contraintes : "+p[3]+".</p><p><a href=\"Cahier-des-charges.html\">Voir le cahier des charges →</a></p>"}
+["chargeur","sonde","contact","carte","buzzer","ecran","boite"].forEach(function(k){var p=KOFFI.pieces[k],b=document.createElement("button");b.type="button";b.textContent=p[1].replace(/^(Le |La |L\')/,"").replace(/^./,function(c){return c.toUpperCase()});b.style.setProperty("--k",KOFFI.ss[p[0]][1]);b.onclick=function(){role(svg.querySelector("[data-p="+k+"]"));$("role").scrollIntoView({block:"nearest",behavior:"smooth"})};$("puces").appendChild(b)});
 svg.addEventListener("click",function(e){var g=e.target.closest(".pc");if(g)role(g)});
 svg.addEventListener("keydown",function(e){var g=e.target.closest(".pc");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();role(g)}});
-var mots=["Comment faire, pour n'importe quel système Arduino.","Comment se servir des outils, avec le système de Koffi comme exemple.","Ce que tu dois produire, étape par étape."];
+var mots=["Comment faire, pour n'importe quel système Arduino.","Comment se servir de la carte, du programme et des composants.","Ce que tu dois produire, étape par étape."];
 $("portes").innerHTML=COURS.rubriques.map(function(r,i){return '<section class="porte-r"><h2>'+r.titre+'</h2><p>'+mots[i]+'</p><ul>'+r.pages.map(function(p){var c='<b>'+p.no+'</b>'+p.titre;return '<li>'+(p.fichier?'<a href="'+p.fichier+'">'+c+'</a>':'<span>'+c+'<em>à venir</em></span>')+'</li>'}).join("")+'</ul></section>'}).join("");
 maj();
 })();

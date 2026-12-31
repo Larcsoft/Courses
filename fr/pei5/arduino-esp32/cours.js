@@ -15,15 +15,12 @@ window.COURS = {
     {titre: "Les compétences techniques", pages: [
       {fichier: "Preparer-ton-atelier.html", titre: "Préparer son atelier", no: 1},
       {fichier: "Atelier-Arduino-ESP32.html", titre: "La carte et le programme", no: 2},
-      {titre: "Décider avec un programme", no: 3},
-      {fichier: "Apprivoiser-un-composant.html", titre: "Apprivoiser un composant", no: 4},
-      {titre: "Fabriquer", no: 5},
-      {titre: "Pièges et pannes", no: 6}]},
+      {fichier: "Apprivoiser-un-composant.html", titre: "Apprivoiser un composant", no: 3}]},
     {titre: "Le projet", pages: [
-      {titre: "Rechercher et analyser", no: "A"},
-      {titre: "Développer des idées", no: "B"},
-      {titre: "Créer la solution", no: "C"},
-      {titre: "Évaluer", no: "D"},
-      {titre: "L'exemple suivi", no: "→"}]}
+      {fichier: "Projet-A.html", titre: "Rechercher et analyser", no: "A"},
+      {fichier: "Projet-B.html", titre: "Développer des idées", no: "B"},
+      {fichier: "Projet-C.html", titre: "Créer la solution", no: "C"},
+      {fichier: "Projet-D.html", titre: "Évaluer", no: "D"},
+      {fichier: "L-exemple-suivi.html", titre: "L'exemple suivi", no: "→"}]}
   ]
 };

@@ -59,3 +59,9 @@
   .menu-cours{width:min(320px,88vw);box-shadow:0 0 0 100vmax rgba(8,30,27,.55)}
 }
 @media print{.barre-cours,.menu-cours,.etape-suivante{display:none!important}}
+
+/* La méthode d'abord, puis l'exemple qui l'illustre */
+.meth{margin:0 0 8px!important;font-weight:700;color:#0E4A42;border-left:5px solid #0E4A42;padding-left:10px}
+.koffi{border:1.5px solid #9A6514;margin:22px 0 8px;padding:0 16px 10px;background:#fff}
+.koffi>.titre{margin:0 -16px 14px;padding:9px 16px;background:#FBF0DC;color:#6B4509;font-weight:700;max-width:none}
+@media(max-width:700px){.koffi{padding:0 10px 8px}.koffi>.titre{margin:0 -10px 12px;padding:8px 10px}}
