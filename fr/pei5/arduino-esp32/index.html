@@ -10,8 +10,8 @@
 <!-- Styles communs : à modifier une seule fois pour toutes les pages -->
 <link rel="stylesheet" href="../../../commun/base.css">
 <link rel="stylesheet" href="../../../commun/themes/circuit-imprime.css">
-<link rel="stylesheet" href="../../../commun/parcours.css">
-<!-- Intégrée dans Google Sites : le menu de Sites remplace le fil de parcours -->
+<link rel="stylesheet" href="../../../commun/menu-cours.css">
+<!-- Intégrée dans Google Sites : le menu de Sites remplace le menu du cours -->
 <script>try{if(self!==top)document.documentElement.classList.add("integre")}catch(e){document.documentElement.classList.add("integre")}</script>
 <style>
 /* Page de liaison : les trois pages reliées par une piste de cuivre */
@@ -36,21 +36,9 @@
 <link rel="stylesheet" href="../../../commun/serein.css"><!-- style commun : en dernier -->
 </head>
 <body>
+<script src="cours.js"></script><script src="../../../commun/menu-cours.js"></script>
 <header class="board">
   <div class="board-in">
-    <nav class="fil" aria-label="Parcours du cours">
-      <ol class="parcours">
-        <li><a class="som" href="index.html" aria-current="page">Sommaire</a></li>
-        <li><a href="Preparer-ton-atelier.html"><b>1</b><span class="t">Prépare ton atelier</span></a></li>
-        <li><a href="Atelier-Arduino-ESP32.html"><b>2</b><span class="t">Atelier Arduino &amp; ESP32</span></a></li>
-        <li><a href="Apprivoiser-un-composant.html"><b>3</b><span class="t">Apprivoiser un composant</span></a></li>
-        <li><a href="Plan-de-recherche.html"><b>4</b><span class="t">Mener sa recherche</span></a></li>
-        <li><a href="Enonce-du-projet.html"><b>5</b><span class="t">Énoncé du projet</span></a></li>
-        <li><a href="Cahier-des-charges.html"><b>6</b><span class="t">Cahier des charges</span></a></li>
-        <li><a href="Organigramme-de-creation.html"><b>7</b><span class="t">Organigramme de création</span></a></li>
-        <li><a href="Plan-d-action.html"><b>8</b><span class="t">Plan d'action</span></a></li>
-      </ol>
-    </nav>
     <div class="pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="board-top">
       <div>
@@ -62,7 +50,8 @@
 </header>
 
 <main class="hub">
-  <p class="lead">Huit étapes reliées comme les pistes d'un circuit : suis-les dans l'ordre. Tu peux passer d'une page à l'autre à tout moment grâce au fil en haut de chaque page.</p>
+  <p class="lead">Huit étapes reliées comme les pistes d'un circuit : suis-les dans l'ordre. D'abord les compétences techniques, puis la méthode du projet. Le menu de chaque page te permet de passer de l'une à l'autre.</p>
+  <h2>Les compétences techniques</h2>
   <ol class="circuit">
     <li>
       <div class="via" aria-hidden="true"><span></span></div>
@@ -94,6 +83,9 @@
         <span class="go">Découvrir la méthode →</span>
       </a>
     </li>
+  </ol>
+  <h2>La méthode</h2>
+  <ol class="circuit" style="counter-reset:e 3">
     <li>
       <div class="via" aria-hidden="true"><span></span></div>
       <a class="card" href="Plan-de-recherche.html">

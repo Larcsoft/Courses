@@ -6,10 +6,6 @@ import json, re
 
 SRC = open("Cahier-des-charges.html", encoding="utf-8").read()
 TETE = SRC[:SRC.index("</head>")]
-FIL = [("Preparer-ton-atelier.html", "Prépare ton atelier"), ("Atelier-Arduino-ESP32.html", "Atelier Arduino &amp; ESP32"),
-       ("Apprivoiser-un-composant.html", "Apprivoiser un composant"), ("Plan-de-recherche.html", "Mener sa recherche"),
-       ("Enonce-du-projet.html", "Énoncé du projet"), ("Cahier-des-charges.html", "Cahier des charges"),
-       ("Organigramme-de-creation.html", "Organigramme de création"), ("Plan-d-action.html", "Plan d'action")]
 
 SERVICES = [
  ("Design", "Fixer les règles communes ; Placer chaque élément dans la chambre", "", "reglages.h, les règles communes"),
@@ -60,19 +56,15 @@ def encadre(genre, titre, html):
     return f'<aside class="encadre {genre}"><p class="etiquette">{titre}</p>{html}</aside>'
 
 
-def fil(ici):
-    lis = "".join(f'\n        <li><a href="{f}"' + (' aria-current="page"' if f == ici else "") + f'><b>{i}</b><span class="t">{t}</span></a></li>' for i, (f, t) in enumerate(FIL, 1))
-    return f'<nav class="fil" aria-label="Parcours du cours">\n      <ol class="parcours">\n        <li><a class="som" href="index.html">Sommaire</a></li>{lis}\n      </ol>\n    </nav>'
-
-
 def page(fichier, titre, desc, sections):
     tete = re.sub(r"<title>.*?</title>", f"<title>{titre}</title>", TETE)
-    tete = tete.replace('<link rel="stylesheet" href="../../../commun/parcours.css">', '<link rel="stylesheet" href="../../../commun/parcours.css">\n<link rel="stylesheet" href="../../../commun/organigramme.css">')
+    tete = tete.replace('<link rel="stylesheet" href="../../../commun/menu-cours.css">', '<link rel="stylesheet" href="../../../commun/menu-cours.css">\n<link rel="stylesheet" href="../../../commun/organigramme.css">')
     menu = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in sections)
     corps = "\n".join(f'<section id="{i}"><h2><span class="num">{n}.</span>{t}</h2>{h}</section>' for n, (i, t, h) in enumerate(sections, 1))
     corps = re.sub(r" (?=[:;?!»])|(?<=«) ", "\u00a0", corps)  # espaces insécables de la ponctuation
     html = f'''{tete}</head><body>
-<header class="board"><div class="board-in">{fil(fichier)}<div class="pins">{"<i></i>" * 24}</div>
+<script src="cours.js"></script><script src="../../../commun/menu-cours.js"></script>
+<header class="board"><div class="board-in"><div class="pins">{"<i></i>" * 24}</div>
 <p class="label">Arduino &amp; ESP32 · Méthode</p>
 <h1>{titre.replace(" :", "&nbsp;:")}</h1><p class="desc">{desc}</p></div></header>
 <div class="page"><nav class="rail"><p>Sommaire</p><ol>{menu}</ol></nav>

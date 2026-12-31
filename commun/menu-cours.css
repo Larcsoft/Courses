@@ -1,0 +1,58 @@
+/* Menu commun d'un cours : une barre courte en haut (les rubriques) et un menu à gauche (les pages de la rubrique,
+   avec les parties de la page ouverte). Même principe que le cours Thunkable. Construit par menu-cours.js.
+   Dans Google Sites, rien ne s'affiche : le menu de Sites prend le relais. */
+:root{--mc-fond:#08302B;--mc-fond2:#0E4A42;--mc-texte:#fff;--mc-doux:#A9D3C6;--mc-clair:#25AAE2}
+.avec-barre{scroll-padding-top:72px}
+.barre-cours{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:0 20px;min-height:56px;background:var(--mc-fond);color:var(--mc-texte);font:17px/1.3 var(--f-body)}
+.barre-cours :is(a,button){display:flex;align-items:center;min-height:56px;color:var(--mc-texte);text-decoration:none;white-space:nowrap}
+.barre-cours button{gap:10px;margin-left:-14px;padding:0 14px;background:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.barre-cours button:hover,.barre-cours .ru:hover{background:var(--mc-fond2)}
+.barre-cours .marque{font-family:var(--f-display);font-weight:800}
+.barre-cours .rus{display:flex;gap:4px}
+.barre-cours .ru{padding:4px 16px 0;border-bottom:4px solid transparent}
+.barre-cours .ru[aria-current]{border-color:var(--mc-clair);font-weight:700}
+.barre-cours .ou-je{color:var(--mc-doux);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(.barre-cours,.menu-cours) :focus-visible{outline:3px solid var(--mc-clair);outline-offset:-3px}
+
+.menu-cours{position:fixed;top:56px;bottom:0;left:0;z-index:19;box-sizing:border-box;width:280px;overflow-y:auto;overscroll-behavior:contain;padding:10px 0 24px;background:var(--mc-fond);color:var(--mc-texte);font:16px/1.3 var(--f-body);visibility:hidden}
+.menu-ouvert .menu-cours{visibility:visible}
+.menu-cours ul{list-style:none;margin:0;padding:0}
+.menu-cours li{margin:0}
+.menu-cours h2{margin:16px 0 4px;padding:0 20px;color:var(--mc-doux);font:400 15px/1.3 var(--f-body)}
+.menu-cours li>a{display:flex;align-items:center;gap:12px;box-sizing:border-box;min-height:44px;padding:6px 16px;border-left:4px solid transparent;color:var(--mc-texte);text-decoration:none}
+.menu-cours li>a b{min-width:12px;color:var(--mc-doux)}
+.menu-cours li>a:hover{background:var(--mc-fond2)}
+.menu-cours li>a[aria-current=page]{border-color:var(--mc-clair);background:var(--mc-fond2);font-weight:700}
+
+/* les parties de la page ouverte (l'ancien cadre « Sommaire » de la page) */
+.menu-cours nav.rail{position:static;display:block;margin:0 0 10px 25px;padding:4px 0;background:none;border:0;border-left:1px solid var(--mc-doux);font-size:15px;overflow:visible}
+.menu-cours nav.rail p{display:none}
+.menu-cours nav.rail ol{list-style:none;padding:0}
+.menu-cours nav.rail li{margin:0}
+.menu-cours nav.rail :is(a,button){display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:38px;padding:6px 14px;background:none;border:0;border-left:3px solid transparent;box-shadow:none;color:#DCEBE5;font:inherit;font-weight:400;line-height:1.25;text-align:left;white-space:normal;cursor:pointer}
+.menu-cours nav.rail :is(a,button):hover{background:var(--mc-fond2);color:var(--mc-texte)}
+.menu-cours nav.rail :is(a,button)[aria-current=true]{border-left-color:var(--mc-clair);color:var(--mc-texte);font-weight:700}
+.menu-cours nav.rail button .n{display:none}
+.menu-cours nav.rail button .t{display:block;flex:1}
+.menu-cours nav.rail button .ck{flex:none;width:14px;height:14px;border:1.5px solid var(--mc-doux);background:none;box-shadow:none}
+.menu-cours nav.rail button.done .ck{background:var(--mc-clair);border-color:var(--mc-clair);box-shadow:none}
+
+/* le contenu : une seule colonne, puisque le sommaire de la page est dans le menu */
+.a-menu :is(.page,.wrap){grid-template-columns:minmax(0,1fr)}
+.a-menu .page{max-width:1112px}
+.a-menu .page main :is(section,.encadre)>:is(p,ul,ol){max-width:75ch}
+.etape-suivante{margin:26px 0 0}
+.etape-suivante a{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;box-sizing:border-box;background:var(--mc-fond2);color:#fff;font-weight:700;text-decoration:none}
+.etape-suivante a:hover{background:var(--mc-fond)}
+
+@media screen and (min-width:1100px){
+  .menu-ouvert:not(.accueil-cours){padding-left:280px}
+  .menu-ouvert:not(.accueil-cours) .barre-cours{margin-left:-280px}
+  .accueil-cours :is(.menu-cours,.barre-cours button),.menu-cours .sec:not(.ici),.menu-cours .mac,.barre-cours .ou-je{display:none}
+}
+@media screen and (max-width:1099px){
+  .barre-cours .rus,.a-menu:not(.accueil-cours) .barre-cours .marque{display:none}
+  .barre-cours .ou-je{color:var(--mc-texte)}
+  .menu-cours{width:min(320px,88vw);box-shadow:0 0 0 100vmax rgba(8,30,27,.55)}
+}
+@media print{.barre-cours,.menu-cours,.etape-suivante{display:none!important}}
